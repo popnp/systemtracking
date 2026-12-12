@@ -23,6 +23,14 @@ for g, nm, ns in N.NOTES:
           'MOLIT funding-source statements · Blockmedia 2024', 'https://www.blockmedia.co.kr/archives/728631'),
          ('05–6', 'Since Jul 2022, a borrower whose total loans exceed KRW 100m may spend at most 40% of annual income on yearly principal and interest at banks (DSR). The loan is sized to the income that will repay it.',
           'Financial Services Commission · Korea.kr 2021', 'https://m.korea.kr/news/policyNewsView.do?newsId=148894892')]
+for g, nm, ns in N.NOTES:
+    if g == '01':
+        for i, n in enumerate(ns):
+            if n[0] == '01–1': ns[i] = (n[0], n[1], 'Seoul admissions 2026 · Naeil Education 2025', n[3])
+            if n[0] == '01–2': ns[i] = (n[0], "Gangnam's three districts: 4% of high-school graduates, 12% of Seoul National University entrants (2018). 92% of the gap in SNU admission between Seoul and elsewhere is attributed to where students live, not to their measured potential. Students from the top income fifth reach top universities at 5.4 times the rate of the bottom fifth (5.9% vs 1.1%).", 'Bank of Korea 2024 · Newsis · +1', n[3])
+        if not any(n[0] == '01–5' for n in ns):
+            ns.append(('01–5', 'Two hedonic studies find apartment prices higher where school outcomes are better. Busan: school inflow rates and admission to special-purpose high schools and four-year universities (18,159 sales, 2018). Ulsan: high-school test scores and entry to top universities. A statistical association, not a measured cause.',
+                       'Lee 2020 · Ahn & Choo 2017 · +1', 'https://scholar.kyobobook.co.kr/article/detail/4010027908379'))
 N.URL.update({num: u for _, _, ns in N.NOTES for num, _, _, u in ns})
 
 def wrapn(t, n):
@@ -161,6 +169,16 @@ class Drawing2(Drawing):
             if best is None or c_ < best[0]: best = (c_, f, s)
         print('  LOANS→P 휨', best[2], round(best[0], 1))
         self.curve(best[1], 'LOANS', 'P', 1, True, '05–5', True)
+        # ── ACCESS TO SCHOOLING → HOUSE PRICE · ASSET VALUE (01–5, 파선)
+        Sq = self.pos['SCHOOLING']; Vq = self.pos['V']; mx, my = (Sq[0] + Vq[0]) / 2, (Sq[1] + Vq[1]) / 2; dx_, dy_ = Vq[0] - Sq[0], Vq[1] - Sq[1]; Ln = math.hypot(dx_, dy_)
+        nx, ny = -dy_ / Ln, dx_ / Ln; best = None
+        for s_ in range(-900, 901, 20):
+            C_ = (mx + nx * s_, my + ny * s_)
+            f = (lambda t, C_=C_: ((1 - t) ** 2 * Sq[0] + 2 * (1 - t) * t * C_[0] + t * t * Vq[0], (1 - t) ** 2 * Sq[1] + 2 * (1 - t) * t * C_[1] + t * t * Vq[1]))
+            c_ = self.path_cost(f, ('SCHOOLING', 'V'), 160) + abs(s_) * 0.01
+            if best is None or c_ < best[0]: best = (c_, f, s_)
+        print('  01–5 휨', best[2], round(best[0], 1))
+        self.f015 = best[1]; self.curve(best[1], 'SCHOOLING', 'V', 2, True, '01–5', True)
         # 글자
         for k in self.ids:
             p = self.pos[k]; ls = NAMES[k][0]; h = len(ls) * A * 1.2
@@ -201,6 +219,7 @@ class Drawing2(Drawing):
             (wrapn('What else could the capital concentrated in property finance?', W), ('node', 'V'), 180),
             (wrapn('The accumulated time of previous generations', 16), ('pt', circ_mid('02', 2)), -90),
             (wrapn("Another household's capital", 16), ('pt', self.fJDA(0.5)), 180),
+            (wrapn('Educational advantage can become a property premium.', W), ('pt', self.f015(0.45)), 20),
             (wrapn("One's own future labour", 12), ('pt', self.fFI(0.5)), 180),
         ]
         # 원래 그림의 범위 (붉은 주석이 그림을 키우지 않게)

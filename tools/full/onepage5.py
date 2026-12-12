@@ -10,14 +10,14 @@ from overlay import Drawing2 as Drawing, RED
 from pages import enclosing
 import notes_en as N
 
-NAME = 'A01_apartment_map_v10_onepage_en'
+NAME = 'A01_apartment_map_v11_onepage_en'
 OUT = M.HERE + '/out'
 PW, PH = 2000, 1000
 XL, XR = 56, 1932            # 글과 그림이 들어가는 폭 (오른쪽 끝 띠는 저작권 · 쪽 번호)
 YT, YB = 20, 980
 YTL = 110                    # 왼쪽 단은 제목 아래에서 시작
 YT2 = float(os.environ.get('YT2', 41))    # 둘째 · 셋째 · 넷째 단의 첫 줄 (글자 윗선은 쪽 높이의 3.6%)
-G, GD = 30, 44               # 단 사이, 단과 그림 사이
+G, GD = 14, 44               # 단 사이, 단과 그림 사이
 GUTC = 5.5                   # 번호 자리(글자 수)
 
 def bbox(d):
