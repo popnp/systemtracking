@@ -16,6 +16,8 @@ LW = 2.3; INK = '#151515'
 W, H = 2360, 2120
 def twA(t): return FA.getlength(t) * A / 100
 def twB(t): return FB.getlength(t) * B / 100
+RINGFULL = False
+def LABEL(t): return t
 def P(a, r, c):
     t = math.radians(a); return (c[0] + r * math.sin(t), c[1] - r * math.cos(t))
 def ang(p, c): return math.degrees(math.atan2(p[0] - c[0], -(p[1] - c[1]))) % 360
@@ -92,7 +94,7 @@ def cost(par, detail=False):
     tb = []
     for lid in ORDER:
         for i, (nm, tgt, num, vd) in enumerate(LOOPS[lid].get('tails', [])):
-            q, p = tail_pos(G, lid, tgt, i, par); ls = split(nm) if twA(nm) < 260 else [nm]
+            q, p = tail_pos(G, lid, tgt, i, par); ls = split(nm) if twA(nm) < 260 else [LABEL(nm)]
             w = max(twA(l) for l in ls); h = len(ls) * A * 1.2
             tb.append((q[0] - w / 2 - 12, q[1] - h / 2 - 7, q[0] + w / 2 + 12, q[1] + h / 2 + 7, lid, nm, q, ls))
     allb = boxes + tb
@@ -133,9 +135,9 @@ def cost(par, detail=False):
             sw = ((g['a'][(i + 1) % n] - g['a'][i]) * g['dir']) % 360
             if sw * math.pi / 180 * g['r'] < 330: c += 120
     # 아파트 고리(소유–구매 구간 주변)가 글자를 지나가면
-    t = np.radians(np.arange(270, 451, 0.6)); xs = APT[0] + RR * np.sin(t); ys = APT[1] - RR * np.cos(t)
+    t = np.radians(np.arange(0, 360, 0.6) if RINGFULL else np.arange(270, 451, 0.6)); xs = APT[0] + RR * np.sin(t); ys = APT[1] - RR * np.cos(t)
     inside = (xs[:, None] > R[None, :, 0]) & (xs[:, None] < R[None, :, 2]) & (ys[:, None] > R[None, :, 1]) & (ys[:, None] < R[None, :, 3])
-    c += inside.sum() * 6
+    c += inside.sum() * (30 if RINGFULL else 6)
     # 꼬리 선이 글자를 지나가면
     for lid in ORDER:
         for i, (nm, tgt, num, vd) in enumerate(LOOPS[lid].get('tails', [])):

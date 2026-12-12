@@ -22,3 +22,4 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
 - `studies/A01_partial_purchase_v3.svg` · `.png` — 부분 시안. 구매를 노드로 두고 고리 02 · 10 · 09 · 05를 매달고 01은 닿지 않게 둔 것. 글자 크기 둘, 선 굵기 하나(실선 지지 · 파선 부분 · 끊긴 선 자료 없음). 근거는 그림에서 빼고 번호만 남김. `index.html`은 바꾸지 않음.
 - `studies/A01_partial_purchase_v3b.svg` · `.png` — 같은 시안에서 화살촉을 열린 모양으로, 파선을 3분의 1 간격으로 바꾼 것.
 - `studies/A01_partial_purchase_v4_notes.pdf` · `.svg` · `.png` — 포트폴리오 한 장 시험(가로 420 × 297 비례). 그림에는 번호만 두고 근거는 오른쪽 주석으로. PDF에서 번호와 주석을 누르면 출처가 열림.
+- `studies/A01_partial_purchase_v4_notes_en.pdf` · `.svg` · `.png` — 같은 한 장의 영문 시험. 글꼴 Space Mono. 항 이름과 주석 번역은 확인 전.
