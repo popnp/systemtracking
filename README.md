@@ -26,3 +26,4 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
 - `studies/A01_apartment_map_v5_en.pdf` — 전체 지도 5판(영문, 두 쪽). 접점 다섯(거래·취득 / 소유 / 거주·사용 / 기존 재고 / 생산·공급)과 공유 노드 다섯(자산가치 / 취득자금 / 주거 선호·수요 / 정비·개발사업 / 임대차·전세). 1쪽 그림(번호만), 2쪽 주석(선마다 근거 하나, 누르면 출처). `_drawing.pdf`는 그림만. 만드는 코드는 `tools/full/`. `index.html`(2판)은 그대로.
 - `studies/A01_apartment_map_v6_onepage_en.pdf` — 같은 지도를 한 장(2 : 1 쪽)에. 가운데 그림, 양옆에 글 단 둘씩, 주석 47개 전부. 제목 · 저작권 · 쪽 번호 자리는 비움.
 - `studies/A02_apartment_map_v7_onepage_en.pdf` — 한 장 배치 고침. 아파트를 쪽의 정중앙에 두고, 범례 묶음(소개 · LOOPS · LEGEND)을 그림의 왼쪽 아래로 옮김.
+- `studies/A02_apartment_map_v8_onepage_en.pdf` — 한 장 배치 고침. 주석 단 둘째 · 셋째 · 넷째를 쪽 위까지 올려 쓰고(첫 단은 제목 아래), 그만큼 주석 글자와 그림을 키움.
