@@ -23,3 +23,4 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
 - `studies/A01_partial_purchase_v3b.svg` · `.png` — 같은 시안에서 화살촉을 열린 모양으로, 파선을 3분의 1 간격으로 바꾼 것.
 - `studies/A01_partial_purchase_v4_notes.pdf` · `.svg` · `.png` — 포트폴리오 한 장 시험(가로 420 × 297 비례). 그림에는 번호만 두고 근거는 오른쪽 주석으로. PDF에서 번호와 주석을 누르면 출처가 열림.
 - `studies/A01_partial_purchase_v4_notes_en.pdf` · `.svg` · `.png` — 같은 한 장의 영문 시험. 글꼴 Space Mono. 항 이름과 주석 번역은 확인 전.
+- `studies/A01_apartment_map_v5_en.pdf` — 전체 지도 5판(영문, 두 쪽). 접점 다섯(거래·취득 / 소유 / 거주·사용 / 기존 재고 / 생산·공급)과 공유 노드 다섯(자산가치 / 취득자금 / 주거 선호·수요 / 정비·개발사업 / 임대차·전세). 1쪽 그림(번호만), 2쪽 주석(선마다 근거 하나, 누르면 출처). `_drawing.pdf`는 그림만. 만드는 코드는 `tools/full/`. `index.html`(2판)은 그대로.
