@@ -1,8 +1,18 @@
-# 아파트 시스템 지도
+# 아파트 시스템 지도 (A-01)
 
-`index.html` 한 장과 `data.json` 한 장으로 돌아간다. 외부 라이브러리 없음. 서체는 기기 글꼴(시스템 글꼴 스택).
+한국의 아파트가 스스로를 재생산하는 열 개의 고리를 원으로 그린 근거 지도.
 
-- `data.json`을 고치면 지도가 바뀐다. 노드의 `urls` 배열에 원문 링크를 넣으면 패널에 뜬다.
-- `index.html` 안에도 같은 데이터가 들어 있다(오프라인 대비). `data.json`이 있으면 그쪽을 먼저 읽는다.
-- GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
-- 특정 노드 링크: `…/index.html#SHAREFEE` 처럼 노드 ID를 붙인다.
+- `index.html` — 원형 지도. 끌어서 이동, 확대, 고리 선택. 숫자를 누르면 그 수치의 출처 원문이 열린다.
+- `A01_apartment_circular_v2.svg` / `.pdf` — 같은 지도의 편집용 SVG와 1600 × 1600 mm 출력용 PDF.
+- `regions.html` + `data.json` — 이전 판(영역 지도). 기존 노드 133개와 선 239개가 그대로 있다.
+- `loops/` — 고리 열 개의 연결별 조사 원자료 (판정 · 근거 · 출처 · 끊기는 조건).
+- `tools/` — 지도를 만드는 스크립트. `circular_build.py`가 `data.json`에서 SVG를 만들고, `circular_verify.py`가 자료가 빠지지 않았는지 대조한다.
+
+## 읽는 법
+
+- 가운데 고리 = 아파트. 고리의 굵은 호 넷 = 소유 · 구매 · 공급 · 재고. 호의 길이는 그 호에 닿는 원의 수로 정해진다.
+- 원 = 고리 하나. 실선 = 지지, 파선 = 부분, 열린 끝 = 자료 없음. 짧은 가로선 = 끊기는 조건.
+- 붉은 선 = 저자가 설계자로 있던 자리.
+- `[원문]` 1차 자료를 직접 연 것 · `[보도]` 1차 자료를 인용한 기사 · `[검색 요약]` 요약만 본 것.
+
+GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
