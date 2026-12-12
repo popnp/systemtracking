@@ -46,7 +46,7 @@ def wrap_n(t, n):
     return [t]
 
 class Drawing3(Drawing2):
-    GUIDE = False; ORDER = None; QUIET = False
+    GUIDE = False; ORDER = None; QUIET = False; GMAX = {'08': 116, '04': 90, '11': 145}
     def build(self):
         self.pieces = []
         return super().build()
@@ -124,7 +124,7 @@ class Drawing3(Drawing2):
                             if is_arc:
                                 im = int(np.argmin(np.hypot(pts[:, 0] - mid[0], pts[:, 1] - mid[1]))); v = up[im] * side
                                 inward = (v[0] * (pc['c'][0] - pts[im, 0]) + v[1] * (pc['c'][1] - pts[im, 1])) > 0
-                            gmax = (145 if key[0] == '' else 116) if inward else {'08': 116, '04': 90, '11': 145}.get(num, 44)
+                            gmax = (145 if key[0] == '' else 116) if inward else self.GMAX.get(num, 44)
                             for gap in [g_ for g_ in GAPS if g_ <= gmax]:
                                 offs = [(gap + AR * 0.5 + (nl - 1 - j) * LHR) if side > 0 else -(gap + AR * 0.5 + j * LHR) for j in range(nl)]
                                 XS = []; YS = []; TXS = []; TYS = []; ok = np.ones(len(I0), bool); over = np.zeros(len(I0))
