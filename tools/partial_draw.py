@@ -13,11 +13,14 @@ svg = []; smalls = []            # 작은 글자 상자
 def esc(t): return html.escape(str(t))
 def tangent(a, dr):
     t = math.radians(a); return (math.cos(t) * dr, math.sin(t) * dr)
-def arrow(tip, d, s=19):
-    px, py = -d[1], d[0]
-    a = (tip[0] - d[0] * s + px * s * 0.36, tip[1] - d[1] * s + py * s * 0.36)
-    b = (tip[0] - d[0] * s - px * s * 0.36, tip[1] - d[1] * s - py * s * 0.36)
-    return f'<path d="M{tip[0]:.1f} {tip[1]:.1f}L{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}Z" fill="{INK}"/>'
+def arrow(tip, d, s=17, ang=29):
+    """열린 화살촉 — 선 두 개"""
+    pts = []
+    for sg in (1, -1):
+        t = math.radians(ang * sg); bx = -(d[0] * math.cos(t) - d[1] * math.sin(t)); by = -(d[0] * math.sin(t) + d[1] * math.cos(t))
+        pts.append((tip[0] + bx * s, tip[1] + by * s))
+    return (f'<path d="M{pts[0][0]:.1f} {pts[0][1]:.1f}L{tip[0]:.1f} {tip[1]:.1f}L{pts[1][0]:.1f} {pts[1][1]:.1f}" fill="none" stroke="{INK}" '
+            f'stroke-width="{LW}" stroke-linecap="round" stroke-linejoin="round"/>')
 def inbox(p, b, pad=0): return b[0] - pad < p[0] < b[2] + pad and b[1] - pad < p[1] < b[3] + pad
 ALLPTS = []                      # 모든 선 위의 점 (작은 글자가 피해야 함)
 
@@ -48,8 +51,8 @@ for lid in ORDER:
             a2 = a1 + g['dir'] * 13; d, sw = arc_d(g['C'], g['r'], a1, a2, g['dir'])
             svg.append(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{LW}"/>')
         else:
-            d, sw = arc_d(g['C'], g['r'], a1, a2 - g['dir'] * math.degrees(6 / g['r']), g['dir'])
-            dash = '' if vd == '지지' else ' stroke-dasharray="13 9"'
+            d, sw = arc_d(g['C'], g['r'], a1, a2, g['dir'])
+            dash = '' if vd == '지지' else ' stroke-dasharray="4.3 3"'
             svg.append(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{LW}"{dash}/>')
             svg.append(arrow(P(a2, g['r'], g['C']), tangent(a2, g['dir'])))
         sw = ((a2 - a1) * g['dir']) % 360
@@ -62,7 +65,7 @@ for lid in ORDER:
         pts = [(q[0] + (p[0] - q[0]) * t, q[1] + (p[1] - q[1]) * t) for t in np.linspace(0, 1, 400)]
         pts = [x for x in pts if not inbox(x, bq, 4) and not inbox(x, bp, 4)]
         a, b = pts[0], pts[-1]; d = ((b[0] - a[0]), (b[1] - a[1])); L = math.hypot(*d); d = (d[0] / L, d[1] / L)
-        svg.append(f'<path d="M{a[0]:.1f} {a[1]:.1f}L{b[0] - d[0] * 6:.1f} {b[1] - d[1] * 6:.1f}" fill="none" stroke="{INK}" stroke-width="{LW}" stroke-dasharray="13 9"/>')
+        svg.append(f'<path d="M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}" fill="none" stroke="{INK}" stroke-width="{LW}" stroke-dasharray="4.3 3"/>')
         svg.append(arrow(b, d)); ALLPTS += pts
         if num: LINKS.append((lid, num, '', vd, None, (a, b)))
 # 아파트를 둘러싼 고리
@@ -137,7 +140,7 @@ leg = [('line', '실선 — 지지'), ('dash', '파선 — 부분'), ('stop', '�
 for i, (k, t) in enumerate(leg):
     y = ly + i * 34
     if k == 'line': svg.append(f'<path d="M{lx} {y}H{lx + 84}" stroke="{INK}" stroke-width="{LW}"/>' + arrow((lx + 92, y), (1, 0)))
-    if k == 'dash': svg.append(f'<path d="M{lx} {y}H{lx + 84}" stroke="{INK}" stroke-width="{LW}" stroke-dasharray="13 9"/>' + arrow((lx + 92, y), (1, 0)))
+    if k == 'dash': svg.append(f'<path d="M{lx} {y}H{lx + 84}" stroke="{INK}" stroke-width="{LW}" stroke-dasharray="4.3 3"/>' + arrow((lx + 92, y), (1, 0)))
     if k == 'stop': svg.append(f'<path d="M{lx} {y}H{lx + 46}" stroke="{INK}" stroke-width="{LW}"/>')
     if k == 'txt': svg.append(f'<text class="b" x="{lx + 46}" y="{y + 5}" text-anchor="middle">가나다</text>')
     if k == 'circ': svg.append(f'<circle cx="{lx + 46}" cy="{y}" r="13" fill="none" stroke="{INK}" stroke-width="{LW}"/>')
@@ -148,5 +151,5 @@ svg.append(f'<text class="b" x="200" y="452">A-01 부분 시안 — 구매에 �
 css = f".a{{font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif;font-weight:500;font-size:{A}px;fill:{INK}}}.b{{font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif;font-weight:400;font-size:{B}px;fill:{INK}}}"
 VX, VY, VW, VH = 150, 400, W - 150, H - 400
 out = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{VX} {VY} {VW} {VH}" width="{VW}" height="{VH}"><style>{css}</style><rect x="{VX}" y="{VY}" width="{VW}" height="{VH}" fill="#fff"/>' + ''.join(svg) + '</svg>'
-open(OUT + '/A01_partial_purchase_v3.svg', 'w', encoding='utf8').write(out)
+open(OUT + '/A01_partial_purchase_v3b.svg', 'w', encoding='utf8').write(out)
 print('ok', len(out) // 1024, 'KB')

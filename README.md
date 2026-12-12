@@ -20,3 +20,4 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
 ## 시안
 
 - `studies/A01_partial_purchase_v3.svg` · `.png` — 부분 시안. 구매를 노드로 두고 고리 02 · 10 · 09 · 05를 매달고 01은 닿지 않게 둔 것. 글자 크기 둘, 선 굵기 하나(실선 지지 · 파선 부분 · 끊긴 선 자료 없음). 근거는 그림에서 빼고 번호만 남김. `index.html`은 바꾸지 않음.
+- `studies/A01_partial_purchase_v3b.svg` · `.png` — 같은 시안에서 화살촉을 열린 모양으로, 파선을 3분의 1 간격으로 바꾼 것.
