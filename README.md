@@ -34,3 +34,4 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
 - `studies/A01_apartment_map_v12b_life_guide_en.pdf` — 같은 판에 01 → 12 순서를 잇는 붉은 가선을 더한 것. 지금 배치에서 생애의 순서가 한 방향으로 돌지 않음을 보이는 확인용.
 - `studies/A01_apartment_map_v13_life_en.pdf` — 12a(가선 없음)를 바탕으로: 접점 · 공유 노드의 원 크기를 하나로, 새 항 셋(JEONSE DEPOSIT ASSUMPTION · LOAN REPAYMENT · FUTURE INCOME)이 두 번 찍혀 굵어 보이던 것 고침, 05–6 두 선을 곡선으로.
 - `studies/A01_apartment_map_v14_blue_en.pdf` — 13판 + 검토용 파란 층: 보유세 · 세제 감면(07–5 · 07–6), 가족(F–1~3), 노후(L–1~3), 정비의 손익(X–1~4). 검은 직선 꼬리도 모두 곡선으로. 붉은 07 · 11은 새 선을 탈 수 있게 함.
+- `studies/A01_apartment_map_v15_data_en.pdf` — 14판 + 2026.12.13 근거 보강: 05–2 · 06–4 지지로(금융 · 건설산업 고리는 모든 연결이 지지), 03–4 부분으로(용적률 상향 규칙 둘), J–3 지지로(전세 가구 · 보증금 총액), L–3 부분으로, 새 연결 Q–1(분양 · 청약). 끊긴 선은 끝을 막대로 닫음. 바뀐 것은 파란색. 새 근거는 `data.json`과 `evidence_261213.json`에.
