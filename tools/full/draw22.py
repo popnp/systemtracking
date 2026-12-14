@@ -70,7 +70,11 @@ FC = B * 1.15                                        # 파란 글의 크기 (번
 class Drawing(D21.Drawing):
     def free_spot(self, k, lines, fs, taken):
         q0 = np.array(self.pos[k]); w = max(tw(l, fs) for l in lines); h = len(lines) * fs * 1.3
-        R = self.label_rects(); SM = np.array(self.smalls); PA = np.array(self.pts); best = None
+        R = []
+        for kk in self.ids:
+            q = self.pos[kk]; l = self.lab[kk]; e = (l['rad'], l['rad']) if l['shape'] == 1 else (l['hw'], l['hh'])
+            R.append((q[0] - e[0] - 8, q[1] - e[1] - 8, q[0] + e[0] + 8, q[1] + e[1] + 8))
+        R = np.array(R); SM = np.array(self.smalls); PA = np.array(self.pts); best = None
         for ang in range(0, 360, 10):
             th = math.radians(ang)
             for dist in range(90, 520, 18):
@@ -79,7 +83,7 @@ class Drawing(D21.Drawing):
                 if r[0] < self.BOX[0] or r[2] > self.BOX[2] or r[1] < self.BOX[1] or r[3] > self.BOX[3]: continue
                 hit = lambda X: ((np.minimum(X[:, 2], r[2]) > np.maximum(X[:, 0], r[0])) & (np.minimum(X[:, 3], r[3]) > np.maximum(X[:, 1], r[1]))).sum() if len(X) else 0
                 nl = int(((PA[:, 0] > r[0]) & (PA[:, 0] < r[2]) & (PA[:, 1] > r[1]) & (PA[:, 1] < r[3])).sum())
-                c = 400 * hit(R) + 400 * hit(SM) + 400 * (hit(np.array(taken)) if taken else 0) + 6 * nl + dist * 0.4
+                c = 5000 * hit(R) + 800 * hit(SM) + 400 * (hit(np.array(taken)) if taken else 0) + 6 * nl + dist * 0.4
                 if best is None or c < best[0]: best = (c, r, cx, cy)
         return best
     def build(self):

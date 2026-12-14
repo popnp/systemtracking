@@ -70,7 +70,7 @@ MODEL_NODES = ['ASSEMBLY', 'FAR', 'CONTRIB', 'RELOC', 'RENTUP', 'TRANSIT', 'LAND
                'FEES', 'COUNCIL', 'RULES', 'PLAN84', 'BALCONY', 'MIX', 'UNSOLD', 'EMPTY']
 
 if __name__ == '__main__':
-    import sys, json, time, itertools, numpy as np
+    import sys, json, time, itertools, ctypes, numpy as np
     iters = int(sys.argv[1]) if len(sys.argv) > 1 else 300000
     seeds = [int(s) for s in sys.argv[2].split(',')] if len(sys.argv) > 2 else [1]
     tag = sys.argv[3] if len(sys.argv) > 3 else 'v21'
@@ -84,10 +84,12 @@ if __name__ == '__main__':
     t = time.time(); res = []
     for vi, v in enumerate(variants):
         L, x, lo, hi, sig, meta = M.build(v)
+        SH = [float(v_) for v_ in os.environ.get('SHAPE', '1,1,0,0').split(',')]
+        L.set_shape.argtypes = [ctypes.c_double] * 4; L.set_shape(*SH)
         for sd in seeds:
             c, xb = M.anneal(L, x, lo, hi, sig, iters, sd * 1000 + vi + 7 * part)
             res.append((c, v, sd, xb.tolist()))
         print(vi, round(res[-1][0], 1), round(time.time() - t), 's', flush=True)
     res.sort(key=lambda r: r[0])
     json.dump([dict(cost=c, variant=v, x=xb) for c, v, sd, xb in res[:8]], open(f'{M.HERE}/best_{tag}_{part}.json', 'w'))
-    print('best', round(res[0][0], 1), M.parts(*M.build(res[0][1])[:1], np.array(res[0][3]))[1])
+    Lb = M.build(res[0][1])[0]; Lb.set_shape.argtypes = [ctypes.c_double] * 4; Lb.set_shape(*SH); print('best', round(res[0][0], 1), M.parts(Lb, np.array(res[0][3]))[1])

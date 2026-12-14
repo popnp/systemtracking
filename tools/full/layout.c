@@ -15,7 +15,7 @@ static double it_fx[MAXI], it_fy[MAXI], it_hw[MAXI], it_hh[MAXI], it_rad[MAXI];
 static int c_a1[MAXC], c_a2[MAXC], c_ja[MAXC], c_m[MAXC], c_dir[MAXC], c_side[MAXC], c_pr[MAXC], c_pd[MAXC], c_pw[MAXC];
 static int c_node[MAXC][MAXM], c_style[MAXC][MAXM];
 static int x_from[MAXX], x_to[MAXX], x_pb[MAXX], x_style[MAXX];
-static double RR, RMAX;
+static double RR, RMAX, AXX=1.0, AYY=1.0, MG2=0.0, WS=0.0;
 static double px[MAXI], py[MAXI], ccx[MAXC], ccy[MAXC], cr[MAXC], cang[MAXC][MAXM];
 static double xg[MAXX][5];   // r>0: cx,cy,r,a0,sweep(부호)  /  r==0: 직선 (x0,y0,0,x1,y1)
 
@@ -34,6 +34,8 @@ void set_extras(int n, const int *from, const int *to, const int *pb, const int 
   NX=n; for(int i=0;i<n;i++){x_from[i]=from[i];x_to[i]=to[i];x_pb[i]=pb[i];x_style[i]=style[i];}
 }
 void set_globals(double rr, double rmax){RR=rr;RMAX=rmax;}
+void set_shape(double ax,double ay,double mg2,double ws){AXX=ax;AYY=ay;MG2=mg2;WS=ws;}
+static inline double ellq(double dx,double dy){double a=dx/(RMAX*AXX),b=dy/(RMAX*AYY);return a*a+b*b;}
 
 static inline double angof(double dx,double dy){return atan2(dx,-dy)/DEG;}
 static inline double mod360(double a){a=fmod(a,360.0); if(a<0)a+=360.0; return a;}
@@ -107,10 +109,14 @@ static double cost(const double *x){
       if(it_shape[i]==0&&it_shape[j]==0){double ox=it_hw[i]+it_hw[j]+MG-dx,oy=it_hh[i]+it_hh[j]+MG-dy; if(ox>0&&oy>0)p=40+ox*oy*0.03;}
       else if(it_shape[i]==1&&it_shape[j]==1){double g=it_rad[i]+it_rad[j]+MG-hypot(dx,dy); if(g>0)p=40+g*3;}
       else {int r=it_shape[i]==0?i:j,o=it_shape[i]==0?j:i; double qx=fmax(dx-it_hw[r],0),qy=fmax(dy-it_hh[r],0),g=it_rad[o]+MG-hypot(qx,qy); if(g>0)p=40+g*3;}
+      if(WS>0&&p==0){
+        if(it_shape[i]==0&&it_shape[j]==0){double ox=it_hw[i]+it_hw[j]+MG+MG2-dx,oy=it_hh[i]+it_hh[j]+MG+MG2-dy; if(ox>0&&oy>0)p=WS*fmin(ox,oy);}
+        else {double g=(it_shape[i]==1?it_rad[i]:hypot(it_hw[i],it_hh[i])*0.8)+(it_shape[j]==1?it_rad[j]:hypot(it_hw[j],it_hh[j])*0.8)+MG+MG2-hypot(dx,dy); if(g>0)p=WS*g;}
+      }
       c+=p;PART[0]+=p;
     }
-    double far=it_shape[i]==0?hypot(fabs(px[i]-gx)+it_hw[i],fabs(py[i]-gy)+it_hh[i]):hypot(px[i]-gx,py[i]-gy)+it_rad[i];
-    if(far>RMAX){double p=(far-RMAX)*3;c+=p;PART[3]+=p;}
+    {double ex=it_shape[i]==0?it_hw[i]:it_rad[i], ey=it_shape[i]==0?it_hh[i]:it_rad[i];
+     double q=sqrt(ellq(fabs(px[i]-gx)+ex,fabs(py[i]-gy)+ey)); if(q>1){double p=(q-1)*RMAX*3;c+=p;PART[3]+=p;}}
     if(i>0&&!it_ring[i]){double e=it_shape[i]==0?hypot(it_hw[i],it_hh[i])*0.85:it_rad[i], dd=hypot(px[i],py[i])-e; if(dd<RR+28){double p=150+(RR+28-dd)*1.5;c+=p;PART[0]+=p;}}
   }
   // 2 선이 남의 글자를 지나가는가 + 3 마디 간격
@@ -124,7 +130,7 @@ static double cost(const double *x){
       double use=(st==3)?fmin(len,ext(i1,a1)+75):len; int n=(int)(use/12)+2;
       memset(hits,0,sizeof(int)*NI);
       for(int s=0;s<=n;s++){ double a=(a1+c_dir[cc]*(use/cr[cc]/DEG)*s/n)*DEG, sx=ccx[cc]+cr[cc]*sin(a), sy=ccy[cc]-cr[cc]*cos(a);
-        if((sx-gx)*(sx-gx)+(sy-gy)*(sy-gy)>RMAX*RMAX){c+=2;PART[3]+=2;}
+        if(ellq(sx-gx,sy-gy)>1){c+=2;PART[3]+=2;}
         if(sx*sx+sy*sy<(RR-45)*(RR-45)){c+=0.8;PART[6]+=0.8;}
         for(int L=0;L<NI;L++){ if(it_shape[L]<0||L==i1||L==i2)continue; if(inlab(L,sx,sy,9))hits[L]++; } }
       for(int L=0;L<NI;L++) if(hits[L]){double p=30+4*hits[L];c+=p;PART[1]+=p;}
@@ -139,7 +145,7 @@ static double cost(const double *x){
     for(int s=0;s<=n;s++){ double t=(use/len)*s/n, sx,sy;
       if(straight){sx=xg[e][0]+(xg[e][3]-xg[e][0])*t; sy=xg[e][1]+(xg[e][4]-xg[e][1])*t;}
       else {double a=(xg[e][3]+xg[e][4]*t)*DEG; sx=xg[e][0]+xg[e][2]*sin(a); sy=xg[e][1]-xg[e][2]*cos(a);}
-      if((sx-gx)*(sx-gx)+(sy-gy)*(sy-gy)>RMAX*RMAX){c+=2;PART[3]+=2;}
+      if(ellq(sx-gx,sy-gy)>1){c+=2;PART[3]+=2;}
       if(sx*sx+sy*sy<(RR-45)*(RR-45)){c+=0.8;PART[6]+=0.8;}
       for(int L=0;L<NI;L++){ if(it_shape[L]<0||L==i1||L==i2)continue; if(inlab(L,sx,sy,9))hits[L]++; } }
     for(int L=0;L<NI;L++) if(hits[L]){double p=30+4*hits[L];c+=p;PART[1]+=p;}
@@ -148,7 +154,7 @@ static double cost(const double *x){
   // 아파트를 두른 고리
   for(int s=0;s<180;s++){ double a=s*2.0*DEG, sx=RR*sin(a), sy=-RR*cos(a);
     for(int L=0;L<NI;L++){ if(it_shape[L]<0||it_ring[L])continue; if(inlab(L,sx,sy,9)){c+=12;PART[1]+=12;} } }
-  for(int i=0;i<NC;i++) if(cr[i]>400){double p=(cr[i]-400)*0.12;c+=p;PART[5]+=p;}
+  for(int i=0;i<NC;i++) if(cr[i]>400+MG2*1.5){double p=(cr[i]-400-MG2*1.5)*0.12;c+=p;PART[5]+=p;}
   // 4 원끼리 비스듬히 스치는가 (고리 포함)
   for(int i=-1;i<NC;i++) for(int j=i+1;j<NC;j++){
     double x1=i<0?0:ccx[i],y1=i<0?0:ccy[i],r1=i<0?RR:cr[i],d=hypot(x1-ccx[j],y1-ccy[j]),r2=cr[j],p=0;
