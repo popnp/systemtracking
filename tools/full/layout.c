@@ -2,10 +2,10 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
-#define MAXI 80
-#define MAXC 16
+#define MAXI 160
+#define MAXC 24
 #define MAXM 10
-#define MAXX 20
+#define MAXX 48
 #define DEG (M_PI/180.0)
 enum {HUB=0, CNODE=1, FREEP=2, TAIL=3};
 
