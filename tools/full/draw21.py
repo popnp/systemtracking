@@ -106,16 +106,17 @@ class Drawing(O12.Drawing):
         self.labels_of(Drawing5.NEW + ['SPECIAL'], INK); self.numbers_of(old_nums, INK)
         life.Drawing3.red_notes(self)
 
-def page1(d, pad=70):
+def page1(d, pad=70, mode='all', out=None):
     bx = O.bbox(d); SC = 0.3905                     # 17 · 19판과 같은 축척: 글자와 원의 크기가 그대로
     w = (bx[2] - bx[0]) * SC; h = (bx[3] - bx[1]) * SC
     PH = h + 2 * pad + 40; PW = max(2 * PH, w + 760)              # 2 : 1 쪽. 양옆에 빈 띠가 남는다(넣을 자료의 자리)
     tx = PW / 2 - (bx[0] + bx[2]) / 2 * SC; ty = pad - bx[1] * SC
+    if mode == 'map': PW = w + 2 * pad; PH = h + 2 * pad; tx = pad - bx[0] * SC; ty = pad - bx[1] * SC
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {PW:.0f} {PH:.0f}" width="{PW * 0.254:.1f}mm" height="{PH * 0.254:.1f}mm"><style>{CSS}</style>',
          f'<g transform="translate({tx:.3f} {ty:.3f}) scale({SC:.5f})">' + ''.join(d.svg) + '</g>']
     FL = A * SC; LH = FL * 1.55; lw = LW * SC; x0 = 56; y = PH - pad - LH * 10; IW = FL * 4.2
     leg = [('line', 'SUPPORTED BY THE RECORDS'), ('dash', 'PARTLY SUPPORTED'), ('stop', 'NO DATA'), ('circ', 'A POINT OF CONTACT, OR A TERM SHARED BY LOOPS'),
-           ('ABC', 'A STEP OF ONE LOOP'), ('05–1', 'LOOP AND LINE; THE NOTE WITH THAT NUMBER (PAGE 2; +N = FURTHER RECORDS IN THE LEDGER)'), ('*', 'TWO RECORDS SIDE BY SIDE, NO VERDICT'),
+           ('ABC', 'A STEP OF ONE LOOP'), ('05–1', 'LOOP AND LINE; THE NOTE WITH THAT NUMBER (DATA PAGE; +N = FURTHER RECORDS IN THE LEDGER)'), ('*', 'TWO RECORDS SIDE BY SIDE, NO VERDICT'),
            ('RING', 'THE FIVE WAYS THE APARTMENT IS HELD'), ('RED', "THE AUTHOR'S READING")] + ([('CODE', 'A DOCUMENT OR OBJECT THAT RUNS THE SYSTEM, AND WHAT IT CONVERTS; TO BE INSERTED')] if globals().get('CODE_LEGEND') else [])
     if globals().get('TALLY_LEGEND'):
         i = [k for k, _ in leg].index('circ') + 1
@@ -127,7 +128,13 @@ def page1(d, pad=70):
         i = [k for k, _ in leg].index('stop') + 1
         leg.insert(i, ('SUM', f'{tot} RELATIONS DRAWN · {round(100 * CNT.get(1, 0) / tot)}% SUPPORTED, {round(100 * CNT.get(2, 0) / tot)}% PARTLY, {round(100 * CNT.get(3, 0) / tot)}% NO DATA'))
     y = PH - pad - LH * (len(leg) - 1)
-    o.append(f'<text x="{x0}" y="{y - LH:.1f}" style="font-family:\'Space Mono\',monospace;font-size:{FL * 0.8:.2f}px;fill:{INK}">LEGEND</text>')
+    if mode == 'legend':
+        RS = FL * 1.35; x0 = pad
+        PW = x0 + IW + 6 + max(tw(t, FL * 0.8) for _, t in leg) + pad; PH = pad + LH * (len(leg) + 1) + RS * 4 + pad
+        y = pad + LH * 1.6
+        o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {PW:.0f} {PH:.0f}" width="{PW * 0.254:.1f}mm" height="{PH * 0.254:.1f}mm"><style>{CSS}</style>']
+    if mode == 'map': leg = []
+    if leg: o.append(f'<text x="{x0}" y="{y - LH:.1f}" style="font-family:\'Space Mono\',monospace;font-size:{FL * 0.8:.2f}px;fill:{INK}">LEGEND</text>')
     for k, t in leg:
         iy = y - FL * 0.33
         if k == 'line': g = f'<path d="M{x0} {iy:.1f}H{x0 + IW * 0.8:.1f}" stroke="{INK}" stroke-width="{lw:.3f}"/><g transform="translate({x0 + IW * 0.8:.1f} {iy:.1f}) scale({SC:.4f})">{arrow((0, 0), (1, 0))}</g>'
@@ -145,10 +152,12 @@ def page1(d, pad=70):
         y += LH
     RS = FL * 1.35
     for i, t in enumerate(['A life that fits the apartment.', 'A city that fits the apartment.']):
+        if mode == 'map': break
+        if mode == 'legend': o.append(f'<text x="{x0}" y="{y + RS * (1 + i * 1.5):.1f}" style="font-family:\'Space Mono\',monospace;font-size:{RS:.2f}px;fill:{O.RED17}">{t}</text>'); continue
         o.append(f'<text x="{PW - 56:.1f}" y="{PH - pad - (1 - i) * RS * 1.5:.1f}" text-anchor="end" style="font-family:\'Space Mono\',monospace;font-size:{RS:.2f}px;fill:{O.RED17}">{t}</text>')
     o.append('</svg>')
     svg = ''.join(o).replace(BLUE, INK).replace(RED, O.RED17)
-    open(f'{OUT}/{NAME}_p1.svg', 'w', encoding='utf8').write(svg)
+    open(out or f'{OUT}/{NAME}_p1.svg', 'w', encoding='utf8').write(svg)
     print('1쪽', round(PW), '×', round(PH), '단위 =', round(PW * 0.254), '×', round(PH * 0.254), 'mm · 그림', round(w), '×', round(h))
 
 if __name__ == '__main__':
