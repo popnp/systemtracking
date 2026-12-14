@@ -109,7 +109,7 @@ class Drawing(O12.Drawing):
 def page1(d, pad=70):
     bx = O.bbox(d); SC = 0.3905                     # 17 · 19판과 같은 축척: 글자와 원의 크기가 그대로
     w = (bx[2] - bx[0]) * SC; h = (bx[3] - bx[1]) * SC
-    PH = h + 2 * pad + 40; PW = 2 * PH               # 2 : 1 쪽. 양옆에 빈 띠가 남는다(넣을 자료의 자리)
+    PH = h + 2 * pad + 40; PW = max(2 * PH, w + 760)              # 2 : 1 쪽. 양옆에 빈 띠가 남는다(넣을 자료의 자리)
     tx = PW / 2 - (bx[0] + bx[2]) / 2 * SC; ty = pad - bx[1] * SC
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {PW:.0f} {PH:.0f}" width="{PW * 0.254:.1f}mm" height="{PH * 0.254:.1f}mm"><style>{CSS}</style>',
          f'<g transform="translate({tx:.3f} {ty:.3f}) scale({SC:.5f})">' + ''.join(d.svg) + '</g>']
@@ -117,6 +117,9 @@ def page1(d, pad=70):
     leg = [('line', 'SUPPORTED BY THE RECORDS'), ('dash', 'PARTLY SUPPORTED'), ('stop', 'NO DATA'), ('circ', 'A POINT OF CONTACT, OR A TERM SHARED BY LOOPS'),
            ('ABC', 'A STEP OF ONE LOOP'), ('05–1', 'LOOP AND LINE; THE NOTE WITH THAT NUMBER (PAGE 2; +N = FURTHER RECORDS IN THE LEDGER)'), ('*', 'TWO RECORDS SIDE BY SIDE, NO VERDICT'),
            ('RING', 'THE FIVE WAYS THE APARTMENT IS HELD'), ('RED', "THE AUTHOR'S READING")] + ([('CODE', 'A DOCUMENT OR OBJECT THAT RUNS THE SYSTEM, AND WHAT IT CONVERTS; TO BE INSERTED')] if globals().get('CODE_LEGEND') else [])
+    if globals().get('TALLY_LEGEND'):
+        i = [k for k, _ in leg].index('circ') + 1
+        leg.insert(i, ('TALLY', 'NUMBER OF RELATIONS AT A TERM, IN FIVES (THE FOUR LARGEST)'))
     CNT = globals().get('LEGEND_COUNTS')
     if CNT:
         tot = sum(CNT.values()); lab = {'line': 1, 'dash': 2, 'stop': 3}
@@ -132,6 +135,9 @@ def page1(d, pad=70):
         elif k == 'stop': g = f'<path d="M{x0} {iy:.1f}H{x0 + IW * 0.6:.1f}M{x0 + IW * 0.6:.1f} {iy - FL * 0.35:.1f}V{iy + FL * 0.35:.1f}" stroke="{INK}" stroke-width="{lw:.3f}"/>'
         elif k == 'circ': g = f'<circle cx="{x0 + FL * 0.6:.1f}" cy="{iy:.1f}" r="{FL * 0.55:.1f}" fill="none" stroke="{INK}" stroke-width="{lw:.3f}"/>'
         elif k == 'SUM': g = ''
+        elif k == 'TALLY':
+            ts = FL * 0.22; th = FL * 0.9; xs = [x0 + 2 + i * ts for i in range(4)]
+            g = f'<path d="' + ' '.join(f'M{xx:.1f} {iy - th / 2:.1f}V{iy + th / 2:.1f}' for xx in xs) + f' M{xs[0] - ts * 0.6:.1f} {iy + th * 0.3:.1f}L{xs[-1] + ts * 0.6:.1f} {iy - th * 0.3:.1f}" fill="none" stroke="{INK}" stroke-width="{lw * 0.8:.2f}" stroke-linecap="round"/>'
         elif k == 'CODE': g = f'<text x="{x0}" y="{y:.1f}" style="font-family:\'Space Mono\',monospace;font-size:{FL * 0.9:.2f}px;fill:#0050FF">CODE</text>'
         elif k == 'RED': g = f'<text x="{x0}" y="{y:.1f}" style="font-family:\'Space Mono\',monospace;font-size:{FL:.2f}px;fill:{O.RED17}">RED</text>'
         else: g = f'<text x="{x0}" y="{y:.1f}" style="font-family:\'Space Mono\',monospace;font-size:{FL * (0.66 if k == "05–1" else 1):.2f}px;fill:{INK}">{esc(k)}</text>'
