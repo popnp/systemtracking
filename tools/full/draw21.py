@@ -115,8 +115,15 @@ def page1(d, pad=70):
          f'<g transform="translate({tx:.3f} {ty:.3f}) scale({SC:.5f})">' + ''.join(d.svg) + '</g>']
     FL = A * SC; LH = FL * 1.55; lw = LW * SC; x0 = 56; y = PH - pad - LH * 10; IW = FL * 4.2
     leg = [('line', 'SUPPORTED BY THE RECORDS'), ('dash', 'PARTLY SUPPORTED'), ('stop', 'NO DATA'), ('circ', 'A POINT OF CONTACT, OR A TERM SHARED BY LOOPS'),
-           ('ABC', 'A STEP OF ONE LOOP'), ('05–1', 'LOOP AND LINE; THE NOTE WITH THAT NUMBER (PAGE 2)'), ('*', 'TWO RECORDS SIDE BY SIDE, NO VERDICT'),
+           ('ABC', 'A STEP OF ONE LOOP'), ('05–1', 'LOOP AND LINE; THE NOTE WITH THAT NUMBER (PAGE 2; +N = FURTHER RECORDS IN THE LEDGER)'), ('*', 'TWO RECORDS SIDE BY SIDE, NO VERDICT'),
            ('RING', 'THE FIVE WAYS THE APARTMENT IS HELD'), ('RED', "THE AUTHOR'S READING")] + ([('CODE', 'A DOCUMENT OR OBJECT THAT RUNS THE SYSTEM, AND WHAT IT CONVERTS; TO BE INSERTED')] if globals().get('CODE_LEGEND') else [])
+    CNT = globals().get('LEGEND_COUNTS')
+    if CNT:
+        tot = sum(CNT.values()); lab = {'line': 1, 'dash': 2, 'stop': 3}
+        leg = [(k, f'{t} · {CNT.get(lab[k], 0)}' if k in lab else t) for k, t in leg]
+        i = [k for k, _ in leg].index('stop') + 1
+        leg.insert(i, ('SUM', f'{tot} RELATIONS DRAWN · {round(100 * CNT.get(1, 0) / tot)}% SUPPORTED, {round(100 * CNT.get(2, 0) / tot)}% PARTLY, {round(100 * CNT.get(3, 0) / tot)}% NO DATA'))
+    y = PH - pad - LH * (len(leg) - 1)
     o.append(f'<text x="{x0}" y="{y - LH:.1f}" style="font-family:\'Space Mono\',monospace;font-size:{FL * 0.8:.2f}px;fill:{INK}">LEGEND</text>')
     for k, t in leg:
         iy = y - FL * 0.33
@@ -124,6 +131,7 @@ def page1(d, pad=70):
         elif k == 'dash': g = f'<path d="M{x0} {iy:.1f}H{x0 + IW * 0.8:.1f}" stroke="{INK}" stroke-width="{lw:.3f}" stroke-dasharray="{4.3 * SC:.2f} {3 * SC:.2f}"/><g transform="translate({x0 + IW * 0.8:.1f} {iy:.1f}) scale({SC:.4f})">{arrow((0, 0), (1, 0))}</g>'
         elif k == 'stop': g = f'<path d="M{x0} {iy:.1f}H{x0 + IW * 0.6:.1f}M{x0 + IW * 0.6:.1f} {iy - FL * 0.35:.1f}V{iy + FL * 0.35:.1f}" stroke="{INK}" stroke-width="{lw:.3f}"/>'
         elif k == 'circ': g = f'<circle cx="{x0 + FL * 0.6:.1f}" cy="{iy:.1f}" r="{FL * 0.55:.1f}" fill="none" stroke="{INK}" stroke-width="{lw:.3f}"/>'
+        elif k == 'SUM': g = ''
         elif k == 'CODE': g = f'<text x="{x0}" y="{y:.1f}" style="font-family:\'Space Mono\',monospace;font-size:{FL * 0.9:.2f}px;fill:#0050FF">CODE</text>'
         elif k == 'RED': g = f'<text x="{x0}" y="{y:.1f}" style="font-family:\'Space Mono\',monospace;font-size:{FL:.2f}px;fill:{O.RED17}">RED</text>'
         else: g = f'<text x="{x0}" y="{y:.1f}" style="font-family:\'Space Mono\',monospace;font-size:{FL * (0.66 if k == "05–1" else 1):.2f}px;fill:{INK}">{esc(k)}</text>'

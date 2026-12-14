@@ -105,4 +105,18 @@ if __name__ == '__main__':
     x = list(best['x']); nb = sum(1 for e in M.EXTRAS if e[4]); ij = len(x) - nb
     if abs(x[ij]) < 0.05: x[ij] = 0.16
     d = Drawing(best['variant'], x, N.URL).build()
+    rel = {}
+    for pc in d.pieces:
+        if not pc['num']: continue
+        key = (pc['num'], pc['n1'], pc['n2']); rel[key] = max(rel.get(key, 0), pc['style'])
+    from life3 import BLUE_EDGES
+    defs = [(sg[0], C['nodes'][k], C['nodes'][(k + 1) % len(C['nodes'])], M.STYLE[sg[1]]) for C in M.CIRCLES for k, sg in enumerate(C['seg']) if sg]
+    defs += [(num, a, b, M.STYLE[v]) for a, b, num, v, _ in M.EXTRAS]
+    defs += [(num, a, b, M.STYLE[v]) for num, a, b, v in BLUE_EDGES if num != 'X–2']
+    for num, a, b, st in defs:                       # 그림에 그려졌지만 조각 목록에 남지 않은 선(끊긴 선 등)도 센다
+        if not any(k[0] == num and {k[1], k[2]} == {a, b} for k in rel): rel[(num, a, b)] = st
+    cnt = {}
+    for v in rel.values(): cnt[v] = cnt.get(v, 0) + 1
+    print('관계 수', cnt, sum(cnt.values()))
+    D21.LEGEND_COUNTS = cnt
     D21.NAME = NAME; D21.CODE_LEGEND = True; D21.page1(d); T.NAME = NAME; T.page2()
