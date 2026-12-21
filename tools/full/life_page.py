@@ -32,23 +32,39 @@ o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}p
      f'<rect width="{W}" height="{H}" fill="#fff"/>']
 def t(x, y, s, col, anc='start', fs=FS):
     o.append(f'<text x="{x:.2f}" y="{y:.2f}" text-anchor="{anc}" style="font-family:{FAM};font-size:{fs}px;fill:{col}">{html.escape(s)}</text>')
-P = [(CX + R*math.cos(math.radians(-90+k*24)), CY + R*math.sin(math.radians(-90+k*24))) for k in range(15)]
+SLOT = list(range(15)); SLOT[11], SLOT[12] = 12, 11        # 갈림길: 팔기(xiii)는 앞 자리 안쪽 차로, 재건축 기다림(xii)은 뒷 자리 바깥 차로
+LW = 10.0
+LANE = {12: -1, 11: +1}
+def slot_ang(k): return math.radians(-90 + SLOT[k]*24)
+def lane_r(sign, a):   # xi(10)에서 xiv(13) 사이에서 바깥/안쪽으로 부풀었다 다시 모임
+    a0, a1 = math.radians(-90+10*24), math.radians(-90+13*24)
+    tt = (a - a0) / (a1 - a0); return R + sign*LW*math.sin(math.pi*tt)
+def pos(k):
+    a = slot_ang(k); r = lane_r(LANE[k], a) if k in LANE else R
+    return (CX + r*math.cos(a), CY + r*math.sin(a))
+P = [pos(k) for k in range(15)]
 def through(a, b, off):
     (x1,y1),(x2,y2) = P[a], P[b]; mx,my = (x1+x2)/2,(y1+y2)/2; dx,dy = x2-x1,y2-y1; L = math.hypot(dx,dy)
     px,py = -dy/L, dx/L
     if px*(mx-CX)+py*(my-CY) < 0: px,py = -px,-py
     cx,cy = mx+px*off, my+py*off; return cx, cy, math.dist((cx,cy),(x1,y1))
-LOOPS = ((12, 8, 4, INK, False), (11, 8, 2, BLUE, False))   # 갈아타기 · 재건축 (보증금 고리는 뺌)
+LOOPS = ((12, 8, 4, INK, False), (11, 14, 3, BLUE, False))   # 갈아타기: 팔기 → 들어가면 맞춰라 / 재건축: 기다림 → 물려줌
 def head(ex, ey, ang, col, h=3.3):
     for sg in (1, -1):
         a2 = ang + math.pi - sg*0.5
         o.append(f'<path d="M{ex+h*math.cos(a2):.2f} {ey+h*math.sin(a2):.2f} L{ex:.2f} {ey:.2f}" fill="none" stroke="{col}" stroke-width="0.45" stroke-linecap="round"/>')
 GAP = 2.2 / R   # 점 앞뒤로 비우는 각
-for k in range(15):                       # 큰 원을 문장 사이 화살표 15개로
-    t0 = math.radians(-90 + k*24) + GAP; t1 = math.radians(-90 + (k+1)*24) - GAP
-    pts = [(CX + R*math.cos(t0 + (t1-t0)*i/24), CY + R*math.sin(t0 + (t1-t0)*i/24)) for i in range(25)]
-    o.append('<path d="M' + ' L'.join(f'{x:.2f} {y:.2f}' for x, y in pts) + f'" fill="none" stroke="{RED}" stroke-width="0.45"/>')
-    (x1, y1), (ex, ey) = pts[-2], pts[-1]; head(ex, ey, math.atan2(ey-y1, ex-x1), RED)
+def seg(a0, a1, rfun, col=RED):
+    pts = [(CX + rfun(a0 + (a1-a0)*i/30)*math.cos(a0 + (a1-a0)*i/30), CY + rfun(a0 + (a1-a0)*i/30)*math.sin(a0 + (a1-a0)*i/30)) for i in range(31)]
+    o.append('<path d="M' + ' L'.join(f'{x:.2f} {y:.2f}' for x, y in pts) + f'" fill="none" stroke="{col}" stroke-width="0.45"/>')
+    (x1, y1), (ex, ey) = pts[-2], pts[-1]; head(ex, ey, math.atan2(ey-y1, ex-x1), col)
+for j in range(15):                       # 큰 원: 자리 사이 화살표. 10→13 구간은 두 갈래
+    if j in (10, 11, 12): continue
+    seg(math.radians(-90 + j*24) + GAP, math.radians(-90 + (j+1)*24) - GAP, lambda a: R)
+A10, A13 = math.radians(-90+10*24), math.radians(-90+13*24)
+for k in (12, 11):                        # 각 갈래: xi → 그 문장 → xiv
+    sg = LANE[k]; am = slot_ang(k); rf = lambda a, sg=sg: lane_r(sg, a)
+    seg(A10 + GAP, am - GAP, rf); seg(am + GAP, A13 - GAP, rf)
 for a, b, off, col, dash in LOOPS:
     cx, cy, r = through(a, b, off)
     o.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r:.2f}" fill="none" stroke="{INK}" stroke-opacity="0.22" stroke-width="0.226"/>')
@@ -73,7 +89,7 @@ def bbox(lines, x, y0, anc):
 def hit(b1, b2): return not (b1[2] < b2[0] or b2[2] < b1[0] or b1[3] < b2[1] or b2[3] < b1[1])
 for k in [0, 1, 14, 2, 13, 3, 12, 4, 11, 5, 10, 6, 9, 7, 8]:
     num, sen = S[k]
-    a = math.radians(-90+k*24); c, s = math.cos(a), math.sin(a)
+    a = slot_ang(k); c, s = math.cos(a), math.sin(a)
     lines = min((textwrap.wrap(sen, w) for w in range(20, 27)), key=lambda L: (len(L), len(L) > 1 and len(L[-1]) < 8, -len(L[-1]) if len(L) > 1 else 0))   # 서수 없음, 끝줄이 너무 짧지 않게
     anc = 'middle' if abs(c) < 0.1 else ('start' if c > 0 else 'end')
     if k in (7, 8): anc = 'start' if k == 7 else 'end'
@@ -82,7 +98,7 @@ for k in [0, 1, 14, 2, 13, 3, 12, 4, 11, 5, 10, 6, 9, 7, 8]:
     if k in (1, 14):   # ii · xv: 원에서 멀어지지 말고 옆으로 비켜 앉음
         cands = [(0, d) for d in range(0, 80, 2)] + cands
     for extra, side in cands:
-        rr = R + 5 + extra
+        rr = R + 5 + extra + (LW if k in LANE else 0)
         gx, gy = CX + rr*c + (side if c > 0 else -side), CY + rr*s
         if k in (7, 8): gx += 2 if k == 7 else -2
         y0 = gy - h - 2 if s < -0.85 else (gy + FS + 2 if s > 0.85 else gy - h/2 + FS*0.35)
