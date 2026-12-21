@@ -38,7 +38,7 @@ def through(a, b, off):
     px,py = -dy/L, dx/L
     if px*(mx-CX)+py*(my-CY) < 0: px,py = -px,-py
     cx,cy = mx+px*off, my+py*off; return cx, cy, math.dist((cx,cy),(x1,y1))
-LOOPS = ((12, 7, 4, INK, False), (11, 8, 2, BLUE, False), (4, 7, 2, INK, True))   # 갈아타기 · 재건축 · 보증금
+LOOPS = ((12, 8, 4, INK, False), (11, 8, 2, BLUE, False), (4, 7, 2, INK, True))   # 갈아타기 · 재건축 · 보증금
 def head(ex, ey, ang, col, h=3.3):
     for sg in (1, -1):
         a2 = ang + math.pi - sg*0.5
@@ -92,7 +92,7 @@ for k in [0, 1, 14, 2, 13, 3, 12, 4, 11, 5, 10, 6, 9, 7, 8]:
     col = BLUE if k in ARCH else RED
     for i,l in enumerate(lines): t(gx, y0 + i*LH, l, col, anc)
 t(CX, CY - R + 13, 'The next life begins.', RED, 'middle')
-t(CX, CY + TS*0.35, 'A LIFE', INK, 'middle', TS)
+t(CX + 11, CY - 9 + TS*0.35, 'A LIFE', INK, 'middle', TS)
 o.append('</svg>')
 open('A01_apartment_map_v32_en_life.svg','w',encoding='utf8').write(''.join(o))
 subprocess.check_call(['rsvg-convert','-f','pdf','A01_apartment_map_v32_en_life.svg','-o','A01_apartment_map_v32_en_life.pdf'])
