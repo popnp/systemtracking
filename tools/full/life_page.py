@@ -78,9 +78,12 @@ for k in [0, 1, 14, 2, 13, 3, 12, 4, 11, 5, 10, 6, 9, 7, 8]:
     anc = 'middle' if abs(c) < 0.1 else ('start' if c > 0 else 'end')
     if k in (7, 8): anc = 'start' if k == 7 else 'end'
     h = (len(lines)-1)*LH
-    for extra in range(0, 120, 2):
+    cands = [(e, 0) for e in range(0, 120, 2)]
+    if k in (1, 14):   # ii · xv: 원에서 멀어지지 말고 옆으로 비켜 앉음
+        cands = [(0, d) for d in range(0, 80, 2)] + cands
+    for extra, side in cands:
         rr = R + 5 + extra
-        gx, gy = CX + rr*c, CY + rr*s
+        gx, gy = CX + rr*c + (side if c > 0 else -side), CY + rr*s
         if k in (7, 8): gx += 2 if k == 7 else -2
         y0 = gy - h - 2 if s < -0.85 else (gy + FS + 2 if s > 0.85 else gy - h/2 + FS*0.35)
         bb = bbox(lines, gx, y0, anc)
