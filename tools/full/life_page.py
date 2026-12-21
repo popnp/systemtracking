@@ -27,7 +27,7 @@ ARCH = {8, 11}
 CITY = ['Public space enters the calculation of buildable area.',
         'An open passage in a plan can become a closed gate in use.',
         'Access to shared space can depend on tenure.']
-LH = FS * 1.25; CW = 0.6 * FS; WRAP = 24
+LH = 5.53; CW = 0.6 * FS; WRAP = 24   # LH: 지도 붉은 글 줄 간격(실측 중앙값)
 o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}pt" height="{H}pt">',
      f'<rect width="{W}" height="{H}" fill="#fff"/>']
 def t(x, y, s, col, anc='start', fs=FS):
@@ -91,5 +91,5 @@ for k in [0, 1, 14, 2, 13, 3, 12, 4, 11, 5, 10, 6, 9, 7, 8]:
 t(CX, CY - R + 13, 'The next life begins.', RED, 'middle')
 t(CX, CY + TS*0.35, 'A LIFE', INK, 'middle', TS)
 o.append('</svg>')
-open('A01_life_v4_en.svg','w',encoding='utf8').write(''.join(o))
-subprocess.check_call(['rsvg-convert','-f','pdf','A01_life_v4_en.svg','-o','A01_life_v4_en.pdf'])
+open('A01_apartment_map_v32_en_life.svg','w',encoding='utf8').write(''.join(o))
+subprocess.check_call(['rsvg-convert','-f','pdf','A01_apartment_map_v32_en_life.svg','-o','A01_apartment_map_v32_en_life.pdf'])
