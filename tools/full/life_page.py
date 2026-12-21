@@ -3,7 +3,7 @@
 import math, subprocess, sys, textwrap, html
 W, H = 1103.53, 717.45
 CX, CY, R = W/2, H/2, 70
-RED, BLUE, INK, FAINT = '#C0304C', '#0050FF', '#151515', '#BBBBBB'
+RED, BLUE, INK, FAINT = '#C0304C', '#C0304C', '#151515', '#BBBBBB'
 FS, TS = 5.26, 6.578   # 붉은 글 = 지도 붉은 글 크기, 제목 = 지도 원 안 글씨 크기
 FAM = "'Nimbus Mono PS',Courier,monospace"
 S = [
@@ -39,7 +39,16 @@ def through(a, b, off):
     if px*(mx-CX)+py*(my-CY) < 0: px,py = -px,-py
     cx,cy = mx+px*off, my+py*off; return cx, cy, math.dist((cx,cy),(x1,y1))
 LOOPS = ((12, 7, 4, INK, False), (11, 8, 2, BLUE, False), (4, 7, 2, INK, True))   # 갈아타기 · 재건축 · 보증금
-o.append(f'<circle cx="{CX}" cy="{CY}" r="{R}" fill="none" stroke="{RED}" stroke-width="0.45"/>')
+def head(ex, ey, ang, col, h=3.3):
+    for sg in (1, -1):
+        a2 = ang + math.pi - sg*0.5
+        o.append(f'<path d="M{ex+h*math.cos(a2):.2f} {ey+h*math.sin(a2):.2f} L{ex:.2f} {ey:.2f}" fill="none" stroke="{col}" stroke-width="0.45" stroke-linecap="round"/>')
+GAP = 2.2 / R   # 점 앞뒤로 비우는 각
+for k in range(15):                       # 큰 원을 문장 사이 화살표 15개로
+    t0 = math.radians(-90 + k*24) + GAP; t1 = math.radians(-90 + (k+1)*24) - GAP
+    pts = [(CX + R*math.cos(t0 + (t1-t0)*i/24), CY + R*math.sin(t0 + (t1-t0)*i/24)) for i in range(25)]
+    o.append('<path d="M' + ' L'.join(f'{x:.2f} {y:.2f}' for x, y in pts) + f'" fill="none" stroke="{RED}" stroke-width="0.45"/>')
+    (x1, y1), (ex, ey) = pts[-2], pts[-1]; head(ex, ey, math.atan2(ey-y1, ex-x1), RED)
 for a, b, off, col, dash in LOOPS:
     cx, cy, r = through(a, b, off)
     o.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r:.2f}" fill="none" stroke="{FAINT}" stroke-width="0.45"/>')
@@ -80,8 +89,7 @@ for k in [0, 1, 14, 2, 13, 3, 12, 4, 11, 5, 10, 6, 9, 7, 8]:
     col = BLUE if k in ARCH else RED
     for i,l in enumerate(lines): t(gx, y0 + i*LH, l, col, anc)
 t(CX, CY - R + 13, 'The next life begins.', RED, 'middle')
-t(CX, CY - 43, 'A LIFE', INK, 'middle', TS)
-for i,l in enumerate(CITY): t(CX + R + 20, CY + R + 22 + i*LH*1.3, l, BLUE, 'start')
+t(CX, CY + TS*0.35, 'A LIFE', INK, 'middle', TS)
 o.append('</svg>')
-open('A01_life_v3_en.svg','w',encoding='utf8').write(''.join(o))
-subprocess.check_call(['rsvg-convert','-f','pdf','A01_life_v3_en.svg','-o','A01_life_v3_en.pdf'])
+open('A01_life_v4_en.svg','w',encoding='utf8').write(''.join(o))
+subprocess.check_call(['rsvg-convert','-f','pdf','A01_life_v4_en.svg','-o','A01_life_v4_en.pdf'])

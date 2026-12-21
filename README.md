@@ -58,3 +58,4 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
 - `studies/A01_life_v1_en.pdf` — A LIFE: 지도의 붉은 생애 문장 i–xv를 원 위에. 세 고리(갈아타기 xiii→viii, 재건축 xii→ix, 보증금 v→viii)를 연한 원으로, 건축이 직접 나오는 문장(ix · xii)과 도시 문장 셋은 파랑(`tools/full/life_page.py`).
 - `studies/A01_life_v2_en.pdf` — A LIFE 2판: 세 고리의 관계선을 곡선(스플라인) 대신 각 고리 원의 일부(호)로. 제목을 위로 올림.
 - `studies/A01_life_v3_en.pdf` — A LIFE 3판: 지도 쪽 크기 그대로, 원은 지도에서 MY INTERVENTION 주변 정도 크기(반지름 70pt), 문장은 지도 붉은 글 크기(5.26pt), 제목은 원 안 글씨 크기(6.58pt). 문장 상자가 겹치지 않게 바깥으로 밀어 배치.
+- `studies/A01_life_v4_en.pdf` — A LIFE 4판: 제목을 원 중심에, 도시 문장 셋 삭제, 파랑을 빨강으로, 큰 원을 문장 사이 화살표 열다섯 개로 나눔.
