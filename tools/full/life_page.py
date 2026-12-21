@@ -28,20 +28,25 @@ CITY = ['Public space enters the calculation of buildable area.',
         'An open passage in a plan can become a closed gate in use.',
         'Access to shared space can depend on tenure.']
 LH = 5.53; CW = 0.6 * FS; WRAP = 24   # LH: 지도 붉은 글 줄 간격(실측 중앙값)
+DRAWN = []
 o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}pt" height="{H}pt">',
      f'<rect width="{W}" height="{H}" fill="#fff"/>']
 def t(x, y, s, col, anc='start', fs=FS):
     o.append(f'<text x="{x:.2f}" y="{y:.2f}" text-anchor="{anc}" style="font-family:{FAM};font-size:{fs}px;fill:{col}">{html.escape(s)}</text>')
-SLOT = list(range(15)); SLOT[11], SLOT[12] = 12, 11        # 갈림길: 팔기(xiii)는 앞 자리 안쪽 차로, 재건축 기다림(xii)은 뒷 자리 바깥 차로
-LW = 10.0
-LANE = {12: -1, 11: +1}
+# 갈림길: 큰 원 위(재건축 기다림, xii) 또는 안쪽 원 위(팔기, xiii)
+SLOT = [float(k) for k in range(15)]; SLOT[11] = 11.5
 def slot_ang(k): return math.radians(-90 + SLOT[k]*24)
-def lane_r(sign, a):   # xi(10)에서 xiv(13) 사이에서 바깥/안쪽으로 부풀었다 다시 모임
-    a0, a1 = math.radians(-90+10*24), math.radians(-90+13*24)
-    tt = (a - a0) / (a1 - a0); return R + sign*LW*math.sin(math.pi*tt)
+A10, A13 = math.radians(-90+10*24), math.radians(-90+13*24)
+PA = (CX + R*math.cos(A10), CY + R*math.sin(A10)); PD = (CX + R*math.cos(A13), CY + R*math.sin(A13))
+SAG = 20.0                                   # 안쪽 갈래가 원 중심 쪽으로 들어오는 깊이
+mx, my = (PA[0]+PD[0])/2, (PA[1]+PD[1])/2; chord = math.dist(PA, PD)
+BR = (chord**2/4 + SAG**2) / (2*SAG)         # 안쪽 갈래를 품은 원의 반지름
+ux, uy = (mx-CX), (my-CY); ul = math.hypot(ux, uy); ux, uy = ux/ul, uy/ul
+BC = (mx + ux*(BR-SAG), my + uy*(BR-SAG))    # 중심은 바깥쪽
+SELL = (mx - ux*SAG, my - uy*SAG)            # 안쪽 호의 가운데
 def pos(k):
-    a = slot_ang(k); r = lane_r(LANE[k], a) if k in LANE else R
-    return (CX + r*math.cos(a), CY + r*math.sin(a))
+    if k == 12: return SELL
+    a = slot_ang(k); return (CX + R*math.cos(a), CY + R*math.sin(a))
 P = [pos(k) for k in range(15)]
 def through(a, b, off):
     (x1,y1),(x2,y2) = P[a], P[b]; mx,my = (x1+x2)/2,(y1+y2)/2; dx,dy = x2-x1,y2-y1; L = math.hypot(dx,dy)
@@ -56,25 +61,21 @@ def head(ex, ey, ang, col, h=3.3):
 GAP = 2.2 / R   # 점 앞뒤로 비우는 각
 def seg(a0, a1, rfun, col=RED):
     pts = [(CX + rfun(a0 + (a1-a0)*i/30)*math.cos(a0 + (a1-a0)*i/30), CY + rfun(a0 + (a1-a0)*i/30)*math.sin(a0 + (a1-a0)*i/30)) for i in range(31)]
-    o.append('<path d="M' + ' L'.join(f'{x:.2f} {y:.2f}' for x, y in pts) + f'" fill="none" stroke="{col}" stroke-width="0.45"/>')
+    o.append('<path d="M' + ' L'.join(f'{x:.2f} {y:.2f}' for x, y in pts) + f'" fill="none" stroke="{col}" stroke-width="0.45"/>'); DRAWN.extend(pts)
     (x1, y1), (ex, ey) = pts[-2], pts[-1]; head(ex, ey, math.atan2(ey-y1, ex-x1), col)
 for j in range(15):                       # 큰 원: 자리 사이 화살표. 10→13 구간은 두 갈래
     if j in (10, 11, 12): continue
     seg(math.radians(-90 + j*24) + GAP, math.radians(-90 + (j+1)*24) - GAP, lambda a: R)
-A10, A13 = math.radians(-90+10*24), math.radians(-90+13*24)
-for k in (12, 11):                        # 각 갈래: xi → 그 문장 → xiv
-    sg = LANE[k]; am = slot_ang(k); rf = lambda a, sg=sg: lane_r(sg, a)
-    seg(A10 + GAP, am - GAP, rf)
-    if k == 12:   # 팔기 → 집을 매달 받는 돈으로: 원 안쪽으로 크게 휘어 들어와 올라감
-        (x0, y0), (x3, y3) = P[12], P[13]
-        mx, my = (x0+x3)/2, (y0+y3)/2; ux, uy = CX-mx, CY-my; L = math.hypot(ux, uy)
-        qx, qy = mx + ux/L*24, my + uy/L*24          # 원 중심 쪽으로 당긴 조절점
-        bz = lambda tt: ((1-tt)**2*x0 + 2*(1-tt)*tt*qx + tt*tt*x3, (1-tt)**2*y0 + 2*(1-tt)*tt*qy + tt*tt*y3)
-        pts = [bz(0.04 + 0.92*i/40) for i in range(41)]
-        o.append('<path d="M' + ' L'.join(f'{x:.2f} {y:.2f}' for x, y in pts) + f'" fill="none" stroke="{RED}" stroke-width="0.45"/>')
-        (x1, y1), (ex, ey) = pts[-2], pts[-1]; head(ex, ey, math.atan2(ey-y1, ex-x1), RED)
-    else:
-        seg(am + GAP, A13 - GAP, rf)
+for a0, a1 in ((A10, slot_ang(11)), (slot_ang(11), A13)):     # 바깥 갈래 = 큰 원 그대로
+    seg(a0 + GAP, a1 - GAP, lambda a: R)
+o.append(f'<circle cx="{BC[0]:.2f}" cy="{BC[1]:.2f}" r="{BR:.2f}" fill="none" stroke="{INK}" stroke-opacity="0.22" stroke-width="0.226"/>')
+def barc(p, q):                                             # 안쪽 갈래 = 그 원의 짧은 호
+    ta = math.atan2(p[1]-BC[1], p[0]-BC[0]); tb = math.atan2(q[1]-BC[1], q[0]-BC[0])
+    d = (tb - ta + math.pi) % (2*math.pi) - math.pi; g = 2.2/BR*math.copysign(1, d)
+    pts = [(BC[0] + BR*math.cos(ta + g + (d-2*g)*i/30), BC[1] + BR*math.sin(ta + g + (d-2*g)*i/30)) for i in range(31)]
+    o.append('<path d="M' + ' L'.join(f'{x:.2f} {y:.2f}' for x, y in pts) + f'" fill="none" stroke="{RED}" stroke-width="0.45"/>'); DRAWN.extend(pts)
+    (x1, y1), (ex, ey) = pts[-2], pts[-1]; head(ex, ey, math.atan2(ey-y1, ex-x1), RED)
+barc(PA, SELL); barc(SELL, PD)
 for a, b, off, col, dash in LOOPS:
     cx, cy, r = through(a, b, off)
     o.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r:.2f}" fill="none" stroke="{INK}" stroke-opacity="0.22" stroke-width="0.226"/>')
@@ -84,7 +85,7 @@ for a, b, off, col, dash in LOOPS:
     d -= math.copysign(2.0 / r, d)
     pts = [(cx + r*math.cos(ta + d*i/60), cy + r*math.sin(ta + d*i/60)) for i in range(61)]
     da = ' stroke-dasharray="1.2 0.85"' if dash else ''
-    o.append('<path d="M' + ' L'.join(f'{x:.2f} {y:.2f}' for x, y in pts) + f'" fill="none" stroke="{col}" stroke-width="0.45"{da}/>')
+    o.append('<path d="M' + ' L'.join(f'{x:.2f} {y:.2f}' for x, y in pts) + f'" fill="none" stroke="{col}" stroke-width="0.45"{da}/>'); DRAWN.extend(pts)
     (x1, y1), (ex, ey) = pts[-2], pts[-1]; ang = math.atan2(ey-y1, ex-x1); h = 3.3
     for sg in (1, -1):
         a2 = ang + math.pi - sg*0.5
@@ -107,8 +108,15 @@ for k in [0, 1, 14, 2, 13, 3, 12, 4, 11, 5, 10, 6, 9, 7, 8]:
     cands = [(e, 0) for e in range(0, 120, 2)]
     if k in (1, 14):   # ii · xv: 원에서 멀어지지 말고 옆으로 비켜 앉음
         cands = [(0, d) for d in range(0, 80, 2)] + cands
+    if k == 12:
+        cands = sorted([(None, (dx, dy)) for dx in range(-60, 40, 1) for dy in range(-30, 40, 1)], key=lambda c: math.hypot(*c[1]))
     for extra, side in cands:
-        rr = R + 5 + extra + (LW if k in LANE else 0)
+        if extra is None:
+            gx, gy = SELL[0] + 3 + side[0], SELL[1] + side[1]; anc = 'start'
+            y0 = gy - h/2 + FS*0.35; bb = bbox(lines, gx, y0, anc)
+            if not any(hit(bb, p) for p in placed) and not any(bb[0] < x < bb[2] and bb[1] < y < bb[3] for x, y in DRAWN): break
+            continue
+        rr = R + 5 + extra
         gx, gy = CX + rr*c + (side if c > 0 else -side), CY + rr*s
         if k in (7, 8): gx += 2 if k == 7 else -2
         y0 = gy - h - 2 if s < -0.85 else (gy + FS + 2 if s > 0.85 else gy - h/2 + FS*0.35)
@@ -118,7 +126,16 @@ for k in [0, 1, 14, 2, 13, 3, 12, 4, 11, 5, 10, 6, 9, 7, 8]:
     col = BLUE if k in ARCH else RED
     for i,l in enumerate(lines): t(gx, y0 + i*LH, l, col, anc)
 t(CX, CY - R + 13, 'The next life begins.', RED, 'middle')
-t(CX + 11, CY - 9 + TS*0.35, 'A LIFE', INK, 'middle', TS)
+tw_, th_ = 6*0.6*TS, TS*0.75; best = None
+for dx in range(-45, 46):
+    for dy in range(-45, 46):
+        x, y = CX + dx, CY + dy; bb = (x - tw_/2 - 2, y - th_ - 2, x + tw_/2 + 2, y + 2)
+        if any(hit(bb, p) for p in placed): continue
+        m = min(max(bb[0]-px, 0, px-bb[2]) + max(bb[1]-py, 0, py-bb[3]) for px, py in DRAWN)
+        if m < 2: continue
+        sc = math.hypot(dx, dy)
+        if best is None or sc < best[0]: best = (sc, x, y)
+t(best[1], best[2], 'A LIFE', INK, 'middle', TS)
 o.append('</svg>')
 open('A01_apartment_map_v32_en_life.svg','w',encoding='utf8').write(''.join(o))
 subprocess.check_call(['rsvg-convert','-f','pdf','A01_apartment_map_v32_en_life.svg','-o','A01_apartment_map_v32_en_life.pdf'])
