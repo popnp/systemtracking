@@ -3,6 +3,7 @@ import sys, pikepdf, pymupdf, collections
 src, dst, fontfile = sys.argv[1], sys.argv[2], sys.argv[3]
 LEAD = float(sys.argv[4]) if len(sys.argv) > 4 else 1.10   # 행간 = 글자 크기 × LEAD (원래 약 1.33)
 W, AH = 0.7, 0.7
+FAINT_W = 0.15   # 연한 원(은선) 굵기 pt
 d = pymupdf.open(src); tr = d[0].get_texttrace(); d.close()
 spans = [s for s in tr if 'SpaceMono' in s['font']]
 # --- 글자 목록 (위치 보정 가능하게)
@@ -157,7 +158,7 @@ for a, op in ops:
         cur = str(a[0])
         if cur in mono: continue
     if o in ('Tj', 'TJ', "'", '"') and cur in mono: continue
-    if o == 'w': a = [pikepdf.objects.Object.parse(b'%f' % (float(a[0]) * W)) if False else float(a[0]) * W]; nw += 1
+    if o == 'w': a = [FAINT_W if abs(float(a[0]) - 0.323266) < 0.001 else float(a[0]) * W]; nw += 1   # 연한 원(은선)은 따로 FAINT_W
     if o in ('m', 'l', 'c', 'h'): pend.append([a, op]); continue
     if o in ('S', 'f', 'f*', 'n', 'B'):
         if ''.join(str(p[1]) for p in pend) == 'mll':

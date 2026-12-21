@@ -64,7 +64,7 @@ def seg(a0, a1, rfun, col=RED):
 GAP = 2.2 / R
 for j in range(N):                       # 큰 원: 14칸 모두 같은 길이의 화살표 (10→11→12 가 바깥 갈래)
     seg(math.radians(-90 + j*STEP) + GAP, math.radians(-90 + (j+1)*STEP) - GAP, lambda a: R)
-o.append(f'<circle cx="{BC[0]:.2f}" cy="{BC[1]:.2f}" r="{BR:.2f}" fill="none" stroke="{INK}" stroke-opacity="0.22" stroke-width="0.226"/>')
+o.append(f'<circle cx="{BC[0]:.2f}" cy="{BC[1]:.2f}" r="{BR:.2f}" fill="none" stroke="{INK}" stroke-opacity="0.22" stroke-width="0.15"/>')
 def barc(p, q):                                             # 안쪽 갈래 = 그 원의 짧은 호
     ta = math.atan2(p[1]-BC[1], p[0]-BC[0]); tb = math.atan2(q[1]-BC[1], q[0]-BC[0])
     d = (tb - ta + math.pi) % (2*math.pi) - math.pi; g = 2.2/BR*math.copysign(1, d)
@@ -74,7 +74,7 @@ def barc(p, q):                                             # 안쪽 갈래 = �
 barc(PA, SELL); barc(SELL, PD)
 for a, b, off, col, dash in LOOPS:
     cx, cy, r = through(a, b, off)
-    o.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r:.2f}" fill="none" stroke="{INK}" stroke-opacity="0.22" stroke-width="0.226"/>')
+    o.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r:.2f}" fill="none" stroke="{INK}" stroke-opacity="0.22" stroke-width="0.15"/>')
     # 관계선 = 그 원의 일부(두 점 사이 짧은 호). 끝은 점에서 4pt 앞에서 멈춤
     ta = math.atan2(P[a][1]-cy, P[a][0]-cx); tb = math.atan2(P[b][1]-cy, P[b][0]-cx)
     d = (tb - ta + math.pi) % (2*math.pi) - math.pi
