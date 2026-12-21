@@ -51,7 +51,7 @@ for k in range(15):                       # 큰 원을 문장 사이 화살표 1
     (x1, y1), (ex, ey) = pts[-2], pts[-1]; head(ex, ey, math.atan2(ey-y1, ex-x1), RED)
 for a, b, off, col, dash in LOOPS:
     cx, cy, r = through(a, b, off)
-    o.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r:.2f}" fill="none" stroke="{FAINT}" stroke-width="0.45"/>')
+    o.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r:.2f}" fill="none" stroke="{INK}" stroke-opacity="0.22" stroke-width="0.226"/>')
     # 관계선 = 그 원의 일부(두 점 사이 짧은 호). 끝은 점에서 4pt 앞에서 멈춤
     ta = math.atan2(P[a][1]-cy, P[a][0]-cx); tb = math.atan2(P[b][1]-cy, P[b][0]-cx)
     d = (tb - ta + math.pi) % (2*math.pi) - math.pi
