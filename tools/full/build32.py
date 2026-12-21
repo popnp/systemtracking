@@ -45,6 +45,49 @@ for b in blocks:
         ny = yc + (k - (n - 1) / 2) * step
         for c in s['chs']: c['y'] = ny
         moved += 1
+
+# --- 선 번호(4.78pt) 라벨을 자기 선 쪽으로 당김: 선과 글자 상자 사이 간격을 GAP으로
+import re, math, sys as _s; _s.path.insert(0, '/home/claude/v31')
+from labelgap import paths, segdist, rectdist
+GAP = 1.5
+P = paths(src)
+small = [c for c in chars if abs(c['dir'][1]) < 1e-3 and abs(c['size'] - 4.78) < 0.05]
+ln = collections.defaultdict(list)
+for c in small: ln[round(c['y'], 1)].append(c)
+labs = []
+for y, cs in ln.items():
+    cs.sort(key=lambda c: c['x']); g = [cs[0]]
+    for c in cs[1:]:
+        if c['x'] - g[-1]['x'] > 4.78 * 1.6: labs.append(g); g = [c]
+        else: g.append(c)
+    labs.append(g)
+def rect(g, dx=0, dy=0):
+    s = g[0]['size']; return (g[0]['x']+dx, g[0]['y']-s*0.62+dy, g[-1]['x']+g[-1]['adv']+dx, g[0]['y']+dy)
+def nearest(r, skip=None):
+    c = ((r[0]+r[2])/2, (r[1]+r[3])/2); best = (1e9, None, None)
+    for i, pts in enumerate(P):
+        if i == skip: continue
+        for a, b in zip(pts, pts[1:]):
+            d, q = segdist(c, a, b); rd = rectdist(q, r)
+            if rd < best[0]: best = (rd, q, i)
+    return best
+npull = 0
+for g in labs:
+    t = ''.join(chr(c['u']) for c in g)
+    if not re.match(r'^[0-9A-Z]{1,2}–[0-9a-z]+$', t): continue
+    r = rect(g); gap, q, pi = nearest(r)
+    if gap <= GAP: continue
+    c = ((r[0]+r[2])/2, (r[1]+r[3])/2); L = math.dist(c, q) or 1
+    ux, uy = (q[0]-c[0])/L, (q[1]-c[1])/L
+    mv = gap - GAP
+    while mv > 0.2:
+        r2 = rect(g, ux*mv, uy*mv)
+        if nearest(r2, skip=pi)[0] >= 1.0 and nearest(r2)[0] >= GAP - 0.3: break
+        mv *= 0.7
+    if mv <= 0.2: continue
+    for ch in g: ch['x'] += ux*mv; ch['y'] += uy*mv
+    npull += 1
+print('labels pulled', npull)
 # --- 내용 스트림: Space Mono 글자 삭제, 선 굵기·화살표 머리 수정
 pdf = pikepdf.open(src); pg = pdf.pages[0]
 mono = [k for k, v in pg.Resources.Font.items() if 'SpaceMono' in str(v.get('/BaseFont'))]
