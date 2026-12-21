@@ -11,6 +11,13 @@ for s in spans:
     for u, gid, o, bb in s['chars']:
         if u == 32: continue
         chars.append(dict(u=u, x=o[0], y=o[1], size=s['size'], col=s['color'], dir=s['dir'], adv=bb[2]-bb[0]))
+# --- 범례 소제목 LEGEND를 지도 항 이름 크기(6.578pt)로
+for s_ in spans:
+    if ''.join(chr(c[0]) for c in s_['chars']).strip() == 'LEGEND':
+        k = 6.578 / s_['size']; x0 = s_['chars'][0][2][0]
+        for c in chars:
+            if c['size'] == s_['size'] and abs(c['y'] - s_['chars'][0][2][1]) < 0.01 and c['x'] < s_['bbox'][2] + 0.1:
+                c['x'] = x0 + (c['x'] - x0) * k; c['size'] = 6.578
 # --- 항 이름(가로, 6.58pt) 줄 묶기
 lab = [c for c in chars if abs(c['dir'][1]) < 1e-3 and abs(c['size'] - 6.578) < 0.05]
 lines = collections.defaultdict(list)
@@ -74,7 +81,7 @@ def nearest(r, skip=None):
 npull = 0
 for g in labs:
     t = ''.join(chr(c['u']) for c in g)
-    if not re.match(r'^[0-9A-Z]{1,2}–[0-9a-z]+$', t): continue
+    if '_legend' in dst or not re.match(r'^[0-9A-Z]{1,2}–[0-9a-z]+$', t): continue
     r = rect(g); gap, q, pi = nearest(r)
     if gap <= GAP: continue
     c = ((r[0]+r[2])/2, (r[1]+r[3])/2); L = math.dist(c, q) or 1
