@@ -64,7 +64,17 @@ for j in range(15):                       # 큰 원: 자리 사이 화살표. 10
 A10, A13 = math.radians(-90+10*24), math.radians(-90+13*24)
 for k in (12, 11):                        # 각 갈래: xi → 그 문장 → xiv
     sg = LANE[k]; am = slot_ang(k); rf = lambda a, sg=sg: lane_r(sg, a)
-    seg(A10 + GAP, am - GAP, rf); seg(am + GAP, A13 - GAP, rf)
+    seg(A10 + GAP, am - GAP, rf)
+    if k == 12:   # 팔기 → 집을 매달 받는 돈으로: 원 안쪽으로 크게 휘어 들어와 올라감
+        (x0, y0), (x3, y3) = P[12], P[13]
+        mx, my = (x0+x3)/2, (y0+y3)/2; ux, uy = CX-mx, CY-my; L = math.hypot(ux, uy)
+        qx, qy = mx + ux/L*24, my + uy/L*24          # 원 중심 쪽으로 당긴 조절점
+        bz = lambda tt: ((1-tt)**2*x0 + 2*(1-tt)*tt*qx + tt*tt*x3, (1-tt)**2*y0 + 2*(1-tt)*tt*qy + tt*tt*y3)
+        pts = [bz(0.04 + 0.92*i/40) for i in range(41)]
+        o.append('<path d="M' + ' L'.join(f'{x:.2f} {y:.2f}' for x, y in pts) + f'" fill="none" stroke="{RED}" stroke-width="0.45"/>')
+        (x1, y1), (ex, ey) = pts[-2], pts[-1]; head(ex, ey, math.atan2(ey-y1, ex-x1), RED)
+    else:
+        seg(am + GAP, A13 - GAP, rf)
 for a, b, off, col, dash in LOOPS:
     cx, cy, r = through(a, b, off)
     o.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r:.2f}" fill="none" stroke="{INK}" stroke-opacity="0.22" stroke-width="0.226"/>')
