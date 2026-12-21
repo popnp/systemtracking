@@ -121,7 +121,7 @@ for k in [0, 1, 14, 2, 13, 3, 12, 4, 11, 5, 10, 6, 9, 7, 8]:
     placed.append(bb)
     col = BLUE if k in ARCH else RED
     for i,l in enumerate(lines): t(gx, y0 + i*LH, l, col, anc)
-t(CX, CY - R + 13, 'The next life begins.', RED, 'middle')
+t(CX, CY - R + 13, 'START', RED, 'middle')
 tw_, th_ = 6*0.6*TS, TS*0.75; best = None
 for dx in range(-45, 46):
     for dy in range(-45, 46):
