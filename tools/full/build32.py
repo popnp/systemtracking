@@ -148,6 +148,94 @@ for g in labs:
     for ch in g: ch['x'] += ux*mv; ch['y'] += uy*mv
     npull += 1
 print('labels pulled', npull)
+# --- 길 이름(4.53pt, 화살표를 따라 쓴 글)을 선에서 띄움: 글자 상자와 선 사이 ROUTE_GAP
+ROUTE_GAP = 1.5
+def glyph_pts(c, dx=0, dy=0):
+    cs, sn = c["dir"]; ux, uy = -sn, cs; s_ = c["size"]; out = []
+    for a_ in (0, 0.5, 1):
+        for b_ in (-0.2, 0.25, 0.75):
+            out.append((c['x'] + dx + cs*c['adv']*a_ + ux*s_*b_, c['y'] + dy + sn*c['adv']*a_ + uy*s_*b_))
+    return out
+from labelgap import segdist as _sd
+def mind(ptsx, skip=None):
+    m = 1e9
+    for i, pts in enumerate(P):
+        if i == skip: continue
+        for a_, b_ in zip(pts, pts[1:]):
+            for q in ptsx:
+                d_, _ = _sd(q, a_, b_)
+                if d_ < m: m = d_
+    return m
+route = [c for c in chars if abs(c['size'] - 4.53) < 0.05 and abs(c['dir'][1]) > 1e-3 or (abs(c['size'] - 4.53) < 0.05)]
+groups = []
+for c in sorted(route, key=lambda c: (c['sp'] if False else 0)):
+    pass
+# 같은 방향·가까운 글자끼리 한 라벨
+for c in route:
+    for g in groups:
+        if math.dist((g[-1]['x'], g[-1]['y']), (c['x'], c['y'])) < c['size']*1.6: g.append(c); break
+    else: groups.append([c])
+nmov = 0
+for g in groups:
+    cs, sn = g[len(g)//2]["dir"]; ux, uy = -sn, cs
+    pts0 = [q for c in g for q in glyph_pts(c)]
+    if mind(pts0) >= ROUTE_GAP: continue
+    best = None
+    for sgn in (1, -1):
+        for k_ in range(1, 40):
+            d_ = k_ * 0.1 * sgn
+            pp = [q for c in g for q in glyph_pts(c, ux*d_, uy*d_)]
+            if mind(pp) >= ROUTE_GAP:
+                if best is None or abs(d_) < abs(best): best = d_
+                break
+    if best is not None:
+        for c in g: c['x'] += ux*best; c['y'] += uy*best
+        nmov += 1
+print('route labels moved', nmov, 'of', len(groups))
+# --- 겹침 정리: 작은 글(선 번호 4.78pt, 길 이름 4.53pt)이 다른 글과 겹치면 작은 글을 옮김
+_d = pymupdf.open(src); noto = [tuple(c[3]) for s_ in _d[0].get_texttrace() if 'Noto' in s_['font'] for c in s_['chars']]; _d.close()
+def cbox(c, dx=0, dy=0):
+    if abs(c['dir'][1]) < 1e-3:
+        s_ = c['size']; return (c['x']+dx, c['y']+dy-0.9*s_, c['x']+dx+c['adv'], c['y']+dy+0.3*s_)
+    pp = glyph_pts(c, dx, dy); xs = [p[0] for p in pp]; ys = [p[1] for p in pp]; return (min(xs), min(ys), max(xs), max(ys))
+def ovl(a, b, m=0.6): return not (a[2]+m <= b[0] or b[2]+m <= a[0] or a[3]+m <= b[1] or b[3]+m <= a[1])
+movable = [g for g in labs if re.match(r'^[0-9A-Z]{1,2}–[0-9a-z]+$', ''.join(chr(c['u']) for c in g))] + groups
+gid = {}
+for i, g in enumerate(movable):
+    for c in g: gid[id(c)] = i
+def others(i): return [cbox(c) for c in chars if gid.get(id(c)) != i] + noto
+nfix = 0
+for i, g in enumerate(movable):
+    obs = others(i)
+    boxes = [cbox(c) for c in g]
+    if not any(ovl(b, o) for b in boxes for o in obs): continue
+    best = None
+    for r_ in [x*0.5 for x in range(1, 41)]:
+        for k_ in range(24):
+            a_ = 2*math.pi*k_/24; dx, dy = r_*math.cos(a_), r_*math.sin(a_)
+            bx = [cbox(c, dx, dy) for c in g]
+            if any(ovl(b, o) for b in bx for o in obs): continue
+            gl = [q for c in g for q in glyph_pts(c, dx, dy)] if abs(g[0]['dir'][1]) > 1e-3 else [(b[0], b[1]) for b in bx] + [(b[2], b[3]) for b in bx] + [(b[0], b[3]) for b in bx] + [(b[2], b[1]) for b in bx]
+            m_ = mind(gl)
+            if m_ < 1.0 or m_ > 4.5: continue
+            best = (dx, dy); break
+        if best: break
+    if best:
+        for c in g: c['x'] += best[0]; c['y'] += best[1]
+        nfix += 1
+    else:
+        cs, sn = g[len(g)//2]['dir']; done = False
+        for t_ in [x*0.5*sg for x in range(1, 61) for sg in (1, -1)]:
+            for nrm in [0, 0.5, -0.5, 1.0, -1.0, 1.5, -1.5, 2.0, -2.0, 3.0, -3.0]:
+                dx, dy = cs*t_ - sn*nrm, sn*t_ + cs*nrm
+                bx = [cbox(c, dx, dy) for c in g]
+                if any(ovl(b, o) for b in bx for o in obs): continue
+                if mind([q for c in g for q in glyph_pts(c, dx, dy)]) < 1.0: continue
+                for c in g: c['x'] += dx; c['y'] += dy
+                nfix += 1; done = True; break
+            if done: break
+        if not done: print('  겹침 못 풂:', ''.join(chr(c['u']) for c in g))
+print('overlaps fixed', nfix)
 # --- 내용 스트림: Space Mono 글자 삭제, 선 굵기·화살표 머리 수정
 pdf = pikepdf.open(src); pg = pdf.pages[0]
 mono = [k for k, v in pg.Resources.Font.items() if 'SpaceMono' in str(v.get('/BaseFont'))]

@@ -60,3 +60,4 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
 - `studies/A01_life_v3_en.pdf` — A LIFE 3판: 지도 쪽 크기 그대로, 원은 지도에서 MY INTERVENTION 주변 정도 크기(반지름 70pt), 문장은 지도 붉은 글 크기(5.26pt), 제목은 원 안 글씨 크기(6.58pt). 문장 상자가 겹치지 않게 바깥으로 밀어 배치.
 - `studies/A01_life_v4_en.pdf` — A LIFE 4판: 제목을 원 중심에, 도시 문장 셋 삭제, 파랑을 빨강으로, 큰 원을 문장 사이 화살표 열다섯 개로 나눔.
 - `studies/A01_apartment_map_v32_en_life.pdf` — 32판 A LIFE(4판 내용): 붉은 글 줄 간격을 지도 붉은 글과 같은 5.53pt로. 이후 고침은 이 이름에 덮어씀.
+  - 32판 지도 고침: HOUSING LOANS → PURCHASE FUNDS 직선을 원호로(`tools/full/prearc.py`로 30판 PDF 전처리), 길 이름(ON THE MARKET 등)을 선에서 1.5pt 띄움, 작은 글(선 번호·길 이름)이 다른 글과 겹치면 작은 글을 옮김.
