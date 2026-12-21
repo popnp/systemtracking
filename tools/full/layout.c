@@ -15,7 +15,7 @@ static double it_fx[MAXI], it_fy[MAXI], it_hw[MAXI], it_hh[MAXI], it_rad[MAXI];
 static int c_a1[MAXC], c_a2[MAXC], c_ja[MAXC], c_m[MAXC], c_dir[MAXC], c_side[MAXC], c_pr[MAXC], c_pd[MAXC], c_pw[MAXC];
 static int c_node[MAXC][MAXM], c_style[MAXC][MAXM];
 static int x_from[MAXX], x_to[MAXX], x_pb[MAXX], x_style[MAXX];
-static double RR, RMAX, AXX=1.0, AYY=1.0, MG2=0.0, WS=0.0, R2=0.0;
+static double RR, RMAX, AXX=1.0, AYY=1.0, MG2=0.0, WS=0.0, R2=0.0, INW=0.8;
 static double px[MAXI], py[MAXI], ccx[MAXC], ccy[MAXC], cr[MAXC], cang[MAXC][MAXM];
 static double xg[MAXX][5];   // r>0: cx,cy,r,a0,sweep(부호)  /  r==0: 직선 (x0,y0,0,x1,y1)
 
@@ -35,6 +35,7 @@ void set_extras(int n, const int *from, const int *to, const int *pb, const int 
 }
 void set_globals(double rr, double rmax){RR=rr;RMAX=rmax;}
 void set_ring2(double r2){R2=r2;}
+void set_inside(double w){INW=w;}
 void set_shape(double ax,double ay,double mg2,double ws){AXX=ax;AYY=ay;MG2=mg2;WS=ws;}
 static inline double ellq(double dx,double dy){double a=dx/(RMAX*AXX),b=dy/(RMAX*AYY);return a*a+b*b;}
 
@@ -152,7 +153,7 @@ static double cost(const double *x){
       memset(hits,0,sizeof(int)*NI);
       for(int s=0;s<=n;s++){ double a=(a1+c_dir[cc]*(use/cr[cc]/DEG)*s/n)*DEG, sx=ccx[cc]+cr[cc]*sin(a), sy=ccy[cc]-cr[cc]*cos(a);
         if(ellq(sx-gx,sy-gy)>1){c+=2;PART[3]+=2;}
-        if(sx*sx+sy*sy<(RR-45)*(RR-45)){c+=0.8;PART[6]+=0.8;}
+        if(sx*sx+sy*sy<(RR-45)*(RR-45)){c+=INW;PART[6]+=INW;}
         for(int L=0;L<NI;L++){ if(it_shape[L]<0||L==i1||L==i2)continue; if(inlab(L,sx,sy,9))hits[L]++; } }
       for(int L=0;L<NI;L++) if(hits[L]){double p=30+4*hits[L];c+=p;PART[1]+=p;}
     }
@@ -167,7 +168,7 @@ static double cost(const double *x){
       if(straight){sx=xg[e][0]+(xg[e][3]-xg[e][0])*t; sy=xg[e][1]+(xg[e][4]-xg[e][1])*t;}
       else {double a=(xg[e][3]+xg[e][4]*t)*DEG; sx=xg[e][0]+xg[e][2]*sin(a); sy=xg[e][1]-xg[e][2]*cos(a);}
       if(ellq(sx-gx,sy-gy)>1){c+=2;PART[3]+=2;}
-      if(sx*sx+sy*sy<(RR-45)*(RR-45)){c+=0.8;PART[6]+=0.8;}
+      if(sx*sx+sy*sy<(RR-45)*(RR-45)){c+=INW;PART[6]+=INW;}
       for(int L=0;L<NI;L++){ if(it_shape[L]<0||L==i1||L==i2)continue; if(inlab(L,sx,sy,9))hits[L]++; } }
     for(int L=0;L<NI;L++) if(hits[L]){double p=30+4*hits[L];c+=p;PART[1]+=p;}
     {double p=len*0.035; c+=p; PART[5]+=p;}

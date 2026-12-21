@@ -77,6 +77,7 @@ STYLE = {'지지': 1, '부분': 2, '자료 없음': 3}
 # 둘째 원 등 고정점: {항: (각도, 반지름)} — 비어 있으면 예전과 같다(33판부터 씀)
 FIXED = {}
 R2 = 0.0
+INSIDE_W = 0.8   # 첫째 원 안을 지나는 선의 벌점(표본 한 점마다)
 
 def label_geom(k):
     ls = NAMES[k][0]; w = max(tw(l, A) for l in ls); h = len(ls) * A * 1.2
@@ -129,7 +130,7 @@ def build(variant):
     keep = [typ, fx, fy, p0, tgt, shape, hw, hh, rad, ring]
     L.set_items(n, I(typ), D(fx), D(fy), I(p0), I(tgt), I(shape), D(hw), D(hh), D(rad), I(ring))
     L.set_globals(ctypes.c_double(RR), ctypes.c_double(RMAX))
-    L.set_ring2(ctypes.c_double(R2))
+    L.set_ring2(ctypes.c_double(R2)); L.set_inside(ctypes.c_double(INSIDE_W))
     xe = np.array(xe, np.int32)
     L.set_extras(len(xe), I(xe[:, 0].copy()), I(xe[:, 1].copy()), I(xe[:, 2].copy()), I(xe[:, 3].copy()))
     # 두 점을 지나는 원: 중심의 쪽(side)과 도는 방향(dir)을 정한다. 앞의 원이 정해져야 뒤의 원의 점이 나오므로 차례로.
@@ -165,7 +166,7 @@ def build(variant):
         sw = (ang(pb, (cx, cy)) - ang(pa, (cx, cy))) % 360
         dr[c] = 1 if (sw > 180) == bool(CIRCLES[c]['long1']) else -1
     L.set_circles(nc, I(a1), I(a2), I(ja), I(m), I(dr), I(side), I(pr), I(pd), I(pw), I(node.ravel().copy()), I(style.ravel().copy()))
-    meta.update(ids=ids, ix=ix, n=n, nc=nc, nx=len(xe), dir=[int(v) for v in dr], side=[int(v) for v in side],
+    meta.update(ids=ids, ix=ix, n=n, nc=nc, nx=len(xe), dir=[int(v) for v in dr], side=[int(v) for v in side], pdix=[int(v) for v in pd],
                 lab={k: label_geom(k) for k in ids})
     return L, x, np.array(lo, float), np.array(hi, float), np.array(sig, float), meta
 

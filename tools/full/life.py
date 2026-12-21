@@ -145,7 +145,8 @@ class Drawing3(Drawing2):
                                 cr = (boxcount(xf, yf, HS) > 0).reshape(sh).sum(1)
                                 down = (TX < -0.25).sum(1)
                                 c = (1000.0 * (hl + hsmall) + 110.0 * cr + 45.0 * down + 12.0 * (TX < 0).sum(1) + NLP[nl - 1] + 80 * rank + 0.9 * (gap - GAPS[0]) + 0.6 * over
-                                     + 0.2 * np.hypot(X.mean(1) - mid[0], Y.mean(1) - mid[1]))
+                                     + 0.2 * np.hypot(X.mean(1) - mid[0], Y.mean(1) - mid[1])
+                                     + (200.0 * (np.hypot(X, Y) < M.RR - 10).sum(1) if getattr(M, 'RINGREL', False) else 0))   # 33판: 첫째 원 안을 피한다
                                 c[~ok] = 1e12; k = int(np.argmin(c))
                                 if best is None or c[k] < best[0]:
                                     G = [(xs[k], ys[k], txs[k], tys[k]) for xs, ys, txs, tys in zip(XS, YS, TXS, TYS)]

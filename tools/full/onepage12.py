@@ -28,7 +28,7 @@ class Drawing(O.Drawing):
         for c, C in enumerate(M.CIRCLES):
             cx, cy, rr = g['cc'][c]; txt = f"{C['id']} {LOOPNAME.get(C['id'], '')}"
             best = None
-            for off in (AR * 0.75 + 4, -(AR * 0.75 + 4)):
+            for off in (AR * 0.75 + 4, -(AR * 0.75 + 4)) + ((AR * 1.9 + 10, -(AR * 1.9 + 10)) if getattr(M, 'RINGREL', False) else ()):
                 R = rr + off; dth = math.degrees(CWL / R); span = dth * (len(txt) - 1)
                 for a0 in np.arange(0, 360, 1.5):
                     mid = a0 + span / 2; up = math.cos(math.radians(mid)) > 0
@@ -40,6 +40,7 @@ class Drawing(O.Drawing):
                         ins = (G[:, 0] > x0 - 8) & (G[:, 0] < x1 + 8) & (G[:, 1] > y0 - 8) & (G[:, 1] < y1 + 8)
                         cost += 400 * ins.sum()
                     cost += 0.02 * abs(off)
+                    if getattr(M, 'RINGREL', False): cost += 400 * int((np.hypot(G[:, 0], G[:, 1]) < M.RR - 10).sum())   # 33판: 첫째 원 안에는 두지 않는다
                     if best is None or cost < best[0]: best = (cost, angs, R, up, G)
             cost, angs, R, up, G = best
             print(f'  고리 이름 {txt:32s} 비용 {cost:.0f}')

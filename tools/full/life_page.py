@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A LIFE — 아파트 지도의 붉은 생애 문장 열다섯을 원 위에. 지도와 같은 쪽 크기·글꼴(Courier)."""
+"""A Life for the Apartment(예전 제목 A LIFE) — 아파트 지도의 붉은 생애 문장 열다섯을 원 위에. 지도와 같은 쪽 크기·글꼴(Courier)."""
 import math, subprocess, sys, textwrap, html
 W, H = 1103.53, 717.45
 CX, CY, R = W/2, H/2, 70
@@ -135,7 +135,8 @@ for k in [0, 1, 14, 2, 13, 3, 12, 4, 11, 5, 10, 6, 9, 7, 8]:
 sy0 = CY - R + 4.0 + 2.2; sx0 = CX - 0.3*FS
 o.append(f'<text x="{sx0:.2f}" y="{sy0:.2f}" transform="rotate(90 {sx0:.2f} {sy0:.2f})" style="font-family:{FAM};font-size:{FS}px;fill:{RED}">START</text>')
 placed.append((CX - 2, sy0, CX + 2, sy0 + 5*0.6*FS))
-tw_, th_ = 6*0.6*TS, TS*0.75; best = None
+TITLE = 'A Life for the Apartment'
+tw_, th_ = len(TITLE)*0.6*TS, TS*0.75; best = None
 for dx in range(-45, 46):
     for dy in range(-45, 46):
         x, y = CX + dx, CY + dy; bb = (x - tw_/2 - 2, y - th_ - 2, x + tw_/2 + 2, y + 2)
@@ -144,7 +145,7 @@ for dx in range(-45, 46):
         if m < 2: continue
         sc = math.hypot(dx, dy)
         if best is None or sc < best[0]: best = (sc, x, y)
-t(best[1], best[2], 'A LIFE', INK, 'middle', TS)
+t(best[1], best[2], TITLE, INK, 'middle', TS)
 o.append('</svg>')
 open('A01_apartment_map_v32_en_life.svg','w',encoding='utf8').write(''.join(o))
 subprocess.check_call(['rsvg-convert','-f','pdf','A01_apartment_map_v32_en_life.svg','-o','A01_apartment_map_v32_en_life.pdf'])

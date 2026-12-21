@@ -96,7 +96,7 @@ class Drawing2(Drawing):
 
     def build(self):
         g = self.g; m = self.meta
-        self.bbox0 = None
+        self.bbox0 = None; self.ringrel = set()
         for c, C in enumerate(CIRCLES):
             cx, cy, r = g['cc'][c]; dr = m['dir'][c]; nn = C['nodes']; k_n = len(nn)
             for k, s in enumerate(C['seg']):
@@ -108,6 +108,11 @@ class Drawing2(Drawing):
                     a3 = g['ang'][c][(k + 2) % k_n]; sw2 = ((a3 - a2) * dr) % 360; put = sw >= sw2
                 if prv and prv[0] == num and not prv[2] and prv[1] != '자료 없음':
                     a0 = g['ang'][c][k - 1]; sw0 = ((a1 - a0) * dr) % 360; put = sw > sw0
+                a_, b_ = nn[k], nn[(k + 1) % k_n]
+                if getattr(M, 'RINGREL', False) and a_ in M.HUBANG and b_ in M.HUBANG and (M.HUBANG[b_] - M.HUBANG[a_]) % 360 in (72, 288):
+                    # 33판: 이웃한 두 접점을 바로 잇는 관계는 고리 원이 아니라 첫째 원의 호 위에 그린다
+                    d_ = (M.HUBANG[b_] - M.HUBANG[a_]) % 360; d_ = d_ if d_ <= 180 else d_ - 360
+                    self.piece('arc', (0, 0, RR_, M.HUBANG[a_], d_), a_, b_, M.STYLE[vd], ah, num, True); self.ringrel.add(frozenset((a_, b_))); continue
                 self.piece('arc', (cx, cy, r, a1, dr * sw), nn[k], nn[(k + 1) % k_n], M.STYLE[vd], ah, num, put)
         J = None
         for e, (a, b, num, vd, bend) in enumerate(EXTRAS):
@@ -117,7 +122,9 @@ class Drawing2(Drawing):
             else: self.piece('arc', tuple(q), a, b, M.STYLE[vd], True, num, bool(num))
         hubs = sorted(M.HUBANG.items(), key=lambda kv: kv[1])
         for (k1, a1), (k2, a2) in zip(hubs, hubs[1:] + hubs[:1]):
-            sw = (a2 - a1) % 360; self.piece('arc', (0, 0, RR_, a1, sw), k1, k2, 1, False, '', False)
+            sw = (a2 - a1) % 360; n0 = len(self.svg); self.piece('arc', (0, 0, RR_, a1, sw), k1, k2, 1, False, '', False)
+            if getattr(M, 'RINGREL', False):     # 관계 없는 첫째 원 호: 붉은 글의 자리로는 남기고 선은 그리지 않는다(은선 원이 대신)
+                for i in range(n0, len(self.svg)): self.svg[i] = ''
         # ── 전세보증금 승계: J–1 선의 가운데 근처에서 가장 비어 있는 자리
         cx, cy, r, a0, sw = J
         fJ = lambda t: P(a0 + sw * t, r, (cx, cy))
