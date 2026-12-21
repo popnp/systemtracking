@@ -56,3 +56,4 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
   - 32판 데이터(`tools/full/data32.py`): 27판 주석 그대로, 소제목을 지도 항 이름 크기(6.58pt)로, 본문 행간 1.5→1.3배, 본문 6.2→6.8(4.46→4.9pt), Courier.
   - 32판 지도 고침: 붉은 문장 v를 "Pay a deposit that becomes someone else's home."로, viii를 "Buy a home with your parents' money, a tenant's deposit and your future wages."로(옛 곡선 줄을 따라 다시 놓음).
 - `studies/A01_life_v1_en.pdf` — A LIFE: 지도의 붉은 생애 문장 i–xv를 원 위에. 세 고리(갈아타기 xiii→viii, 재건축 xii→ix, 보증금 v→viii)를 연한 원으로, 건축이 직접 나오는 문장(ix · xii)과 도시 문장 셋은 파랑(`tools/full/life_page.py`).
+- `studies/A01_life_v2_en.pdf` — A LIFE 2판: 세 고리의 관계선을 곡선(스플라인) 대신 각 고리 원의 일부(호)로. 제목을 위로 올림.
