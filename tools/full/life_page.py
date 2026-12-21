@@ -18,7 +18,7 @@ S = [
  ('ix', 'Once inside, adapt your everyday life to a standard plan.'),
  ('x', 'Learn to value a home as an investment, a brand, a status.'),
  ('xi', "Commit years of future labour to today's purchase."),
- ('xii', 'Live in a home valued for what might replace it.'),
+ ('xii', 'Live in a home valued for the one that will be rebuilt on it.'),
  ('xiii', 'Sell this home to buy the next, better-placed one.'),
  ('xiv', 'Convert your home into a monthly payment.'),
  ('xv', 'What you pass on may become the starting point of another life.'),
@@ -38,7 +38,7 @@ def through(a, b, off):
     px,py = -dy/L, dx/L
     if px*(mx-CX)+py*(my-CY) < 0: px,py = -px,-py
     cx,cy = mx+px*off, my+py*off; return cx, cy, math.dist((cx,cy),(x1,y1))
-LOOPS = ((12, 8, 4, INK, False), (11, 8, 2, BLUE, False), (4, 7, 2, INK, True))   # 갈아타기 · 재건축 · 보증금
+LOOPS = ((12, 8, 4, INK, False), (11, 8, 2, BLUE, False))   # 갈아타기 · 재건축 (보증금 고리는 뺌)
 def head(ex, ey, ang, col, h=3.3):
     for sg in (1, -1):
         a2 = ang + math.pi - sg*0.5
