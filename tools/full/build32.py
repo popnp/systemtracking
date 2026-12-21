@@ -10,7 +10,59 @@ chars = []
 for s in spans:
     for u, gid, o, bb in s['chars']:
         if u == 32: continue
-        chars.append(dict(u=u, x=o[0], y=o[1], size=s['size'], col=s['color'], dir=s['dir'], adv=bb[2]-bb[0]))
+        chars.append(dict(u=u, x=o[0], y=o[1], size=s['size'], col=s['color'], dir=s['dir'], adv=bb[2]-bb[0], sp=id(s)))
+# --- 붉은 문장 바꾸기 (지도만): v, viii — 옛 문장의 곡선 줄을 따라 새 문장을 다시 놓음
+import math as _m
+REPL = {'v': "v Pay a deposit that becomes someone else's home.",
+        'viii': "viii Buy a home with your parents' money, a tenant's deposit and your future wages."}
+if '_map' in dst:
+    red = [s for s in spans if s['color'][0] > 0.6 and s['color'][2] < 0.45]
+    txt = [''.join(chr(c[0]) for c in s['chars']) for s in red]
+    def sentence(start_text):
+        for i in range(len(txt)):
+            if ''.join(txt[i:i+len(start_text)]) == start_text: return i
+    def grab(i0, last):            # i0부터 마침표 last까지
+        j = i0; out = []
+        while True:
+            out.append(red[j]); 
+            if ''.join(txt[i0:j+1]).endswith(last): return out
+            j += 1
+    for key, start, last in (('v', 'vYour', 'ownership.'), ('viii', 'viiiBuy', 'future.')):
+        i0 = sentence(start); sp = grab(i0, last)
+        pts = [(s['chars'][0][2], s) for s in sp]
+        lines = [[pts[0]]]
+        for p in pts[1:]:
+            if _m.dist(p[0], lines[-1][-1][0]) > 9: lines.append([p])
+            else: lines[-1].append(p)
+        size = sp[0]['size']; col = sp[0]['color']; a = 0.6 * size
+        polys = [[q[0] for q in L] for L in lines]
+        def arclen(P): return sum(_m.dist(P[i], P[i+1]) for i in range(len(P)-1))
+        caps = [int(arclen(P) / a + 0.5) + 1 for P in polys]
+        words = REPL[key].split(' '); n = len(polys)
+        best = None
+        import itertools
+        for cuts in itertools.combinations(range(1, len(words)), n - 1):
+            ls = [' '.join(words[a_:b_]) for a_, b_ in zip((0,) + cuts, cuts + (len(words),))]
+            over = max(len(l) - c for l, c in zip(ls, caps))
+            if best is None or over < best[0]: best = (over, ls)
+        print(key, 'caps', caps, 'over', best[0], best[1])
+        ids = {id(s) for s in sp}
+        chars = [c for c in chars if c['sp'] not in ids]
+        for P, line in zip(polys, best[1]):
+            seg = [_m.dist(P[i], P[i+1]) for i in range(len(P)-1)]
+            def at(sv):
+                acc = 0
+                for i, L in enumerate(seg):
+                    if sv <= acc + L or i == len(seg) - 1:
+                        t = (sv - acc) / L if L else 0
+                        x = P[i][0] + (P[i+1][0]-P[i][0]) * t; y = P[i][1] + (P[i+1][1]-P[i][1]) * t
+                        dx, dy = P[i+1][0]-P[i][0], P[i+1][1]-P[i][1]; dl = _m.hypot(dx, dy) or 1
+                        return x, y, (dx/dl, dy/dl)
+                    acc += L
+            for j, chh in enumerate(line):
+                if chh == ' ': continue
+                x, y, d_ = at(j * a)
+                chars.append(dict(u=ord(chh), x=x, y=y, size=size, col=col, dir=d_, adv=a, sp=0))
 # --- 범례 소제목 LEGEND를 지도 항 이름 크기(6.578pt)로
 for s_ in spans:
     if ''.join(chr(c[0]) for c in s_['chars']).strip() == 'LEGEND':
