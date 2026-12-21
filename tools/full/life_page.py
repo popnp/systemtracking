@@ -33,21 +33,19 @@ o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}p
      f'<rect width="{W}" height="{H}" fill="#fff"/>']
 def t(x, y, s, col, anc='start', fs=FS):
     o.append(f'<text x="{x:.2f}" y="{y:.2f}" text-anchor="{anc}" style="font-family:{FAM};font-size:{fs}px;fill:{col}">{html.escape(s)}</text>')
-# 갈림길: 큰 원 위(재건축 기다림, xii) 또는 안쪽 원 위(팔기, xiii)
-SLOT = [float(k) for k in range(15)]; SLOT[11] = 11.5
-def slot_ang(k): return math.radians(-90 + SLOT[k]*24)
-A10, A13 = math.radians(-90+10*24), math.radians(-90+13*24)
+# 자리: 큰 원 위 14곳을 같은 간격으로. 팔기(xiii)는 갈림 구간의 큰 원 호를 현에 대해 뒤집은 호 위
+N = 14; STEP = 360 / N
+SLOT = {k: float(k) for k in range(11)}; SLOT.update({11: 11.0, 13: 12.0, 14: 13.0, 12: 11.0})
+def slot_ang(k): return math.radians(-90 + SLOT[k]*STEP)
+A10, A13 = math.radians(-90 + 10*STEP), math.radians(-90 + 12*STEP)
 PA = (CX + R*math.cos(A10), CY + R*math.sin(A10)); PD = (CX + R*math.cos(A13), CY + R*math.sin(A13))
-SAG = 20.0                                   # 안쪽 갈래가 원 중심 쪽으로 들어오는 깊이
-mx, my = (PA[0]+PD[0])/2, (PA[1]+PD[1])/2; chord = math.dist(PA, PD)
-BR = (chord**2/4 + SAG**2) / (2*SAG)         # 안쪽 갈래를 품은 원의 반지름
-ux, uy = (mx-CX), (my-CY); ul = math.hypot(ux, uy); ux, uy = ux/ul, uy/ul
-BC = (mx + ux*(BR-SAG), my + uy*(BR-SAG))    # 중심은 바깥쪽
-SELL = (mx - ux*SAG, my - uy*SAG)            # 안쪽 호의 가운데
+mx, my = (PA[0]+PD[0])/2, (PA[1]+PD[1])/2
+BC = (2*mx - CX, 2*my - CY); BR = R              # 뒤집힌 원: 반지름 같음 → 두 갈래 길이 같음
 def pos(k):
-    if k == 12: return SELL
-    a = slot_ang(k); return (CX + R*math.cos(a), CY + R*math.sin(a))
-P = [pos(k) for k in range(15)]
+    a = slot_ang(k)
+    if k == 12: return (BC[0] + BR*math.cos(a + math.pi), BC[1] + BR*math.sin(a + math.pi)) if False else (2*mx - (CX + R*math.cos(a)), 2*my - (CY + R*math.sin(a)))
+    return (CX + R*math.cos(a), CY + R*math.sin(a))
+P = [pos(k) for k in range(15)]; SELL = P[12]
 def through(a, b, off):
     (x1,y1),(x2,y2) = P[a], P[b]; mx,my = (x1+x2)/2,(y1+y2)/2; dx,dy = x2-x1,y2-y1; L = math.hypot(dx,dy)
     px,py = -dy/L, dx/L
@@ -63,11 +61,9 @@ def seg(a0, a1, rfun, col=RED):
     pts = [(CX + rfun(a0 + (a1-a0)*i/30)*math.cos(a0 + (a1-a0)*i/30), CY + rfun(a0 + (a1-a0)*i/30)*math.sin(a0 + (a1-a0)*i/30)) for i in range(31)]
     o.append('<path d="M' + ' L'.join(f'{x:.2f} {y:.2f}' for x, y in pts) + f'" fill="none" stroke="{col}" stroke-width="0.45"/>'); DRAWN.extend(pts)
     (x1, y1), (ex, ey) = pts[-2], pts[-1]; head(ex, ey, math.atan2(ey-y1, ex-x1), col)
-for j in range(15):                       # 큰 원: 자리 사이 화살표. 10→13 구간은 두 갈래
-    if j in (10, 11, 12): continue
-    seg(math.radians(-90 + j*24) + GAP, math.radians(-90 + (j+1)*24) - GAP, lambda a: R)
-for a0, a1 in ((A10, slot_ang(11)), (slot_ang(11), A13)):     # 바깥 갈래 = 큰 원 그대로
-    seg(a0 + GAP, a1 - GAP, lambda a: R)
+GAP = 2.2 / R
+for j in range(N):                       # 큰 원: 14칸 모두 같은 길이의 화살표 (10→11→12 가 바깥 갈래)
+    seg(math.radians(-90 + j*STEP) + GAP, math.radians(-90 + (j+1)*STEP) - GAP, lambda a: R)
 o.append(f'<circle cx="{BC[0]:.2f}" cy="{BC[1]:.2f}" r="{BR:.2f}" fill="none" stroke="{INK}" stroke-opacity="0.22" stroke-width="0.226"/>')
 def barc(p, q):                                             # 안쪽 갈래 = 그 원의 짧은 호
     ta = math.atan2(p[1]-BC[1], p[0]-BC[0]); tb = math.atan2(q[1]-BC[1], q[0]-BC[0])
