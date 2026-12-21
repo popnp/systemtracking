@@ -51,7 +51,7 @@ def through(a, b, off):
     px,py = -dy/L, dx/L
     if px*(mx-CX)+py*(my-CY) < 0: px,py = -px,-py
     cx,cy = mx+px*off, my+py*off; return cx, cy, math.dist((cx,cy),(x1,y1))
-LOOPS = ((12, 8, 4, INK, False), (11, 14, 3, BLUE, False))   # 갈아타기: 팔기 → 들어가면 맞춰라 / 재건축: 기다림 → 물려줌
+LOOPS = ()   # 고리 둘은 뺌: 갈림길이 선택을, 문장(the next one)이 반복을 이미 말함
 def head(ex, ey, ang, col, h=3.3):
     for sg in (1, -1):
         a2 = ang + math.pi - sg*0.5
