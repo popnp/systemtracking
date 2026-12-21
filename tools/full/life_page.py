@@ -2,9 +2,9 @@
 """A LIFE — 아파트 지도의 붉은 생애 문장 열다섯을 원 위에. 지도와 같은 쪽 크기·글꼴(Courier)."""
 import math, subprocess, sys, textwrap, html
 W, H = 1103.53, 717.45
-CX, CY, R = W/2, H/2 + 6, 205
+CX, CY, R = W/2, H/2, 70
 RED, BLUE, INK, FAINT = '#C0304C', '#0050FF', '#151515', '#BBBBBB'
-FS, TS = 6.578, 12.42
+FS, TS = 5.26, 6.578   # 붉은 글 = 지도 붉은 글 크기, 제목 = 지도 원 안 글씨 크기
 FAM = "'Nimbus Mono PS',Courier,monospace"
 S = [
  ('i', 'Begin with the assets accumulated by previous generations.'),
@@ -27,7 +27,7 @@ ARCH = {8, 11}
 CITY = ['Public space enters the calculation of buildable area.',
         'An open passage in a plan can become a closed gate in use.',
         'Access to shared space can depend on tenure.']
-LH = FS * 1.25; CW = 0.6 * FS; WRAP = 30
+LH = FS * 1.25; CW = 0.6 * FS; WRAP = 24
 o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}pt" height="{H}pt">',
      f'<rect width="{W}" height="{H}" fill="#fff"/>']
 def t(x, y, s, col, anc='start', fs=FS):
@@ -38,7 +38,7 @@ def through(a, b, off):
     px,py = -dy/L, dx/L
     if px*(mx-CX)+py*(my-CY) < 0: px,py = -px,-py
     cx,cy = mx+px*off, my+py*off; return cx, cy, math.dist((cx,cy),(x1,y1))
-LOOPS = ((12, 7, 12, INK, False), (11, 8, 6, BLUE, False), (4, 7, 6, INK, True))   # 갈아타기 · 재건축 · 보증금
+LOOPS = ((12, 7, 4, INK, False), (11, 8, 2, BLUE, False), (4, 7, 2, INK, True))   # 갈아타기 · 재건축 · 보증금
 o.append(f'<circle cx="{CX}" cy="{CY}" r="{R}" fill="none" stroke="{RED}" stroke-width="0.45"/>')
 for a, b, off, col, dash in LOOPS:
     cx, cy, r = through(a, b, off)
@@ -46,7 +46,7 @@ for a, b, off, col, dash in LOOPS:
     # 관계선 = 그 원의 일부(두 점 사이 짧은 호). 끝은 점에서 4pt 앞에서 멈춤
     ta = math.atan2(P[a][1]-cy, P[a][0]-cx); tb = math.atan2(P[b][1]-cy, P[b][0]-cx)
     d = (tb - ta + math.pi) % (2*math.pi) - math.pi
-    d -= math.copysign(4.0 / r, d)
+    d -= math.copysign(2.0 / r, d)
     pts = [(cx + r*math.cos(ta + d*i/60), cy + r*math.sin(ta + d*i/60)) for i in range(61)]
     da = ' stroke-dasharray="1.2 0.85"' if dash else ''
     o.append('<path d="M' + ' L'.join(f'{x:.2f} {y:.2f}' for x, y in pts) + f'" fill="none" stroke="{col}" stroke-width="0.45"{da}/>')
@@ -55,22 +55,33 @@ for a, b, off, col, dash in LOOPS:
         a2 = ang + math.pi - sg*0.5
         o.append(f'<path d="M{ex+h*math.cos(a2):.2f} {ey+h*math.sin(a2):.2f} L{ex:.2f} {ey:.2f}" fill="none" stroke="{col}" stroke-width="0.45" stroke-linecap="round"/>')
 for k,(x,y) in enumerate(P):
-    o.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="1.8" fill="{BLUE if k in ARCH else RED}"/>')
-for k,(num,sen) in enumerate(S):
+    o.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="1.1" fill="{BLUE if k in ARCH else RED}"/>')
+placed = []
+def bbox(lines, x, y0, anc):
+    w = max(len(l) for l in lines) * CW
+    x0 = x - w/2 if anc == 'middle' else (x if anc == 'start' else x - w)
+    return (x0 - 1.5, y0 - FS*0.8 - 1.5, x0 + w + 1.5, y0 + (len(lines)-1)*LH + FS*0.25 + 1.5)
+def hit(b1, b2): return not (b1[2] < b2[0] or b2[2] < b1[0] or b1[3] < b2[1] or b2[3] < b1[1])
+for k in [0, 1, 14, 2, 13, 3, 12, 4, 11, 5, 10, 6, 9, 7, 8]:
+    num, sen = S[k]
     a = math.radians(-90+k*24); c, s = math.cos(a), math.sin(a)
     lines = textwrap.wrap(f'{num} {sen}', WRAP)
-    gx, gy = CX + (R+12)*c, CY + (R+12)*s
     anc = 'middle' if abs(c) < 0.1 else ('start' if c > 0 else 'end')
-    if k in (7, 8): anc = 'start' if k == 7 else 'end'; gx += 6 if k == 7 else -6
+    if k in (7, 8): anc = 'start' if k == 7 else 'end'
     h = (len(lines)-1)*LH
-    y0 = gy - h - 2 if s < -0.85 else (gy + FS + 2 if s > 0.85 else gy - h/2 + FS*0.35)
+    for extra in range(0, 120, 2):
+        rr = R + 5 + extra
+        gx, gy = CX + rr*c, CY + rr*s
+        if k in (7, 8): gx += 2 if k == 7 else -2
+        y0 = gy - h - 2 if s < -0.85 else (gy + FS + 2 if s > 0.85 else gy - h/2 + FS*0.35)
+        bb = bbox(lines, gx, y0, anc)
+        if not any(hit(bb, p) for p in placed): break
+    placed.append(bb)
     col = BLUE if k in ARCH else RED
     for i,l in enumerate(lines): t(gx, y0 + i*LH, l, col, anc)
-t(CX, CY - R + 22, 'The next life begins.', RED, 'middle')
-t(CX, CY - 58, 'A LIFE', INK, 'middle', TS)
-t(CX, CY - 58 + TS*0.9, 'FIFTEEN SENTENCES FROM THE APARTMENT MAP', INK, 'middle', 4.78)
-cy = H - 70
-for i,l in enumerate(CITY): t(W - 56, cy + i*LH*1.4, l, BLUE, 'end')
+t(CX, CY - R + 13, 'The next life begins.', RED, 'middle')
+t(CX, CY - 43, 'A LIFE', INK, 'middle', TS)
+for i,l in enumerate(CITY): t(CX + R + 20, CY + R + 22 + i*LH*1.3, l, BLUE, 'start')
 o.append('</svg>')
-open('A01_life_v2_en.svg','w',encoding='utf8').write(''.join(o))
-subprocess.check_call(['rsvg-convert','-f','pdf','A01_life_v2_en.svg','-o','A01_life_v2_en.pdf'])
+open('A01_life_v3_en.svg','w',encoding='utf8').write(''.join(o))
+subprocess.check_call(['rsvg-convert','-f','pdf','A01_life_v3_en.svg','-o','A01_life_v3_en.pdf'])
