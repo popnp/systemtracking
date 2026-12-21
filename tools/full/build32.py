@@ -1,5 +1,5 @@
 # 32판: 31판(30판 PDF + Courier)에서 ① 6.58pt 항 이름의 행간 축소 ② 선 굵기 70% ③ 화살표 머리 70%
-import sys, pikepdf, pymupdf, collections
+import os, sys, pikepdf, pymupdf, collections
 src, dst, fontfile = sys.argv[1], sys.argv[2], sys.argv[3]
 LEAD = float(sys.argv[4]) if len(sys.argv) > 4 else 1.10   # 행간 = 글자 크기 × LEAD (원래 약 1.33)
 W, AH = 0.7, 0.7
@@ -71,6 +71,49 @@ for s_ in spans:
         for c in chars:
             if c['size'] == s_['size'] and abs(c['y'] - s_['chars'][0][2][1]) < 0.01 and c['x'] < s_['bbox'][2] + 0.1:
                 c['x'] = x0 + (c['x'] - x0) * k; c['size'] = 6.578
+# --- 고리 이름 "10 ARCHITECTURAL DESIGN"을 고리 10 원 위, FACADE → VISUAL ARTICULATION 구간 바깥으로 옮김 (지도만)
+#     바깥쪽 고리 이름과 같은 규칙: 글자 머리가 바깥, 기준선은 선에서 3.28pt. 자리를 내주려고
+#     MY INTERVENTION은 오른쪽으로, "06 CONSTRUCTION INDUSTRY"는 고리 06 원을 따라 시계 방향으로 조금 민다.
+if '_map' in dst and os.environ.get('MOVE10', '1') == '1':
+    import math
+    def gpts(c):
+        cs, sn = c['dir']; up = (sn, -cs); h = 0.6 * c['size']
+        return [(c['x'] + t*cs + v*up[0], c['y'] + t*sn + v*up[1]) for t in (0, c['adv']/2, c['adv']) for v in (0, h/2, h)]
+    def dmin(A, B): return min(math.dist(p, q) for p in A for q in B)
+    dk = [c for c in chars if abs(c['size'] - 5.26) < 0.05 and c['col'][0] < 0.2]
+    tx_ = ''.join(chr(c['u']) for c in dk)
+    i0 = tx_.find('10ARCHITECTURALDESIGN')
+    if i0 >= 0:
+        old = dk[i0:i0 + 21]; ids_old = {id(c) for c in old}; sz = old[0]['size']; col = old[0]['col']
+        chars = [c for c in chars if id(c) not in ids_old]
+        C10 = (659.7, 230.1, 152.6); rb = C10[2] + 3.28; th = math.radians(float(os.environ.get('TH10', -48.2)))
+        new10 = []
+        for chh in '10 ARCHITECTURAL DESIGN':
+            if chh != ' ':
+                new10.append(dict(u=ord(chh), x=C10[0] + rb*math.cos(th), y=C10[1] + rb*math.sin(th), size=sz, col=col,
+                                  dir=(-math.sin(th), math.cos(th)), adv=0.6*sz, sp=-10))
+            th += 0.6*sz / rb
+        chars += new10
+        P10 = [q for c in new10 for q in gpts(c)]
+        # MY INTERVENTION → 오른쪽으로
+        red = [c for c in chars if abs(c['size'] - 5.26) < 0.05 and c['col'][0] > 0.6 and abs(c['dir'][1]) < 1e-3]
+        rt = ''.join(chr(c['u']) for c in red); j = rt.find('MYINTERVENTION'); my = red[j:j + 14] if j >= 0 else []
+        dx = 0.0
+        while my and dmin([q for c in my for q in gpts(c)], P10) < 2.0 and dx < 30:
+            for c in my: c['x'] += 0.25
+            dx += 0.25
+        # 06 CONSTRUCTION INDUSTRY → 고리 06 원을 따라 시계 방향으로
+        j6 = tx_.find('06CONSTRUCTIONINDUSTRY'); l6 = dk[j6:j6 + 22] if j6 >= 0 else []
+        C6 = (773.5, 310.9); dth = 0.0; step = math.radians(0.1)
+        def rot(c, a):
+            x, y = c['x'] - C6[0], c['y'] - C6[1]; ca, sa = math.cos(a), math.sin(a)
+            c['x'], c['y'] = C6[0] + x*ca - y*sa, C6[1] + x*sa + y*ca
+            cs, sn = c['dir']; c['dir'] = (cs*ca - sn*sa, cs*sa + sn*ca)
+        PM = [q for c in my for q in gpts(c)]
+        while l6 and min(dmin([q for c in l6 for q in gpts(c)], P10), dmin([q for c in l6 for q in gpts(c)], PM) if PM else 99) < 2.0 and dth < math.radians(10):
+            for c in l6: rot(c, step)
+            dth += step
+        print('loop 10 name moved; MY INTERVENTION +%.2fpt; 06 label +%.1f deg' % (dx, math.degrees(dth)))
 # --- 항 이름(가로, 6.58pt) 줄 묶기
 lab = [c for c in chars if abs(c['dir'][1]) < 1e-3 and abs(c['size'] - 6.578) < 0.05]
 lines = collections.defaultdict(list)

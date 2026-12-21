@@ -131,7 +131,10 @@ for k in [0, 1, 14, 2, 13, 3, 12, 4, 11, 5, 10, 6, 9, 7, 8]:
     placed.append(bb)
     col = BLUE if k in ARCH else RED
     for i,l in enumerate(lines): t(gx, y0 + i*LH, l, col, anc)
-t(CX, CY - R + 13, 'START', RED, 'middle')
+# START: 시작 틱 바로 안쪽, 틱과 같은 축 위에 90도 돌려 세움(위에서 아래로 읽음)
+sy0 = CY - R + 4.0 + 2.2; sx0 = CX - 0.3*FS
+o.append(f'<text x="{sx0:.2f}" y="{sy0:.2f}" transform="rotate(90 {sx0:.2f} {sy0:.2f})" style="font-family:{FAM};font-size:{FS}px;fill:{RED}">START</text>')
+placed.append((CX - 2, sy0, CX + 2, sy0 + 5*0.6*FS))
 tw_, th_ = 6*0.6*TS, TS*0.75; best = None
 for dx in range(-45, 46):
     for dy in range(-45, 46):
