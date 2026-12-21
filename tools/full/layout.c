@@ -15,7 +15,7 @@ static double it_fx[MAXI], it_fy[MAXI], it_hw[MAXI], it_hh[MAXI], it_rad[MAXI];
 static int c_a1[MAXC], c_a2[MAXC], c_ja[MAXC], c_m[MAXC], c_dir[MAXC], c_side[MAXC], c_pr[MAXC], c_pd[MAXC], c_pw[MAXC];
 static int c_node[MAXC][MAXM], c_style[MAXC][MAXM];
 static int x_from[MAXX], x_to[MAXX], x_pb[MAXX], x_style[MAXX];
-static double RR, RMAX, AXX=1.0, AYY=1.0, MG2=0.0, WS=0.0;
+static double RR, RMAX, AXX=1.0, AYY=1.0, MG2=0.0, WS=0.0, R2=0.0;
 static double px[MAXI], py[MAXI], ccx[MAXC], ccy[MAXC], cr[MAXC], cang[MAXC][MAXM];
 static double xg[MAXX][5];   // r>0: cx,cy,r,a0,sweep(부호)  /  r==0: 직선 (x0,y0,0,x1,y1)
 
@@ -34,6 +34,7 @@ void set_extras(int n, const int *from, const int *to, const int *pb, const int 
   NX=n; for(int i=0;i<n;i++){x_from[i]=from[i];x_to[i]=to[i];x_pb[i]=pb[i];x_style[i]=style[i];}
 }
 void set_globals(double rr, double rmax){RR=rr;RMAX=rmax;}
+void set_ring2(double r2){R2=r2;}
 void set_shape(double ax,double ay,double mg2,double ws){AXX=ax;AYY=ay;MG2=mg2;WS=ws;}
 static inline double ellq(double dx,double dy){double a=dx/(RMAX*AXX),b=dy/(RMAX*AYY);return a*a+b*b;}
 
@@ -46,6 +47,26 @@ static void compute(const double *x){
     else if(it_type[i]==FREEP){px[i]=x[it_p0[i]];py[i]=x[it_p0[i]+1];}
   }
   for(int c=0;c<NC;c++){
+    { /* 고정점(접점 · 둘째 원)이 셋 이상인 원: 앞의 세 점을 지나는 원. 고정점 사이의 항은 무게대로 나눈다. 방향은 파이썬이 정한 c_dir. */
+      int fk[MAXM], nf=0, m=c_m[c]; for(int k=0;k<m;k++) if(it_type[c_node[c][k]]==HUB) fk[nf++]=k;
+      if(nf>=3){
+        int i1=c_node[c][fk[0]], i2=c_node[c][fk[1]], i3=c_node[c][fk[2]];
+        double ax=px[i1],ay=py[i1],bx=px[i2],by=py[i2],qx=px[i3],qy=py[i3];
+        double d=2*(ax*(by-qy)+bx*(qy-ay)+qx*(ay-by));
+        double cx=((ax*ax+ay*ay)*(by-qy)+(bx*bx+by*by)*(qy-ay)+(qx*qx+qy*qy)*(ay-by))/d;
+        double cy=((ax*ax+ay*ay)*(qx-bx)+(bx*bx+by*by)*(ax-qx)+(qx*qx+qy*qy)*(bx-ax))/d;
+        double r=hypot(ax-cx,ay-cy); ccx[c]=cx;ccy[c]=cy;cr[c]=r;
+        int dir=c_dir[c]; const double *w=x+c_pw[c];
+        for(int f=0;f<nf;f++){int it=c_node[c][fk[f]]; cang[c][fk[f]]=angof(px[it]-cx,py[it]-cy);}
+        for(int f=0;f<nf;f++){
+          int k1=fk[f], k2=(f+1<nf)?fk[f+1]:fk[0]+m; double a1=cang[c][k1], sw=mod360((cang[c][k2%m]-a1)*dir);
+          double tot=0,acc=0; for(int k=k1;k<k2;k++)tot+=w[k%m];
+          for(int k=k1+1;k<k2;k++){acc+=w[(k-1)%m]; cang[c][k%m]=a1+dir*sw*acc/tot;}
+        }
+        for(int k=0;k<m;k++){int it=c_node[c][k]; if(it_type[it]==HUB)continue; double a=cang[c][k]*DEG; px[it]=cx+r*sin(a); py[it]=cy-r*cos(a);}
+        continue;
+      }
+    }
     double ax=px[c_a1[c]], ay=py[c_a1[c]], cx,cy,r;
     if(c_a2[c]>=0){
       double bx=px[c_a2[c]], by=py[c_a2[c]], dx=bx-ax, dy=by-ay, L=hypot(dx,dy)+1e-9, h=x[c_pr[c]];
@@ -69,7 +90,7 @@ static void compute(const double *x){
       double tot=0,acc=0; for(int k=0;k<m;k++)tot+=w[k];
       for(int k=1;k<m;k++){acc+=w[k-1];cang[c][k]=a0+dir*360.0*acc/tot;}
     }
-    for(int k=0;k<m;k++){int it=c_node[c][k]; if(it==c_a1[c]||it==c_a2[c])continue;
+    for(int k=0;k<m;k++){int it=c_node[c][k]; if(it==c_a1[c]||it==c_a2[c]||it_type[it]==HUB)continue;
       double a=cang[c][k]*DEG; px[it]=cx+r*sin(a); py[it]=cy-r*cos(a);}
   }
   for(int i=0;i<NI;i++) if(it_type[i]==TAIL){
@@ -154,6 +175,8 @@ static double cost(const double *x){
   // 아파트를 두른 고리
   for(int s=0;s<180;s++){ double a=s*2.0*DEG, sx=RR*sin(a), sy=-RR*cos(a);
     for(int L=0;L<NI;L++){ if(it_shape[L]<0||it_ring[L])continue; if(inlab(L,sx,sy,9)){c+=12;PART[1]+=12;} } }
+  if(R2>0) for(int s=0;s<240;s++){ double a=s*1.5*DEG, sx=R2*sin(a), sy=-R2*cos(a);
+    for(int L=0;L<NI;L++){ if(it_shape[L]<0||it_ring[L])continue; if(inlab(L,sx,sy,6)){c+=6;PART[1]+=6;} } }
   for(int i=0;i<NC;i++) if(cr[i]>400+MG2*1.5){double p=(cr[i]-400-MG2*1.5)*0.12;c+=p;PART[5]+=p;}
   // 4 원끼리 비스듬히 스치는가 (고리 포함)
   for(int i=-1;i<NC;i++) for(int j=i+1;j<NC;j++){

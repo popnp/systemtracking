@@ -74,6 +74,9 @@ EXTRAS = [
 TAILS = {'UNRET': 'LJ', 'LOWRISE': 'R', 'HPROB': 'DEMAND', 'SUN': 'FACADE'}
 FREE = {'LJ': ((-1100, -560), (-250, 640), (-760, 300))}
 STYLE = {'지지': 1, '부분': 2, '자료 없음': 3}
+# 둘째 원 등 고정점: {항: (각도, 반지름)} — 비어 있으면 예전과 같다(33판부터 씀)
+FIXED = {}
+R2 = 0.0
 
 def label_geom(k):
     ls = NAMES[k][0]; w = max(tw(l, A) for l in ls); h = len(ls) * A * 1.2
@@ -93,6 +96,9 @@ def build(variant):
         g = label_geom(k); i = ix[k]; shape[i] = g['shape']; hw[i] = g['hw']; hh[i] = g['hh']; rad[i] = g['rad']
         if k == 'APT': typ[i] = 0
         elif k in HUBANG: typ[i] = 0; fx[i], fy[i] = P(HUBANG[k], RR); ring[i] = 1
+        elif k in FIXED:
+            typ[i] = 0; fx[i], fy[i] = P(*FIXED[k]); ring[i] = 2
+            if k in FREE: (xa, xb), (ya, yb), (xi, yi) = FREE[k]; par(xi, xa, xb, 1e-9); par(yi, ya, yb, 1e-9)
         elif k in FREE:
             typ[i] = 2; (xa, xb), (ya, yb), (xi, yi) = FREE[k]; p0[i] = par(xi, xa, xb, 60); par(yi, ya, yb, 60)
         elif k in TAILS:
@@ -123,12 +129,27 @@ def build(variant):
     keep = [typ, fx, fy, p0, tgt, shape, hw, hh, rad, ring]
     L.set_items(n, I(typ), D(fx), D(fy), I(p0), I(tgt), I(shape), D(hw), D(hh), D(rad), I(ring))
     L.set_globals(ctypes.c_double(RR), ctypes.c_double(RMAX))
+    L.set_ring2(ctypes.c_double(R2))
     xe = np.array(xe, np.int32)
     L.set_extras(len(xe), I(xe[:, 0].copy()), I(xe[:, 1].copy()), I(xe[:, 2].copy()), I(xe[:, 3].copy()))
     # 두 점을 지나는 원: 중심의 쪽(side)과 도는 방향(dir)을 정한다. 앞의 원이 정해져야 뒤의 원의 점이 나오므로 차례로.
     x = np.array(x0, float)
+    fixedset = set(HUBANG) | set(FIXED)
+    def _cc(p, q, r_):
+        (ax, ay), (bx, by), (cx_, cy_) = p, q, r_; dd = 2 * (ax * (by - cy_) + bx * (cy_ - ay) + cx_ * (ay - by))
+        ux = ((ax*ax + ay*ay) * (by - cy_) + (bx*bx + by*by) * (cy_ - ay) + (cx_*cx_ + cy_*cy_) * (ay - by)) / dd
+        uy = ((ax*ax + ay*ay) * (cx_ - bx) + (bx*bx + by*by) * (ax - cx_) + (cx_*cx_ + cy_*cy_) * (bx - ax)) / dd
+        return ux, uy
+    meta['three'] = []
+    for c, C in enumerate(CIRCLES):
+        fk = [k for k, nm in enumerate(C['nodes']) if nm in fixedset]
+        if len(fk) < 3: continue
+        pts = [P(HUBANG[C['nodes'][k]], RR) if C['nodes'][k] in HUBANG else P(*FIXED[C['nodes'][k]]) for k in fk]
+        cen = _cc(*pts[:3]); an = [ang(p, cen) for p in pts]
+        tot = {d: sum(((an[(i + 1) % len(an)] - an[i]) * d) % 360 for i in range(len(an))) for d in (1, -1)}
+        dr[c] = 1 if tot[1] <= tot[-1] else -1; meta['three'].append(c)
     for c in range(nc):
-        if a2[c] < 0: continue
+        if a2[c] < 0 or c in meta['three']: continue
         best = None
         for sd in (1, -1):
             side[c] = sd
