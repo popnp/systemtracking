@@ -93,31 +93,37 @@ def bbox(lines, x, y0, anc):
     w = max(len(l) for l in lines) * CW
     x0 = x - w/2 if anc == 'middle' else (x if anc == 'start' else x - w)
     return (x0 - 1.5, y0 - FS*0.8 - 1.5, x0 + w + 1.5, y0 + (len(lines)-1)*LH + FS*0.25 + 1.5)
-def hit(b1, b2): return not (b1[2] < b2[0] or b2[2] < b1[0] or b1[3] < b2[1] or b2[3] < b1[1])
+GAPT = 4.0   # 점에서 글 상자까지 거리
+def clear(bb, dot=3.0, line=1.5):   # 글 상자가 점에서 3pt, 선에서 1.5pt 떨어지게
+    if any(bb[0]-dot < x < bb[2]+dot and bb[1]-dot < y < bb[3]+dot for x, y in P): return False
+    return not any(bb[0]-line < x < bb[2]+line and bb[1]-line < y < bb[3]+line for x, y in DRAWN)
+def hit(b1, b2, m=3.0): return not (b1[2]+m < b2[0] or b2[2]+m < b1[0] or b1[3]+m < b2[1] or b2[3]+m < b1[1])
 for k in [0, 1, 14, 2, 13, 3, 12, 4, 11, 5, 10, 6, 9, 7, 8]:
     num, sen = S[k]
     a = slot_ang(k); c, s = math.cos(a), math.sin(a)
     lines = min((textwrap.wrap(sen, w) for w in range(20, 27)), key=lambda L: (len(L), len(L) > 1 and len(L[-1]) < 8, -len(L[-1]) if len(L) > 1 else 0))   # 서수 없음, 끝줄이 너무 짧지 않게
     anc = 'middle' if abs(c) < 0.1 else ('start' if c > 0 else 'end')
-    if k in (7, 8): anc = 'start' if k == 7 else 'end'
+    if k == 7: anc = 'middle'
     h = (len(lines)-1)*LH
-    cands = [(e, 0) for e in range(0, 120, 2)]
+    cands = sorted([(e/2, tt) for e in range(-20, 240) for tt in range(-16, 17, 2)], key=lambda c: abs(c[0]) + 0.7*abs(c[1]))
     if k in (1, 14):   # ii · xv: 원에서 멀어지지 말고 옆으로 비켜 앉음
-        cands = [(0, d) for d in range(0, 80, 2)] + cands
+        pass
     if k == 12:
         cands = sorted([(None, (dx, dy)) for dx in range(-60, 40, 1) for dy in range(-30, 40, 1)], key=lambda c: math.hypot(*c[1]))
     for extra, side in cands:
         if extra is None:
             gx, gy = SELL[0] + 3 + side[0], SELL[1] + side[1]; anc = 'start'
             y0 = gy - h/2 + FS*0.35; bb = bbox(lines, gx, y0, anc)
-            if not any(hit(bb, p) for p in placed) and not any(bb[0] < x < bb[2] and bb[1] < y < bb[3] for x, y in DRAWN): break
+            if not any(hit(bb, p) for p in placed) and clear(bb): break
             continue
         rr = R + 5 + extra
-        gx, gy = CX + rr*c + (side if c > 0 else -side), CY + rr*s
-        if k in (7, 8): gx += 2 if k == 7 else -2
+        if k in (1, 14) and False: pass
+        gx, gy = CX + rr*c - s*side, CY + rr*s + c*side
+        pass
         y0 = gy - h - 2 if s < -0.85 else (gy + FS + 2 if s > 0.85 else gy - h/2 + FS*0.35)
         bb = bbox(lines, gx, y0, anc)
-        if not any(hit(bb, p) for p in placed): break
+        dx_ = max(bb[0]-P[k][0], 0, P[k][0]-bb[2]); dy_ = max(bb[1]-P[k][1], 0, P[k][1]-bb[3])
+        if math.hypot(dx_, dy_) >= GAPT and not any(hit(bb, p) for p in placed) and clear(bb): break
     placed.append(bb)
     col = BLUE if k in ARCH else RED
     for i,l in enumerate(lines): t(gx, y0 + i*LH, l, col, anc)
