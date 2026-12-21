@@ -74,7 +74,7 @@ def hit(b1, b2): return not (b1[2] < b2[0] or b2[2] < b1[0] or b1[3] < b2[1] or 
 for k in [0, 1, 14, 2, 13, 3, 12, 4, 11, 5, 10, 6, 9, 7, 8]:
     num, sen = S[k]
     a = math.radians(-90+k*24); c, s = math.cos(a), math.sin(a)
-    lines = textwrap.wrap(f'{num} {sen}', WRAP)
+    lines = min((textwrap.wrap(sen, w) for w in range(20, 27)), key=lambda L: (len(L), len(L) > 1 and len(L[-1]) < 8, -len(L[-1]) if len(L) > 1 else 0))   # 서수 없음, 끝줄이 너무 짧지 않게
     anc = 'middle' if abs(c) < 0.1 else ('start' if c > 0 else 'end')
     if k in (7, 8): anc = 'start' if k == 7 else 'end'
     h = (len(lines)-1)*LH
