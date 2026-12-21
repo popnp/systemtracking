@@ -87,6 +87,10 @@ for a, b, off, col, dash in LOOPS:
         a2 = ang + math.pi - sg*0.5
         o.append(f'<path d="M{ex+h*math.cos(a2):.2f} {ey+h*math.sin(a2):.2f} L{ex:.2f} {ey:.2f}" fill="none" stroke="{col}" stroke-width="0.45" stroke-linecap="round"/>')
 for k,(x,y) in enumerate(P):
+    if k == 0:   # 시작선: 점 대신 원을 가로지르는 굵은 빨간 선
+        a = slot_ang(0); h = 4.0
+        o.append(f'<path d="M{CX+(R-h)*math.cos(a):.2f} {CY+(R-h)*math.sin(a):.2f} L{CX+(R+h)*math.cos(a):.2f} {CY+(R+h)*math.sin(a):.2f}" stroke="{RED}" stroke-width="1.2" fill="none"/>')
+        continue
     o.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="1.1" fill="{BLUE if k in ARCH else RED}"/>')
 placed = []
 def bbox(lines, x, y0, anc):
