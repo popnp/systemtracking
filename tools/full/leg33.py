@@ -1,7 +1,7 @@
 # 33판 범례: 32판 범례(leg32.py)와 같고, RING 줄에 둘째 줄(첫째 원의 호)을, 그 아래에 RING 2 줄을 더한다.
 # 32판 범례: 행간 0.9배, 설명 글 5.84→6.2pt, 왼쪽 기호 글(ABC·RING·RED)과 소제목 LEGEND는 6.578pt(지도 항 이름 크기),
 # 선 굵기·화살표 머리 70%, 글꼴 Courier(Nimbus Mono PS). 원본: 28판 범례 PDF.
-import sys, pikepdf, pymupdf, bisect
+import os, sys, pikepdf, pymupdf, bisect
 src, dst, fontfile = sys.argv[1], sys.argv[2], sys.argv[3]
 F, BODY, HEAD, W, AH = 0.9, 6.2, 6.578, 0.7, 0.7
 d = pymupdf.open(src); tr = d[0].get_texttrace(); d.close()
@@ -10,10 +10,12 @@ new = [base[0]]
 for a, b in zip(base, base[1:]): new.append(new[-1] + (b - a) * F)
 RING_Y = 178.14; CONT, ROW = 7.7 * F, 11.3 * F          # 원본에서 이어지는 줄 · 새 줄 간격
 iR = min(range(len(base)), key=lambda i: abs(base[i] - RING_Y)); yR = new[iR]
-new = [v + (CONT + ROW if i > iR else 0) for i, v in enumerate(new)]
-ADD = [(85.4, yR + CONT, 'ARCS ON IT: DIRECT RELATIONS; FAINT: NONE RECORDED', 6.2),
-       (50.4, yR + CONT + ROW, 'RING 2', 6.578),
-       (85.4, yR + CONT + ROW, 'THE FIVE TERMS SHARED BY LOOPS, ON A 36° GRID', 6.2)]
+ARCS = os.environ.get('ARCS', '1') == '1'   # 34판: 첫째 원 호 설명 줄 / 35판: 없음
+C_ = CONT if ARCS else 0.0
+new = [v + (C_ + ROW if i > iR else 0) for i, v in enumerate(new)]
+ADD = ([(85.4, yR + CONT, 'ARCS ON IT: DIRECT RELATIONS; FAINT: NONE RECORDED', 6.2)] if ARCS else []) + [
+       (50.4, yR + C_ + ROW, 'RING 2', 6.578),
+       (85.4, yR + C_ + ROW, 'THE FIVE TERMS SHARED BY LOOPS, ON A 36° GRID', 6.2)]
 def ymap(y):  # 기준선 사이는 선형으로
     i = bisect.bisect_left(base, y)
     if i <= 0: return y - base[0] + new[0]

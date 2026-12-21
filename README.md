@@ -69,3 +69,4 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
 - 33판 범례 새로 만듦(`tools/full/leg33.py`, 원본 `legend_v28_src.pdf`): RING 줄에 'ARCS ON IT: DIRECT RELATIONS; FAINT: NONE RECORDED', 새 줄 'RING 2 — THE FIVE TERMS SHARED BY LOOPS, ON A 36° GRID'.
 - A LIFE 제목 → 'A Life for the Apartment'(32판 life 덮어씀).
 - 판 번호 정리: 첫째 원 안을 비운 판(141fa64의 33판)을 34판으로 옮김 — `studies/A01_apartment_map_v34_en_map.pdf` · `_legend.pdf`, 배치 `tools/full/best_v34.json`(그리기: `BEST=best_v34.json python3 draw33.py`, CLEAR=1 기본). 33판은 그 전 판(51ba999, 36° 격자 · 원 안 비우기 전)으로 되돌림 — 배치 `best_v33.json`(그리기: `CLEAR=0 python3 draw33.py`). 33판 범례 파일은 따로 없음(32판 범례).
+- 35판 세트 = 33판(36° 격자, 첫째 원 안 비우기 전) 지도 + 범례(32판 범례에 'RING 2 — THE FIVE TERMS SHARED BY LOOPS, ON A 36° GRID' 한 줄, `ARCS=0 leg33.py`) + 32판 데이터 + A Life for the Apartment.
