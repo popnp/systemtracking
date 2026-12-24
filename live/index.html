@@ -84,6 +84,7 @@ button.on{background:#151515;color:#fff}
         <a href="../studies/A01_apartment_map_v35_en_map.pdf" target="_blank">지도</a> · <a href="../studies/A01_apartment_map_v35_en_legend.pdf" target="_blank">범례</a> · <a href="../studies/A01_apartment_map_v35_en_data.pdf" target="_blank">데이터</a> · <a href="../studies/A01_apartment_map_v35_en_life.pdf" target="_blank">A Life</a>
       </div></span>
     <button id="bRead" title="작가의 읽기(붉은 문장)의 글꼴과 색">해석</button>
+    <button id="bVerb" class="on" title="고리 10의 선에 관계 동사(시험)">동사 · 고리 10</button>
     <button id="bLife" title="붉은 문장만으로 된 한 장">A Life</button>
     <button id="bWeak" title="점선 · 자료 없음 · 기록 없는 선만">약한 곳</button>
     <button id="bHelp">읽는 법</button>
@@ -195,6 +196,7 @@ function build() {
   world.innerHTML = '';
   for (const n of ['fixed', 'faint', 'lines', 'circles', 'labels', 'extras', 'hits', 'tags', 'reds', 'names', 'codes']) layer(n);
   STYLE_EL = el('style', {}, world); setRead(READ, true);
+  if (GRAM.ring_as_frame) el('circle', {cx: 0, cy: 0, r: S.RR, fill: 'none', stroke: S.ink, 'stroke-width': LW}, L.fixed);
   for (const f of S.fixed) el('circle', {cx: 0, cy: 0, r: f.r, fill: 'none', stroke: S.ink, 'stroke-opacity': f.faint ? 0.22 : null, 'stroke-width': f.faint ? FAINTW : LW, class: f.faint ? 'fc' : null}, L.fixed);
   // 고리 원 · 고리 이름
   for (const lp of S.loops) {
@@ -224,6 +226,7 @@ function build() {
   }
   // 선
   S.pieces.forEach((pc, pi) => {
+    if (GRAM.ring_as_frame && !pc.num) return;   // 첫째 원의 호: 관계가 아니라 틀 — 원 하나로
     const dash = pc.style === 2 ? DASH : null;
     const p = el('path', {fill: 'none', stroke: S.ink, 'stroke-width': LW, 'stroke-dasharray': dash}, L.lines);
     const ar = pc.arrow && pc.style !== 3 ? el('path', {fill: 'none', stroke: S.ink, 'stroke-width': LW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, L.lines) : null;
@@ -232,7 +235,7 @@ function build() {
     addItem([pc.n1, pc.n2], () => {
       const C = curve(pc); pc._C = C; const v = visible(pc, C);
       if (!v) { p.setAttribute('d', ''); if (ar) ar.setAttribute('d', ''); if (bar) bar.setAttribute('d', ''); return; }
-      let P = slice(C, v[0], v[1]);
+      pc._v = v; let P = slice(C, v[0], v[1]);
       if (pc.style === 3) P = cut(P, 72);
       p.setAttribute('d', dstr(P));
       const e = P[P.length - 1], q = P[Math.max(0, P.length - 2)], dl = Math.hypot(e[0] - q[0], e[1] - q[1]) || 1, d = [(e[0] - q[0]) / dl, (e[1] - q[1]) / dl];
@@ -252,7 +255,7 @@ function build() {
       if (l.href) { t.classList.add('click'); t.dataset.act = 'href:' + l.href; }
     }
     const ex = el('g', {}, L.extras); els.push(ex);
-    for (const x of n.extras) { const w = el('g', {transform: `translate(${-x.ox} ${-x.oy})`}, ex); w.innerHTML = x.svg.replace(/stroke-width="([\d.]+)"/, (m, v) => `stroke-width="${(+v * W).toFixed(2)}"`); }
+    for (const x of n.extras.filter(x => /V[-\d]/.test(x.svg))) { const w = el('g', {transform: `translate(${-x.ox} ${-x.oy})`}, ex); w.innerHTML = x.svg.replace(/stroke-width="([\d.]+)"/, (m, v) => `stroke-width="${(+v * W).toFixed(2)}"`); }
     let hit;
     const cls = 'hit' + (n.kind === 'ring1' || n.kind === 'ring2' ? ' ring' : n.kind === 'center' ? ' fixed' : '');
     if (n.shape === 1) hit = el('circle', {r: n.rad + 6, class: cls}, L.hits);
@@ -267,10 +270,12 @@ function build() {
   // 선에 걸린 글: 번호 · 길 이름
   S.tags.forEach((tg, ti) => {
     const pc = S.pieces[tg.piece];
-    const t = el('text', {class: (tg.cls || '') + ' click', style: fixStyle(tg.style) || null, 'text-anchor': tg.anchor !== 'start' ? tg.anchor : null, dy: tg.dy}, L.tags);
+    const t = el('text', {class: (tg.cls || '') + ' click' + (tg.kind === 'verb' ? ' verb' : ''), style: fixStyle(tg.style) || null, 'text-anchor': tg.anchor !== 'start' ? tg.anchor : null, dy: tg.dy}, L.tags);
     t.textContent = tg.t; t.dataset.act = 'tag:' + ti;
     addItem([pc.n1, pc.n2], () => {
-      const C = pc._C || curve(pc), fi = tg.tt * (C.length - 1), p = at(C, fi), [tx, ty] = tangentAt(C, fi);
+      const C = pc._C || curve(pc);
+      if (tg.kind === 'verb') { placeVerb(tg, t, pc, C); return; }
+      const fi = tg.tt * (C.length - 1), p = at(C, fi), [tx, ty] = tangentAt(C, fi);
       const x = p[0] - ty * tg.off, y = p[1] + tx * tg.off;
       if (tg.kind === 'route') { const a = upright(Math.atan2(ty, tx) * 180 / Math.PI + tg.dr); t.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})`); }
       else { t.setAttribute('x', x.toFixed(1)); t.setAttribute('y', y.toFixed(1)); }
@@ -314,16 +319,41 @@ function build() {
     }, {kind: 'red', pi: rd.piece, els: [g0]});
   });
   // 파란 코드
+  const codeTexts = {};
   for (const cd of S.codes) {
-    const t = el('text', {class: 'click', style: fixStyle(cd.style), 'text-anchor': cd.anchor !== 'start' ? cd.anchor : null}, L.codes);
-    t.textContent = cd.t; t.dataset.act = 'code:' + cd.node;
+    const st = GRAM.code_frame ? fixStyle(cd.style).replace(/#0050FF/gi, S.ink) : fixStyle(cd.style);
+    const t = el('text', {class: 'click', style: st, 'text-anchor': cd.anchor !== 'start' ? cd.anchor : null}, L.codes);
+    t.textContent = cd.t; t.dataset.act = 'code:' + cd.node; (codeTexts[cd.node] = codeTexts[cd.node] || []).push(t);
     addItem([cd.node], () => { const q = pos[cd.node]; t.setAttribute('x', (q[0] + cd.dx).toFixed(1)); t.setAttribute('y', (q[1] + cd.dy).toFixed(1)); }, {kind: 'code', id: cd.node, els: [t]});
+  }
+  if (GRAM.code_frame) for (const [k, ts] of Object.entries(codeTexts)) {   // 코드 = 넣을 자리: 검정 글 + 틀
+    const r = el('rect', {fill: 'none', stroke: S.ink, 'stroke-width': 1.0, class: 'codeframe'}, L.codes); let rel = null;
+    addItem([k], () => {
+      const q = pos[k];
+      if (!rel) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const t of ts) { const b = t.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); } rel = [x0 - 9 - q[0], y0 - 6 - q[1], x1 - x0 + 18, y1 - y0 + 12]; }
+      r.setAttribute('x', (q[0] + rel[0]).toFixed(1)); r.setAttribute('y', (q[1] + rel[1]).toFixed(1)); r.setAttribute('width', rel[2].toFixed(1)); r.setAttribute('height', rel[3].toFixed(1));
+    }, {kind: 'code', id: k, els: [r]});
   }
   // 그리는 순서: 선이 먼저 계산돼야 글이 그 선을 쓴다
   items.sort((a, b) => (a.kind === 'piece' ? 0 : 1) - (b.kind === 'piece' ? 0 : 1));
   for (const k of dep.keys()) dep.get(k).sort((a, b) => (a.kind === 'piece' ? 0 : 1) - (b.kind === 'piece' ? 0 : 1));
   for (const it of items) it.update();
   setFaint(faint);
+}
+function placeVerb(tg, t, pc, C) {      // 보이는 구간 안, 같은 선의 번호 · 길 이름에서 먼 자리. 선이 짧으면 가로로 옆에
+  const n = C.length - 1, v = pc._v || [0, n], others = S.tags.filter(o => o !== tg && o.piece === tg.piece && o.kind !== 'verb').map(o => o.tt * n);
+  let best = null;
+  for (const f of [0.5, 0.35, 0.65, 0.25, 0.75]) { const fi = v[0] + (v[1] - v[0]) * f, d = others.length ? Math.min(...others.map(o => Math.abs(o - fi))) : 1e9; if (!best || d > best[0] + 1e-6) best = [d, fi]; }
+  const fi = best[1], p = at(C, fi), [tx, ty] = tangentAt(C, fi);
+  let Lv = 0; for (let i = Math.ceil(v[0]); i < Math.floor(v[1]); i++) Lv += Math.hypot(C[i + 1][0] - C[i][0], C[i + 1][1] - C[i][1]);
+  const tl = tg.t.length * 16.12 * 0.6;
+  if (Lv > tl + 40) {
+    const x = p[0] - ty * tg.off, y = p[1] + tx * tg.off, a = upright(Math.atan2(ty, tx) * 180 / Math.PI);
+    t.setAttribute('text-anchor', 'middle'); t.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})`);
+  } else {
+    const sg = Math.sign(tg.off) || 1, nx = -ty * sg, ny = tx * sg, x = p[0] + nx * 14, y = p[1] + ny * 14;
+    t.setAttribute('text-anchor', nx >= 0 ? 'start' : 'end'); t.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+  }
 }
 function refresh(ids) {
   const seen = new Set(), list = [];
@@ -461,34 +491,41 @@ function printMap() {
 function relCounts() {   // 35판의 셈(첫째 원의 호는 세지 않음) + 판정을 바꾼 선만 옮겨 셈
   const c = {1: S.counts['1'] || 0, 2: S.counts['2'] || 0, 3: S.counts['3'] || 0}, seen = new Set();
   for (const pc of S.pieces) {
-    if (!pc.num || pc.style === pc.style0) continue;
-    const k = pc.num + '|' + pc.n1 + '|' + pc.n2; if (seen.has(k)) continue; seen.add(k); c[pc.style0]--; c[pc.style]++;
+    if (!pc.num || (!pc.added && pc.style === pc.style0)) continue;
+    const k = pc.num + '|' + pc.n1 + '|' + pc.n2; if (seen.has(k)) continue; seen.add(k);
+    if (pc.added) c[pc.style]++; else { c[pc.style0]--; c[pc.style]++; }
   }
   return c;
 }
 function legendSVG() {
   const c = relCounts(), tot = c[1] + c[2] + c[3], pc = v => Math.round(100 * v / tot);
   const T = (x, y, t, fs = 6.2, col = S.ink, fam = NM) => `<text x="${x}" y="${(y + fs * 0.78).toFixed(2)}" style="font-family:${fam};font-size:${fs}px;fill:${col}">${esc(t)}</text>`;
-  const ln = 0.4525, X0 = 50.4, X1 = 74.94, TX = 85.4;
-  const arrow = (y) => `<path d="M${X1 - 2.93} ${y - 1.45}L${X1} ${y}L${X1 - 2.93} ${y + 1.45}" fill="none" stroke="${S.ink}" stroke-width="${ln}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 347 303" width="347pt" height="303pt" style="width:347pt;height:302pt">`;
-  o += T(X0, 53.2, 'LEGEND', 6.58);
-  o += `<path d="M${X0} 64.94H${X1}" stroke="${S.ink}" stroke-width="${ln}"/>` + arrow(64.94) + T(TX, 63.6, `SUPPORTED BY THE RECORDS · ${c[1]}`);
-  o += `<path d="M${X0} 75.18H${X1}" stroke="${S.ink}" stroke-width="${ln}" stroke-dasharray="1.21 0.84"/>` + arrow(75.18) + T(TX, 73.8, `PARTLY SUPPORTED · ${c[2]}`);
-  o += `<path d="M${X0} 85.35H68.82M68.82 83.02V87.68" fill="none" stroke="${S.ink}" stroke-width="${ln}"/>` + T(TX, 84.1, `NO DATA · ${c[3]}`);
-  o += T(TX, 94.2, `${tot} RELATIONS DRAWN · ${pc(c[1])}% SUPPORTED, ${pc(c[2])}% PARTLY, ${pc(c[3])}% NO DATA`);
-  o += `<circle cx="54.79" cy="105.75" r="3.8" fill="none" stroke="${S.ink}" stroke-width="${ln}"/>` + T(TX, 104.4, 'A POINT OF CONTACT, OR A TERM SHARED BY LOOPS');
-  let tl = ''; for (let i = 0; i < 4; i++) tl += `M${51 + i * 1.6} 114.9V120.1`; tl += 'M50.2 119.0L57.4 116.0M59.6 114.9V120.1';
-  o += `<path d="${tl}" fill="none" stroke="${S.ink}" stroke-width="0.36" stroke-linecap="round"/>` + T(TX, 114.6, 'NUMBER OF RELATIONS AT A TERM, IN FIVES (THE FOUR LARGEST)');
-  o += T(X0, 124.6, 'ABC', 6.58) + T(TX, 124.8, 'A STEP OF ONE LOOP');
-  o += T(X0, 135.8, '05–1', 4.82) + T(TX, 135.0, 'LOOP AND LINE; THE NOTE WITH THAT NUMBER') + T(TX, 141.9, '(DATA PAGE; +N = FURTHER RECORDS IN THE LEDGER)');
-  o += T(X0, 151.8, '*', 6.58) + T(TX, 152.1, 'TWO RECORDS SIDE BY SIDE, NO VERDICT');
-  o += T(X0, 162.1, 'RING', 6.58) + T(TX, 162.3, 'THE FIVE WAYS THE APARTMENT IS HELD');
-  o += T(X0, 172.2, 'RING 2', 6.58) + T(TX, 172.5, 'THE FIVE TERMS SHARED BY LOOPS, ON A 36° GRID');
+  const ln = 0.4525, X0 = 50.4, X1 = 74.94, TX = 85.4, PITCH = 10.2, SUB = 6.9;
   const HH = HANDS[READ], RC = HH ? S.ink : S.red, RF = HH ? HH.fam : NM, RK = HH ? HH.k : 1;
-  o += (HH ? T(X0, 181.6, 'reading', 6.58 * RK, RC, RF) : T(X0, 182.4, 'RED', 6.58, S.red)) + T(TX, 182.6, "THE AUTHOR'S READING");
-  o += T(X0, 188.9 + 4, '코드', 6.58, '#0050FF', KO) + T(TX, 192.8, 'A DOCUMENT OR OBJECT THAT RUNS THE SYSTEM,') + T(TX, 199.7, 'AND WHAT IT CONVERTS; TO BE INSERTED');
-  o += T(X0, 216.6, 'A life that fits the apartment.', 9.87 * RK, RC, RF) + T(X0, 229.9, 'A city that fits the apartment.', 9.87 * RK, RC, RF);
+  const arrow = (y) => `<path d="M${X1 - 2.93} ${y - 1.45}L${X1} ${y}L${X1 - 2.93} ${y + 1.45}" fill="none" stroke="${S.ink}" stroke-width="${ln}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const rows = [
+    [y => `<path d="M${X0} ${y + 1.34}H${X1}" stroke="${S.ink}" stroke-width="${ln}"/>` + arrow(y + 1.34), [`SUPPORTED BY THE RECORDS · ${c[1]}`]],
+    [y => `<path d="M${X0} ${y + 1.34}H${X1}" stroke="${S.ink}" stroke-width="${ln}" stroke-dasharray="1.21 0.84"/>` + arrow(y + 1.34), [`PARTLY SUPPORTED · ${c[2]}`]],
+    [y => `<path d="M${X0} ${y + 1.25}H68.82M68.82 ${y - 1.08}V${y + 3.58}" fill="none" stroke="${S.ink}" stroke-width="${ln}"/>`, [`NO DATA · ${c[3]}`]],
+    [null, [`${tot} RELATIONS DRAWN · ${pc(c[1])}% SUPPORTED, ${pc(c[2])}% PARTLY, ${pc(c[3])}% NO DATA`]],
+    [y => `<circle cx="54.79" cy="${y + 1.35}" r="3.8" fill="none" stroke="${S.ink}" stroke-width="${ln}"/>`, ['A POINT OF CONTACT, OR A TERM SHARED BY LOOPS']],
+    [y => { let tl = ''; for (let i = 0; i < 4; i++) tl += `M${51 + i * 1.6} ${y + 0.3}V${y + 5.5}`; tl += `M50.2 ${y + 4.4}L57.4 ${y + 1.4}M59.6 ${y + 0.3}V${y + 5.5}`; return `<path d="${tl}" fill="none" stroke="${S.ink}" stroke-width="0.36" stroke-linecap="round"/>`; }, ['NUMBER OF RELATIONS AT A TERM, IN FIVES (THE FOUR LARGEST)']],
+    [y => T(X0, y - 0.2, 'ABC', 6.58), ['A STEP OF ONE LOOP']],
+    [y => T(X0, y + 0.8, '05–1', 4.82), ['LOOP AND LINE; THE NOTE WITH THAT NUMBER', '(DATA PAGE; +N = FURTHER RECORDS IN THE LEDGER)']],
+    [y => T(X0, y - 0.3, '*', 6.58), ['TWO RECORDS SIDE BY SIDE, NO VERDICT']],
+  ];
+  if ((GRAM.add_pieces || []).length) rows.push([y => `<path d="M${X0} ${y + 2.4}H58.5C63 ${y + 2.4} 64 ${y - 0.4} ${X1} ${y - 0.4}M58.5 ${y + 2.4}C63 ${y + 2.4} 64 ${y + 5.2} 70.5 ${y + 5.2}M70.5 ${y + 3.1}V${y + 7.3}" fill="none" stroke="${S.ink}" stroke-width="${ln}"/>`, ['FORK: ONE GROUP DIVIDED; A SHARE ONLY WHERE ONE RECORD GIVES IT']]);
+  rows.push([y => T(X0, y - 0.2, 'RING', 6.58), ['THE FIVE WAYS THE APARTMENT IS HELD']]);
+  rows.push([y => T(X0, y - 0.3, 'RING 2', 6.58), ['THE FIVE TERMS SHARED BY LOOPS, ON A 36° GRID']]);
+  rows.push([y => HH ? T(X0, y - 0.8, 'reading', 6.58 * RK, RC, RF) : T(X0, y - 0.2, 'RED', 6.58, S.red), ["THE AUTHOR'S READING"]]);
+  rows.push([y => GRAM.code_frame ? `<rect x="${X0 - 1.5}" y="${y - 1.3}" width="15" height="9" fill="none" stroke="${S.ink}" stroke-width="0.28"/>` + T(X0, y + 0.1, '코드', 5.6, S.ink, KO) : T(X0, y - 3.9, '코드', 6.58, '#0050FF', KO),
+             ['A DOCUMENT OR OBJECT THAT RUNS THE SYSTEM,', 'AND WHAT IT CONVERTS; TO BE INSERTED']]);
+  if (VERBS && Object.keys(GRAM.verbs || {}).length) rows.push([y => T(X0, y + 0.4, 'SHAPES', 4.53), ['A VERB ON A LINE: THE KIND OF RELATION (LOOP 10, TRIAL)']]);
+  let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 347 303" width="347pt" height="303pt" style="width:347pt;height:302pt">` + T(X0, 53.2, 'LEGEND', 6.58);
+  let y = 63.6;
+  for (const [icon, lines] of rows) { if (icon) o += icon(y); lines.forEach((t, i) => o += T(TX, y + i * SUB, t)); y += PITCH + (lines.length - 1) * SUB; }
+  y += 8;
+  o += T(X0, y, 'A life that fits the apartment.', 9.87 * RK, RC, RF) + T(X0, y + 13.3, 'A city that fits the apartment.', 9.87 * RK, RC, RF);
   return o + '</svg>';
 }
 function printLegend() {
@@ -580,7 +617,7 @@ function showPiece(pi, label) {
     <div class="k" style="margin:2px 0 8px">${STYLE_KO[pc.style]}${pc.note ? ' · 35판에서 시작점이 노드가 아니던 선 — 바로잡음' : ''}</div>${noteHTML(pc.num)}`);
 }
 function showNode(k) {
-  const n = S.nodes[k], rel = S.pieces.map((pc, i) => [pc, i]).filter(([pc]) => pc.n1 === k || pc.n2 === k);
+  const n = S.nodes[k], rel = S.pieces.map((pc, i) => [pc, i]).filter(([pc]) => pc.num && (pc.n1 === k || pc.n2 === k));
   const nb = new Set([k]); rel.forEach(([pc]) => { nb.add(pc.n1); nb.add(pc.n2); });
   highlight(new Set(rel.map(([, i]) => i)), nb);
   const codes = S.codes.filter(c => c.node === k).map(c => `<div style="color:#0050FF">${esc(c.t)}</div>`).join('');
@@ -604,6 +641,7 @@ function showRed(rd) {
 $('bWeak').onclick = () => {
   const weak = new Set(), nb = new Set(), groups = {};
   S.pieces.forEach((pc, i) => {
+    if (!pc.num && GRAM.ring_as_frame) return;
     const noRec = !pc.num || !S.notes[pc.num];
     if (pc.style >= 2 || noRec) {
       weak.add(i); nb.add(pc.n1); nb.add(pc.n2);
@@ -651,7 +689,7 @@ function readCSS(scope) {
 function setRead(m, quiet) {
   READ = READS.includes(m) ? m : 'hand1'; try { localStorage.setItem('aptmap-read', READ); } catch (e) {}
   const h = HANDS[READ];
-  if (STYLE_EL) STYLE_EL.textContent = fixStyle(S.css) + `.lname{font-family:${NM};fill:${S.ink}}` + readCSS('') +
+  if (STYLE_EL) STYLE_EL.textContent = fixStyle(S.css) + `.lname{font-family:${NM};fill:${S.ink}}.verbs-off .verb{display:none}` + readCSS('') +
     (h ? S.reds.map((rd, ri) => `[data-act="red:${ri}"] .rdpath{font-size:${(rd.size * h.k).toFixed(2)}px}`).join('') : '');
   $('bRead').textContent = readLabel(); $('lRead').textContent = readLabel();
   const lv = document.getElementById('lifeSvg'); if (lv) styleLife(lv);
@@ -688,8 +726,37 @@ $('bLife').onclick = openLife; $('lClose').onclick = () => $('lifeView').style.d
 // ---------------- 시작
 let LEDGER = {records: [], verdicts: {}};
 function newRec(num) { return (LEDGER.records || []).filter(r => r.num === num).length; }
-Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {records: []}).catch(() => ({records: []}))]).then(([j, lg]) => {
-  S = j; LEDGER = lg || {records: []}; S.red = '#C0304C';   // 35판 PDF의 빨강
+let GRAM = {};
+function arcUV(a, b, bulge) {        // 두 항을 잇는 완만한 호(원 밖으로 불룩), 현 좌표계
+  const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, nx = -(b[1] - a[1]), ny = b[0] - a[0];
+  let sg = bulge; if (Math.hypot(mx + sg * nx, my + sg * ny) < Math.hypot(mx - sg * nx, my - sg * ny)) sg = -sg;
+  const r = (0.25 + sg * sg) / (2 * Math.abs(sg)), cy = sg > 0 ? sg - r : sg + r;
+  const t0 = Math.atan2(0 - cy, -0.5), t1 = Math.atan2(0 - cy, 0.5); let dt = t1 - t0; dt = ((dt + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+  const out = []; for (let i = 0; i <= 160; i++) { const t = t0 + dt * i / 160; out.push([0.5 + r * Math.cos(t), cy + r * Math.sin(t)]); } return out;
+}
+function applyGrammar() {
+  const RS = "font-family:'Space Mono',monospace;font-size:16.12px;fill:#151515";
+  const added = [];
+  for (const ap of GRAM.add_pieces || []) {
+    const a = [S.nodes[ap.n1].x, S.nodes[ap.n1].y], b = [S.nodes[ap.n2].x, S.nodes[ap.n2].y];
+    const pc = {num: ap.num, n1: ap.n1, n2: ap.n2, style: ap.style, style0: ap.style, ah: !!ap.arrow, arrow: !!ap.arrow, mode: 'chord', uv: arcUV(a, b, ap.bulge || 0.2), cap: ap.style === 3 ? 72 : 0, added: true, note: ''};
+    S.pieces.push(pc); added.push(S.pieces.length - 1);
+  }
+  const find = key => { if (key.startsWith('add:')) return added[+key.slice(4)]; const [n, a, b] = key.split('|'); return S.pieces.findIndex(pc => pc.num === n && pc.n1 === a && pc.n2 === b); };
+  for (const fl of GRAM.fork_labels || []) { const i = find(fl.on); if (i >= 0) S.tags.push({piece: i, kind: 'route', t: fl.t, tt: fl.tt, off: fl.off, dr: 0, style: RS, anchor: 'middle', dy: '5.6'}); }
+  for (const [key, v] of Object.entries(GRAM.verbs || {})) {
+    const i = find(key); if (i < 0) continue;
+    const vt = typeof v === 'string' ? v : v.t, nt = S.tags.find(t => t.piece === i && t.kind === 'num');
+    const off = nt ? (v.side === 'num' ? 1 : -1) * Math.sign(nt.off || 1) * 11 : 11;
+    S.tags.push({piece: i, kind: 'verb', t: vt, tt: 0.5, off, dr: 0, style: RS, anchor: 'middle', dy: '5.6'});
+  }
+}
+let VERBS = true;
+$('bVerb').onclick = () => { VERBS = !VERBS; $('bVerb').classList.toggle('on', VERBS); world.classList.toggle('verbs-off', !VERBS); };
+Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {records: []}).catch(() => ({records: []})),
+             fetch('grammar.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({}))]).then(([j, lg, gm]) => {
+  S = j; LEDGER = lg || {records: []}; GRAM = gm || {}; S.red = '#C0304C';   // 35판 PDF의 빨강
+  applyGrammar();
   for (const pc of S.pieces) { pc.style0 = pc.style; if (LEDGER.verdicts && LEDGER.verdicts[pc.num]) pc.style = LEDGER.verdicts[pc.num]; }
   for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y];
   load();

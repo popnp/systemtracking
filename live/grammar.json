@@ -1,0 +1,43 @@
+{
+ "about": "35판 위에 얹는 문법 수정. 판정(ledger.json)과 따로, 그리는 방식만 바꾼다.",
+ "ring_as_frame": true,
+ "code_frame": true,
+ "add_pieces": [
+  {
+   "num": "E–3",
+   "n1": "RELOC",
+   "n2": "D",
+   "style": 1,
+   "arrow": true,
+   "bulge": 0.22,
+   "why": "갈래: 정비사업 뒤 재정착 27.7%(서울연구원) → 다시 산다. 나머지는 막대(어디로 갔는지 기록 없음)."
+  }
+ ],
+ "fork_labels": [
+  {
+   "on": "add:0",
+   "t": "27.7% RETURN",
+   "tt": 0.1,
+   "off": 11
+  },
+  {
+   "on": "E–3|RELOC|RELOC",
+   "t": "THE REST",
+   "tt": 0.44,
+   "off": -11
+  }
+ ],
+ "verbs": {
+  "10–6|A|HPD": {
+   "t": "SIGNALS",
+   "side": "num"
+  },
+  "10–2|HPD|LAYOUT": "SHAPES",
+  "10–3|LAYOUT|FACADE": "PRODUCES",
+  "10–4|FACADE|ARTIC": "TRIGGERS",
+  "10–5|ARTIC|SALE": "ADDS TO",
+  "10–5|SALE|S": "FUNDS",
+  "10–c|SUN|FACADE": "CONSTRAINS",
+  "Q–1|S|A": "ALLOCATES"
+ }
+}

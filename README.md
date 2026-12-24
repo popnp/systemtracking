@@ -81,3 +81,4 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
   build32의 문장 v · viii 교체와 항 이름 행간 1.10을 같이 적용. 35판에서 X–5 선이 MEMBERS' CONTRIBUTION이 아니라 가운데에서 출발하던 것을 두 항을 잇는 호로 바로잡음.
 - `live/ledger.json` — 증거 기록장. 새로 찾은 기록(받치는 기록 · 반대 방향 · 곁의 기록)과 판정 제안을 날짜와 함께 쌓는다. 선의 모양은 `verdicts`에 적힌 것만 바뀐다(작가가 정한 판정). 번호를 누르면 원래 주석 아래에 보인다.
 - `live/` 해석 층 — '해석' 버튼으로 작가의 읽기(붉은 문장 · MY INTERVENTION · A Life)를 손글씨 A(Architects Daughter) · B(Caveat) · C(Nanum Pen Script) · 원래(Courier 빨강) 사이에서 바꾼다. 손글씨는 검정, 선을 따라 흐른다(스캔한 손글씨가 들어오기 전 임시). 글꼴은 `live/fonts/`(OFL). 'A Life' 버튼은 붉은 문장만으로 된 한 장(`live/life_v35.svg`, life_page.py)을 열고 같은 글꼴로 PDF를 뽑는다.
+- `live/grammar.json` — 35판 위에 얹는 문법 수정(판정과 따로). 첫째 원을 화살표 없는 원 하나로(관계가 아니라 틀), 코드를 검정 글 + 틀(넣을 자리)로, E–3 갈래(27.7% RETURN → DWELLING · USE / THE REST → 막대, 범례 FORK), 고리 10에만 관계 동사 시험('동사 · 고리 10' 버튼으로 켜고 끔). 판정: 16–1 · 09–3 · 09–4 실선(ledger.json verdicts).

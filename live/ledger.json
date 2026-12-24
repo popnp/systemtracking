@@ -1,6 +1,10 @@
 {
  "about": "고리의 증거를 찾아가는 기록장. 35판 지도(scene_v35.json) 위에 쌓인다. 판정(선의 모양)은 verdicts에 적힌 것만 바뀐다.",
- "verdicts": {},
+ "verdicts": {
+  "16–1": 1,
+  "09–3": 1,
+  "09–4": 1
+ },
  "records": [
   {
    "num": "10–2",
@@ -29,7 +33,7 @@
    "text": "Apartment stock by exclusive area, nationwide, rental excluded (Aug 2025): 60–85 sq m 5,802,752 of 11,359,902 homes (51.1%); 60 sq m or less 33.4%; over 85 sq m 15.5%. At or below the 85 sq m 'national housing size': 84.5%.",
    "src": "R114 via Hankyung 2025 · FN News 2025",
    "url": "https://www.hankyung.com/article/2025081252566",
-   "proposal": "실선 후보",
+   "proposal": "실선 (2026-12-24 판정)",
    "why": "재고의 절반이 60~85㎡ 구간, 85㎡ 이하가 84.5%. 다만 84㎡ 평면이 반복됐다는 기록이 아니라 면적 구간의 기록이다. 구간을 84㎡ 평면으로 읽을지는 판정할 몫."
   },
   {
@@ -49,7 +53,7 @@
    "text": "An analysis of three brands (Raemian, Xi, Lotte Castle) finds their strategies converge on the desire for social distinction; the advertising covers a standardised, uniform, low-cost mass-produced housing type.",
    "src": "Kwon & Baek 2013, SNU Architecture",
    "url": "https://koreascience.kr/article/JAKO201305538528392.page",
-   "proposal": "실선 후보",
+   "proposal": "실선 (2026-12-24 판정)",
    "why": "광고가 계층 구분의 욕망 위에 브랜드를 세웠다는 분석이라 그 연결 자체를 다룬다. 다만 세 브랜드를 해석한 연구 하나."
   },
   {
@@ -59,7 +63,7 @@
    "text": "Poll of 1,000 (2020): 57.1% had been asked where they live by someone they had just met; 62.6% had judged another person's social and economic standing from the place that person lives.",
    "src": "Seoul Shinmun 2020 poll",
    "url": "https://m.seoul.co.kr/news/2020/01/28/20200128005004",
-   "proposal": "실선 후보",
+   "proposal": "실선 (2026-12-24 판정)",
    "why": "사는 곳이 사회·경제적 능력의 표시로 읽힌다는 기록. 다만 '아파트를 취득함'이 아니라 '사는 지역'에 대한 설문이다."
   },
   {
@@ -79,7 +83,7 @@
    "text": "Apartment advertising heard in 2026 includes the line 'Where you live tells who you are.'",
    "src": "Weekly Kyunghyang 2026",
    "url": "https://weekly.khan.co.kr/article/202607171428011",
-   "proposal": "실선 후보",
+   "proposal": "실선 (2026-12-24 판정)",
    "why": "광고가 사는 곳을 신분의 표시로 쓰는 기록. 2013년 브랜드 분석과 함께 둘."
   },
   {
