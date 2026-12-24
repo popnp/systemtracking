@@ -91,3 +91,5 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
 - 2026-12-24 코드: 상자 7개를 없애고 관계선 위의 관문 11개로(`live/codes.json`). 굵은 선 둘 = 수치 · 시간, 점선 칸 = 자격, 점선 막대 = 제도 변경. 도식은 셋(M05 · M25 · M11)만 항 안에, 나머지는 자기 항에 붙여 지도 둘레에(자리는 `sketch.json`의 at). 빨간 항 NATIONAL HOUSING SIZE와 B–5는 관문 C03으로 합침(`sketch.json`의 merged에 보관).
 
 - 2026-12-24 What turns: 실선만으로 닫히는 순환 6개(항 16/71). 있는 기록에서 읽은 새 선 B–20…B–28(제안, 셈에 넣지 않음)과 질문 ?1…?5는 이 보기에서만 보인다(`live/sketch.json`의 loop).
+
+- 2026-12-24 빨강을 없애고 B 선 27개를 관계로 셈: 134개(실선 79 · 점선 51 · 자료 없음 4). What turns는 굵기 없이 흐리기로만. 항 81개 중 17개가 실선 순환 7개에 든다.
