@@ -136,8 +136,15 @@ function curve(pc) {
   const Dx = b[0] - a[0], Dy = b[1] - a[1];
   return pc.uv.map(([u, v]) => [a[0] + u * Dx - v * Dy, a[1] + u * Dy + v * Dx]);
 }
+const FB = {};                       // 항 → 붙은 도식의 상자(항 기준)
+function setFB() {
+  const was = Object.keys(FB); for (const k of was) delete FB[k];
+  if (SKON) for (const m of MEAS) { const it = SK_EL[m.id], o = SK_OFF[m.id]; if (!it || !it.lead || !o) continue; const w = it.wh, h = skHalf(m.host), gap = Math.hypot(Math.max(0, Math.abs(o[0]) - h[0] - w[0] / 2), Math.max(0, Math.abs(o[1]) - h[1] - w[1] / 2)); if (gap < 60) { const b = [o[0] - w[0] / 2, o[1] - w[1] / 2, o[0] + w[0] / 2, o[1] + w[1] / 2]; if (b[0] > h[0]) b[0] = h[0] - 2; if (b[2] < -h[0]) b[2] = 2 - h[0]; if (b[1] > h[1]) b[1] = h[1] - 2; if (b[3] < -h[1]) b[3] = 2 - h[1]; (FB[m.host] = FB[m.host] || []).push(b); } }
+  return [...new Set([...was, ...Object.keys(FB)])];
+}
 function inside(k, p, pad = 4) {
   const n = S.nodes[k], q = pos[k], dx = p[0] - q[0], dy = p[1] - q[1];
+  if (FB[k]) for (const b of FB[k]) if (dx > b[0] - pad && dx < b[2] + pad && dy > b[1] - pad && dy < b[3] + pad) return true;   // 항에 붙은 도식도 그 항의 몸
   return n.shape === 1 ? Math.hypot(dx, dy) < n.rad + pad : Math.abs(dx) < n.hw + pad && Math.abs(dy) < n.hh + pad;
 }
 function lerp(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
@@ -577,7 +584,7 @@ function tick(now) {
   }
   if (dirty.size) { const ids = [...dirty]; dirty.clear(); refresh(ids); }
   if (PHYS.size || RANIM.size) kick();
-  else if (SKHOLD && !drag) { skStore(); LEADON = null; updateSketch(); placeKeys(); if (saveAfter) { saveAfter = false; save(); status(); } }
+  else if (SKHOLD && !drag) { skStore(); LEADON = null; const ch = setFB(); if (ch.length) refresh(ch); updateSketch(); placeKeys(); if (saveAfter) { saveAfter = false; save(); status(); } }
   else if (saveAfter && !drag) { saveAfter = false; save(); status(); }
 }
 function setPhys(m, quiet) {
@@ -658,7 +665,7 @@ function status() {
   const c = relCounts(), tot = c[1] + c[2] + c[3], m = Object.keys(moved()).length;
   $('sub').textContent = `Started from v35 · ${tot} relations (solid ${c[1]} · dashed ${c[2]} · no data ${c[3]}) · ${(LEDGER.records || []).length} new records · ${MEAS.filter(x => x.kind !== 'mark').length} measured forms · ${m} nodes moved · saved in this browser`;
 }
-function doUndo() { SKHOLD = null; physStop(); const s = undo.pop(); if (!s) { toast('Nothing to undo'); return; } const u = JSON.parse(s); pos = u.pos; SK_OFF = u.off; SK_HAND = u.hand; storeHand(); for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); updateSketch(); save(); status(); }
+function doUndo() { SKHOLD = null; physStop(); const s = undo.pop(); if (!s) { toast('Nothing to undo'); return; } const u = JSON.parse(s); pos = u.pos; SK_OFF = u.off; SK_HAND = u.hand; storeHand(); for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); const ch = setFB(); if (ch.length) refresh(ch); updateSketch(); save(); status(); }
 function download(name, text, type) { const b = new Blob([text], {type}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
 function stamp() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`; }
 $('bUndo').onclick = doUndo;
@@ -895,7 +902,7 @@ $('bHelp').onclick = () => openPanel(`<h3>How to read · how to use</h3>
   · A handwritten note belongs to its line: drag the note and the line moves with it.<br>
   · Red (Sketch): terms and lines proposed for the architectural and urban scale, numbered B–1 … — a hypothesis, not counted. They use the same line grammar: solid, dashed, broken.<br>
   · A code sits on a line as a gate: what has to be met before the relation goes on. Two bars: a figure to meet. Dotted box: who may pass. Broken bars: the day a rule changed. The small word below says what gives it force: law, lending rule, trade custom.<br>
-  · The drawings are measured forms: the result of the conditions, each standing at its own term. A red term and its drawing move together; drag a drawing and its term follows a little, with a thin line showing which term it belongs to. Tap a drawing to see what it measures, what was assumed to draw it, and the source.<br>
+  · The drawings are measured forms: the result of the conditions, each standing at its own term. A red term and its drawing move together; every drawing stands beside its term and moves with it. On the map it shows only the first and last values; tap it for the full series. Tap a drawing to see what it measures, what was assumed to draw it, and the source.<br>
   · ◌ marks a number still under survey.<br>
   · A Life: only the life sentences, their lines and terms stay; then the sentences leave their lines and settle on the life circle. Press again (or Esc) to go back.<br>
   · Tap a number for that relation's record and source, a term for its list of relations. Tap empty space to clear.<br>
@@ -998,8 +1005,8 @@ function skHalf(id) { if (S.nodes[id]) { const n = S.nodes[id]; return n.shape =
 function skName(id) { return S.nodes[id] ? S.nodes[id].en : SK_EL[id] && SK_EL[id].d.en ? SK_EL[id].d.en.join(' ') : id; }
 // 숫자 하나가 도식의 치수 하나. 굵은 선 = 기준, 검정 = 잰 값, 점선 = 확인할 숫자. 평면은 모두 1 m = MU
 const MU = 7, UFS = 13, MSC = 1.25;
-function drawMeasure(m, g) {
-  const G = m.g || {}, ink = S.ink, K = m.kind;
+function drawMeasure(m, g, small) {
+  const G = (small && m.mini && m.mini.g) || m.g || {}, ink = S.ink, K = m.kind;
   const tx = (x, y, s, a, o) => { const t = el('text', {x: x.toFixed(1), y: y.toFixed(1), 'text-anchor': a || null, style: `font-family:${NM};font-size:${(o && o.fs) || UFS}px;fill:${ink}`}, g); t.textContent = s; };
   const ln = (x1, y1, x2, y2, w, dash) => el('line', {x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), stroke: ink, 'stroke-width': w || 0.8, 'stroke-dasharray': dash ? '4 3' : null}, g);
   const bx = (x, y, w, h, fill, sw, dash) => el('rect', {x: x.toFixed(2), y: y.toFixed(2), width: w.toFixed(2), height: h.toFixed(2), fill: fill ? ink : '#fff', stroke: ink, 'stroke-width': sw == null ? 0.9 : sw, 'stroke-dasharray': dash ? '2.2 1.6' : null}, g);
@@ -1018,9 +1025,9 @@ function drawMeasure(m, g) {
       tx(x, 11, i.t); i.v.forEach((v, k) => tx(x + w[2] + 8, 18 + d - (2 - k) * -0 - k * 26 - 4, fmt(v))); x += w[2] + 90; }
     W = x - 24; H = d + 20;
   } else if (K === 'strips') {
-    let y = 0; G.v.forEach((v, k) => { if (k === G.mark) { ln(0, y + 2, 360, y + 2, 1.8); tx(360, y - 4, 'DEC 2005', 'end'); y += 7; } const w = v / 1.5 * MU; tx(0, y + 11, G.cats[k]); bx(84, y + 1, w, 1.5 * MU, true, 0); tx(84 + w + 6, y + 11, fmt(v)); y += 17; }); W = 360; H = y;
+    let y = 0; G.v.forEach((v, k) => { if (k === G.mark) { ln(0, y + 2, G.w || 360, y + 2, 1.8); if (G.lab !== false) tx(G.w || 360, y - 4, 'DEC 2005', 'end'); y += 7; } const w = v / 1.5 * MU; tx(0, y + 11, G.cats[k]); bx(84, y + 1, w, 1.5 * MU, true, 0); tx(84 + w + 6, y + 11, fmt(v)); y += 17; }); W = G.w || 360; H = y;
   } else if (K === 'sections') {
-    const hh = v => v / G.per * G.h, top = Math.max(...G.items.map(i => hh(i.v)), ...(G.rules || []).map(r => hh(r.v))) + 20, bw = 34, sw = 78; let x = 0;
+    const hh = v => v / G.per * G.h, top = Math.max(...G.items.map(i => hh(i.v)), ...(G.rules || []).map(r => hh(r.v))) + 20, bw = 34, sw = G.sw || 78; let x = 0;
     G.items.forEach((i, k) => { if (G.groups && k === 2) x += 24; const h = hh(i.v), bx0 = x + (sw - bw) / 2; bx(bx0, top - h, bw, h, false, 1.2);
       for (let f = 1; f * G.h < h - 0.5; f++) ln(bx0, top - f * G.h, bx0 + bw, top - f * G.h, i.open ? 0.5 : 1.3);
       ln(x + 2, top, x + sw - 2, top, 1.4); tx(x + sw / 2, top + 16, fmt(i.v), 'middle'); tx(x + sw / 2, top + 31, i.t, 'middle'); x += sw; });
@@ -1028,13 +1035,13 @@ function drawMeasure(m, g) {
     if (G.groups) { tx(sw, top + 47, G.groups[0], 'middle'); tx(sw * 3 + 24, top + 47, G.groups[1], 'middle'); }
     W = x + ((G.rules || []).length ? 10 + Math.max(...G.rules.map(r => r.t.length)) * UFS * 0.6 : 0); H = top + (G.groups ? 51 : 35);
   } else if (K === 'blocks') {
-    const cell = 17, n = 15; let k = 0; const at = () => { const p = [(k % n) * cell, Math.floor(k / n) * cell]; k++; return p; };
+    const cell = 17, n = G.n || 15, z = (G.cell || 17) / 17; const g0 = g; g = el('g', {transform: `scale(${z})`}, g0); let k = 0; const at = () => { const p = [(k % n) * cell, Math.floor(k / n) * cell]; k++; return p; };
     for (let i = 0; i < G.a; i++) { const [x, y] = at(); bx(x + 1, y + 5, 14, 4, true, 0); }
     for (let i = 0; i < G.b; i++) { const [x, y] = at(); P(`M${x + 2} ${y + 3}L${x + 9} ${y + 3}L${x + 9} ${y + 13}`, 4); }
     for (let i = 0; i < G.c; i++) { const [x, y] = at(); bx(x + 4, y + 3, 7, 7, false, 1); }
-    W = n * cell; H = Math.ceil(100 / n) * cell;
+    g = g0; W = n * cell * z; H = Math.ceil(100 / n) * cell * z;
   } else if (K === 'spacing') {
-    const Hb = 96, wb = 24, gap = Hb * G.ratio; for (const x of [30, 30 + wb + gap]) { bx(x, 0, wb, Hb, false, 1.2); for (let y = 6; y < Hb; y += 6) ln(x, y, x + wb, y, 1.2); }
+    const Hb = G.h || 96, wb = 24, gap = Hb * G.ratio; for (const x of [30, 30 + wb + gap]) { bx(x, 0, wb, Hb, false, 1.2); for (let y = 6; y < Hb; y += 6) ln(x, y, x + wb, y, 1.2); }
     ln(8, Hb, 60 + 2 * wb + gap, Hb, 1.4); ln(18, 0, 18, Hb); tx(12, Hb / 2, 'H', 'end'); ln(30 + wb, Hb + 9, 30 + wb + gap, Hb + 9, 1.8); tx(30 + wb + gap / 2, Hb + 25, G.ratio + ' H', 'middle'); W = 60 + 2 * wb + gap; H = Hb + 28;
   } else if (K === 'plots') {
     let x = 0; const S0 = a => Math.sqrt(a) * G.k, sm = Math.max(...G.items.map(i => S0(i.a)));
@@ -1073,10 +1080,10 @@ function drawMeasure(m, g) {
 }
 const inTerm = m => Object.values(MINI).some(q => q.m === m), onMap = m => m.kind !== 'mark' && !inTerm(m);
 // 도식 하나 + 작은 제목 한 줄. g의 (0, 0)이 왼쪽 위. 크기를 돌려준다
-function formBlock(m, g) {
+function formBlock(m, g, small) {
   const k = FSC, f = el('g', {class: 'click', 'text-anchor': 'start', transform: `scale(${k})`}, g); f.dataset.act = 'meas:' + m.id;
-  let [w, h] = drawMeasure(m, f); w *= k; h *= k; el('rect', {x: 0, y: 0, width: w / k, height: h / k, fill: '#fff', 'fill-opacity': 0}, f);
-  const cap = wrapText(m.id + ' ' + m.title, NM, FCAP, Math.max(w, 170));
+  let [w, h] = drawMeasure(m, f, small); w *= k; h *= k; el('rect', {x: 0, y: 0, width: w / k, height: h / k, fill: '#fff', 'fill-opacity': 0}, f);
+  const cap = wrapText(small && m.mini ? m.mini.cap : m.id + ' ' + m.title, NM, FCAP, Math.max(w, small ? 230 : 170));
   cap.lines.forEach((l, i) => { const t = el('text', {class: 'click', x: 0, y: (h + 16 + i * FCAP * 1.12).toFixed(1), 'text-anchor': 'start', style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, g); t.textContent = l; t.dataset.act = 'meas:' + m.id; });
   return [Math.max(w, cap.w), h + 18 + cap.lines.length * FCAP * 1.12];
 }
@@ -1098,8 +1105,8 @@ function buildSketch() {
   }
   const gd = el('g', {}, gl);
   for (const m of MEAS.filter(m => S.nodes[m.host] && onMap(m))) {      // 검은 항의 도식: 항 곁에, 짧은 선으로 잇는다
-    const gg = el('g', {style: 'cursor:move'}, gn), q = el('g', {}, gg); gg.dataset.sk = m.id; const b = formBlock(m, q); q.setAttribute('transform', `translate(${(-b[0] / 2).toFixed(1)} ${(-b[1] / 2).toFixed(1)})`);
-    gg.insertBefore(el('rect', {x: -b[0] / 2 - 2, y: -b[1] / 2 - 2, width: b[0] + 4, height: b[1] + 4, fill: '#fff'}, gg), gg.firstChild);
+    const gg = el('g', {style: 'cursor:move'}, gn), q = el('g', {}, gg); gg.dataset.sk = m.id; const b = formBlock(m, q, true); q.setAttribute('transform', `translate(${(-b[0] / 2).toFixed(1)} ${(-b[1] / 2).toFixed(1)})`);
+    gg.insertBefore(el('rect', {x: -b[0] / 2 - 2, y: -b[1] / 2 - 2, width: b[0] + 4, height: b[1] + 4, fill: '#fff', 'fill-opacity': 0}, gg), gg.firstChild); q.querySelectorAll('text').forEach(t => { t.setAttribute('paint-order', 'stroke'); t.setAttribute('stroke', '#fff'); t.setAttribute('stroke-width', 4); });
     SK_EL[m.id] = {d: {id: m.id, near: m.host, m}, g: gg, wh: [b[0] + 8, b[1] + 8], lead: el('path', {fill: 'none', stroke: S.ink, 'stroke-width': 0.8}, gd)};
   }
   // 항 안의 도식 셋과 조사 중인 것만 번호로
@@ -1113,30 +1120,30 @@ function buildSketch() {
 function placeSketch() {      // 빈자리 찾기: 글 · 선 · 손글씨를 칸에 칠해 두고, 항에서 가장 가까운 빈칸에 놓는다
   if (!SK) return; SKBOX = [];
   const box = (p, w) => [p[0] - w[0] / 2, p[1] - w[1] / 2, p[0] + w[0] / 2, p[1] + w[1] / 2];
-  const {R, pts} = obstacles(), U = 10, X0 = -2600, Y0 = -1900, NX = 540, NY = 380, G = new Float64Array(NX * NY), I = new Float64Array((NX + 1) * (NY + 1));
+  const {R} = obstacles(), U = 10, X0 = -2600, Y0 = -1900, NX = 540, NY = 380, GL = [], G = new Float64Array(NX * NY), I = new Float64Array((NX + 1) * (NY + 1));
   const add = (b, v) => { for (let j = Math.max(0, Math.floor((b[1] - Y0) / U)); j <= Math.min(NY - 1, Math.floor((b[3] - Y0) / U)); j++) for (let i = Math.max(0, Math.floor((b[0] - X0) / U)); i <= Math.min(NX - 1, Math.floor((b[2] - X0) / U)); i++) G[j * NX + i] = Math.max(G[j * NX + i], v); };
   const integ = () => { for (let j = 0; j < NY; j++) { let a = 0; for (let i = 0; i < NX; i++) { a += G[j * NX + i]; I[(j + 1) * (NX + 1) + i + 1] = I[j * (NX + 1) + i + 1] + a; } } };
   const sum = b => { const i0 = Math.max(0, Math.floor((b[0] - X0) / U)), j0 = Math.max(0, Math.floor((b[1] - Y0) / U)), i1 = Math.min(NX, Math.ceil((b[2] - X0) / U)), j1 = Math.min(NY, Math.ceil((b[3] - Y0) / U)); return I[j1 * (NX + 1) + i1] - I[j0 * (NX + 1) + i1] - I[j1 * (NX + 1) + i0] + I[j0 * (NX + 1) + i0]; };
-  for (const q of R) add(q, q[4] >= 150 ? 160 : 60);
-  for (const p of pts) add([p[0] - 3, p[1] - 3, p[0] + 3, p[1] + 3], 160);
+  for (const q of R) add(q, q[4] >= 150 ? 420 : 60);
+  for (const pc of S.pieces) if (pc.num && pc._C) { const c = []; for (let i = 0; i < pc._C.length; i += 2) if (!pc._v || (i >= pc._v[0] && i <= pc._v[1])) c.push(pc._C[i]); GL.push([pc.n1, pc.n2, c]); }
   for (const rd of S.reds) for (const B of rd._pp || []) for (const q of B) add([q[0] - 12, q[1] - 12, q[0] + 12, q[1] + 12], 150);
   const all = [...SK.nodes.map(d => d.id), ...MEAS.filter(m => SK_EL[m.id]).map(m => m.id).sort((a, b) => SK_EL[b].wh[0] * SK_EL[b].wh[1] - SK_EL[a].wh[0] * SK_EL[a].wh[1])];
   const FIX = {}; for (const [id, q] of Object.entries(SK.at || {})) if (SK_EL[id] && !SK_HAND[id]) { const n = S.nodes[SK_EL[id].d.near]; if (n) FIX[id] = [q[0] - n.x, q[1] - n.y]; }   // 정해 둔 자리(항 기준 거리로 기억)
   for (const id of all) if (SK_HAND[id] || FIX[id]) { SK_OFF[id] = SK_HAND[id] || FIX[id]; const p = skPos(id); if (p) { const b = box(p, SK_EL[id].wh); SKBOX.push(b); add(b, 400); } }
   let lined = false;
   for (const id of all) {
-    if (!lined && SK_EL[id].d.m) { lined = true; updateSketch(); for (const l of SK_EL._lines) for (const q of l._P || []) add([q[0] - 3, q[1] - 3, q[0] + 3, q[1] + 3], 160); }
-    if (SK_HAND[id] || FIX[id]) continue; const it = SK_EL[id], A = skPos(it.d.near); if (!A) continue; const w = it.wh, h = skHalf(it.d.near), red = !it.d.m; integ(); let best = null;
-    const near = red ? 40 : 14;
-    for (let cx = -2300; cx <= 2500; cx += 20) for (let cy = -1600; cy <= 1700; cy += 20) {
-      const gx = Math.max(0, Math.abs(cx - A[0]) - h[0] - w[0] / 2), gy = Math.max(0, Math.abs(cy - A[1]) - h[1] - w[1] / 2), dist = Math.hypot(gx, gy); if (dist < near || dist > 900) continue;
+    if (!lined && SK_EL[id].d.m) { lined = true; updateSketch(); for (const l of SK_EL._lines) if (l._P) GL.push([l.a, l.b, l._P]); }
+    if (SK_HAND[id] || FIX[id]) continue; const it = SK_EL[id], A = skPos(it.d.near); if (!A) continue; const w = it.wh, h = skHalf(it.d.near), red = !it.d.m, keep = G.slice(); for (const [a, b, c] of GL) if (red || (a !== it.d.near && b !== it.d.near)) for (const q of c) add([q[0] - 2, q[1] - 2, q[0] + 2, q[1] + 2], 110); integ(); G.set(keep); let best = null;
+    const near = red ? 40 : 6;
+    for (let cx = -2300; cx <= 2500; cx += red ? 20 : 10) for (let cy = -1600; cy <= 1700; cy += red ? 20 : 10) {
+      const gx = Math.max(0, Math.abs(cx - A[0]) - h[0] - w[0] / 2), gy = Math.max(0, Math.abs(cy - A[1]) - h[1] - w[1] / 2), dist = Math.hypot(gx, gy); if (dist < near || dist > (red ? 900 : 46)) continue;
       const b = [cx - w[0] / 2 - 10, cy - w[1] / 2 - 10, cx + w[0] / 2 + 10, cy + w[1] / 2 + 10];
       let c = dist * (red ? 2.4 : 3) + 2.2 * (Math.max(0, -1720 - b[0]) + Math.max(0, b[2] - 1840) + 2 * Math.max(0, -1230 - b[1]) + 2 * Math.max(0, b[3] - 1190)); if (best && c >= best[0]) continue;
       c += sum(b); if (!best || c < best[0]) best = [c, cx, cy];
     }
     SK_OFF[id] = [best[1] - A[0], best[2] - A[1]]; const b = box([best[1], best[2]], w); SKBOX.push(b); add([b[0] - 8, b[1] - 8, b[2] + 8, b[3] + 8], 400); it._cost = best[0];
   }
-  updateSketch();
+  const ch = setFB(); if (ch.length) refresh(ch); updateSketch();
 }
 let KEYDIR = {};
 function placeKeys() {
@@ -1428,6 +1435,8 @@ Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {
   S = j; LEDGER = lg || {records: []}; GRAM = gm || {}; SK = sk; MEAS = (ms && ms.measures) || []; S.red = '#C0304C';   // 35판 PDF의 빨강
   CODES = cs.codes || []; S.codes = S.codes.filter(c => !CODES.some(q => q.replaces === c.node));   // 관문이 된 코드는 상자를 없앤다
   for (const [k, q] of Object.entries(cs.nudge || {})) if (S.nodes[k]) { S.nodes[k].x = q[0]; S.nodes[k].y = q[1]; }
+  for (const lp of S.loops) if (cs.names && cs.names[lp.id]) lp.name_phi += cs.names[lp.id];
+  for (const c of S.codes) { const q = (cs.slots || {})[c.node]; if (q) { c.dx += q[0]; c.dy += q[1]; } }
   applyGrammar(); applyMini();
   for (const t of S.tags) { const q = t.kind === 'num' && (cs.tags || {})[S.pieces[t.piece].num]; if (q) Object.assign(t, q); }
   S.tags = S.tags.filter(t => t.kind !== 'num' || !CODES.some(c => { const q = S.pieces[t.piece]; return q.num === c.num && q.n1 === c.n1 && q.n2 === c.n2; }));   // 번호는 관문 안에

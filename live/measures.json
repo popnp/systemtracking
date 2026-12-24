@@ -122,7 +122,25 @@
     ]
    ],
    "note": "SAME SCALE AS THE PLANS · LENGTH = AREA ÷ 1.5 M",
-   "cluster": "UNIT"
+   "cluster": "UNIT",
+   "mini": {
+    "g": {
+     "cats": [
+      "TO 1980",
+      "2001–05",
+      "2006 ON"
+     ],
+     "v": [
+      11.5,
+      25.77,
+      30.11
+     ],
+     "mark": 2,
+     "w": 215,
+     "lab": false
+    },
+    "cap": "M06 BALCONY, SQ M"
+   }
   },
   {
    "id": "M08",
@@ -165,7 +183,26 @@
    "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2)",
    "url": "https://koreascience.kr/article/JAKO201414753675382.pdf",
    "note": "1 CELL = 1 PLAN IN 100",
-   "cluster": "UNIT"
+   "cluster": "UNIT",
+   "mini": {
+    "g": {
+     "cols": 10,
+     "u": 5,
+     "items": [
+      {
+       "t": "–1980",
+       "fill": 10,
+       "l": "10.2"
+      },
+      {
+       "t": "2001–",
+       "fill": 85,
+       "l": "85.0"
+      }
+     ]
+    },
+    "cap": "M08 DRAWN AT 59 OR 84, %"
+   }
   },
   {
    "id": "M23",
@@ -256,7 +293,31 @@
     ]
    ],
    "note": "1 FLOOR LINE = 20% OF THE SITE · SAME FOOTPRINT ASSUMED",
-   "cluster": "BUILDING"
+   "cluster": "BUILDING",
+   "mini": {
+    "g": {
+     "per": 20,
+     "h": 5,
+     "rules": [
+      {
+       "v": 270,
+       "t": "270"
+      }
+     ],
+     "items": [
+      {
+       "v": 117,
+       "t": "JAMSIL"
+      },
+      {
+       "v": 268,
+       "t": "→ PLAN"
+      }
+     ],
+     "sw": 60
+    },
+    "cap": "M01 RATIO, CAP 270%"
+   }
   },
   {
    "id": "M03",
@@ -312,7 +373,35 @@
     ]
    ],
    "note": "SAME SCALE AS M01",
-   "cluster": "BUILDING"
+   "cluster": "BUILDING",
+   "mini": {
+    "g": {
+     "per": 20,
+     "h": 5,
+     "rules": [
+      {
+       "v": 300,
+       "t": "300"
+      }
+     ],
+     "items": [
+      {
+       "v": 194.6,
+       "t": "–1989"
+      },
+      {
+       "v": 288.0,
+       "t": "1990–00"
+      },
+      {
+       "v": 253.1,
+       "t": "2001–10"
+      }
+     ],
+     "sw": 60
+    },
+    "cap": "M03 RATIO, CEILING 300%"
+   }
   },
   {
    "id": "M02",
@@ -427,7 +516,17 @@
    "src": "Choi & Cho 2010 · Asia Economy 2021",
    "url": "",
    "note": "STRAIGHT SLAB 39 · BENT SLAB 18 · OTHER 43",
-   "cluster": "BUILDING"
+   "cluster": "BUILDING",
+   "mini": {
+    "g": {
+     "a": 39,
+     "b": 18,
+     "c": 43,
+     "n": 20,
+     "cell": 11
+    },
+    "cap": "M18 OF 100 BLOCKS"
+   }
   },
   {
    "id": "M19",
@@ -446,7 +545,14 @@
    "src": "Building rules (ordinance)",
    "url": "",
    "note": "RULE ONLY · BUILT SPACING NOT MEASURED",
-   "cluster": "BUILDING"
+   "cluster": "BUILDING",
+   "mini": {
+    "g": {
+     "ratio": 0.5,
+     "h": 70
+    },
+    "cap": "M19 SPACING RULE"
+   }
   },
   {
    "id": "M28",
@@ -648,7 +754,24 @@
    "src": "Seoul Shinmun 1999 · MOLIT 2022 · Seoul Economic Daily 2026 · Economist 2022",
    "url": "https://m.seoul.co.kr/news/1999/08/11/19990811010003",
    "note": "1 CELL = 1 HOME · OUTLINE = THE FIRST 100",
-   "cluster": "URBAN FABRIC"
+   "cluster": "URBAN FABRIC",
+   "mini": {
+    "g": {
+     "cols": 14,
+     "u": 3.6,
+     "items": [
+      {
+       "n": 100,
+       "t": "BEFORE"
+      },
+      {
+       "n": 161,
+       "t": "BUILT 2020–25"
+      }
+     ]
+    },
+    "cap": "M14 HOMES PER 100 BEFORE"
+   }
   },
   {
    "id": "M13",
@@ -740,7 +863,26 @@
    "src": "Korea Housing Institute via New Daily 2023 · Bizwatch 2023",
    "url": "https://biz.newdaily.co.kr/site/data/html/2023/11/02/2023110200356.amp.html",
    "note": "1 CELL = 1 ESTATE IN 100 · 180% IS A TRADE RULE OF THUMB",
-   "cluster": "URBAN FABRIC"
+   "cluster": "URBAN FABRIC",
+   "mini": {
+    "g": {
+     "cols": 10,
+     "u": 4.4,
+     "items": [
+      {
+       "t": "BUNDANG",
+       "fill": 52,
+       "l": "52"
+      },
+      {
+       "t": "J.DONG",
+       "fill": 98,
+       "l": "98"
+      }
+     ]
+    },
+    "cap": "M04 ESTATES OVER 180%"
+   }
   },
   {
    "id": "M24",
@@ -805,7 +947,22 @@
    "src": "Seoul Metropolitan Government 2026 · MTN 2023",
    "url": "https://mediahub.seoul.go.kr/archives/2019425",
    "note": "SITE = 100% · BLACK = GIVEN",
-   "cluster": "URBAN FABRIC"
+   "cluster": "URBAN FABRIC",
+   "mini": {
+    "g": {
+     "items": [
+      {
+       "t": "HAN RIVER",
+       "v": 10
+      },
+      {
+       "t": "HAENGDANG 7",
+       "v": 31.1
+      }
+     ]
+    },
+    "cap": "M17 LAND GIVEN"
+   }
   },
   {
    "id": "M26",
@@ -948,7 +1105,26 @@
    "src": "SH Urban Research Institute via Financial News 2026 · MTN 2026",
    "url": "https://www.fnnews.com/news/202604291359346643",
    "note": "1 CELL = 1 IN 100",
-   "cluster": "GROUND · ACCESS"
+   "cluster": "GROUND · ACCESS",
+   "mini": {
+    "g": {
+     "cols": 10,
+     "u": 5,
+     "items": [
+      {
+       "t": "ESTATES",
+       "fill": 59,
+       "l": "59%"
+      },
+      {
+       "t": "HOMES",
+       "fill": 31,
+       "l": "31%"
+      }
+     ]
+    },
+    "cap": "M15 MIXED, SH"
+   }
   },
   {
    "id": "M09",
