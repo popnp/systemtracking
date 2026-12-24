@@ -79,3 +79,4 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
   'PDF'는 35판과 같은 축척(1단위 = 0.281 pt)이라 인디자인에 같은 크기로 들어간다.
 - `live/scene_v35.json` — 바탕 자료. `tools/live/extract.py`가 35판 계산(best_v33.json, CLEAR=0)에서 노드 · 선(현 좌표계) · 선에 걸린 글 · 노드에 걸린 글 · 고리 원과 이름을 뽑는다.
   build32의 문장 v · viii 교체와 항 이름 행간 1.10을 같이 적용. 35판에서 X–5 선이 MEMBERS' CONTRIBUTION이 아니라 가운데에서 출발하던 것을 두 항을 잇는 호로 바로잡음.
+- `live/ledger.json` — 증거 기록장. 새로 찾은 기록(받치는 기록 · 반대 방향 · 곁의 기록)과 판정 제안을 날짜와 함께 쌓는다. 선의 모양은 `verdicts`에 적힌 것만 바뀐다(작가가 정한 판정). 번호를 누르면 원래 주석 아래에 보인다.

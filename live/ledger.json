@@ -1,0 +1,26 @@
+{
+ "about": "고리의 증거를 찾아가는 기록장. 35판 지도(scene_v35.json) 위에 쌓인다. 판정(선의 모양)은 verdicts에 적힌 것만 바뀐다.",
+ "verdicts": {},
+ "records": [
+  {"num": "10–2", "date": "2026-12-24", "kind": "support",
+   "text": "Same complex, same area (Dongtan Station Dietre First, 2021): first-priority competition 1,514.2 to 1 for the slab-type 102 sq m A, 1,063.47 to 1 for the tower-type 102 sq m B. The press describes the sales trend as '84 sq m, slab-type, 4-bay'.",
+   "src": "Asia Economy 2021", "url": "https://view.asiae.co.kr/en/article/2021062113543008946",
+   "proposal": "점선 유지 · * 두 기록 나란히", "why": "같은 단지에서 판상형 수요가 더 높다는 기록은 생겼다. 그 수요 때문에 공급자가 배치를 정했다는 기록은 아직 아니다."},
+  {"num": "10–2", "date": "2026-12-24", "kind": "counter",
+   "text": "Busan, new apartments: higher-rise mixed-use towers rose in price more steeply after completion than apartments of the existing form.",
+   "src": "Choi, Kim & Park 2008, KSCE Journal 28(4D)", "url": "https://koreascience.kr/article/JAKO200830335056570.pdf",
+   "proposal": "", "why": "반대 방향의 기록. 수요가 늘 판상형 쪽이었던 것은 아니다(부산 기록)."},
+  {"num": "16–1", "date": "2026-12-24", "kind": "support",
+   "text": "Apartment stock by exclusive area, nationwide, rental excluded (Aug 2025): 60–85 sq m 5,802,752 of 11,359,902 homes (51.1%); 60 sq m or less 33.4%; over 85 sq m 15.5%. At or below the 85 sq m 'national housing size': 84.5%.",
+   "src": "R114 via Hankyung 2025 · FN News 2025", "url": "https://www.hankyung.com/article/2025081252566",
+   "proposal": "실선 후보", "why": "재고의 절반이 60~85㎡ 구간, 85㎡ 이하가 84.5%. 다만 84㎡ 평면이 반복됐다는 기록이 아니라 면적 구간의 기록이다. 구간을 84㎡ 평면으로 읽을지는 판정할 몫."},
+  {"num": "E–3", "date": "2026-12-24", "kind": "context",
+   "text": "Return after renewal: on average 27.7% of original residents resettle at Seoul renewal sites; about 10%, tenants included, in the early new-town districts. Busan, 2009: cash settlement typically taken by about 70% at redevelopment and reconstruction sites.",
+   "src": "Seoul Institute via Kyunghyang 2024 · Bizwatch 2026 · Busan Ilbo via NABO 2009", "url": "https://www.khan.co.kr/article/202402221051001",
+   "proposal": "자료 없음 유지", "why": "돌아오는 비율은 기록됐다. 나머지가 어디로 가는지는 여전히 없다."},
+  {"num": "09–4", "date": "2026-12-24", "kind": "support",
+   "text": "An analysis of three brands (Raemian, Xi, Lotte Castle) finds their strategies converge on the desire for social distinction; the advertising covers a standardised, uniform, low-cost mass-produced housing type.",
+   "src": "Kwon & Baek 2013, SNU Architecture", "url": "https://koreascience.kr/article/JAKO201305538528392.page",
+   "proposal": "실선 후보", "why": "광고가 계층 구분의 욕망 위에 브랜드를 세웠다는 분석이라 그 연결 자체를 다룬다. 다만 세 브랜드를 해석한 연구 하나."}
+ ]
+}

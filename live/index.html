@@ -439,10 +439,21 @@ function highlight(keepPieces, keepNodes) {
     for (const e of it.els) e.classList.toggle('dim', !on);
   }
 }
+const KIND = {support: '받치는 기록', counter: '반대 방향의 기록', context: '곁의 기록'};
+function ledgerHTML(num) {
+  const rs = (LEDGER.records || []).filter(r => r.num === num);
+  if (!rs.length) return '';
+  return `<div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">새로 찾은 기록 ${rs.length}</div>` + rs.map(r => `<div style="margin-top:8px">
+    <div class="k">${esc(r.date)} · ${KIND[r.kind] || ''}</div>
+    <div class="en">${esc(r.text)}</div>
+    <div class="k" style="margin-top:3px">${esc(r.src)}${r.url ? ` · <a href="${esc(r.url)}" target="_blank" rel="noopener">출처 열기</a>` : ''}</div>
+    ${r.proposal || r.why ? `<div style="margin-top:3px">${r.proposal ? '<b style="font-weight:600">판정 제안: ' + esc(r.proposal) + '</b> — ' : ''}${esc(r.why || '')}</div>` : ''}</div>`).join('');
+}
 function noteHTML(num) {
   const nt = S.notes[num];
-  if (!nt) return `<div class="k">기록 없음 — 이 선은 아직 기록을 붙이지 않았다</div>`;
-  return `<div class="en">${esc(nt.text)}</div><div class="k" style="margin-top:6px">${esc(nt.src)}${nt.url ? ` · <a href="${esc(nt.url)}" target="_blank" rel="noopener">출처 열기</a>` : ''}</div>`;
+  const base = !nt ? `<div class="k">기록 없음 — 이 선은 아직 기록을 붙이지 않았다</div>` :
+    `<div class="en">${esc(nt.text)}</div><div class="k" style="margin-top:6px">${esc(nt.src)}${nt.url ? ` · <a href="${esc(nt.url)}" target="_blank" rel="noopener">출처 열기</a>` : ''}</div>`;
+  return base + ledgerHTML(num);
 }
 function showPiece(pi, label) {
   const pc = S.pieces[pi], nt = S.notes[pc.num];
@@ -490,7 +501,7 @@ $('bWeak').onclick = () => {
   openPanel(`<h3>약한 곳</h3><div class="k">점선(일부만) · 자료 없음 · 기록이 붙지 않은 선. 묶음마다 약한 선 수 / 전체 선 수</div>` +
     Object.keys(groups).sort().map(g => { const rows = Object.values(groups[g]);
       return `<div style="margin-top:10px" class="en">${esc(g)} ${esc(lname(g))} · ${rows.length}/${tot[g].size}</div>` +
-        rows.map(([pc, i, noRec]) => `<div class="rel" data-pi="${i}"><span class="en">${esc(pc.num || '—')}</span> · <span class="en">${esc(nodeName(pc.n1))} → ${esc(pc.n2 === pc.n1 ? '(열린 끝)' : nodeName(pc.n2))}</span><br><span class="k">${noRec && pc.style === 1 ? '실선인데 기록 없음' : STYLE_KO[pc.style]}</span></div>`).join(''); }).join(''));
+        rows.map(([pc, i, noRec]) => `<div class="rel" data-pi="${i}"><span class="en">${esc(pc.num || '—')}</span> · <span class="en">${esc(nodeName(pc.n1))} → ${esc(pc.n2 === pc.n1 ? '(열린 끝)' : nodeName(pc.n2))}</span><br><span class="k">${noRec && pc.style === 1 ? '실선인데 기록 없음' : STYLE_KO[pc.style]}${newRec(pc.num) ? ' · 새 기록 ' + newRec(pc.num) : ''}</span></div>`).join(''); }).join(''));
   $('pBody').querySelectorAll('.rel').forEach(d => d.onclick = () => showPiece(+d.dataset.pi));
 };
 $('bHelp').onclick = () => openPanel(`<h3>읽는 법 · 쓰는 법</h3>
@@ -504,8 +515,12 @@ $('bHelp').onclick = () => openPanel(`<h3>읽는 법 · 쓰는 법</h3>
   <p class="k">고리를 따라 옮기면 고리의 연한 원은 항들에 가장 가깝게 다시 맞춰진다. 선 하나하나는 제 호를 유지하므로, 많이 옮기면 선이 연한 원에서 벗어난다.</p>`);
 
 // ---------------- 시작
-fetch('scene_v35.json').then(r => r.json()).then(j => {
-  S = j; for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y];
+let LEDGER = {records: [], verdicts: {}};
+function newRec(num) { return (LEDGER.records || []).filter(r => r.num === num).length; }
+Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {records: []}).catch(() => ({records: []}))]).then(([j, lg]) => {
+  S = j; LEDGER = lg || {records: []};
+  for (const pc of S.pieces) if (LEDGER.verdicts && LEDGER.verdicts[pc.num]) pc.style = LEDGER.verdicts[pc.num];
+  for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y];
   load();
   const go = () => { build(); fit(); status(); };
   if (document.fonts && document.fonts.load) Promise.all([document.fonts.load(`20px NimbusMonoLive`), document.fonts.load(`20px "Noto Sans KR"`)]).then(go, go); else go();
