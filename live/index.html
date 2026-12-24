@@ -531,7 +531,7 @@ function endPtr(ev) {
     physRelease(); saveAfter = true;
   }
   if (!drag.moved && drag.type === 'sk' && MEAS.some(m => m.id === drag.id)) showMeasure(drag.id);
-  if (drag.moved && drag.type === 'sk') { SK_HAND[drag.id] = SK_OFF[drag.id].map(v => +v.toFixed(1)); try { localStorage.setItem('aptmap-sketch', JSON.stringify(SK_HAND)); } catch (e) {} }
+  if (drag.moved && drag.type === 'sk') { SK_HAND[drag.id] = SK_OFF[drag.id].map(v => +v.toFixed(1)); try { localStorage.setItem('aptmap-sketch2', JSON.stringify(SK_HAND)); } catch (e) {} }
   if (!drag.moved) {
     if (drag.type === 'node') showNode(drag.k);
     else if (drag.type === 'loop') showLoop(drag.loop);
@@ -550,7 +550,7 @@ function save() { try { localStorage.setItem(STORE, JSON.stringify({version: VER
 function load() { try { const j = JSON.parse(localStorage.getItem(STORE) || 'null'); if (j && j.moved) for (const [k, q] of Object.entries(j.moved)) if (pos[k]) pos[k] = q; } catch (e) {} }
 function status() {
   const c = relCounts(), tot = c[1] + c[2] + c[3], m = Object.keys(moved()).length;
-  $('sub').textContent = `Started from v35 · ${tot} relations (solid ${c[1]} · dashed ${c[2]} · no data ${c[3]}) · ${(LEDGER.records || []).length} new records · ${MEAS.filter(x => x.kind !== 'none').length} measured forms · ${m} nodes moved · saved in this browser`;
+  $('sub').textContent = `Started from v35 · ${tot} relations (solid ${c[1]} · dashed ${c[2]} · no data ${c[3]}) · ${(LEDGER.records || []).length} new records · ${MEAS.filter(x => x.kind !== 'mark').length} measured forms · ${m} nodes moved · saved in this browser`;
 }
 function doUndo() { physStop(); const s = undo.pop(); if (!s) { toast('Nothing to undo'); return; } pos = JSON.parse(s); for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); updateSketch(); save(); status(); }
 function download(name, text, type) { const b = new Blob([text], {type}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
@@ -625,7 +625,7 @@ function legendSVG() {
              ['A DOCUMENT OR OBJECT THAT RUNS THE SYSTEM,', 'AND WHAT IT CONVERTS; TO BE INSERTED']]);
   if (SKON && SK) {
     rows.push([y => `<path d="M${X0} ${y + 1.34}H${X1}" stroke="${S.red}" stroke-width="${ln}" stroke-dasharray="1.21 0.84"/>` + T(X0 + 27, y - 0.2, '', 6.2), ['RED: TERMS AND LINES PROPOSED FOR THE ARCHITECTURAL', 'AND URBAN SCALE; A SKETCH, NOT COUNTED']]);
-    rows.push([y => `<rect x="${X0}" y="${y - 1.6}" width="26" height="9.4" fill="none" stroke="${S.ink}" stroke-width="0.28"/><path d="M${X0 + 3} ${y + 3.1}H${X0 + 23}" stroke="${S.ink}" stroke-width="0.3"/><path d="M${X0 + 18} ${y - 0.4}V${y + 6.6}" stroke="${S.ink}" stroke-width="0.45"/><circle cx="${X0 + 7}" cy="${y + 3.1}" r="1.1" fill="#fff" stroke="${S.ink}" stroke-width="0.3"/><circle cx="${X0 + 16.6}" cy="${y + 3.1}" r="1.3" fill="${S.ink}"/>`, ['MEASURED FORM: A RULE (LINE) AND WHAT WAS BUILT (MARKS);', 'DASHED = NUMBER TO CHECK; BLACK BOX = NO NUMBER YET']]);
+    rows.push([y => `<rect x="${X0}" y="${y - 1.6}" width="26" height="9.4" fill="none" stroke="${S.ink}" stroke-width="0.28"/><path d="M${X0 + 3} ${y + 3.1}H${X0 + 23}" stroke="${S.ink}" stroke-width="0.3"/><path d="M${X0 + 18} ${y - 0.4}V${y + 6.6}" stroke="${S.ink}" stroke-width="0.45"/><circle cx="${X0 + 7}" cy="${y + 3.1}" r="1.1" fill="#fff" stroke="${S.ink}" stroke-width="0.3"/><circle cx="${X0 + 16.6}" cy="${y + 3.1}" r="1.3" fill="${S.ink}"/>`, ['MEASURED FORM: HEAVY LINE = RULE; BLACK = MEASURED;', 'DASHED = TO CHECK; SMALL CIRCLE = UNDER SURVEY']]);
   }
   if (VERBS && Object.keys(GRAM.verbs || {}).length) rows.push([y => T(X0, y + 0.4, 'SHAPES', 4.53), ['A VERB ON A LINE: THE KIND OF RELATION (LOOP 10, TRIAL)']]);
   let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 347 303" width="347pt" height="303pt" style="width:347pt;height:302pt">` + T(X0, 53.2, 'LEGEND', 6.58);
@@ -647,7 +647,7 @@ function dataHTML() {
   }
   const extra = (LEDGER.records || []).filter(r => !S.notes[r.num] && !r.m);
   if (extra.length) groups.push({name: 'NEW RECORDS', items: extra.map(r => [r.num, null])});
-  const mf = MEAS.filter(m => m.kind !== 'none');
+  const mf = MEAS.filter(m => m.kind !== 'mark');
   if (mf.length) groups.push({name: 'MEASURED FORM', items: mf.map(m => [m.id, {url: m.url, text: m.title + ' (' + m.nums.join(', ') + '). ' + m.text, src: m.src + (m.status === 2 ? ' · to check' : '')}])});
   const A = (u, t) => u ? `<a href="${esc(u)}">${t}</a>` : t;
   let h = '<div class="dp">';
@@ -690,12 +690,13 @@ function doAct(a) {
   else if (kind === 'href') window.open(v, '_blank', 'noopener');
   else if (kind === 'lstep') showLifeStep(+v);
   else if (kind === 'skl') showSketchLine(v);
+  else if (kind === 'meas') showMeasure(v);
   else if (kind === 'lstop') showLifeStop(v);
 }
 function nodeName(k) { const n = S.nodes[k]; return n ? n.en : k; }
 function openPanel(html) { $('pBody').innerHTML = html; $('panel').style.display = 'block'; }
 $('pX').onclick = () => { $('panel').style.display = 'none'; clearSel(); };
-function clearSel(keepPanel) { selected = null; world.querySelectorAll('.dim').forEach(e => e.classList.remove('dim')); if (!keepPanel) {} }
+function clearSel(keepPanel) { selected = null; showLead(null); world.querySelectorAll('.dim').forEach(e => e.classList.remove('dim')); if (!keepPanel) {} }
 function highlight(keepPieces, keepNodes) {
   for (const it of items) {
     let on = true;
@@ -783,7 +784,7 @@ $('bHelp').onclick = () => openPanel(`<h3>How to read · how to use</h3>
   · Drag a loop name and the loop's terms move together (terms on the rings stay).<br>
   · A handwritten note belongs to its line: drag the note and the line moves with it.<br>
   · Red (Sketch): terms and lines proposed for the architectural and urban scale, numbered B–1 … — a hypothesis, not counted. They use the same line grammar: solid, dashed, broken.<br>
-  · Framed diagrams are measured forms: each is drawn from numbers — a rule as a line, what was built as marks. A dashed frame means the number still has to be checked; a black box means no number yet. Tap one for its record and source.<br>
+  · The drawings around the map are measured forms, gathered by scale: unit, building, urban fabric, ground. A heavy line is a rule, black is a measured value, and the small print says what was assumed to draw it. The number under a term (M05) is its drawing; tap either to see the link, record and source.<br>
   · A Life: only the life sentences, their lines and terms stay; then the sentences leave their lines and settle on the life circle. Press again (or Esc) to go back.<br>
   · Tap a number for that relation's record and source, a term for its list of relations. Tap empty space to clear.<br>
   · Moved positions are saved in this browser. To take them to another device: ‘Save layout’ → ‘Open layout’.<br>
@@ -866,103 +867,96 @@ function setNote(m, quiet) {
 }
 $('bNote').onclick = () => setNote(NOTE === 'memo' ? 'curve' : 'memo');
 $('bMemo').onclick = () => {
-  if (Object.keys(SK_HAND).length && confirm('Re-place the sketch items you moved by hand as well?')) { SK_HAND = {}; try { localStorage.removeItem('aptmap-sketch'); } catch (e) {} }
+  if (Object.keys(SK_HAND).length && confirm('Re-place the sketch items you moved by hand as well?')) { SK_HAND = {}; try { localStorage.removeItem('aptmap-sketch2'); } catch (e) {} }
   placeMemos(); placeSketch(); toast('Re-placed');
 };
 // ---------------- 스케치(가정): 건축 · 도시 스케일에 더하는 항 · 선(빨강) + 숫자로 그린 도식(measured form)
 let SK = null, MEAS = [], SKON = true, SK_OFF = {}, SKBOX = [], SK_EL = {};
-let SK_HAND = (() => { try { return JSON.parse(localStorage.getItem('aptmap-sketch') || '{}'); } catch (e) { return {}; } })();
+let SK_HAND = (() => { try { const n = localStorage.getItem('aptmap-sketch2'); if (n) return JSON.parse(n); const o = JSON.parse(localStorage.getItem('aptmap-sketch') || '{}'); for (const k in o) if (/^M\d/.test(k)) delete o[k]; return o; } catch (e) { return {}; } })();
 const SKFS = 23.4, GFS = 15, GW = 252, SLOTS = 2;
 const skList = () => SK ? [...SK.nodes, ...MEAS.map(m => ({id: m.id, near: m.host, m}))] : [];
 const fmt = v => String(+(+v).toFixed(2)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 function skPos(id) {
   if (S.nodes[id]) return pos[id];
   const it = SK_EL[id]; if (!it || !SK_OFF[id]) return null;
+  if (it.d.m) return SK_OFF[id];          // 도식은 스케일 묶음 안의 자리(지도 좌표)
   const a = skPos(it.d.near); return a ? [a[0] + SK_OFF[id][0], a[1] + SK_OFF[id][1]] : null;
 }
 function skHalf(id) { if (S.nodes[id]) { const n = S.nodes[id]; return n.shape === 1 ? [n.rad, n.rad] : [n.hw, n.hh]; } const w = SK_EL[id].wh; return [w[0] / 2, w[1] / 2]; }
 function skName(id) { return S.nodes[id] ? S.nodes[id].en : SK_EL[id] && SK_EL[id].d.en ? SK_EL[id].d.en.join(' ') : id; }
-// 숫자 하나가 도식의 치수 하나. 글 · 선은 검정(기록), 틀이 점선이면 확인할 숫자
+// 숫자 하나가 도식의 치수 하나. 굵은 선 = 기준, 검정 = 잰 값, 점선 = 확인할 숫자. 평면은 모두 1 m = MU
+const MU = 7, UFS = 13, MSC = 1.25;
 function drawMeasure(m, g) {
-  const G = m.g || {}, ink = S.ink, st = `font-family:${NM};font-size:${GFS}px;fill:${ink}`;
-  const tx = (x, y, s, a, extra) => { const t = el('text', {x: x.toFixed(1), y: y.toFixed(1), 'text-anchor': a || null, style: st + (extra || '')}, g); t.textContent = s; return t; };
-  const ln = (x1, y1, x2, y2, o) => el('line', {x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), stroke: ink, 'stroke-width': (o && o.w) || 1, 'stroke-dasharray': o && o.dash ? '3 2.4' : null, 'stroke-opacity': o && o.op || null}, g);
-  let W = GW, H = 0;
-  const head = [];                                   // 머리 줄: 선이 무엇인지(기준값 · 계열)
-  const headRows = () => { let y = 0; for (const [kind, t] of head) { y += GFS + 3; const yy = y - 4.5;
-      if (kind === 'h') ln(0, yy, 16, yy, {w: 1.3}); else if (kind === 'hd') ln(0, yy, 16, yy, {w: 1.3, dash: true}); else if (kind === 'v') ln(8, yy - 6, 8, yy + 6, {w: 1.3}); else if (kind === 'vd') ln(8, yy - 6, 8, yy + 6, {w: 1.3, dash: true});
-      else el('circle', {cx: 8, cy: yy, r: 3, fill: kind === 'o' ? '#fff' : ink, stroke: ink, 'stroke-width': 1.1}, g);
-      tx(22, y, t); } return y + (head.length ? 6 : 0); };
-  if (m.kind === 'axis') {
-    const X = v => (v - G.min) / (G.max - G.min) * GW;
-    for (const ru of G.rules || []) head.push([ru.dash ? 'vd' : 'v', ru.t]);
-    let y = headRows();
-    for (const r of G.rows) {
-      const vals = r.pts ? r.pts.map(fmt).join(' → ') : `${r.a[0] === r.a[1] ? fmt(r.a[0]) : fmt(r.a[0]) + '–' + fmt(r.a[1])} → ${fmt(r.b[0])}–${fmt(r.b[1])}`;
-      tx(0, y + GFS, r.t); tx(GW, y + GFS * 2 + 2, vals, 'end'); y += GFS * 2 + 15;
-      ln(0, y, GW, y, {w: 0.6, op: 0.3});
-      for (const ru of G.rules || []) ln(X(ru.v), y - 10, X(ru.v), y + 10, {w: 1.3, dash: ru.dash});
-      if (r.pts) {
-        ln(X(r.pts[0]), y, X(r.pts[r.pts.length - 1]), y, {w: 1.2});
-        r.pts.forEach((v, i) => el('circle', {cx: X(v).toFixed(1), cy: y, r: i === r.pts.length - 1 ? 4.2 : i ? 2.6 : 3.6, fill: i ? ink : '#fff', stroke: ink, 'stroke-width': 1.1}, g));
-      } else {
-        const bar = (a, fill) => a[0] === a[1] ? el('circle', {cx: X(a[0]).toFixed(1), cy: y, r: 3.6, fill: '#fff', stroke: ink, 'stroke-width': 1.1}, g)
-          : el('rect', {x: X(a[0]).toFixed(1), y: y - 4.5, width: Math.max(2, X(a[1]) - X(a[0])).toFixed(1), height: 9, fill: fill && !r.check ? ink : '#fff', stroke: ink, 'stroke-width': 1, 'stroke-dasharray': r.check ? '2.4 1.8' : null}, g);
-        ln(X(r.a[1]), y, X(r.b[0]), y, {w: 1, dash: r.check}); bar(r.a, false); bar(r.b, true);
-      }
-      y += 13;
-    }
-    tx(0, y + GFS - 1, fmt(G.min)); tx(GW, y + GFS - 1, fmt(G.max) + (G.unit ? ' ' + G.unit.toUpperCase() : ''), 'end'); H = y + GFS + 2;
-  } else if (m.kind === 'series') {
-    for (const s of G.sets) if (s.t) head.push([s.open ? 'o' : 'f', s.t + ' ' + fmt(s.vals[0]) + ' → ' + fmt(s.vals[s.vals.length - 1])]);
-    for (const hr of G.hrules || []) head.push([hr.dash ? 'hd' : 'h', hr.t]);
-    if (G.vrule) head.push(['v', G.vrule.t]);
-    const n = G.cats.length, top = headRows() + GFS + 6, PH = 74, x0 = 14, step = (GW - 28) / (n - 1), X = i => x0 + i * step, Y = v => top + PH - v / G.max * PH, stag = n > 5;
-    for (const hr of G.hrules || []) ln(0, Y(hr.v), GW, Y(hr.v), {w: 1.3, dash: hr.dash});
-    if (G.vrule) { const x = X(G.vrule.after) + step / 2; ln(x, top - 6, x, top + PH, {w: 1.3}); }
-    ln(0, top + PH, GW, top + PH, {w: 0.6, op: 0.4});
-    const near = y => (G.hrules || []).some(hr => Y(hr.v) < y && y - Y(hr.v) < 20 || Math.abs(Y(hr.v) - y) < 4);
-    G.sets.forEach((s, si) => {
-      const P = s.vals.map((v, i) => v == null ? null : [X(i), Y(v)]).filter(Boolean);
-      el('path', {d: 'M' + P.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L'), fill: 'none', stroke: ink, 'stroke-width': 1.1, 'stroke-dasharray': s.check || s.open ? '3 2.4' : null}, g);
-      s.vals.forEach((v, i) => { if (v == null) return; el('circle', {cx: X(i).toFixed(1), cy: Y(v).toFixed(1), r: 3.2, fill: s.open || s.check ? '#fff' : ink, stroke: ink, 'stroke-width': 1.1}, g);
-        if (si === 0 && !(G.sets.length > 1 && (i === 0 || i === n - 1))) { if (!(n <= 5 || i % 2 === 0 || i === n - 1)) return; const below = near(Y(v) - 8); tx(X(i), Y(v) + (below ? 16 : -8), fmt(v), i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'); }
-      });
-    });
-    G.cats.forEach((c, i) => tx(X(i), top + PH + GFS + (stag && i % 2 ? GFS + 1 : 0), c, i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle', ';font-size:12.5px'));
-    if (G.unit) tx(GW, top - GFS + 2, G.unit.toUpperCase(), 'end'); H = top + PH + GFS + (stag ? GFS + 1 : 0) + 4;
-  } else if (m.kind === 'bars') {
-    let y = 0; const BW = GW - 50;
-    for (const it of G.items) {
-      tx(0, y + GFS, it.t); y += GFS + 6; const w = Math.max(2, it.v / G.max * BW);
-      el('rect', {x: 0, y, width: w.toFixed(1), height: 8, fill: it.check ? '#fff' : ink, stroke: ink, 'stroke-width': 1, 'stroke-dasharray': it.check ? '2.4 1.8' : null}, g);
-      tx(w + 6, y + 9, fmt(it.v) + (G.unit || '')); y += 15;
-    }
-    H = y;
-  } else if (m.kind === 'repeat') {
-    let x = 0, hmax = 0; const u = G.u || 4, gp = u * 0.28;
-    for (const it of G.items) {
-      const rows = Math.ceil(it.n / G.cols);
-      for (let i = 0; i < it.n; i++) { const cx = x + (i % G.cols) * (u + gp), cy = Math.floor(i / G.cols) * (u + gp), open = it.open || it.check || (it.fill != null && i >= it.fill);
-        el('rect', {x: cx.toFixed(1), y: cy.toFixed(1), width: u, height: u, fill: open ? '#fff' : ink, stroke: ink, 'stroke-width': open ? 0.7 : 0}, g); }
-      it._x = x; it._w = G.cols * (u + gp) - gp; it._h = rows * (u + gp); hmax = Math.max(hmax, it._h); x += it._w + 13;
-    }
-    for (const it of G.items) tx(it._x + it._w / 2, hmax + GFS + 3, it.t, 'middle');
-    W = x - 13; H = hmax + GFS + 6;
-  } else if (m.kind === 'area') {
-    const s = 100, k = s * Math.sqrt(G.v / 100);
-    el('rect', {x: 0, y: 0, width: s, height: s, fill: '#fff', stroke: ink, 'stroke-width': 1.1}, g); el('rect', {x: 0, y: (s - k).toFixed(1), width: k.toFixed(1), height: k.toFixed(1), fill: ink}, g);
-    tx(s + 10, s - 4, G.t); tx(s + 10, GFS, G.t2); W = s + 10 + Math.max(G.t.length, G.t2.length) * GFS * 0.6; H = s;
-  } else if (m.kind === 'spacing') {
-    const Hb = 62, wb = 15, gap = Hb * G.ratio, x1 = 26;
-    el('rect', {x: x1, y: 0, width: wb, height: Hb, fill: ink}, g); el('rect', {x: x1 + wb + gap, y: 0, width: wb, height: Hb, fill: ink}, g);
-    ln(0, Hb, x1 + 2 * wb + gap + 30, Hb, {w: 1}); ln(x1 - 8, 0, x1 - 8, Hb, {w: 0.8}); tx(x1 - 13, Hb / 2 + 4, 'H', 'end');
-    ln(x1 + wb, Hb + 8, x1 + wb + gap, Hb + 8, {w: 0.8}); ln(x1 + wb, Hb + 4, x1 + wb, Hb + 12, {w: 0.8}); ln(x1 + wb + gap, Hb + 4, x1 + wb + gap, Hb + 12, {w: 0.8});
-    tx(x1 + wb + gap / 2, Hb + 8 + GFS + 3, G.ratio + ' H', 'middle'); tx(x1 + 2 * wb + gap + 38, Hb / 2, 'BUILT: NOT'); tx(x1 + 2 * wb + gap + 38, Hb / 2 + GFS + 2, 'MEASURED');
-    W = x1 + 2 * wb + gap + 38 + 10 * GFS * 0.6; H = Hb + 8 + GFS + 5;
-  } else {
-    el('rect', {x: 0, y: 0, width: 170, height: 56, fill: ink}, g); const t = el('text', {x: 85, y: 33, 'text-anchor': 'middle', style: `font-family:${NM};font-size:${GFS}px;fill:#fff`}, g); t.textContent = 'NO NUMBER YET'; W = 170; H = 56;
-  }
+  const G = m.g || {}, ink = S.ink, K = m.kind;
+  const tx = (x, y, s, a, o) => { const t = el('text', {x: x.toFixed(1), y: y.toFixed(1), 'text-anchor': a || null, style: `font-family:${NM};font-size:${(o && o.fs) || UFS}px;fill:${ink}`}, g); t.textContent = s; };
+  const ln = (x1, y1, x2, y2, w, dash) => el('line', {x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), stroke: ink, 'stroke-width': w || 0.8, 'stroke-dasharray': dash ? '4 3' : null}, g);
+  const bx = (x, y, w, h, fill, sw, dash) => el('rect', {x: x.toFixed(2), y: y.toFixed(2), width: w.toFixed(2), height: h.toFixed(2), fill: fill ? ink : '#fff', stroke: ink, 'stroke-width': sw == null ? 0.9 : sw, 'stroke-dasharray': dash ? '2.2 1.6' : null}, g);
+  const P = (d, w) => el('path', {d, fill: 'none', stroke: ink, 'stroke-width': w || 1}, g);
+  let W = 0, H = 0;
+  if (K === 'plans') {
+    const dm = Math.max(...G.items.map(i => i.d)) * MU; let x = 0;
+    for (const i of G.items) { const w = i.w * MU, d = i.d * MU, y = dm - d; bx(x, y, w, d, false, 1.1);
+      for (let b = 1; b < i.b; b++) ln(x + w * b / i.b, dm - d * 0.42, x + w * b / i.b, dm, 0.9);
+      bx(x, dm, w, 1.5 * MU, true, 0); tx(x + w / 2, y + 18, i.b + ' BAY', 'middle'); tx(x + w + 4, y + d / 2 - 4, String(i.d));
+      ln(x, dm + 20, x + w, dm + 20); ln(x, dm + 16, x, dm + 24); ln(x + w, dm + 16, x + w, dm + 24); tx(x + w / 2, dm + 36, i.w + ' M', 'middle'); x += w + 44; }
+    W = x - 10; H = dm + 40;
+  } else if (K === 'nested') {
+    const d = G.d * MU; let x = 0;
+    for (const i of G.items) { const w = i.v.map(v => v / G.d * MU); bx(x, 18, w[2], d, true, 0.9); bx(x, 18, w[1], d, false, 0.9); bx(x, 18, w[0], d, false, 1.6);
+      tx(x, 11, i.t); i.v.forEach((v, k) => tx(x + w[2] + 8, 18 + d - (2 - k) * -0 - k * 26 - 4, fmt(v))); x += w[2] + 90; }
+    W = x - 24; H = d + 20;
+  } else if (K === 'strips') {
+    let y = 0; G.v.forEach((v, k) => { if (k === G.mark) { ln(0, y + 2, 360, y + 2, 1.8); tx(360, y - 4, 'DEC 2005', 'end'); y += 7; } const w = v / 1.5 * MU; tx(0, y + 11, G.cats[k]); bx(84, y + 1, w, 1.5 * MU, true, 0); tx(84 + w + 6, y + 11, fmt(v)); y += 17; }); W = 360; H = y;
+  } else if (K === 'sections') {
+    const hh = v => v / G.per * G.h, top = Math.max(...G.items.map(i => hh(i.v)), ...(G.rules || []).map(r => hh(r.v))) + 20, bw = 34, sw = 78; let x = 0;
+    G.items.forEach((i, k) => { if (G.groups && k === 2) x += 24; const h = hh(i.v), bx0 = x + (sw - bw) / 2; bx(bx0, top - h, bw, h, false, 1.2);
+      for (let f = 1; f * G.h < h - 0.5; f++) ln(bx0, top - f * G.h, bx0 + bw, top - f * G.h, i.open ? 0.5 : 1.3);
+      ln(x + 2, top, x + sw - 2, top, 1.4); tx(x + sw / 2, top + 16, fmt(i.v), 'middle'); tx(x + sw / 2, top + 31, i.t, 'middle'); x += sw; });
+    for (const r of G.rules || []) { const y = top - hh(r.v); ln(0, y, x + 6, y, 1.8, r.dash); tx(x + 10, y + 4 - (r.v === 285 ? 5 : r.v === 270 ? -5 : 0), r.t); }
+    if (G.groups) { tx(sw, top + 47, G.groups[0], 'middle'); tx(sw * 3 + 24, top + 47, G.groups[1], 'middle'); }
+    W = x + ((G.rules || []).length ? 10 + Math.max(...G.rules.map(r => r.t.length)) * UFS * 0.6 : 0); H = top + (G.groups ? 51 : 35);
+  } else if (K === 'blocks') {
+    const cell = 17, n = 15; let k = 0; const at = () => { const p = [(k % n) * cell, Math.floor(k / n) * cell]; k++; return p; };
+    for (let i = 0; i < G.a; i++) { const [x, y] = at(); bx(x + 1, y + 5, 14, 4, true, 0); }
+    for (let i = 0; i < G.b; i++) { const [x, y] = at(); P(`M${x + 2} ${y + 3}L${x + 9} ${y + 3}L${x + 9} ${y + 13}`, 4); }
+    for (let i = 0; i < G.c; i++) { const [x, y] = at(); bx(x + 4, y + 3, 7, 7, false, 1); }
+    W = n * cell; H = Math.ceil(100 / n) * cell;
+  } else if (K === 'spacing') {
+    const Hb = 96, wb = 24, gap = Hb * G.ratio; for (const x of [30, 30 + wb + gap]) { bx(x, 0, wb, Hb, false, 1.2); for (let y = 6; y < Hb; y += 6) ln(x, y, x + wb, y, 1.2); }
+    ln(8, Hb, 60 + 2 * wb + gap, Hb, 1.4); ln(18, 0, 18, Hb); tx(12, Hb / 2, 'H', 'end'); ln(30 + wb, Hb + 9, 30 + wb + gap, Hb + 9, 1.8); tx(30 + wb + gap / 2, Hb + 25, G.ratio + ' H', 'middle'); W = 60 + 2 * wb + gap; H = Hb + 28;
+  } else if (K === 'plots') {
+    let x = 0; const S0 = a => Math.sqrt(a) * G.k, sm = Math.max(...G.items.map(i => S0(i.a)));
+    for (const i of G.items) { const s = S0(i.a), c = Math.ceil(Math.sqrt(i.n)), u = s / c, y0 = sm - s;
+      for (let k = 0; k < i.n; k++) bx(x + (k % c) * u + u * 0.14, y0 + s - (Math.floor(k / c) + 1) * u + u * 0.14, u * 0.72, u * 0.72, true, 0);
+      const p = S0(i.p); el('rect', {x: (x + 1).toFixed(1), y: (sm + 26 + (sm - s)).toFixed(1), width: s.toFixed(1), height: s.toFixed(1), fill: 'none', stroke: ink, 'stroke-width': 0.7, 'stroke-dasharray': '3 2.4'}, g); bx(x + 1, sm + 26 + sm - p, p, p, true, 0);
+      tx(x, sm + 17, String(i.n)); tx(x, 2 * sm + 42, '→ 1'); tx(x, 2 * sm + 57, i.t); x += Math.max(s, i.t.length * UFS * 0.6) + 22; }
+    W = x - 22; H = 2 * sm + 61;
+  } else if (K === 'streets') {
+    let y = 14; const row = (a, t) => { const tot = a.reduce((s, r) => s + r[0], 0); tx(0, y, t + ' ' + fmt(tot) + ' M'); y += 10; for (const [l, w] of a) { bx(0, y, l * G.k, Math.max(1, w * G.k), true, 0); tx(l * G.k + 6, y + w * G.k / 2 + 4, w === 5 ? '4–6' : String(w)); y += 13; } y += 16; };
+    row(G.out, 'REMOVED'); row(G.in, 'LAID'); tx(300, 14, 'WIDTH, M', 'end'); W = 300; H = y - 14;
+  } else if (K === 'stack') {
+    const u = G.u, p = u * 1.3, rm = Math.ceil(Math.max(...G.items.map(i => i.n)) / G.cols) * p + 16; let x = 0;
+    for (const i of G.items) { for (let k = 0; k < i.n; k++) bx(x + (k % G.cols) * p, rm - (Math.floor(k / G.cols) + 1) * p, u, u, k >= 100, k >= 100 ? 0 : 0.6);
+      ln(x - 3, rm + 2, x + G.cols * p, rm + 2, 1.2); tx(x + G.cols * p / 2, rm - Math.ceil(i.n / G.cols) * p - 4, String(i.n), 'middle'); tx(x + G.cols * p / 2, rm + 16, i.t, 'middle', {fs: 11}); x += Math.max(G.cols * p, i.t.length * 6.8) + 20; }
+    W = x - 20; H = rm + 20;
+  } else if (K === 'sizes') {
+    let x = 0; const HH = 88; for (const i of G.items) { const p = i.s + 3.5, r = Math.floor(HH / p); for (let k = 0; k < i.n; k++) bx(x + Math.floor(k / r) * p, HH - (k % r + 1) * p, i.s, i.s, true, 0); tx(x, HH + 14, i.l); tx(x, HH + 29, i.t, null, {fs: 11}); x += Math.max(Math.ceil(i.n / r) * p, i.t.length * 6.8) + 20; } W = x - 20; H = HH + 33;
+  } else if (K === 'kept') {
+    const s = 130, k = s * Math.sqrt(G.in / G.all); bx(0, 0, s, s, false, 1.2); for (let y = 6; y < s; y += 6) ln(0, y, s, y, 0.4); bx((s - k) / 2, 0, k, k, true, 0); tx(s + 10, 20, G.t2); tx(s + 10, s - 6, G.t); W = s + 10 + G.t2.length * UFS * 0.6; H = s;
+  } else if (K === 'give') {
+    const s = 66; let x = 0; for (const i of G.items) { bx(x, 0, s, s, false, 1.1); bx(x, s * (1 - i.v / 100), s, s * i.v / 100, true, 0); tx(x, s + 15, i.v + '%'); tx(x, s + 30, i.t, null, {fs: 11}); x += Math.max(s, i.t.length * 6.8) + 16; } W = x - 16; H = s + 34;
+  } else if (K === 'ground') {
+    const s = 130, h = s * 0.62, w = s * s * G.v / 100 / 4 / h; bx(0, 0, s, s, false, 1.1, true); for (let i = 0; i < 4; i++) bx(s * (i + 0.5) / 4 - w / 2, s * 0.19, w, h, true, 0);
+    tx(s + 12, 46, '22.4% BUILT ON'); tx(s + 12, s - 12, '77.6% UNBUILT'); W = s + 12 + 14 * UFS * 0.6; H = s;
+  } else if (K === 'grids' || K === 'gates') {
+    const gate = K === 'gates', cols = G.cols || 10, u = G.u || 5.6, p = u * (gate ? 1.55 : 1.3); let x = 0, hm = 0; for (const i of G.items) hm = Math.max(hm, Math.ceil((i.n || G.n || 100) / cols) * p);
+    for (const i of G.items) { const n = i.n || G.n || 100;
+      for (let k = 0; k < n; k++) { const a = x + (k % cols) * p, b = Math.floor(k / cols) * p; if (gate) { if (k < i.fill) bx(a, b, u, u, false, 1.5); else P(`M${a + u * 0.7} ${b + u}H${a + u}V${b}H${a}V${b + u}H${a + u * 0.3}`, 0.5); } else bx(a, b, u, u, k < i.fill, k < i.fill ? 0 : 0.5, G.check); }
+      tx(x, hm + 15, (i.l + ' ' + (K === 'gates' || G.items.length < 3 ? i.t : '')).trim()); if (!gate && G.items.length >= 3) tx(x, hm + 30, i.t, null, {fs: 11}); x += Math.max(cols * p, (i.l.length + i.t.length + 1) * (G.items.length < 3 || gate ? UFS * 0.6 : 0), i.t.length * 7) + 16; }
+    W = x - 16; H = hm + (!gate && G.items.length >= 3 ? 34 : 19);
+  } else if (K === 'stalls') {
+    let y = 0; const w = 14, h = 22; for (const i of G.items) { tx(0, y + 15, i.t); for (let k = 0; k < Math.ceil(i.v); k++) { const f = Math.min(1, i.v - k); P(`M${56 + k * w} ${y + h}V${y}M${56 + (k + 1) * w} ${y + h}V${y}`, 0.9); bx(56 + k * w + 2.5, y + 2, (w - 5) * f, h - 5, true, 0); } tx(56 + 13 * w + 8, y + 15, fmt(i.v)); y += h + 5; } ln(56 + G.rule * w, -4, 56 + G.rule * w, y, 2.2); W = 56 + 13 * w + 42; H = y;
+  } else { el('circle', {cx: 7, cy: 7, r: 5, fill: 'none', stroke: ink, 'stroke-width': 1.2, 'stroke-dasharray': '2.4 1.8'}, g); W = 14; H = 14; }
   return [W, H];
 }
 function buildSketch() {
@@ -975,40 +969,52 @@ function buildSketch() {
     _cv.font = `${SKFS}px ${NM}`; SK_EL[d.id] = {d, g: gg, wh: [Math.max(...d.en.map(l => _cv.measureText(l).width)) + 10, d.en.length * SKFS * 1.1 + 8]};
   }
   for (const m of MEAS) {
-    const gg = el('g', {style: 'cursor:move'}, gn); gg.dataset.sk = m.id;
-    const fr = m.kind === 'none' ? null : el('rect', {fill: '#fff', stroke: S.ink, 'stroke-width': 0.9, 'stroke-dasharray': m.status === 2 ? DASH : null}, gg);
-    const inner = el('g', {}, gg), [w, h] = drawMeasure(m, inner), CW = Math.max(w, 150), cap = wrapText(m.title, NM, GFS, Math.max(CW, 190)), pad = fr ? 10 : 0;
-    const TW = Math.max(w + 2 * pad, cap.w), TH = h + 2 * pad + 6 + cap.lines.length * (GFS + 2.5);
-    inner.setAttribute('transform', `translate(${(-w / 2).toFixed(1)} ${(-TH / 2 + pad).toFixed(1)})`);
-    if (fr) { fr.setAttribute('x', (-w / 2 - pad).toFixed(1)); fr.setAttribute('y', (-TH / 2).toFixed(1)); fr.setAttribute('width', (w + 2 * pad).toFixed(1)); fr.setAttribute('height', (h + 2 * pad).toFixed(1)); }
-    cap.lines.forEach((l, i) => { const t = el('text', {x: 0, y: (-TH / 2 + h + 2 * pad + 6 + (i + 0.8) * (GFS + 2.5)).toFixed(1), 'text-anchor': 'middle', style: `font-family:${NM};font-size:${GFS}px;fill:${S.red}`}, gg); t.textContent = l; });
-    SK_EL[m.id] = {d: {id: m.id, near: m.host, m}, g: gg, wh: [TW + 6, TH + 6]};
+    const gg = el('g', {style: 'cursor:move'}, gn); gg.dataset.sk = m.id; const mark = m.kind === 'mark';
+    const bg = el('rect', {fill: '#fff'}, gg), inner = el('g', {}, gg), [w, h] = drawMeasure(m, inner), tw = mark ? 270 : Math.max(w, 200);
+    const cap = wrapText(m.id + ' ' + m.title, NM, 14, tw), nt = wrapText((m.note || '') + ' · ' + m.nums.join(', '), NM, 11, tw), lh = 16;
+    const TW = mark ? 22 + Math.max(cap.w, nt.w) : Math.max(w, cap.w, nt.w), top = mark ? 0 : h + 12, TH = Math.max(h, top + cap.lines.length * lh + nt.lines.length * 13 + 2), tx0 = mark ? 22 : 0;
+    inner.setAttribute('transform', `translate(${(-TW / 2).toFixed(1)} ${(-TH / 2).toFixed(1)})`);
+    for (const [k, v] of Object.entries({x: -TW / 2 - 4, y: -TH / 2 - 4, width: TW + 8, height: TH + 8})) bg.setAttribute(k, v.toFixed(1));
+    const put = (l, y, fs, op) => { const t = el('text', {x: (-TW / 2 + tx0).toFixed(1), y: (-TH / 2 + top + y).toFixed(1), 'fill-opacity': op, style: `font-family:${NM};font-size:${fs}px;fill:${S.ink}`}, gg); t.textContent = l; };
+    cap.lines.forEach((l, i) => put(l, 12 + i * lh, 14, 1)); nt.lines.forEach((l, i) => put(l, 10 + cap.lines.length * lh + i * 13, 11, 0.6));
+    SK_EL[m.id] = {d: {id: m.id, near: m.host, m}, g: gg, wh: [(TW + 8) * MSC, (TH + 8) * MSC]};
   }
+  SK_EL._heads = [...new Set(MEAS.map(m => m.cluster))].map((c, i) => { const t = el('text', {style: `font-family:${NM};font-size:30px;fill:${S.ink}`}, gn); t.textContent = '0' + (i + 1) + ' ' + c; return {c, t}; });
+  // 항 곁의 작은 번호 = 그 항에 걸린 도식
+  SK_EL._keys = [...new Set(MEAS.map(m => m.host))].map(k => { const t = el('text', {'text-anchor': 'middle', 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 4, style: `font-family:${NM};font-size:13px;fill:${S.ink}`}, gn); MEAS.filter(m => m.host === k).forEach((m, i) => { const q = el('tspan', {class: 'click'}, t); q.textContent = (i ? ' ' : '') + m.id; q.dataset.act = 'meas:' + m.id; }); return {k, t}; });
   SK_EL._lines = SK.lines.map(l => ({...l,
     p: el('path', {fill: 'none', stroke: S.red, 'stroke-width': LW, 'stroke-dasharray': l.style === 2 ? DASH : null}, gl),
     h: l.style === 3 ? null : el('path', {fill: 'none', stroke: S.red, 'stroke-width': LW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, gl),
     tag: (() => { const t = el('text', {class: 'click', 'text-anchor': 'middle', dy: '5.6', style: `font-family:${NM};font-size:16.12px;fill:${S.red}`}, gl); t.textContent = l.id; t.dataset.act = 'skl:' + l.id; return t; })()}));
-  SK_EL._leads = MEAS.map(m => ({id: m.id, host: m.host, p: el('path', {fill: 'none', stroke: S.red, 'stroke-width': 0.8}, gl)}));
+  SK_EL._leads = MEAS.map(m => ({id: m.id, host: m.host, p: el('path', {fill: 'none', stroke: S.ink, 'stroke-width': 1.4, style: 'display:none'}, gl)}));
   g.style.display = SKON ? '' : 'none';
 }
 function placeSketch() {
   if (!SK) return; SKBOX = [];
-  const order = skList(), box = (p, w) => [p[0] - w[0] / 2, p[1] - w[1] / 2, p[0] + w[0] / 2, p[1] + w[1] / 2];
-  for (const d of order) if (SK_HAND[d.id]) { SK_OFF[d.id] = SK_HAND[d.id]; const p = skPos(d.id); if (p) SKBOX.push(box(p, SK_EL[d.id].wh)); }
+  const box = (p, w) => [p[0] - w[0] / 2, p[1] - w[1] / 2, p[0] + w[0] / 2, p[1] + w[1] / 2], terms = SK.nodes;
+  for (const d of terms) if (SK_HAND[d.id]) { SK_OFF[d.id] = SK_HAND[d.id]; const p = skPos(d.id); if (p) SKBOX.push(box(p, SK_EL[d.id].wh)); }
   const {R, pts} = obstacles();
-  for (const d of order) {
+  for (const d of terms) {
     if (SK_HAND[d.id]) continue;
-    const A = skPos(d.near); if (!A) continue; const w = SK_EL[d.id].wh, hn = skHalf(d.near), isM = !!d.m; let best = null;
-    for (let r = Math.max(hn[0], hn[1]) + (isM ? 50 : 115); r <= (isM ? 1000 : 660); r += 45) for (let k = 0; k < 24; k++) {
-      const a = k * Math.PI / 12, cx = A[0] + Math.cos(a) * (r + w[0] / 3), cy = A[1] + Math.sin(a) * (r * 0.8 + w[1] / 3), b = [cx - w[0] / 2, cy - w[1] / 2, cx + w[0] / 2, cy + w[1] / 2];
-      let c = (isM ? 0.9 : 0.6) * r;
-      for (const q of R) if (b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) c += q[4] * (isM ? 8 : 1);
+    const A = skPos(d.near); if (!A) continue; const w = SK_EL[d.id].wh, hn = skHalf(d.near); let best = null;
+    for (let r = Math.max(hn[0], hn[1]) + 115; r <= 660; r += 45) for (let k = 0; k < 24; k++) {
+      const a = k * Math.PI / 12, cx = A[0] + Math.cos(a) * (r + w[0] / 3), cy = A[1] + Math.sin(a) * (r * 0.8 + w[1] / 3), b = box([cx, cy], w); let c = 0.6 * r;
+      for (const q of R) if (b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) c += q[4];
       for (const q of SKBOX) if (b[0] < q[2] + 12 && b[2] + 12 > q[0] && b[1] < q[3] + 12 && b[3] + 12 > q[1]) c += 20000;
-      for (const p of pts) if (p[0] > b[0] && p[0] < b[2] && p[1] > b[1] && p[1] < b[3]) c += isM ? 40 : 4;
+      for (const p of pts) if (p[0] > b[0] && p[0] < b[2] && p[1] > b[1] && p[1] < b[3]) c += 4;
       if (!best || c < best[0]) best = [c, cx - A[0], cy - A[1], b];
     }
     SK_OFF[d.id] = [best[1], best[2]]; SKBOX.push(best[3]);
   }
+  // 네 스케일: 오른쪽 위 · 가운데 · 아래, 왼쪽 아래. 테두리 없이 정렬과 여백으로만 묶는다
+  const all = [...R, ...SKBOX], xr = Math.max(...all.map(q => q[2])) + 130, xl = Math.min(...all.map(q => q[0])), yt = Math.min(...all.map(q => q[1])), yb = Math.max(...all.map(q => q[3])) + 130;
+  const flow = (c, x0, y0, wid) => {
+    const h = SK_EL._heads.find(q => q.c === c); h.t.setAttribute('x', x0); h.t.setAttribute('y', y0 + 26); let x = x0, y = y0 + 62, rh = 0;
+    for (const m of MEAS.filter(q => q.cluster === c)) { const w = SK_EL[m.id].wh; if (x > x0 && x + w[0] > x0 + wid) { x = x0; y += rh + 46; rh = 0; } SK_OFF[m.id] = SK_HAND[m.id] || [x + w[0] / 2, y + w[1] / 2]; SKBOX.push(box(SK_OFF[m.id], w)); x += w[0] + 64; rh = Math.max(rh, w[1]); }
+    return y + rh;
+  };
+  let y = yt; for (const c of ['UNIT', 'BUILDING', 'URBAN FABRIC']) y = flow(c, xr, y, 1720) + 84;
+  flow('GROUND · ACCESS', xl, yb, xr - xl - 130);
   updateSketch();
 }
 function trimPts(P, a, b) {
@@ -1017,7 +1023,7 @@ function trimPts(P, a, b) {
 }
 function updateSketch() {
   if (!SK || !SK_EL._lines) return;
-  for (const [id, it] of Object.entries(SK_EL)) { if (id.startsWith('_')) continue; const p = skPos(id); if (p) it.g.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`); }
+  for (const [id, it] of Object.entries(SK_EL)) { if (id.startsWith('_')) continue; const p = skPos(id); if (p) it.g.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})` + (it.d.m ? ` scale(${MSC})` : '')); }
   for (const l of SK_EL._lines) {
     const A = skPos(l.a), B = skPos(l.b); if (!A || !B) continue;
     const uv = arcUV(A, B, 0.12), Dx = B[0] - A[0], Dy = B[1] - A[1]; let P = trimPts(uv.map(([u, v]) => [A[0] + u * Dx - v * Dy, A[1] + u * Dy + v * Dx]), l.a, l.b);
@@ -1029,6 +1035,7 @@ function updateSketch() {
     const mi = Math.floor(P.length / 2), m = P[mi], m2 = P[Math.max(0, mi - 1)], tl = Math.hypot(m[0] - m2[0], m[1] - m2[1]) || 1, nx = -(m[1] - m2[1]) / tl, ny = (m[0] - m2[0]) / tl;
     l.tag.setAttribute('transform', `translate(${(m[0] + nx * 13).toFixed(1)} ${(m[1] + ny * 13).toFixed(1)})`);
   }
+  for (const q of SK_EL._keys) { const p = skPos(q.k); if (p) { q.t.setAttribute('x', p[0].toFixed(1)); q.t.setAttribute('y', (p[1] + skHalf(q.k)[1] + (S.nodes[q.k] && S.nodes[q.k].shape === 1 ? 17 : 11)).toFixed(1)); } }
   for (const ld of SK_EL._leads) {
     const A = skPos(ld.host), B = skPos(ld.id); if (!A || !B) continue;
     const ha = skHalf(ld.host), hb = SK_EL[ld.id].wh, clip = (c, h, t) => { const dx = t[0] - c[0], dy = t[1] - c[1], k = Math.min(h[0] / Math.abs(dx || 1e-9), h[1] / Math.abs(dy || 1e-9), 1); return [c[0] + dx * k, c[1] + dy * k]; };
@@ -1037,7 +1044,7 @@ function updateSketch() {
   }
 }
 $('bSketch').onclick = () => { SKON = !SKON; $('bSketch').classList.toggle('on', SKON); L.sketch.style.display = SKON ? '' : 'none'; };
-const MSTAT = {1: 'Source read', 2: 'To check — number from a pasted text or a secondary source', 3: 'No number yet'};
+const MSTAT = {1: 'Source read', 2: 'To check — number from a pasted text or a secondary source', 3: 'Under survey'};
 function relLink(num) {
   if (num.startsWith('B–')) { const l = SK.lines.find(x => x.id === num); return l ? `<div class="rel" data-skl="${esc(num)}"><span class="en" style="color:${S.red}">${esc(num)}</span> · <span class="en">${esc(skName(l.a))} → ${esc(skName(l.b))}</span><br><span class="k">sketch · ${STYLE_KO[l.style]}</span></div>` : ''; }
   const i = S.pieces.findIndex(pc => pc.num === num); if (i < 0) return ''; const pc = S.pieces[i];
@@ -1046,8 +1053,9 @@ function relLink(num) {
 function measCard(m) {
   return `<div class="rel" data-meas="${esc(m.id)}"><span class="en">${esc(m.id)}</span> · <span class="en">${esc(m.title)}</span><br><span class="k">${MSTAT[m.status]}</span></div>`;
 }
+function showLead(id) { if (SK_EL._leads) for (const l of SK_EL._leads) l.p.style.display = l.id === id ? '' : 'none'; }
 function showMeasure(id) {
-  const m = MEAS.find(x => x.id === id); if (!m) return;
+  const m = MEAS.find(x => x.id === id); if (!m) return; showLead(id);
   const ps = new Set(), ns = new Set(S.nodes[m.host] ? [m.host] : []); for (const num of m.nums) S.pieces.forEach((pc, i) => { if (pc.num === num) { ps.add(i); ns.add(pc.n1); ns.add(pc.n2); } });
   highlight(ps, ns);
   const L1 = (t, u) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(t)}</a> <a class="ext" href="${esc(u)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : esc(t);

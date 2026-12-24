@@ -224,6 +224,38 @@
    "proposal": "Dashed · to judge",
    "why": "Plans repeating at 84–85 sq m: shown for three districts. The effect on the whole stock: not shown.",
    "m": "M08"
+  },
+  {
+   "num": "U–1",
+   "date": "2026-12-24",
+   "kind": "support",
+   "text": "Four Seoul redevelopment notices. Sangdo 15: 589 existing buildings on 141,286.8 sq m, one housing plot of 119,881.0. Jangan 1: 334 buildings on 67,951.8, one plot of 57,046.8. Changsin 23: 233 on 64,822.4, main plot 41,236.9. Sinwol 5-dong 72: 124 on 29,664.7, one plot of 24,127.9. The notices count buildings, not parcels: the number of merged parcels is still missing.",
+   "src": "Seoul Notices 2024-623, 2025-178, 2026-334, 2026-527",
+   "url": "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11590NTC202505190004/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A0%9C2025-178%ED%98%B8_%EA%B3%A0%EC%8B%9C.pdf",
+   "proposal": "",
+   "why": "Drawn as a measured form (M25).",
+   "m": "M25"
+  },
+  {
+   "num": "10–6",
+   "date": "2026-12-24",
+   "kind": "support",
+   "text": "Cheongju (Apr 2026), 84 sq m: four-bay slab 17.28 to 1; two-bay tower types 5.65 and 4.09 to 1.",
+   "src": "Bridge Economy 2026",
+   "url": "https://www.viva100.com/article/20260528500138",
+   "proposal": "",
+   "why": "A second estate, same direction as Uijeongbu 2018."
+  },
+  {
+   "num": "G–4",
+   "date": "2026-12-24",
+   "kind": "support",
+   "text": "THE H Honor Hills (Gaepo): sale blocks up to 35 floors; the two blocks holding rental homes, 301 and 323, up to 7. Of 23 blocks only those two are clad in near-black stone. Daeyeon Prugio Clacent (Busan): the first compound up to 36 floors, the separate one-block second compound 7 floors; the article implies, but does not state, that it is the rental block. Reported cases, not a rate for all estates.",
+   "src": "Top Daily 2020 · Ttangjipgo 2022",
+   "url": "https://www.topdaily.kr/articles/39009",
+   "proposal": "",
+   "why": "Drawn as a measured form (M22).",
+   "m": "M22"
   }
  ],
  "about_display": "Panel shows: verdict in a few words, then what is still missing. Korean working notes stay in why_ko / proposal_ko (not shown).",

@@ -93,15 +93,15 @@
    "id": "B–1",
    "a": "ASSEMBLY",
    "b": "SK_PARCELS",
-   "style": 2,
-   "t": "A renewal zone is rebuilt as one site, so parcels become one large parcel. Cases and the size of approved estates are recorded; no count of merged parcels yet."
+   "style": 1,
+   "t": "Hundreds of separate buildings are cleared for one housing plot: 589 → 1 in Sangdo 15. Read in four Seoul notices; parcels themselves not counted."
   },
   {
    "id": "B–2",
    "a": "SK_PARCELS",
    "b": "SK_PERMEAB",
    "style": 2,
-   "t": "A large parcel leaves fewer public ways through. One Seoul case study compares two superblocks; no general number yet."
+   "t": "Narrow streets are struck out and fewer or wider ones laid. In four zones the total length falls in two and does not in two, so a loss of permeability is not shown as a general result."
   },
   {
    "id": "B–3",
@@ -129,7 +129,7 @@
    "a": "MIX",
    "b": "SK_TENURE",
    "style": 2,
-   "t": "Rental homes inside the estate are given their own blocks, finishes or entrances. Reported cases; not measured."
+   "t": "Rental homes inside the estate are given their own blocks: 7 floors beside 35. Reported cases, not a rate."
   },
   {
    "id": "B–7",
@@ -142,22 +142,22 @@
    "id": "B–8",
    "a": "HPD",
    "b": "SK_BRIEF",
-   "style": 3,
-   "t": "How demand is written into a developer's product plan: no document found yet."
+   "style": 2,
+   "t": "Demand differs by plan type, and one builder says it drew 20 plans from household types. How demand enters a product plan is not documented."
   },
   {
    "id": "B–9",
    "a": "SK_BRIEF",
    "b": "LAYOUT",
-   "style": 3,
-   "t": "How the product plan fixes the block layout: no document found yet."
+   "style": 2,
+   "t": "In one estate 85.5% of the 59 sq m units were drawn as four-bay slabs. The plan behind that decision has not been found."
   },
   {
    "id": "B–10",
    "a": "SK_PRELAND",
    "b": "NEWTOWN",
-   "style": 3,
-   "t": "What the land was before the new town: to be recorded (Myeongji)."
+   "style": 2,
+   "t": "Part of the new town was farmland first kept out of it. The rest of the earlier land use is missing."
   },
   {
    "id": "B–11",
@@ -185,7 +185,7 @@
    "a": "BALCONY",
    "b": "SK_FRONT",
    "style": 2,
-   "t": "Balcony area is not counted up to 1.5 m along the longest outer wall, so a wider front gives more uncounted area."
+   "t": "Balcony area is not counted up to 1.5 m along the longest outer wall, so a wider front gives more uncounted area: 9.3 m of front in the two-bay model, 14.6 m in the four-bay."
   },
   {
    "id": "B–15",

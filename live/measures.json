@@ -1,6 +1,208 @@
 {
- "about": "숫자로 그린 도식(measured form). 숫자 하나가 도식의 치수 하나. status 1 = 출처를 읽음, 2 = 붙여 넣은 글의 숫자 · 2차 출처(확인 필요, 점선으로 그림), 3 = 숫자 없음(검은 상자). kind: axis(기준선과 지어진 값) · series(시기별 값) · bars · repeat(단위 반복) · area · spacing · none.",
+ "about": "숫자로 그린 도식. cluster = 스케일(UNIT · BUILDING · URBAN FABRIC · GROUND). 굵은 선 = 제도의 기준, 검정 면 = 잰 값, note의 ASSUMED = 그리려고 정한 치수. status 1 출처 읽음, 2 확인 필요(점선), 3 조사 중(작은 기호).",
  "measures": [
+  {
+   "id": "M07",
+   "host": "SK_FRONT",
+   "nums": [
+    "B–14"
+   ],
+   "title": "FRONT AND DEPTH OF THE 84 SQ M UNIT",
+   "kind": "plans",
+   "status": 1,
+   "g": {
+    "items": [
+     {
+      "b": 2,
+      "w": 9.3,
+      "d": 11.7
+     },
+     {
+      "b": 3,
+      "w": 12.2,
+      "d": 11.0
+     },
+     {
+      "b": 4,
+      "w": 14.6,
+      "d": 9.6
+     }
+    ]
+   },
+   "text": "Front and depth of three typical 84 sq m units used in an energy study: two bays 9.3 × 11.7 m, three bays 12.2 × 11.0 m, four bays 14.6 × 9.6 m. The front grows by 57% while the legal area stays. At 1.5 m deep, the uncounted strip along the front alone would be 14.0, 18.3 and 21.9 sq m (calculated here). These are representative models, not a statistical sample. To check: average bays by year of approval, 2.0 (2000) to 3.4 (2020), given in a pasted text; the paper has not been found.",
+   "n": "3 typical models",
+   "src": "Kim C. 2019, KIEAE Journal",
+   "url": "https://www.kieae.kr/_PR/view/?aidx=19463&bidx=2076",
+   "note": "SAME SCALE · TYPICAL MODELS, NOT A SAMPLE",
+   "more": [
+    [
+     "Park et al. 2012: bays increase after the balcony rule",
+     "https://koreascience.kr/article/JAKO201230360545273.page?lang=en"
+    ]
+   ],
+   "cluster": "UNIT"
+  },
+  {
+   "id": "M05",
+   "host": "PLAN84",
+   "nums": [
+    "N–3",
+    "N–1"
+   ],
+   "title": "THE 84 THAT IS NOT 84 · AREA ACTUALLY USED",
+   "kind": "nested",
+   "status": 1,
+   "g": {
+    "d": 11,
+    "items": [
+     {
+      "t": "SOLD AS 84–85",
+      "v": [
+       84.76,
+       91.57,
+       111.95
+      ]
+     },
+     {
+      "t": "SOLD AS 59–60",
+      "v": [
+       59.74,
+       65.41,
+       81.71
+      ]
+     }
+    ]
+   },
+   "text": "The name of the unit stays under the legal size while the area in use grows. 84–85 sq m units: 84.76 sq m (measured to wall centre lines, before 1998), 91.57 (inside dimensions, to 2005), 111.95 (balcony converted, 2006 on). 59–60 sq m units: 59.74, 65.41, 81.71. An increase of 32–37%.",
+   "n": "391 and 142 plans, Gangnam, Seocho, Songpa",
+   "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2)",
+   "url": "https://koreascience.kr/article/JAKO201414753675382.pdf",
+   "note": "AREA TO SCALE · DEPTH ASSUMED 11 M",
+   "cluster": "UNIT"
+  },
+  {
+   "id": "M06",
+   "host": "BALCONY",
+   "nums": [
+    "N–3",
+    "B–14"
+   ],
+   "title": "BALCONY OF THE 84–85 SQ M UNIT, AS A STRIP 1.5 M DEEP",
+   "kind": "strips",
+   "status": 1,
+   "g": {
+    "cats": [
+     "TO 1980",
+     "1981–85",
+     "1986–90",
+     "1991–95",
+     "1996–2000",
+     "2001–05",
+     "2006 ON"
+    ],
+    "v": [
+     11.5,
+     14.14,
+     16.55,
+     19.83,
+     21.21,
+     25.77,
+     30.11
+    ],
+    "mark": 6
+   },
+   "text": "The rule: balcony area up to 1.5 m deep along the longest outer wall is not counted as floor area (1.2 m until 1988). From December 2005 it may be converted into rooms. Balcony area of the 84–85 sq m unit by period: 11.5, 14.14, 16.55, 19.83, 21.21, 25.77, 30.11 sq m.",
+   "n": "391 plans, Gangnam, Seocho, Songpa",
+   "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2) · Building Act decree",
+   "url": "https://koreascience.kr/article/JAKO201414753675382.pdf",
+   "more": [
+    [
+     "History of the balcony rule, 2006 review",
+     "https://koreascience.kr/article/JAKO200617639066742.pdf"
+    ]
+   ],
+   "note": "SAME SCALE AS THE PLANS · LENGTH = AREA ÷ 1.5 M",
+   "cluster": "UNIT"
+  },
+  {
+   "id": "M08",
+   "host": "SK_NHS85",
+   "nums": [
+    "B–5",
+    "N–1",
+    "16–1"
+   ],
+   "title": "PLANS DRAWN AT 59–60 OR 84–85 M²",
+   "kind": "grids",
+   "status": 1,
+   "g": {
+    "cols": 10,
+    "u": 5,
+    "items": [
+     {
+      "t": "–1980",
+      "fill": 10,
+      "l": "10.2"
+     },
+     {
+      "t": "–1990",
+      "fill": 38,
+      "l": "37.7"
+     },
+     {
+      "t": "–2000",
+      "fill": 67,
+      "l": "67.2"
+     },
+     {
+      "t": "2001–",
+      "fill": 85,
+      "l": "85.0"
+     }
+    ]
+   },
+   "text": "Of unit plans under 85 sq m, the share drawn at exactly 59–60 or 84–85 sq m: 10.2% (to 1980), 37.7% (to 1990), 67.2% (to 2000), 85.0% (2001 on). The sizes are the thresholds of housing law and of the subscription accounts.",
+   "n": "908 plans, Gangnam, Seocho, Songpa",
+   "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2)",
+   "url": "https://koreascience.kr/article/JAKO201414753675382.pdf",
+   "note": "1 CELL = 1 PLAN IN 100",
+   "cluster": "UNIT"
+  },
+  {
+   "id": "M23",
+   "host": "SK_BRIEF",
+   "nums": [
+    "B–9",
+    "B–8",
+    "10–2"
+   ],
+   "title": "59 SQ M UNITS DRAWN AS FOUR-BAY SLABS IN ONE ESTATE",
+   "kind": "grids",
+   "status": 1,
+   "g": {
+    "cols": 20,
+    "u": 7,
+    "items": [
+     {
+      "t": "336 OF 393",
+      "fill": 85,
+      "l": "85.5%"
+     }
+    ]
+   },
+   "text": "Cheolsan Xi Briere (Gwangmyeong, 2023): 336 of the 393 units of 59 sq m on general sale, in four of five types, were drawn as four-bay slab plans. In Cheongju (Apr 2026) the four-bay slab type of 84 sq m drew 17.28 to 1, the two-bay tower types 5.65 and 4.09 to 1. This shows what was drawn and what was wanted; a developer's internal product plan linking the two has still not been found.",
+   "n": "1 estate",
+   "src": "Kukmin Ilbo 2024 · Bridge Economy 2026",
+   "url": "https://www.kmib.co.kr/article/view.asp?arcid=0924343691",
+   "note": "1 CELL = 1 UNIT IN 100 · ONE CASE",
+   "more": [
+    [
+     "Cheongju competition by plan type",
+     "https://www.viva100.com/article/20260528500138"
+    ]
+   ],
+   "cluster": "UNIT"
+  },
   {
    "id": "M01",
    "host": "FAR",
@@ -8,13 +210,12 @@
     "B–11",
     "U–2"
    ],
-   "title": "FLOOR AREA RATIO · THE CAP AND WHAT WAS BUILT",
-   "kind": "axis",
+   "title": "FLOOR AREA RATIO · THE CAP AND THE PLANS UNDER IT",
+   "kind": "sections",
    "status": 1,
    "g": {
-    "unit": "%",
-    "min": 0,
-    "max": 300,
+    "per": 20,
+    "h": 6,
     "rules": [
      {
       "v": 270,
@@ -26,32 +227,22 @@
       "dash": true
      }
     ],
-    "rows": [
+    "items": [
      {
-      "t": "JAMSIL",
-      "pts": [
-       117,
-       268
-      ]
+      "v": 117,
+      "t": "JAMSIL"
      },
      {
-      "t": "CHEONGDAM · DOGOK",
-      "pts": [
-       85,
-       270
-      ]
+      "v": 268,
+      "t": "→ PLAN"
      },
      {
-      "t": "21 RECORDS · TO CHECK",
-      "a": [
-       67,
-       120
-      ],
-      "b": [
-       269,
-       283
-      ],
-      "check": true
+      "v": 85,
+      "t": "CHEONGDAM"
+     },
+     {
+      "v": 270,
+      "t": "→ PLAN"
      }
     ]
    },
@@ -64,55 +255,9 @@
      "Seoul Shinmun 31 Jul 1999",
      "https://www.seoul.co.kr/news/1999/07/31/19990731024001"
     ]
-   ]
-  },
-  {
-   "id": "M02",
-   "host": "SK_HEIGHT",
-   "nums": [
-    "B–11"
    ],
-   "title": "FLOORS · AN AIM, NOT A CAP",
-   "kind": "axis",
-   "status": 2,
-   "g": {
-    "unit": "floors",
-    "min": 0,
-    "max": 40,
-    "rules": [
-     {
-      "v": 25,
-      "t": "AIM: ABOUT 25",
-      "dash": true
-     }
-    ],
-    "rows": [
-     {
-      "t": "GANGNAM PLANS, 1980–2006",
-      "pts": [
-       12.9,
-       20.0,
-       29.7
-      ]
-     },
-     {
-      "t": "FIVE DISTRICTS · TO CHECK",
-      "a": [
-       5,
-       5
-      ],
-      "b": [
-       21,
-       36
-      ],
-      "check": true
-     }
-    ]
-   },
-   "text": "The same 1999 plan gave height only an aim of about 25 floors. Average floors of buildings holding 84–85 sq m plans in Gangnam, Seocho and Songpa: 12.9 (to 1980), 20.0 (1996–2000), 29.7 (2006 on). The range 5 → 21–36 floors for the five districts is from a pasted text, source not found.",
-   "n": "405 plans of 84–85 sq m",
-   "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2) · Seoul Shinmun 1999",
-   "url": "https://koreascience.kr/article/JAKO201414753675382.pdf"
+   "note": "1 FLOOR LINE = 20% OF THE SITE · SAME FOOTPRINT ASSUMED",
+   "cluster": "BUILDING"
   },
   {
    "id": "M03",
@@ -122,26 +267,12 @@
     "03–2"
    ],
    "title": "FLOOR AREA RATIO OF SEOUL APARTMENTS BY DECADE",
-   "kind": "series",
+   "kind": "sections",
    "status": 1,
    "g": {
-    "unit": "%",
-    "max": 400,
-    "cats": [
-     "–1989",
-     "1990–2000",
-     "2001–10"
-    ],
-    "sets": [
-     {
-      "vals": [
-       194.6,
-       288.0,
-       253.1
-      ]
-     }
-    ],
-    "hrules": [
+    "per": 20,
+    "h": 6,
+    "rules": [
      {
       "v": 300,
       "t": "CEILING 300"
@@ -150,6 +281,20 @@
       "v": 400,
       "t": "CEILING IN 1990: 400",
       "dash": true
+     }
+    ],
+    "items": [
+     {
+      "v": 194.6,
+      "t": "–1989"
+     },
+     {
+      "v": 288.0,
+      "t": "1990–00"
+     },
+     {
+      "v": 253.1,
+      "t": "2001–10"
      }
     ]
    },
@@ -166,7 +311,390 @@
      "Seoul Shinmun 17 Jun 2000",
      "https://www.seoul.co.kr/news/2000/06/17/20000617025006"
     ]
-   ]
+   ],
+   "note": "SAME SCALE AS M01",
+   "cluster": "BUILDING"
+  },
+  {
+   "id": "M02",
+   "host": "SK_HEIGHT",
+   "nums": [
+    "B–11"
+   ],
+   "title": "FLOORS · AN AIM, NOT A CAP",
+   "kind": "sections",
+   "status": 1,
+   "g": {
+    "per": 1,
+    "h": 3.7,
+    "rules": [
+     {
+      "v": 25,
+      "t": "AIM: ABOUT 25",
+      "dash": true
+     }
+    ],
+    "items": [
+     {
+      "v": 12.9,
+      "t": "–1980"
+     },
+     {
+      "v": 20.0,
+      "t": "1996–00"
+     },
+     {
+      "v": 29.7,
+      "t": "2006–"
+     }
+    ]
+   },
+   "text": "The same 1999 plan gave height only an aim of about 25 floors. Average floors of buildings holding 84–85 sq m plans in Gangnam, Seocho and Songpa: 12.9 (to 1980), 20.0 (1996–2000), 29.7 (2006 on). The range 5 → 21–36 floors for the five districts is from a pasted text, source not found.",
+   "n": "405 plans of 84–85 sq m",
+   "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2) · Seoul Shinmun 1999",
+   "url": "https://koreascience.kr/article/JAKO201414753675382.pdf",
+   "note": "1 LINE = 1 FLOOR",
+   "cluster": "BUILDING"
+  },
+  {
+   "id": "M22",
+   "host": "SK_TENURE",
+   "nums": [
+    "B–6",
+    "B–7"
+   ],
+   "title": "FLOORS BY TENURE IN ONE ESTATE",
+   "kind": "sections",
+   "status": 1,
+   "g": {
+    "per": 1,
+    "h": 3.7,
+    "rules": [],
+    "items": [
+     {
+      "v": 35,
+      "t": "SALE"
+     },
+     {
+      "v": 7,
+      "t": "RENTAL",
+      "open": true
+     },
+     {
+      "v": 36,
+      "t": "SALE"
+     },
+     {
+      "v": 7,
+      "t": "RENTAL",
+      "open": true
+     }
+    ],
+    "groups": [
+     "GAEPO",
+     "DAEYEON"
+    ]
+   },
+   "text": "THE H Honor Hills (Gaepo): sale blocks up to 35 floors; the two blocks holding rental homes, 301 and 323, up to 7. Of 23 blocks only those two are clad in near-black stone. Daeyeon Prugio Clacent (Busan): the first compound up to 36 floors, the separate one-block second compound 7 floors; the article implies, but does not state, that it is the rental block. Reported cases, not a rate for all estates.",
+   "n": "2 estates",
+   "src": "Top Daily 2020 · Ttangjipgo 2022",
+   "url": "https://www.topdaily.kr/articles/39009",
+   "note": "1 LINE = 1 FLOOR · TWO CASES",
+   "more": [
+    [
+     "Finish of the rental blocks",
+     "https://v.daum.net/v/E6czDx5ZXL?f=p"
+    ]
+   ],
+   "cluster": "BUILDING"
+  },
+  {
+   "id": "M18",
+   "host": "LAYOUT",
+   "nums": [
+    "10–2",
+    "10–6"
+   ],
+   "title": "BLOCK TYPES, OF EVERY 100 BLOCKS",
+   "kind": "blocks",
+   "status": 1,
+   "g": {
+    "a": 39,
+    "b": 18,
+    "c": 43
+   },
+   "text": "Of 919 blocks in 74 Seoul and Gyeonggi complexes, 56.8% are slab type and 68.1% of those are straight. First-priority competition in one complex: 1,514.2 to 1 for the slab type, 1,063.47 to 1 for the tower type.",
+   "n": "919 blocks, 74 complexes",
+   "src": "Choi & Cho 2010 · Asia Economy 2021",
+   "url": "",
+   "note": "STRAIGHT SLAB 39 · BENT SLAB 18 · OTHER 43",
+   "cluster": "BUILDING"
+  },
+  {
+   "id": "M19",
+   "host": "SUN",
+   "nums": [
+    "10–c"
+   ],
+   "title": "SPACING BETWEEN BLOCKS",
+   "kind": "spacing",
+   "status": 1,
+   "g": {
+    "ratio": 0.5
+   },
+   "text": "Blocks facing each other stand at least half their height apart, and step back from the north boundary by half the height above 10 m. What was built against this rule has not been measured here.",
+   "n": "Rule only",
+   "src": "Building rules (ordinance)",
+   "url": "",
+   "note": "RULE ONLY · BUILT SPACING NOT MEASURED",
+   "cluster": "BUILDING"
+  },
+  {
+   "id": "M28",
+   "host": "LAYOUT",
+   "nums": [
+    "10–2",
+    "B–15"
+   ],
+   "title": "SOUTH-FACING WALL, SHARE OF THE WHOLE PERIMETER",
+   "kind": "mark",
+   "status": 3,
+   "note": "UNDER SURVEY",
+   "g": {},
+   "text": "To be measured on site plans.",
+   "n": "",
+   "src": "",
+   "url": "",
+   "cluster": "BUILDING"
+  },
+  {
+   "id": "M25",
+   "host": "SK_PARCELS",
+   "nums": [
+    "B–1",
+    "U–1"
+   ],
+   "title": "BUILDINGS CLEARED FOR ONE HOUSING PLOT",
+   "kind": "plots",
+   "status": 1,
+   "note": "AREAS TO SCALE · 1 CELL = 1 BUILDING, EQUAL SIZE ASSUMED",
+   "g": {
+    "k": 0.36,
+    "items": [
+     {
+      "t": "SANGDO 15",
+      "n": 589,
+      "a": 141286.8,
+      "p": 119881
+     },
+     {
+      "t": "JANGAN 1",
+      "n": 334,
+      "a": 67951.8,
+      "p": 57046.8
+     },
+     {
+      "t": "CHANGSIN 23",
+      "n": 233,
+      "a": 64822.4,
+      "p": 41236.9
+     },
+     {
+      "t": "SINWOL 72",
+      "n": 124,
+      "a": 29664.7,
+      "p": 24127.9
+     }
+    ]
+   },
+   "text": "Four Seoul redevelopment notices. Sangdo 15: 589 existing buildings on 141,286.8 sq m, one housing plot of 119,881.0. Jangan 1: 334 buildings on 67,951.8, one plot of 57,046.8. Changsin 23: 233 on 64,822.4, main plot 41,236.9. Sinwol 5-dong 72: 124 on 29,664.7, one plot of 24,127.9. The notices count buildings, not parcels: the number of merged parcels is still missing.",
+   "n": "4 zones",
+   "src": "Seoul Notices 2024-623, 2025-178, 2026-334, 2026-527",
+   "url": "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11590NTC202505190004/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A0%9C2025-178%ED%98%B8_%EA%B3%A0%EC%8B%9C.pdf",
+   "more": [
+    [
+     "Jangan 1, Notice 2026-334",
+     "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11000TTC202608050004/%EC%A0%95%EB%B9%84%EA%B3%84%ED%9A%8D%20%EB%B0%8F%20%EC%A0%95%EB%B9%84%EA%B5%AC%EC%97%AD%20%EA%B2%B0%EC%A0%95%20%EA%B3%A0%EC%8B%9C%EB%AC%B8(%EC%84%9C%EC%9A%B8%EC%8B%9C%EC%A0%9C2026-334%ED%98%B8).pdf"
+    ],
+    [
+     "Changsin 23, Notice 2024-623",
+     "https://files-scs.pstatic.net/2025/03/19/bWZvzEvnoi/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A0%9C2023-623%ED%98%B8_%EA%B3%A0%EC%8B%9C.pdf"
+    ],
+    [
+     "Sinwol 5-dong 72, Notice 2026-527",
+     "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11470TTC202603300007/%EA%B3%A0%EC%8B%9C%EB%AC%B8(%EC%8B%A0%EC%9B%945%EB%8F%99%2072%EB%B2%88%EC%A7%80%20%EC%9D%BC%EB%8C%80%20%EC%9E%AC%EA%B0%9C%EB%B0%9C%EC%82%AC%EC%97%85%20%EC%A0%95%EB%B9%84%EA%B3%84%ED%9A%8D%20%EA%B2%B0%EC%A0%95%20%EB%B0%8F%20%EC%A0%95%EB%B9%84%EA%B5%AC%EC%97%AD%20%EC%A7%80%EC%A0%95).pdf"
+    ]
+   ],
+   "cluster": "URBAN FABRIC"
+  },
+  {
+   "id": "M21",
+   "host": "SK_PERMEAB",
+   "nums": [
+    "B–2"
+   ],
+   "title": "STREETS REMOVED AND STREETS LAID, SANGDO 15",
+   "kind": "streets",
+   "status": 1,
+   "g": {
+    "k": 0.36,
+    "out": [
+     [
+      670,
+      4
+     ],
+     [
+      310,
+      4
+     ],
+     [
+      210,
+      5
+     ],
+     [
+      175,
+      4
+     ],
+     [
+      150,
+      4
+     ]
+    ],
+    "in": [
+     [
+      440,
+      8
+     ],
+     [
+      410,
+      12
+     ],
+     [
+      288,
+      10
+     ],
+     [
+      230,
+      8
+     ],
+     [
+      158,
+      8
+     ]
+    ]
+   },
+   "text": "Sangdo 15: five streets 4–6 m wide are struck from the plan, 1,515 m inside the zone, and five streets 8–12 m wide are laid, 1,526 m. The length stays; the narrow streets become wide ones. Elsewhere it differs: Jangan 1 removes at least 901 m (874 → 528, 616 → 526, and 465 m struck) and lays about 514 m; Sinwol 72 strikes one street of 245 m; Changsin 23 removes 39 m and lays 535 m. Only streets fixed in the city plan are listed, so unlisted alleys are not counted. Shorter streets are therefore not a general result.",
+   "n": "4 zones",
+   "src": "Seoul Notices 2024-623, 2025-178, 2026-334, 2026-527",
+   "url": "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11590NTC202505190004/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A0%9C2025-178%ED%98%B8_%EA%B3%A0%EC%8B%9C.pdf",
+   "note": "LENGTH AND WIDTH TO SCALE",
+   "more": [
+    [
+     "Jangan 1, Notice 2026-334",
+     "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11000TTC202608050004/%EC%A0%95%EB%B9%84%EA%B3%84%ED%9A%8D%20%EB%B0%8F%20%EC%A0%95%EB%B9%84%EA%B5%AC%EC%97%AD%20%EA%B2%B0%EC%A0%95%20%EA%B3%A0%EC%8B%9C%EB%AC%B8(%EC%84%9C%EC%9A%B8%EC%8B%9C%EC%A0%9C2026-334%ED%98%B8).pdf"
+    ],
+    [
+     "Changsin 23, Notice 2024-623",
+     "https://files-scs.pstatic.net/2025/03/19/bWZvzEvnoi/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A0%9C2023-623%ED%98%B8_%EA%B3%A0%EC%8B%9C.pdf"
+    ],
+    [
+     "Sinwol 5-dong 72, Notice 2026-527",
+     "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11470TTC202603300007/%EA%B3%A0%EC%8B%9C%EB%AC%B8(%EC%8B%A0%EC%9B%945%EB%8F%99%2072%EB%B2%88%EC%A7%80%20%EC%9D%BC%EB%8C%80%20%EC%9E%AC%EA%B0%9C%EB%B0%9C%EC%82%AC%EC%97%85%20%EC%A0%95%EB%B9%84%EA%B3%84%ED%9A%8D%20%EA%B2%B0%EC%A0%95%20%EB%B0%8F%20%EC%A0%95%EB%B9%84%EA%B5%AC%EC%97%AD%20%EC%A7%80%EC%A0%95).pdf"
+    ],
+    [
+     "Joo & Kim 2019, two superblocks in Yeoksam 2-dong (abstract only)",
+     "https://koreascience.or.kr/article/JAKO201932964974887.pub?lang=en"
+    ]
+   ],
+   "cluster": "URBAN FABRIC"
+  },
+  {
+   "id": "M14",
+   "host": "R",
+   "nums": [
+    "03–3",
+    "03–2"
+   ],
+   "title": "HOMES AFTER REBUILDING, FOR EVERY 100 BEFORE",
+   "kind": "stack",
+   "status": 1,
+   "g": {
+    "cols": 14,
+    "u": 3.6,
+    "items": [
+     {
+      "n": 100,
+      "t": "BEFORE"
+     },
+     {
+      "n": 126,
+      "t": "PLAN 1999"
+     },
+     {
+      "n": 147,
+      "t": "PLANNED"
+     },
+     {
+      "n": 161,
+      "t": "BUILT 2020–25"
+     },
+     {
+      "n": 203,
+      "t": "DUNCHON"
+     }
+    ]
+   },
+   "text": "For every 100 homes demolished: 126 in the 1999 plan for the five low-density districts (50,152 → 63,171); 147 as the average of planned Seoul reconstructions (817 → 1,199); 161 in reconstructions completed 2020–2025 (45,854 → 74,003); 203 at Dunchon (5,930 → 12,032).",
+   "n": "Seoul",
+   "src": "Seoul Shinmun 1999 · MOLIT 2022 · Seoul Economic Daily 2026 · Economist 2022",
+   "url": "https://m.seoul.co.kr/news/1999/08/11/19990811010003",
+   "note": "1 CELL = 1 HOME · OUTLINE = THE FIRST 100",
+   "cluster": "URBAN FABRIC"
+  },
+  {
+   "id": "M13",
+   "host": "SK_PARCELS",
+   "nums": [
+    "B–1",
+    "U–1"
+   ],
+   "title": "SEOUL ESTATES BY NUMBER OF HOMES",
+   "kind": "sizes",
+   "status": 1,
+   "g": {
+    "items": [
+     {
+      "t": "UNDER 300",
+      "n": 46,
+      "l": "46.4%",
+      "s": 4
+     },
+     {
+      "t": "300–499",
+      "n": 20,
+      "l": "20.1%",
+      "s": 6.3
+     },
+     {
+      "t": "500–999",
+      "n": 21,
+      "l": "20.3%",
+      "s": 9
+     },
+     {
+      "t": "1,000 +",
+      "n": 13,
+      "l": "13.2%",
+      "s": 13
+     }
+    ]
+   },
+   "text": "Of 3,195 Seoul estates, 46.4% have under 300 homes and 13.2% have 1,000 or more. Among estates approved in 2001–2010, 57.5% had under 300; among those approved since 2021, 18.2% have 1,000 or more. A count of registered estates by a property-data firm.",
+   "n": "3,195 estates",
+   "src": "Nextground via Supple 2026",
+   "url": "https://supple.kr/news/cmwoeibhlca6lkwp8uunm8wzf",
+   "note": "1 SQUARE = 1 ESTATE IN 100",
+   "cluster": "URBAN FABRIC"
   },
   {
    "id": "M04",
@@ -175,214 +703,253 @@
     "I–4"
    ],
    "title": "FIRST NEW TOWNS · ESTATES ABOVE THE 180% LINE",
-   "kind": "bars",
+   "kind": "grids",
    "status": 1,
    "g": {
-    "unit": "%",
-    "max": 100,
+    "cols": 10,
+    "u": 4.4,
     "items": [
      {
       "t": "BUNDANG",
-      "v": 52
+      "fill": 52,
+      "l": "52"
      },
      {
       "t": "ILSAN",
-      "v": 56
+      "fill": 56,
+      "l": "56"
      },
      {
-      "t": "PYEONGCHON",
-      "v": 83
+      "t": "P.CHON",
+      "fill": 83,
+      "l": "83"
      },
      {
       "t": "SANBON",
-      "v": 85
+      "fill": 85,
+      "l": "85"
      },
      {
-      "t": "JUNGDONG",
-      "v": 98
+      "t": "J.DONG",
+      "fill": 98,
+      "l": "98"
      }
     ]
    },
    "text": "353 estates and about 280,000 homes in the five first new towns average 188%. The trade treats 180% as the line above which rebuilding does not pay; it is a rule of thumb, not a law. Share of estates above it: Bundang 52%, Ilsan 56%, Pyeongchon 83%, Sanbon 85%, Jungdong 98%.",
    "n": "353 estates",
    "src": "Korea Housing Institute via New Daily 2023 · Bizwatch 2023",
-   "url": "https://biz.newdaily.co.kr/site/data/html/2023/11/02/2023110200356.amp.html"
+   "url": "https://biz.newdaily.co.kr/site/data/html/2023/11/02/2023110200356.amp.html",
+   "note": "1 CELL = 1 ESTATE IN 100 · 180% IS A TRADE RULE OF THUMB",
+   "cluster": "URBAN FABRIC"
   },
   {
-   "id": "M05",
-   "host": "PLAN84",
+   "id": "M24",
+   "host": "SK_PRELAND",
    "nums": [
-    "N–3",
-    "N–1"
+    "B–10"
    ],
-   "title": "THE 84 THAT IS NOT 84 · AREA ACTUALLY USED",
-   "kind": "axis",
+   "title": "MYEONGJI · FARMLAND FIRST KEPT OUT, THEN TAKEN IN",
+   "kind": "kept",
    "status": 1,
    "g": {
-    "unit": "sq m",
-    "min": 50,
-    "max": 120,
-    "rules": [
-     {
-      "v": 60,
-      "t": "LEGAL SIZE 60"
-     },
-     {
-      "v": 85,
-      "t": "LEGAL SIZE 85"
-     }
-    ],
-    "rows": [
-     {
-      "t": "SOLD AS 84–85",
-      "pts": [
-       84.76,
-       91.57,
-       111.95
-      ]
-     },
-     {
-      "t": "SOLD AS 59–60",
-      "pts": [
-       59.74,
-       65.41,
-       81.71
-      ]
-     }
-    ]
+    "all": 640.5,
+    "in": 192.2,
+    "t": "4.483 KM²",
+    "t2": "FARMLAND 1.922 KM²"
    },
-   "text": "The name of the unit stays under the legal size while the area in use grows. 84–85 sq m units: 84.76 sq m (measured to wall centre lines, before 1998), 91.57 (inside dimensions, to 2005), 111.95 (balcony converted, 2006 on). 59–60 sq m units: 59.74, 65.41, 81.71. An increase of 32–37%.",
-   "n": "391 and 142 plans, Gangnam, Seocho, Songpa",
-   "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2)",
-   "url": "https://koreascience.kr/article/JAKO201414753675382.pdf"
-  },
-  {
-   "id": "M06",
-   "host": "BALCONY",
-   "nums": [
-    "N–3",
-    "B–14"
-   ],
-   "title": "BALCONY AREA OF THE 84–85 SQ M UNIT",
-   "kind": "series",
-   "status": 1,
-   "g": {
-    "unit": "sq m",
-    "max": 35,
-    "cats": [
-     "–80",
-     "81–85",
-     "86–90",
-     "91–95",
-     "96–00",
-     "01–05",
-     "06–"
-    ],
-    "sets": [
-     {
-      "vals": [
-       11.5,
-       14.14,
-       16.55,
-       19.83,
-       21.21,
-       25.77,
-       30.11
-      ]
-     }
-    ],
-    "vrule": {
-     "after": 5,
-     "t": "DEC 2005: CONVERSION"
-    }
-   },
-   "text": "The rule: balcony area up to 1.5 m deep along the longest outer wall is not counted as floor area (1.2 m until 1988). From December 2005 it may be converted into rooms. Balcony area of the 84–85 sq m unit by period: 11.5, 14.14, 16.55, 19.83, 21.21, 25.77, 30.11 sq m.",
-   "n": "391 plans, Gangnam, Seocho, Songpa",
-   "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2) · Building Act decree",
-   "url": "https://koreascience.kr/article/JAKO201414753675382.pdf",
+   "text": "In 2003 the U-shaped main zone of 4.483 sq km was designated and the 1.922 sq km inside it was left out because it was prime farmland. In 2011 it was taken in, making 6.405 sq km. The share of paddy, field and housing in the main zone before the new town has not been found. That the area grew spring onions, and was salt pans before that, comes from an open wiki and is to be checked.",
+   "n": "Myeongji, Busan",
+   "src": "Seoul Shinmun 2011",
+   "url": "https://go.seoul.co.kr/news/newsView.php?id=20111215016015",
+   "note": "AREAS TO SCALE · OUTLINE SIMPLIFIED",
    "more": [
     [
-     "History of the balcony rule, 2006 review",
-     "https://koreascience.kr/article/JAKO200617639066742.pdf"
+     "Myeongji zone, development authority",
+     "https://www.bjfez.go.kr/kor/01408/01442/01576.web"
     ]
-   ]
+   ],
+   "cluster": "URBAN FABRIC"
   },
   {
-   "id": "M07",
-   "host": "SK_FRONT",
+   "id": "M17",
+   "host": "CONTRIB",
    "nums": [
-    "B–14"
+    "I–1",
+    "U–2"
    ],
-   "title": "ROOMS ON THE FRONT OF THE 85 SQ M UNIT · TO CHECK",
-   "kind": "series",
-   "status": 2,
-   "g": {
-    "unit": "bays",
-    "max": 4,
-    "cats": [
-     "2000",
-     "2005",
-     "2010",
-     "2015",
-     "2020"
-    ],
-    "sets": [
-     {
-      "vals": [
-       2.0,
-       2.7,
-       3.2,
-       3.3,
-       3.4
-      ],
-      "check": true
-     }
-    ],
-    "vrule": {
-     "after": 1,
-     "t": "DEC 2005: BALCONY RULE"
-    }
-   },
-   "text": "Average number of bays by year of approval: 2.0 (2000), 2.7, 3.2, 3.3, 3.4 (2020), given in a pasted text as 931 Seoul complexes and 1,713 plans; the paper has not been found. Two other studies agree on the direction: two-bay plans dominate in 1996–2000 and give way to three, and bays increase after the balcony rule changed.",
-   "n": "931 complexes, 1,713 plans (as pasted)",
-   "src": "Pasted text (source to find) · Park et al. 2012, KIEAE Journal",
-   "url": "https://koreascience.kr/article/JAKO201230360545273.page?lang=en"
-  },
-  {
-   "id": "M08",
-   "host": "SK_NHS85",
-   "nums": [
-    "B–5",
-    "N–1",
-    "16–1"
-   ],
-   "title": "PLANS DRAWN AT 59–60 OR 84–85 SQ M",
-   "kind": "series",
+   "title": "LAND GIVEN TO PUBLIC USE",
+   "kind": "give",
    "status": 1,
    "g": {
-    "unit": "%",
-    "max": 100,
-    "cats": [
-     "–1980",
-     "–1990",
-     "–2000",
-     "2001–"
-    ],
-    "sets": [
+    "items": [
      {
-      "vals": [
-       10.2,
-       37.7,
-       67.2,
-       85.0
-      ]
+      "t": "HAN RIVER",
+      "v": 10
+     },
+     {
+      "t": "EUNMA",
+      "v": 13.2
+     },
+     {
+      "t": "SIBEOM",
+      "v": 20
+     },
+     {
+      "t": "HAENGDANG 7",
+      "v": 31.1
      }
     ]
    },
-   "text": "Of unit plans under 85 sq m, the share drawn at exactly 59–60 or 84–85 sq m: 10.2% (to 1980), 37.7% (to 1990), 67.2% (to 2000), 85.0% (2001 on). The sizes are the thresholds of housing law and of the subscription accounts.",
-   "n": "908 plans, Gangnam, Seocho, Songpa",
-   "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2)",
-   "url": "https://koreascience.kr/article/JAKO201414753675382.pdf"
+   "text": "Share of the site given for roads, parks and schools: Han River estates 10% (15% until 2021), Eunma 13.2%, Yeouido Sibeom 20% at a ratio of 400%. At Haengdang 7 the zone of 48,345.3 sq m left 33,316.2 sq m for the estate.",
+   "n": "Cases",
+   "src": "Seoul Metropolitan Government 2026 · MTN 2023",
+   "url": "https://mediahub.seoul.go.kr/archives/2019425",
+   "note": "SITE = 100% · BLACK = GIVEN",
+   "cluster": "URBAN FABRIC"
+  },
+  {
+   "id": "M26",
+   "host": "SK_PERMEAB",
+   "nums": [
+    "B–2"
+   ],
+   "title": "CROSSINGS PER KM², BEFORE AND AFTER",
+   "kind": "mark",
+   "status": 3,
+   "note": "UNDER SURVEY",
+   "g": {},
+   "text": "To be counted on the cadastral maps of the four zones in M21.",
+   "n": "",
+   "src": "",
+   "url": "",
+   "cluster": "URBAN FABRIC"
+  },
+  {
+   "id": "M12",
+   "host": "SK_GROUND",
+   "nums": [
+    "B–12",
+    "B–13"
+   ],
+   "title": "GROUND BUILT ON, AVERAGE ESTATE",
+   "kind": "ground",
+   "status": 1,
+   "g": {
+    "v": 22.4,
+    "t": "BUILT ON 22.4%",
+    "t2": "OPEN 77.6%"
+   },
+   "text": "Across 2,172 Seoul apartment complexes built 1970–2014 the average building coverage is 22.4%, near 20% in every period, while the floor area ratio rose from under 100% to 276%. The complexes take up 18.4% of the city's residential land.",
+   "n": "2,172 complexes",
+   "src": "Hwang 2018, Int. Planning History Society",
+   "url": "https://journals.open.tudelft.nl/iphs/article/download/2736/2947/7690",
+   "note": "UNBUILT IS NOT THE SAME AS OPEN TO THE PUBLIC",
+   "cluster": "GROUND · ACCESS"
+  },
+  {
+   "id": "M11",
+   "host": "RULES",
+   "nums": [
+    "15–3",
+    "B–13",
+    "B–18"
+   ],
+   "title": "ESTATES WITH A VEHICLE BARRIER, OF EVERY 100",
+   "kind": "gates",
+   "status": 1,
+   "g": {
+    "items": [
+     {
+      "t": "1970s",
+      "fill": 24,
+      "l": "24.1"
+     },
+     {
+      "t": "1980s",
+      "fill": 37,
+      "l": "36.8"
+     },
+     {
+      "t": "1990s",
+      "fill": 65,
+      "l": "65.0"
+     },
+     {
+      "t": "2000s",
+      "fill": 95,
+      "l": "95.0"
+     }
+    ]
+   },
+   "text": "Seoul estates of 300 homes or more, November 2010. A vehicle barrier at the estate entrance: 24.1% of 1970s estates, 36.8%, 65.0%, 95.0% of 2000s estates. A resident-recognition entry system: 6.9%, 13.9%, 46.2%, 95.0%. On an eight-point index of closure the mean rises from 3.72 to 6.11, and each point goes with about 1.2% more price per pyeong (p = .047).",
+   "n": "1,093 estates",
+   "src": "Kim & Choi 2012, J. Korean Housing Assoc. 23(5)",
+   "url": "https://koreascience.kr/article/JAKO201233355897028.pdf",
+   "note": "CLOSED SQUARE = BARRIER · RESIDENT-ONLY ENTRY 6.9 → 95.0%",
+   "cluster": "GROUND · ACCESS"
+  },
+  {
+   "id": "M16",
+   "host": "SK_PASSAGE",
+   "nums": [
+    "G–1",
+    "B–3"
+   ],
+   "title": "RENEWAL PLANS GIVEN FLOOR AREA FOR A PASSAGE OR AN OPEN ESTATE",
+   "kind": "grids",
+   "status": 1,
+   "g": {
+    "cols": 13,
+    "u": 13,
+    "n": 13,
+    "items": [
+     {
+      "t": "10 OF 13",
+      "fill": 10,
+      "l": ""
+     }
+    ]
+   },
+   "text": "Of 13 renewal plans passed by Seoul's planning committee in one year, 10 received a floor-area bonus for a public passage or an open estate. At Sinbanpo 4, 10% of the 299.98% is for a passage.",
+   "n": "13 plans, one year",
+   "src": "SBS Biz 2024 · Seoul Urban Planning Committee",
+   "url": "https://biz.sbs.co.kr/amp/article/20000161351",
+   "note": "1 CELL = 1 PLAN",
+   "cluster": "GROUND · ACCESS"
+  },
+  {
+   "id": "M15",
+   "host": "MIX",
+   "nums": [
+    "G–4",
+    "G–3"
+   ],
+   "title": "MIXED ESTATES MANAGED BY SH",
+   "kind": "grids",
+   "status": 1,
+   "g": {
+    "cols": 10,
+    "u": 5,
+    "items": [
+     {
+      "t": "ESTATES",
+      "fill": 59,
+      "l": "59%"
+     },
+     {
+      "t": "HOMES",
+      "fill": 31,
+      "l": "31%"
+     }
+    ]
+   },
+   "text": "Of 758 estates managed by SH at the end of 2024, 448 mix sale and rental homes (59%), holding 82,392 of about 260,000 homes (31%). In 135 of them rental homes are 10–20% of the estate; in 77, under 10%.",
+   "n": "758 estates",
+   "src": "SH Urban Research Institute via Financial News 2026 · MTN 2026",
+   "url": "https://www.fnnews.com/news/202604291359346643",
+   "note": "1 CELL = 1 IN 100",
+   "cluster": "GROUND · ACCESS"
   },
   {
    "id": "M09",
@@ -390,32 +957,27 @@
    "nums": [
     "B–16"
    ],
-   "title": "PARKING SPACES PER HOME BY DECADE OF MOVING IN",
-   "kind": "series",
+   "title": "PARKING SPACES FOR EVERY 10 HOMES, BY DECADE",
+   "kind": "stalls",
    "status": 1,
    "g": {
-    "unit": "",
-    "max": 1.5,
-    "cats": [
-     "1970s",
-     "1990s",
-     "2010s",
-     "2020s"
-    ],
-    "sets": [
+    "rule": 10,
+    "items": [
      {
-      "vals": [
-       0.73,
-       0.93,
-       1.15,
-       1.24
-      ]
-     }
-    ],
-    "hrules": [
+      "t": "1970s",
+      "v": 7.3
+     },
      {
-      "v": 1.0,
-      "t": "RULE: AT LEAST 1 PER HOME"
+      "t": "1990s",
+      "v": 9.3
+     },
+     {
+      "t": "2010s",
+      "v": 11.5
+     },
+     {
+      "t": "2020s",
+      "v": 12.4
      }
     ]
    },
@@ -432,7 +994,9 @@
      "Art. 27 as quoted in a 2016 study",
      "https://koreascience.kr/article/JAKO201620861242828.pdf"
     ]
-   ]
+   ],
+   "note": "LINE = RULE: AT LEAST 1 PER HOME",
+   "cluster": "GROUND · ACCESS"
   },
   {
    "id": "M10",
@@ -441,321 +1005,34 @@
     "B–16",
     "B–17"
    ],
-   "title": "PARKING FOR 100 HOMES, BEFORE AND AFTER REBUILDING · TO CHECK",
-   "kind": "repeat",
+   "title": "PARKING FOR 100 HOMES, BEFORE AND AFTER REBUILDING",
+   "kind": "grids",
    "status": 2,
    "g": {
-    "cols": 10,
-    "u": 4.4,
+    "cols": 14,
+    "u": 4,
+    "check": true,
     "items": [
      {
-      "t": "49",
+      "t": "BEFORE",
       "n": 49,
-      "check": true
+      "fill": 0,
+      "l": "49"
      },
      {
-      "t": "141",
+      "t": "AFTER",
       "n": 141,
-      "check": true
+      "fill": 0,
+      "l": "141"
      }
     ]
    },
    "text": "Jamsil and Banpo low-density reconstructions together: homes 25,370 → 30,333 (×1.20), parking spaces 12,409 → 42,756 (×3.45), that is 49 → 141 spaces for every 100 homes. From a pasted text citing a Seoul report; the report has not been found.",
    "n": "As pasted",
    "src": "Pasted text (source to find)",
-   "url": ""
-  },
-  {
-   "id": "M11",
-   "host": "RULES",
-   "nums": [
-    "15–3",
-    "B–13",
-    "B–18"
-   ],
-   "title": "CLOSED ENTRANCES BY DECADE OF COMPLETION",
-   "kind": "series",
-   "status": 1,
-   "g": {
-    "unit": "%",
-    "max": 100,
-    "cats": [
-     "1970s",
-     "1980s",
-     "1990s",
-     "2000s"
-    ],
-    "sets": [
-     {
-      "t": "VEHICLE BARRIER",
-      "vals": [
-       24.1,
-       36.8,
-       65.0,
-       95.0
-      ]
-     },
-     {
-      "t": "RESIDENT-ONLY ENTRY",
-      "vals": [
-       6.9,
-       13.9,
-       46.2,
-       95.0
-      ],
-      "open": true
-     }
-    ]
-   },
-   "text": "Seoul estates of 300 homes or more, November 2010. A vehicle barrier at the estate entrance: 24.1% of 1970s estates, 36.8%, 65.0%, 95.0% of 2000s estates. A resident-recognition entry system: 6.9%, 13.9%, 46.2%, 95.0%. On an eight-point index of closure the mean rises from 3.72 to 6.11, and each point goes with about 1.2% more price per pyeong (p = .047).",
-   "n": "1,093 estates",
-   "src": "Kim & Choi 2012, J. Korean Housing Assoc. 23(5)",
-   "url": "https://koreascience.kr/article/JAKO201233355897028.pdf"
-  },
-  {
-   "id": "M12",
-   "host": "SK_GROUND",
-   "nums": [
-    "B–12",
-    "B–13"
-   ],
-   "title": "GROUND BUILT ON, AVERAGE ESTATE",
-   "kind": "area",
-   "status": 1,
-   "g": {
-    "v": 22.4,
-    "t": "BUILT ON 22.4%",
-    "t2": "OPEN 77.6%"
-   },
-   "text": "Across 2,172 Seoul apartment complexes built 1970–2014 the average building coverage is 22.4%, near 20% in every period, while the floor area ratio rose from under 100% to 276%. The complexes take up 18.4% of the city's residential land.",
-   "n": "2,172 complexes",
-   "src": "Hwang 2018, Int. Planning History Society",
-   "url": "https://journals.open.tudelft.nl/iphs/article/download/2736/2947/7690"
-  },
-  {
-   "id": "M13",
-   "host": "SK_PARCELS",
-   "nums": [
-    "B–1",
-    "U–1"
-   ],
-   "title": "SEOUL ESTATES BY NUMBER OF HOMES",
-   "kind": "bars",
-   "status": 1,
-   "g": {
-    "unit": "%",
-    "max": 60,
-    "items": [
-     {
-      "t": "UNDER 300",
-      "v": 46.4
-     },
-     {
-      "t": "300–499",
-      "v": 20.1
-     },
-     {
-      "t": "500–999",
-      "v": 20.3
-     },
-     {
-      "t": "1,000 OR MORE",
-      "v": 13.2
-     }
-    ]
-   },
-   "text": "Of 3,195 Seoul estates, 46.4% have under 300 homes and 13.2% have 1,000 or more. Among estates approved in 2001–2010, 57.5% had under 300; among those approved since 2021, 18.2% have 1,000 or more. A count of registered estates by a property-data firm.",
-   "n": "3,195 estates",
-   "src": "Nextground via Supple 2026",
-   "url": "https://supple.kr/news/cmwoeibhlca6lkwp8uunm8wzf"
-  },
-  {
-   "id": "M14",
-   "host": "R",
-   "nums": [
-    "03–3",
-    "03–2"
-   ],
-   "title": "HOMES AFTER REBUILDING, FOR EVERY 100 BEFORE",
-   "kind": "repeat",
-   "status": 1,
-   "g": {
-    "cols": 10,
-    "u": 3.5,
-    "items": [
-     {
-      "t": "100",
-      "n": 100,
-      "open": true
-     },
-     {
-      "t": "126",
-      "n": 126
-     },
-     {
-      "t": "147",
-      "n": 147
-     },
-     {
-      "t": "161",
-      "n": 161
-     },
-     {
-      "t": "203",
-      "n": 203
-     }
-    ]
-   },
-   "text": "For every 100 homes demolished: 126 in the 1999 plan for the five low-density districts (50,152 → 63,171); 147 as the average of planned Seoul reconstructions (817 → 1,199); 161 in reconstructions completed 2020–2025 (45,854 → 74,003); 203 at Dunchon (5,930 → 12,032).",
-   "n": "Seoul",
-   "src": "Seoul Shinmun 1999 · MOLIT 2022 · Seoul Economic Daily 2026 · Economist 2022",
-   "url": "https://m.seoul.co.kr/news/1999/08/11/19990811010003"
-  },
-  {
-   "id": "M15",
-   "host": "MIX",
-   "nums": [
-    "G–4",
-    "G–3"
-   ],
-   "title": "MIXED ESTATES MANAGED BY SH",
-   "kind": "bars",
-   "status": 1,
-   "g": {
-    "unit": "%",
-    "max": 100,
-    "items": [
-     {
-      "t": "ESTATES THAT ARE MIXED",
-      "v": 59
-     },
-     {
-      "t": "HOMES IN THEM",
-      "v": 31
-     },
-     {
-      "t": "RENTAL SHARE 10–20%",
-      "v": 37.7
-     },
-     {
-      "t": "RENTAL SHARE UNDER 10%",
-      "v": 21.5
-     }
-    ]
-   },
-   "text": "Of 758 estates managed by SH at the end of 2024, 448 mix sale and rental homes (59%), holding 82,392 of about 260,000 homes (31%). In 135 of them rental homes are 10–20% of the estate; in 77, under 10%.",
-   "n": "758 estates",
-   "src": "SH Urban Research Institute via Financial News 2026 · MTN 2026",
-   "url": "https://www.fnnews.com/news/202604291359346643"
-  },
-  {
-   "id": "M16",
-   "host": "SK_PASSAGE",
-   "nums": [
-    "G–1",
-    "B–3"
-   ],
-   "title": "RENEWAL PLANS GIVEN FLOOR AREA FOR A PASSAGE OR AN OPEN ESTATE",
-   "kind": "repeat",
-   "status": 1,
-   "g": {
-    "cols": 13,
-    "u": 12,
-    "items": [
-     {
-      "t": "10 OF 13",
-      "n": 13,
-      "fill": 10
-     }
-    ]
-   },
-   "text": "Of 13 renewal plans passed by Seoul's planning committee in one year, 10 received a floor-area bonus for a public passage or an open estate. At Sinbanpo 4, 10% of the 299.98% is for a passage.",
-   "n": "13 plans, one year",
-   "src": "SBS Biz 2024 · Seoul Urban Planning Committee",
-   "url": "https://biz.sbs.co.kr/amp/article/20000161351"
-  },
-  {
-   "id": "M17",
-   "host": "CONTRIB",
-   "nums": [
-    "I–1",
-    "U–2"
-   ],
-   "title": "LAND GIVEN TO PUBLIC USE",
-   "kind": "bars",
-   "status": 1,
-   "g": {
-    "unit": "%",
-    "max": 40,
-    "items": [
-     {
-      "t": "HAN RIVER ESTATES",
-      "v": 10
-     },
-     {
-      "t": "EUNMA",
-      "v": 13.2
-     },
-     {
-      "t": "YEOUIDO SIBEOM",
-      "v": 20
-     },
-     {
-      "t": "HAENGDANG 7",
-      "v": 31.1
-     }
-    ]
-   },
-   "text": "Share of the site given for roads, parks and schools: Han River estates 10% (15% until 2021), Eunma 13.2%, Yeouido Sibeom 20% at a ratio of 400%. At Haengdang 7 the zone of 48,345.3 sq m left 33,316.2 sq m for the estate.",
-   "n": "Cases",
-   "src": "Seoul Metropolitan Government 2026 · MTN 2023",
-   "url": "https://mediahub.seoul.go.kr/archives/2019425"
-  },
-  {
-   "id": "M18",
-   "host": "LAYOUT",
-   "nums": [
-    "10–2",
-    "10–6"
-   ],
-   "title": "BLOCK TYPE",
-   "kind": "bars",
-   "status": 1,
-   "g": {
-    "unit": "%",
-    "max": 100,
-    "items": [
-     {
-      "t": "SLAB BLOCKS",
-      "v": 56.8
-     },
-     {
-      "t": "OF THOSE, STRAIGHT",
-      "v": 68.1
-     }
-    ]
-   },
-   "text": "Of 919 blocks in 74 Seoul and Gyeonggi complexes, 56.8% are slab type and 68.1% of those are straight. First-priority competition in one complex: 1,514.2 to 1 for the slab type, 1,063.47 to 1 for the tower type.",
-   "n": "919 blocks, 74 complexes",
-   "src": "Choi & Cho 2010 · Asia Economy 2021",
-   "url": ""
-  },
-  {
-   "id": "M19",
-   "host": "SUN",
-   "nums": [
-    "10–c"
-   ],
-   "title": "SPACING BETWEEN BLOCKS · THE RULE",
-   "kind": "spacing",
-   "status": 1,
-   "g": {
-    "ratio": 0.5
-   },
-   "text": "Blocks facing each other stand at least half their height apart, and step back from the north boundary by half the height above 10 m. What was built against this rule has not been measured here.",
-   "n": "Rule only",
-   "src": "Building rules (ordinance)",
-   "url": ""
+   "url": "",
+   "note": "TO CHECK · SOURCE NOT FOUND",
+   "cluster": "GROUND · ACCESS"
   },
   {
    "id": "M20",
@@ -764,8 +1041,8 @@
     "B–19",
     "15–1"
    ],
-   "title": "COMMON FEE BY SIZE OF ESTATE · TO CHECK",
-   "kind": "bars",
+   "title": "COMMON FEE PER SQ M FALLS WITH SIZE: 1,686 → 1,333 WON",
+   "kind": "mark",
    "status": 2,
    "g": {
     "unit": "",
@@ -796,69 +1073,45 @@
    "text": "Common management fee per sq m of floor area, April 2026: 1,686 won in estates of 150–299 homes, 1,437, 1,376, and 1,333 won in estates of 1,000 or more. Quoted from K-apt in a marketing text; the register itself has not been checked.",
    "n": "K-apt, as quoted",
    "src": "K-apt as quoted in a sales column 2026",
-   "url": "https://brunch.co.kr/@2002cta/4570"
+   "url": "https://brunch.co.kr/@2002cta/4570",
+   "note": "TO CHECK · K-APT, QUOTED SECOND-HAND",
+   "cluster": "GROUND · ACCESS"
   },
   {
-   "id": "M21",
-   "host": "SK_PERMEAB",
+   "id": "M27",
+   "host": "RULES",
    "nums": [
-    "B–2"
+    "B–13",
+    "15–3"
    ],
-   "title": "TO MEASURE · PARCELS MERGED, STREET LENGTH, CROSSINGS",
-   "kind": "none",
+   "title": "GATES PER 100 M OF ESTATE BOUNDARY",
+   "kind": "mark",
    "status": 3,
+   "note": "UNDER SURVEY",
    "g": {},
-   "text": "No general number yet. A study of two adjoining superblocks in Yeoksam 2-dong finds the low-rise block higher on all four of its indexes (mix of uses, contact between buildings and street, access points, permeability); its tables have not been read. The 1999 plan for the low-density districts raised the arterial road share from 5.4% to 9.1%.",
-   "n": "",
-   "src": "Joo & Kim 2019, J. Architectural Inst. of Korea · Seoul Shinmun 1999",
-   "url": "https://koreascience.or.kr/article/JAKO201932964974887.pub?lang=en"
-  },
-  {
-   "id": "M22",
-   "host": "SK_TENURE",
-   "nums": [
-    "B–6",
-    "B–7"
-   ],
-   "title": "TO MEASURE · FLOORS, ORIENTATION, FINISH, ENTRANCES BY TENURE",
-   "kind": "none",
-   "status": 3,
-   "g": {},
-   "text": "No number yet. Differences between sale and rental blocks are reported case by case (G–4).",
+   "text": "To be measured on site plans.",
    "n": "",
    "src": "",
-   "url": ""
+   "url": "",
+   "cluster": "GROUND · ACCESS"
   },
   {
-   "id": "M23",
-   "host": "SK_BRIEF",
+   "id": "M29",
+   "host": "SK_GROUND",
    "nums": [
-    "B–8",
-    "B–9"
+    "B–12",
+    "B–13"
    ],
-   "title": "TO FIND · A DEVELOPER'S PRODUCT PLAN",
-   "kind": "none",
+   "title": "GROUND ACTUALLY OPEN TO THE PUBLIC, OF THE UNBUILT 77.6%",
+   "kind": "mark",
    "status": 3,
+   "note": "UNDER SURVEY",
    "g": {},
-   "text": "No document yet that shows a developer choosing the block type from demand.",
+   "text": "To be measured: this separates unbuilt ground from public ground.",
    "n": "",
    "src": "",
-   "url": ""
-  },
-  {
-   "id": "M24",
-   "host": "SK_PRELAND",
-   "nums": [
-    "B–10"
-   ],
-   "title": "TO RECORD · THE LAND BEFORE THE NEW TOWN",
-   "kind": "none",
-   "status": 3,
-   "g": {},
-   "text": "To be recorded from the author's own documents (Myeongji).",
-   "n": "",
-   "src": "",
-   "url": ""
+   "url": "",
+   "cluster": "GROUND · ACCESS"
   }
  ]
 }
