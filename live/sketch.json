@@ -1,5 +1,5 @@
 {
- "about": "가정 스케치 — 건축 · 도시 스케일의 관계를 만들기 위해 더해야 할 항(빨강) · 선(빨강 점선) · 문서 자리(검은 상자). 확인 전. '스케치' 버튼으로 켜고 끈다.",
+ "about": "가정 스케치(빨강) — 건축 · 도시 스케일의 관계를 만들기 위해 더하는 항과 선. 선 모양은 지도와 같은 문법(1 실선 = 기록이 받침, 2 점선 = 일부만, 3 자료 없음 = 끊긴 선). 판정 셈에는 넣지 않는다. 숫자로 그린 도식은 measures.json.",
  "nodes": [
   {
    "id": "SK_PARCELS",
@@ -56,51 +56,175 @@
     "THE NEW TOWN"
    ],
    "near": "NEWTOWN"
+  },
+  {
+   "id": "SK_HEIGHT",
+   "en": [
+    "BUILDING HEIGHT"
+   ],
+   "near": "FAR"
+  },
+  {
+   "id": "SK_GROUND",
+   "en": [
+    "OPEN GROUND",
+    "INSIDE THE ESTATE"
+   ],
+   "near": "RULES"
+  },
+  {
+   "id": "SK_FRONT",
+   "en": [
+    "FRONTAGE · BAYS"
+   ],
+   "near": "BALCONY"
+  },
+  {
+   "id": "SK_PARK",
+   "en": [
+    "PARKING",
+    "PER HOME"
+   ],
+   "near": "S"
   }
  ],
  "lines": [
-  [
-   "ASSEMBLY",
-   "SK_PARCELS"
-  ],
-  [
-   "SK_PARCELS",
-   "SK_PERMEAB"
-  ],
-  [
-   "CONTRIB",
-   "SK_PASSAGE"
-  ],
-  [
-   "SK_PASSAGE",
-   "RULES"
-  ],
-  [
-   "SK_NHS85",
-   "PLAN84"
-  ],
-  [
-   "MIX",
-   "SK_TENURE"
-  ],
-  [
-   "SK_TENURE",
-   "RULES"
-  ],
-  [
-   "HPD",
-   "SK_BRIEF"
-  ],
-  [
-   "SK_BRIEF",
-   "LAYOUT"
-  ],
-  [
-   "SK_PRELAND",
-   "NEWTOWN"
-  ]
+  {
+   "id": "B–1",
+   "a": "ASSEMBLY",
+   "b": "SK_PARCELS",
+   "style": 2,
+   "t": "A renewal zone is rebuilt as one site, so parcels become one large parcel. Cases and the size of approved estates are recorded; no count of merged parcels yet."
+  },
+  {
+   "id": "B–2",
+   "a": "SK_PARCELS",
+   "b": "SK_PERMEAB",
+   "style": 2,
+   "t": "A large parcel leaves fewer public ways through. One Seoul case study compares two superblocks; no general number yet."
+  },
+  {
+   "id": "B–3",
+   "a": "CONTRIB",
+   "b": "SK_PASSAGE",
+   "style": 1,
+   "t": "A passage open to the public is written into the plan in exchange for floor area."
+  },
+  {
+   "id": "B–4",
+   "a": "SK_PASSAGE",
+   "b": "RULES",
+   "style": 2,
+   "t": "After completion the planned passage meets the estate's fences and gates. Cases only."
+  },
+  {
+   "id": "B–5",
+   "a": "SK_NHS85",
+   "b": "PLAN84",
+   "style": 1,
+   "t": "A size set in law (85 sq m or less) becomes the size that is drawn: plans gather at 59–60 and 84–85 sq m."
+  },
+  {
+   "id": "B–6",
+   "a": "MIX",
+   "b": "SK_TENURE",
+   "style": 2,
+   "t": "Rental homes inside the estate are given their own blocks, finishes or entrances. Reported cases; not measured."
+  },
+  {
+   "id": "B–7",
+   "a": "SK_TENURE",
+   "b": "RULES",
+   "style": 2,
+   "t": "Separation by tenure in the plan continues as rules of use. Reported cases; not measured."
+  },
+  {
+   "id": "B–8",
+   "a": "HPD",
+   "b": "SK_BRIEF",
+   "style": 3,
+   "t": "How demand is written into a developer's product plan: no document found yet."
+  },
+  {
+   "id": "B–9",
+   "a": "SK_BRIEF",
+   "b": "LAYOUT",
+   "style": 3,
+   "t": "How the product plan fixes the block layout: no document found yet."
+  },
+  {
+   "id": "B–10",
+   "a": "SK_PRELAND",
+   "b": "NEWTOWN",
+   "style": 3,
+   "t": "What the land was before the new town: to be recorded (Myeongji)."
+  },
+  {
+   "id": "B–11",
+   "a": "FAR",
+   "b": "SK_HEIGHT",
+   "style": 2,
+   "t": "The ratio is capped and the results gather under the cap; height has no binding number and rises."
+  },
+  {
+   "id": "B–12",
+   "a": "SK_HEIGHT",
+   "b": "SK_GROUND",
+   "style": 1,
+   "t": "Coverage stays near 20% while the ratio rises: the added floor area goes up, and four fifths of the site stays unbuilt."
+  },
+  {
+   "id": "B–13",
+   "a": "SK_GROUND",
+   "b": "RULES",
+   "style": 2,
+   "t": "The unbuilt ground is the ground that barriers and resident-only entry enclose."
+  },
+  {
+   "id": "B–14",
+   "a": "BALCONY",
+   "b": "SK_FRONT",
+   "style": 2,
+   "t": "Balcony area is not counted up to 1.5 m along the longest outer wall, so a wider front gives more uncounted area."
+  },
+  {
+   "id": "B–15",
+   "a": "SK_FRONT",
+   "b": "LAYOUT",
+   "style": 2,
+   "t": "Units with a wide front line up as slab blocks. One complex recorded (10–6)."
+  },
+  {
+   "id": "B–16",
+   "a": "S",
+   "b": "SK_PARK",
+   "style": 1,
+   "t": "The building standard requires at least one space per home (0.7 for 60 sq m or less); what is built stays just above it."
+  },
+  {
+   "id": "B–17",
+   "a": "SK_PARK",
+   "b": "SK_GROUND",
+   "style": 3,
+   "t": "Whether parking moved underground and changed the ground above: not measured here."
+  },
+  {
+   "id": "B–18",
+   "a": "RULES",
+   "b": "V",
+   "style": 2,
+   "t": "Each step of physical closure goes with a higher price. One study."
+  },
+  {
+   "id": "B–19",
+   "a": "SK_PARCELS",
+   "b": "FEES",
+   "style": 2,
+   "t": "The larger the estate, the lower the common fee per sq m. Secondary source, to check."
+  }
  ],
- "docs": [
+ "drawing_rule": "같은 축척, 흑백, 건축 도면 관례(형태 · 바닥, 배치, 평면, 입면 띠)로 두 단지를 똑같이 그린다. 화살표 · 색 · 개념도는 쓰지 않는다. 웹에서 가져온 사진은 넣지 않는다(작가가 찍은 명지 사진은 된다).",
+ "docs_v1": [
   {
    "id": "D_CAD",
    "near": "SK_PARCELS",
@@ -250,7 +374,5 @@
    ],
    "tier": 2
   }
- ],
- "drawing_rule": "같은 축척, 흑백, 건축 도면 관례(형태 · 바닥, 배치, 평면, 입면 띠)로 두 단지를 똑같이 그린다. 화살표 · 색 · 개념도는 쓰지 않는다. 웹에서 가져온 사진은 넣지 않는다(작가가 찍은 명지 사진은 된다).",
- "tiers": "1 = 처음 네 쌍(지적 · 배치 · 평면 · 입면). 2 = 후보 — 지도의 다른 항에 붙는 도면 · 문서. 'Slots' 버튼으로 둘째 단을 켜고 끈다."
+ ]
 }

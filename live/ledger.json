@@ -125,6 +125,105 @@
    "why": "Present and future preferences differ. Same 64.1% as AURI 2023: source to check.",
    "why_ko": "지금의 선호와 먼 미래의 선호가 다르게 기록됐다. 기존 17–2 주석의 64.1%(AURI 2023)와 숫자가 같아 출처 확인 필요.",
    "proposal_ko": "점선 유지 · *"
+  },
+  {
+   "num": "03–4",
+   "date": "2026-12-24",
+   "kind": "context",
+   "text": "Average ratio of Seoul apartments of 100 homes or more by completion: 194.6% before 1990, 288.0% in 1990–2000, 253.1% in 2001–2010. The ceiling for general residential land was raised to 400% in 1990. A separate count of 2,172 complexes gives 186% (1980s), 276% (1990s), 261% (2000s). The 1990s stock sits at the ceiling, which is what later blocks its rebuilding.",
+   "src": "R114 via Asia Economy 2026 · Hwang 2018 · Seoul Shinmun 2000",
+   "url": "https://view.asiae.co.kr/article/2026061209184031001",
+   "proposal": "",
+   "why": "Drawn as a measured form (M03).",
+   "m": "M03"
+  },
+  {
+   "num": "I–4",
+   "date": "2026-12-24",
+   "kind": "support",
+   "text": "353 estates and about 280,000 homes in the five first new towns average 188%. The trade treats 180% as the line above which rebuilding does not pay; it is a rule of thumb, not a law. Share of estates above it: Bundang 52%, Ilsan 56%, Pyeongchon 83%, Sanbon 85%, Jungdong 98%.",
+   "src": "Korea Housing Institute via New Daily 2023 · Bizwatch 2023",
+   "url": "https://biz.newdaily.co.kr/site/data/html/2023/11/02/2023110200356.amp.html",
+   "proposal": "",
+   "why": "Drawn as a measured form (M04).",
+   "m": "M04"
+  },
+  {
+   "num": "N–3",
+   "date": "2026-12-24",
+   "kind": "support",
+   "text": "The name of the unit stays under the legal size while the area in use grows. 84–85 sq m units: 84.76 sq m (measured to wall centre lines, before 1998), 91.57 (inside dimensions, to 2005), 111.95 (balcony converted, 2006 on). 59–60 sq m units: 59.74, 65.41, 81.71. An increase of 32–37%.",
+   "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2)",
+   "url": "https://koreascience.kr/article/JAKO201414753675382.pdf",
+   "proposal": "",
+   "why": "Drawn as a measured form (M05).",
+   "m": "M05"
+  },
+  {
+   "num": "N–3",
+   "date": "2026-12-24",
+   "kind": "support",
+   "text": "The rule: balcony area up to 1.5 m deep along the longest outer wall is not counted as floor area (1.2 m until 1988). From December 2005 it may be converted into rooms. Balcony area of the 84–85 sq m unit by period: 11.5, 14.14, 16.55, 19.83, 21.21, 25.77, 30.11 sq m.",
+   "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2) · Building Act decree",
+   "url": "https://koreascience.kr/article/JAKO201414753675382.pdf",
+   "proposal": "",
+   "why": "Drawn as a measured form (M06).",
+   "m": "M06"
+  },
+  {
+   "num": "N–1",
+   "date": "2026-12-24",
+   "kind": "support",
+   "text": "Of unit plans under 85 sq m, the share drawn at exactly 59–60 or 84–85 sq m: 10.2% (to 1980), 37.7% (to 1990), 67.2% (to 2000), 85.0% (2001 on). The sizes are the thresholds of housing law and of the subscription accounts.",
+   "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2)",
+   "url": "https://koreascience.kr/article/JAKO201414753675382.pdf",
+   "proposal": "",
+   "why": "Drawn as a measured form (M08).",
+   "m": "M08"
+  },
+  {
+   "num": "15–3",
+   "date": "2026-12-24",
+   "kind": "support",
+   "text": "Seoul estates of 300 homes or more, November 2010. A vehicle barrier at the estate entrance: 24.1% of 1970s estates, 36.8%, 65.0%, 95.0% of 2000s estates. A resident-recognition entry system: 6.9%, 13.9%, 46.2%, 95.0%. On an eight-point index of closure the mean rises from 3.72 to 6.11, and each point goes with about 1.2% more price per pyeong (p = .047).",
+   "src": "Kim & Choi 2012, J. Korean Housing Assoc. 23(5)",
+   "url": "https://koreascience.kr/article/JAKO201233355897028.pdf",
+   "proposal": "",
+   "why": "Drawn as a measured form (M11).",
+   "m": "M11"
+  },
+  {
+   "num": "03–3",
+   "date": "2026-12-24",
+   "kind": "support",
+   "text": "For every 100 homes demolished: 126 in the 1999 plan for the five low-density districts (50,152 → 63,171); 147 as the average of planned Seoul reconstructions (817 → 1,199); 161 in reconstructions completed 2020–2025 (45,854 → 74,003); 203 at Dunchon (5,930 → 12,032).",
+   "src": "Seoul Shinmun 1999 · MOLIT 2022 · Seoul Economic Daily 2026 · Economist 2022",
+   "url": "https://m.seoul.co.kr/news/1999/08/11/19990811010003",
+   "proposal": "",
+   "why": "Drawn as a measured form (M14).",
+   "m": "M14"
+  },
+  {
+   "num": "G–4",
+   "date": "2026-12-24",
+   "kind": "context",
+   "text": "Of 758 estates managed by SH at the end of 2024, 448 mix sale and rental homes (59%), holding 82,392 of about 260,000 homes (31%). In 135 of them rental homes are 10–20% of the estate; in 77, under 10%.",
+   "src": "SH Urban Research Institute via Financial News 2026 · MTN 2026",
+   "url": "https://www.fnnews.com/news/202604291359346643",
+   "proposal": "",
+   "why": "Drawn as a measured form (M15).",
+   "m": "M15"
+  },
+  {
+   "num": "16–1",
+   "date": "2026-12-24",
+   "kind": "support",
+   "text": "Of unit plans under 85 sq m, the share drawn at exactly 59–60 or 84–85 sq m: 10.2% (to 1980), 37.7% (to 1990), 67.2% (to 2000), 85.0% (2001 on). The sizes are the thresholds of housing law and of the subscription accounts.",
+   "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2)",
+   "url": "https://koreascience.kr/article/JAKO201414753675382.pdf",
+   "proposal": "Dashed · to judge",
+   "why": "Plans repeating at 84–85 sq m: shown for three districts. The effect on the whole stock: not shown.",
+   "m": "M08"
   }
  ],
  "about_display": "Panel shows: verdict in a few words, then what is still missing. Korean working notes stay in why_ko / proposal_ko (not shown).",

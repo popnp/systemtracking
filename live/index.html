@@ -327,7 +327,7 @@ function build() {
         const E = Math.max(0.6 * Lr, 60), n = B.length;
         const u0 = [B[0][0] - B[1][0], B[0][1] - B[1][1]], l0 = Math.hypot(...u0) || 1, u1 = [B[n - 1][0] - B[n - 2][0], B[n - 1][1] - B[n - 2][1]], l1 = Math.hypot(...u1) || 1;
         const P = [[B[0][0] + u0[0] / l0 * E, B[0][1] + u0[1] / l0 * E], ...B.map(b => [b[0], b[1]]), [B[n - 1][0] + u1[0] / l1 * E, B[n - 1][1] + u1[1] / l1 * E]];
-        paths[li].setAttribute('d', dstr(P));
+        paths[li].setAttribute('d', dstr(P)); (rd._pp = rd._pp || [])[li] = B.map(b => [b[0], b[1]]);
       });
       rd._anchor = [sx / sn, sy / sn]; rd._th = th; positionMemo(rd);
     }, {kind: 'red', pi: rd.piece, els: [g0]});
@@ -382,6 +382,7 @@ function setFaint(on) { faint = on; world.querySelectorAll('.fc').forEach(e => e
 function applyView() { world.setAttribute('transform', `translate(${view.tx.toFixed(2)} ${view.ty.toFixed(2)}) scale(${view.k.toFixed(5)})`); }
 function fit() {
   const r = stage.getBoundingClientRect(), b = {x0: -1750, x1: 1900, y0: -1200, y1: 1150};
+  if (typeof SKON !== 'undefined' && SKON) for (const q of SKBOX) { b.x0 = Math.min(b.x0, q[0] - 30); b.y0 = Math.min(b.y0, q[1] - 30); b.x1 = Math.max(b.x1, q[2] + 30); b.y1 = Math.max(b.y1, q[3] + 30); }
   const k = Math.min(r.width / (b.x1 - b.x0), (r.height - 40) / (b.y1 - b.y0));
   view = {k, tx: r.width / 2 - (b.x0 + b.x1) / 2 * k, ty: (r.height + 40) / 2 - (b.y0 + b.y1) / 2 * k}; applyView();
 }
@@ -529,11 +530,13 @@ function endPtr(ev) {
     if (snap) for (const k of ks) if (isRing(k)) { const a = angOf(pos[k]); RANIM.set(k, {a, va: 0, a1: slotFor(k, a)}); }   // 놓으면 칸에 앉는다
     physRelease(); saveAfter = true;
   }
+  if (!drag.moved && drag.type === 'sk' && MEAS.some(m => m.id === drag.id)) showMeasure(drag.id);
   if (drag.moved && drag.type === 'sk') { SK_HAND[drag.id] = SK_OFF[drag.id].map(v => +v.toFixed(1)); try { localStorage.setItem('aptmap-sketch', JSON.stringify(SK_HAND)); } catch (e) {} }
   if (!drag.moved) {
     if (drag.type === 'node') showNode(drag.k);
     else if (drag.type === 'loop') showLoop(drag.loop);
     else if (drag.act) doAct(drag.act);
+    else if (drag.type === 'sk') {}
     else if (!drag.life) { clearSel(); $('panel').style.display = 'none'; }
   }
   drag = null; kick();
@@ -547,7 +550,7 @@ function save() { try { localStorage.setItem(STORE, JSON.stringify({version: VER
 function load() { try { const j = JSON.parse(localStorage.getItem(STORE) || 'null'); if (j && j.moved) for (const [k, q] of Object.entries(j.moved)) if (pos[k]) pos[k] = q; } catch (e) {} }
 function status() {
   const c = relCounts(), tot = c[1] + c[2] + c[3], m = Object.keys(moved()).length;
-  $('sub').textContent = `Started from v35 · ${tot} relations (solid ${c[1]} · dashed ${c[2]} · no data ${c[3]}) · ${(LEDGER.records || []).length} new records · ${m} nodes moved · saved in this browser`;
+  $('sub').textContent = `Started from v35 · ${tot} relations (solid ${c[1]} · dashed ${c[2]} · no data ${c[3]}) · ${(LEDGER.records || []).length} new records · ${MEAS.filter(x => x.kind !== 'none').length} measured forms · ${m} nodes moved · saved in this browser`;
 }
 function doUndo() { physStop(); const s = undo.pop(); if (!s) { toast('Nothing to undo'); return; } pos = JSON.parse(s); for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); updateSketch(); save(); status(); }
 function download(name, text, type) { const b = new Blob([text], {type}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
@@ -621,8 +624,8 @@ function legendSVG() {
   rows.push([y => GRAM.code_frame ? `<rect x="${X0 - 1.5}" y="${y - 1.3}" width="15" height="9" fill="none" stroke="${S.ink}" stroke-width="0.28"/>` + T(X0, y + 0.1, '코드', 5.6, S.ink, KO) : T(X0, y - 3.9, '코드', 6.58, '#0050FF', KO),
              ['A DOCUMENT OR OBJECT THAT RUNS THE SYSTEM,', 'AND WHAT IT CONVERTS; TO BE INSERTED']]);
   if (SKON && SK) {
-    rows.push([y => `<path d="M${X0} ${y + 1.34}H${X1}" stroke="${S.red}" stroke-width="${ln}" stroke-dasharray="1.21 0.84"/>` + T(X0 + 27, y - 0.2, '', 6.2), ['RED: TERMS AND LINES PROPOSED FOR THE ARCHITECTURAL', 'AND URBAN SCALE; A SKETCH, NOT YET CHECKED']]);
-    rows.push([y => `<rect x="${X0}" y="${y - 0.5}" width="11" height="7.5" fill="${S.ink}"/><rect x="${X0 + 13}" y="${y - 0.5}" width="11" height="7.5" fill="${S.ink}"/>`, ['A DRAWING OR DOCUMENT TO BE INSERTED: GAEPO | MYEONGJI']]);
+    rows.push([y => `<path d="M${X0} ${y + 1.34}H${X1}" stroke="${S.red}" stroke-width="${ln}" stroke-dasharray="1.21 0.84"/>` + T(X0 + 27, y - 0.2, '', 6.2), ['RED: TERMS AND LINES PROPOSED FOR THE ARCHITECTURAL', 'AND URBAN SCALE; A SKETCH, NOT COUNTED']]);
+    rows.push([y => `<rect x="${X0}" y="${y - 1.6}" width="26" height="9.4" fill="none" stroke="${S.ink}" stroke-width="0.28"/><path d="M${X0 + 3} ${y + 3.1}H${X0 + 23}" stroke="${S.ink}" stroke-width="0.3"/><path d="M${X0 + 18} ${y - 0.4}V${y + 6.6}" stroke="${S.ink}" stroke-width="0.45"/><circle cx="${X0 + 7}" cy="${y + 3.1}" r="1.1" fill="#fff" stroke="${S.ink}" stroke-width="0.3"/><circle cx="${X0 + 16.6}" cy="${y + 3.1}" r="1.3" fill="${S.ink}"/>`, ['MEASURED FORM: A RULE (LINE) AND WHAT WAS BUILT (MARKS);', 'DASHED = NUMBER TO CHECK; BLACK BOX = NO NUMBER YET']]);
   }
   if (VERBS && Object.keys(GRAM.verbs || {}).length) rows.push([y => T(X0, y + 0.4, 'SHAPES', 4.53), ['A VERB ON A LINE: THE KIND OF RELATION (LOOP 10, TRIAL)']]);
   let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 347 303" width="347pt" height="303pt" style="width:347pt;height:302pt">` + T(X0, 53.2, 'LEGEND', 6.58);
@@ -642,14 +645,16 @@ function dataHTML() {
     if (!(nt.loop in gi)) { gi[nt.loop] = groups.length; groups.push({name: nt.loopname, items: []}); }
     groups[gi[nt.loop]].items.push([num, nt]);
   }
-  const extra = (LEDGER.records || []).filter(r => !S.notes[r.num]);
+  const extra = (LEDGER.records || []).filter(r => !S.notes[r.num] && !r.m);
   if (extra.length) groups.push({name: 'NEW RECORDS', items: extra.map(r => [r.num, null])});
+  const mf = MEAS.filter(m => m.kind !== 'none');
+  if (mf.length) groups.push({name: 'MEASURED FORM', items: mf.map(m => [m.id, {url: m.url, text: m.title + ' (' + m.nums.join(', ') + '). ' + m.text, src: m.src + (m.status === 2 ? ' · to check' : '')}])});
   const A = (u, t) => u ? `<a href="${esc(u)}">${t}</a>` : t;
   let h = '<div class="dp">';
   for (const g of groups) {
     h += `<div class="dg"><div class="dh">${esc(g.name)}</div>`;
     for (const [num, nt] of g.items) {
-      const rs = (LEDGER.records || []).filter(r => r.num === num);
+      const rs = (LEDGER.records || []).filter(r => r.num === num && !r.m);
       h += `<div class="di"><div>${A(nt && nt.url, esc(num))}</div><div>`;
       if (nt) h += `<div>${A(nt.url, esc(nt.text))}</div><div>${esc(nt.src)}</div>`;
       for (const r of rs) h += `<div class="dr">+ ${A(r.url, esc(r.text))}</div><div>${esc(r.src)} · ${esc(r.date)}</div>`;
@@ -684,6 +689,7 @@ function doAct(a) {
   else if (kind === 'code') showNode(v);
   else if (kind === 'href') window.open(v, '_blank', 'noopener');
   else if (kind === 'lstep') showLifeStep(+v);
+  else if (kind === 'skl') showSketchLine(v);
   else if (kind === 'lstop') showLifeStop(v);
 }
 function nodeName(k) { const n = S.nodes[k]; return n ? n.en : k; }
@@ -711,7 +717,7 @@ function recHTML(r) {
     <div class="k">${esc(r.date)} · ${KIND[r.kind] || ''}</div>
     <div class="en">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(r.text)}</a>` : esc(r.text)}</div>
     <div class="k" style="margin-top:3px">${esc(r.src)}${r.url ? ` <a class="ext" href="${esc(r.url)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : ''}</div>
-    ${r.proposal || r.why ? `<div style="margin-top:3px">${r.proposal ? '<b style="font-weight:600">' + esc(r.proposal) + '</b> — ' : ''}${esc(r.why || '')}</div>` : ''}</div>`;
+    ${r.proposal || r.why ? `<div style="margin-top:3px">${r.proposal ? '<b style="font-weight:600">' + esc(r.proposal) + '</b> — ' : ''}${esc(r.why || '')}</div>` : ''}${r.m ? `<div class="rel" data-meas="${esc(r.m)}" style="margin-top:4px"><span class="k">→ measured form ${esc(r.m)}</span></div>` : ''}</div>`;
 }
 function noteHTML(num) {
   const nt = S.notes[num];
@@ -776,7 +782,8 @@ $('bHelp').onclick = () => openPanel(`<h3>How to read · how to use</h3>
   · The five contact points move only on the first ring, the five archetypes only on the second. They slide while you drag and settle on the 36° grid when you let go.<br>
   · Drag a loop name and the loop's terms move together (terms on the rings stay).<br>
   · A handwritten note belongs to its line: drag the note and the line moves with it.<br>
-  · Red (Sketch): terms, lines and drawing slots proposed for the architectural and urban scale — a hypothesis, not counted. Black boxes are the slots for drawings and documents.<br>
+  · Red (Sketch): terms and lines proposed for the architectural and urban scale, numbered B–1 … — a hypothesis, not counted. They use the same line grammar: solid, dashed, broken.<br>
+  · Framed diagrams are measured forms: each is drawn from numbers — a rule as a line, what was built as marks. A dashed frame means the number still has to be checked; a black box means no number yet. Tap one for its record and source.<br>
   · A Life: only the life sentences, their lines and terms stay; then the sentences leave their lines and settle on the life circle. Press again (or Esc) to go back.<br>
   · Tap a number for that relation's record and source, a term for its list of relations. Tap empty space to clear.<br>
   · Moved positions are saved in this browser. To take them to another device: ‘Save layout’ → ‘Open layout’.<br>
@@ -821,6 +828,7 @@ function memoBox(rd) { const w = rd._mw.w + 8, h = rd._mw.lines.length * rd._mw.
 function obstacles() {
   const R = [];
   for (const [k, n] of Object.entries(S.nodes)) { const q = pos[k], e = n.shape === 1 ? [n.rad, n.rad] : [n.hw, n.hh]; R.push([q[0] - e[0] - 6, q[1] - e[1] - 6, q[0] + e[0] + 6, q[1] + e[1] + 6, 1000]); }
+  for (const it of items) if (it.kind === 'node') for (const e of it.els) if (e.tagName === 'g' && e.childNodes.length) { const b = e.getBBox(), q = pos[it.id]; if (b.width) R.push([q[0] + b.x - 4, q[1] + b.y - 4, q[0] + b.x + b.width + 4, q[1] + b.y + b.height + 4, 1000]); }
   world.querySelectorAll('rect.codeframe').forEach(r => { const b = r.getBBox(); R.push([b.x, b.y, b.x + b.width, b.y + b.height, 700]); });
   L.tags.querySelectorAll('text').forEach(t => {
     if (getComputedStyle(t).display === 'none') return; const b = t.getBBox(), m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(t.getAttribute('transform') || '');
@@ -829,7 +837,8 @@ function obstacles() {
   L.names.querySelectorAll('text').forEach(t => { const m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(t.getAttribute('transform') || ''); if (m) R.push([+m[1] - 8, +m[2] - 8, +m[1] + 8, +m[2] + 8, 40]); });
   for (const rd of S.reds) if (rd._off && rd._mw && NOTE === 'memo') R.push([...memoBox(rd), 900]);
   for (const b of SKBOX) R.push([...b, 1200]);
-  const pts = []; for (const pc of S.pieces) { if (!pc._C || !pc._v) continue; for (let i = Math.ceil(pc._v[0]); i <= pc._v[1]; i += 3) pts.push(pc._C[i]); }
+  const pts = []; if (NOTE === 'curve') for (const rd of S.reds) for (const B of rd._pp || []) for (let i = 0; i < B.length; i += 2) { pts.push(B[i]); pts.push(B[i]); }
+  for (const pc of S.pieces) { if (!pc._C || !pc._v) continue; for (let i = Math.ceil(pc._v[0]); i <= pc._v[1]; i += 3) pts.push(pc._C[i]); }
   return {R, pts};
 }
 function placeMemos() {
@@ -860,59 +869,142 @@ $('bMemo').onclick = () => {
   if (Object.keys(SK_HAND).length && confirm('Re-place the sketch items you moved by hand as well?')) { SK_HAND = {}; try { localStorage.removeItem('aptmap-sketch'); } catch (e) {} }
   placeMemos(); placeSketch(); toast('Re-placed');
 };
-// ---------------- 스케치(가정): 건축 · 도시 스케일에 더할 항 · 선 · 문서 자리 — 빨강, 확인 전
-let SK = null, SKON = true, SK_OFF = {}, SKBOX = [], SK_EL = {};
+// ---------------- 스케치(가정): 건축 · 도시 스케일에 더하는 항 · 선(빨강) + 숫자로 그린 도식(measured form)
+let SK = null, MEAS = [], SKON = true, SK_OFF = {}, SKBOX = [], SK_EL = {};
 let SK_HAND = (() => { try { return JSON.parse(localStorage.getItem('aptmap-sketch') || '{}'); } catch (e) { return {}; } })();
-const SKFS = 23.4, DOCW = 170, DOCH = 120, DOCW2 = 112, DOCH2 = 80;
-let SLOTS = 2;                    // 고정: 문서 자리 15묶음
-const docDim = it => (it.tier || 1) === 2 ? [DOCW2, DOCH2, 12, 13] : [DOCW, DOCH, 14, 15];
-const skShown = it => !it.boxes || (it.tier || 1) <= SLOTS;
-function skSize(it) {
-  if (it.en) { _cv.font = `${SKFS}px ${NM}`; return [Math.max(...it.en.map(l => _cv.measureText(l).width)) + 10, it.en.length * SKFS * 1.1 + 8]; }
-  const [dw, dh, , cs] = docDim(it); _cv.font = `${cs}px ${NM}`;
-  return [Math.max(dw * it.boxes.length + 10 * (it.boxes.length - 1), _cv.measureText(it.title).width + 6), dh + 30];
-}
+const SKFS = 23.4, GFS = 15, GW = 252, SLOTS = 2;
+const skList = () => SK ? [...SK.nodes, ...MEAS.map(m => ({id: m.id, near: m.host, m}))] : [];
+const fmt = v => String(+(+v).toFixed(2)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 function skPos(id) {
   if (S.nodes[id]) return pos[id];
   const it = SK_EL[id]; if (!it || !SK_OFF[id]) return null;
   const a = skPos(it.d.near); return a ? [a[0] + SK_OFF[id][0], a[1] + SK_OFF[id][1]] : null;
 }
 function skHalf(id) { if (S.nodes[id]) { const n = S.nodes[id]; return n.shape === 1 ? [n.rad, n.rad] : [n.hw, n.hh]; } const w = SK_EL[id].wh; return [w[0] / 2, w[1] / 2]; }
+function skName(id) { return S.nodes[id] ? S.nodes[id].en : SK_EL[id] && SK_EL[id].d.en ? SK_EL[id].d.en.join(' ') : id; }
+// 숫자 하나가 도식의 치수 하나. 글 · 선은 검정(기록), 틀이 점선이면 확인할 숫자
+function drawMeasure(m, g) {
+  const G = m.g || {}, ink = S.ink, st = `font-family:${NM};font-size:${GFS}px;fill:${ink}`;
+  const tx = (x, y, s, a, extra) => { const t = el('text', {x: x.toFixed(1), y: y.toFixed(1), 'text-anchor': a || null, style: st + (extra || '')}, g); t.textContent = s; return t; };
+  const ln = (x1, y1, x2, y2, o) => el('line', {x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), stroke: ink, 'stroke-width': (o && o.w) || 1, 'stroke-dasharray': o && o.dash ? '3 2.4' : null, 'stroke-opacity': o && o.op || null}, g);
+  let W = GW, H = 0;
+  const head = [];                                   // 머리 줄: 선이 무엇인지(기준값 · 계열)
+  const headRows = () => { let y = 0; for (const [kind, t] of head) { y += GFS + 3; const yy = y - 4.5;
+      if (kind === 'h') ln(0, yy, 16, yy, {w: 1.3}); else if (kind === 'hd') ln(0, yy, 16, yy, {w: 1.3, dash: true}); else if (kind === 'v') ln(8, yy - 6, 8, yy + 6, {w: 1.3}); else if (kind === 'vd') ln(8, yy - 6, 8, yy + 6, {w: 1.3, dash: true});
+      else el('circle', {cx: 8, cy: yy, r: 3, fill: kind === 'o' ? '#fff' : ink, stroke: ink, 'stroke-width': 1.1}, g);
+      tx(22, y, t); } return y + (head.length ? 6 : 0); };
+  if (m.kind === 'axis') {
+    const X = v => (v - G.min) / (G.max - G.min) * GW;
+    for (const ru of G.rules || []) head.push([ru.dash ? 'vd' : 'v', ru.t]);
+    let y = headRows();
+    for (const r of G.rows) {
+      const vals = r.pts ? r.pts.map(fmt).join(' → ') : `${r.a[0] === r.a[1] ? fmt(r.a[0]) : fmt(r.a[0]) + '–' + fmt(r.a[1])} → ${fmt(r.b[0])}–${fmt(r.b[1])}`;
+      tx(0, y + GFS, r.t); tx(GW, y + GFS * 2 + 2, vals, 'end'); y += GFS * 2 + 15;
+      ln(0, y, GW, y, {w: 0.6, op: 0.3});
+      for (const ru of G.rules || []) ln(X(ru.v), y - 10, X(ru.v), y + 10, {w: 1.3, dash: ru.dash});
+      if (r.pts) {
+        ln(X(r.pts[0]), y, X(r.pts[r.pts.length - 1]), y, {w: 1.2});
+        r.pts.forEach((v, i) => el('circle', {cx: X(v).toFixed(1), cy: y, r: i === r.pts.length - 1 ? 4.2 : i ? 2.6 : 3.6, fill: i ? ink : '#fff', stroke: ink, 'stroke-width': 1.1}, g));
+      } else {
+        const bar = (a, fill) => a[0] === a[1] ? el('circle', {cx: X(a[0]).toFixed(1), cy: y, r: 3.6, fill: '#fff', stroke: ink, 'stroke-width': 1.1}, g)
+          : el('rect', {x: X(a[0]).toFixed(1), y: y - 4.5, width: Math.max(2, X(a[1]) - X(a[0])).toFixed(1), height: 9, fill: fill && !r.check ? ink : '#fff', stroke: ink, 'stroke-width': 1, 'stroke-dasharray': r.check ? '2.4 1.8' : null}, g);
+        ln(X(r.a[1]), y, X(r.b[0]), y, {w: 1, dash: r.check}); bar(r.a, false); bar(r.b, true);
+      }
+      y += 13;
+    }
+    tx(0, y + GFS - 1, fmt(G.min)); tx(GW, y + GFS - 1, fmt(G.max) + (G.unit ? ' ' + G.unit.toUpperCase() : ''), 'end'); H = y + GFS + 2;
+  } else if (m.kind === 'series') {
+    for (const s of G.sets) if (s.t) head.push([s.open ? 'o' : 'f', s.t + ' ' + fmt(s.vals[0]) + ' → ' + fmt(s.vals[s.vals.length - 1])]);
+    for (const hr of G.hrules || []) head.push([hr.dash ? 'hd' : 'h', hr.t]);
+    if (G.vrule) head.push(['v', G.vrule.t]);
+    const n = G.cats.length, top = headRows() + GFS + 6, PH = 74, x0 = 14, step = (GW - 28) / (n - 1), X = i => x0 + i * step, Y = v => top + PH - v / G.max * PH, stag = n > 5;
+    for (const hr of G.hrules || []) ln(0, Y(hr.v), GW, Y(hr.v), {w: 1.3, dash: hr.dash});
+    if (G.vrule) { const x = X(G.vrule.after) + step / 2; ln(x, top - 6, x, top + PH, {w: 1.3}); }
+    ln(0, top + PH, GW, top + PH, {w: 0.6, op: 0.4});
+    const near = y => (G.hrules || []).some(hr => Y(hr.v) < y && y - Y(hr.v) < 20 || Math.abs(Y(hr.v) - y) < 4);
+    G.sets.forEach((s, si) => {
+      const P = s.vals.map((v, i) => v == null ? null : [X(i), Y(v)]).filter(Boolean);
+      el('path', {d: 'M' + P.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L'), fill: 'none', stroke: ink, 'stroke-width': 1.1, 'stroke-dasharray': s.check || s.open ? '3 2.4' : null}, g);
+      s.vals.forEach((v, i) => { if (v == null) return; el('circle', {cx: X(i).toFixed(1), cy: Y(v).toFixed(1), r: 3.2, fill: s.open || s.check ? '#fff' : ink, stroke: ink, 'stroke-width': 1.1}, g);
+        if (si === 0 && !(G.sets.length > 1 && (i === 0 || i === n - 1))) { if (!(n <= 5 || i % 2 === 0 || i === n - 1)) return; const below = near(Y(v) - 8); tx(X(i), Y(v) + (below ? 16 : -8), fmt(v), i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'); }
+      });
+    });
+    G.cats.forEach((c, i) => tx(X(i), top + PH + GFS + (stag && i % 2 ? GFS + 1 : 0), c, i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle', ';font-size:12.5px'));
+    if (G.unit) tx(GW, top - GFS + 2, G.unit.toUpperCase(), 'end'); H = top + PH + GFS + (stag ? GFS + 1 : 0) + 4;
+  } else if (m.kind === 'bars') {
+    let y = 0; const BW = GW - 50;
+    for (const it of G.items) {
+      tx(0, y + GFS, it.t); y += GFS + 6; const w = Math.max(2, it.v / G.max * BW);
+      el('rect', {x: 0, y, width: w.toFixed(1), height: 8, fill: it.check ? '#fff' : ink, stroke: ink, 'stroke-width': 1, 'stroke-dasharray': it.check ? '2.4 1.8' : null}, g);
+      tx(w + 6, y + 9, fmt(it.v) + (G.unit || '')); y += 15;
+    }
+    H = y;
+  } else if (m.kind === 'repeat') {
+    let x = 0, hmax = 0; const u = G.u || 4, gp = u * 0.28;
+    for (const it of G.items) {
+      const rows = Math.ceil(it.n / G.cols);
+      for (let i = 0; i < it.n; i++) { const cx = x + (i % G.cols) * (u + gp), cy = Math.floor(i / G.cols) * (u + gp), open = it.open || it.check || (it.fill != null && i >= it.fill);
+        el('rect', {x: cx.toFixed(1), y: cy.toFixed(1), width: u, height: u, fill: open ? '#fff' : ink, stroke: ink, 'stroke-width': open ? 0.7 : 0}, g); }
+      it._x = x; it._w = G.cols * (u + gp) - gp; it._h = rows * (u + gp); hmax = Math.max(hmax, it._h); x += it._w + 13;
+    }
+    for (const it of G.items) tx(it._x + it._w / 2, hmax + GFS + 3, it.t, 'middle');
+    W = x - 13; H = hmax + GFS + 6;
+  } else if (m.kind === 'area') {
+    const s = 100, k = s * Math.sqrt(G.v / 100);
+    el('rect', {x: 0, y: 0, width: s, height: s, fill: '#fff', stroke: ink, 'stroke-width': 1.1}, g); el('rect', {x: 0, y: (s - k).toFixed(1), width: k.toFixed(1), height: k.toFixed(1), fill: ink}, g);
+    tx(s + 10, s - 4, G.t); tx(s + 10, GFS, G.t2); W = s + 10 + Math.max(G.t.length, G.t2.length) * GFS * 0.6; H = s;
+  } else if (m.kind === 'spacing') {
+    const Hb = 62, wb = 15, gap = Hb * G.ratio, x1 = 26;
+    el('rect', {x: x1, y: 0, width: wb, height: Hb, fill: ink}, g); el('rect', {x: x1 + wb + gap, y: 0, width: wb, height: Hb, fill: ink}, g);
+    ln(0, Hb, x1 + 2 * wb + gap + 30, Hb, {w: 1}); ln(x1 - 8, 0, x1 - 8, Hb, {w: 0.8}); tx(x1 - 13, Hb / 2 + 4, 'H', 'end');
+    ln(x1 + wb, Hb + 8, x1 + wb + gap, Hb + 8, {w: 0.8}); ln(x1 + wb, Hb + 4, x1 + wb, Hb + 12, {w: 0.8}); ln(x1 + wb + gap, Hb + 4, x1 + wb + gap, Hb + 12, {w: 0.8});
+    tx(x1 + wb + gap / 2, Hb + 8 + GFS + 3, G.ratio + ' H', 'middle'); tx(x1 + 2 * wb + gap + 38, Hb / 2, 'BUILT: NOT'); tx(x1 + 2 * wb + gap + 38, Hb / 2 + GFS + 2, 'MEASURED');
+    W = x1 + 2 * wb + gap + 38 + 10 * GFS * 0.6; H = Hb + 8 + GFS + 5;
+  } else {
+    el('rect', {x: 0, y: 0, width: 170, height: 56, fill: ink}, g); const t = el('text', {x: 85, y: 33, 'text-anchor': 'middle', style: `font-family:${NM};font-size:${GFS}px;fill:#fff`}, g); t.textContent = 'NO NUMBER YET'; W = 170; H = 56;
+  }
+  return [W, H];
+}
 function buildSketch() {
   const g = L.sketch; g.innerHTML = ''; SK_EL = {};
   if (!SK) return;
+  const gl = el('g', {}, g), gn = el('g', {}, g);        // 선이 아래, 항 · 도식이 위
   for (const d of SK.nodes) {
-    const gg = el('g', {'text-anchor': 'middle', style: `font-family:${NM};font-size:${SKFS}px;fill:${S.red};cursor:move`}, g); gg.dataset.sk = d.id;
+    const gg = el('g', {'text-anchor': 'middle', style: `font-family:${NM};font-size:${SKFS}px;fill:${S.red};cursor:move`}, gn); gg.dataset.sk = d.id;
     d.en.forEach((l, i) => { const t = el('text', {x: 0, y: ((i - (d.en.length - 1) / 2) * SKFS * 1.1 + SKFS * 0.35).toFixed(1)}, gg); t.textContent = l; });
-    SK_EL[d.id] = {d, g: gg, wh: skSize(d)};
+    _cv.font = `${SKFS}px ${NM}`; SK_EL[d.id] = {d, g: gg, wh: [Math.max(...d.en.map(l => _cv.measureText(l).width)) + 10, d.en.length * SKFS * 1.1 + 8]};
   }
-  for (const d of SK.docs) {
-    const gg = el('g', {style: 'cursor:move'}, g); gg.dataset.sk = d.id; const wh = skSize(d), [dw, dh, bs, cs] = docDim(d), x0 = -(dw * d.boxes.length + 10 * (d.boxes.length - 1)) / 2;
-    d.boxes.forEach((b, i) => {
-      const x = x0 + i * (dw + 10);
-      el('rect', {x, y: -dh / 2 - 12, width: dw, height: dh, fill: S.ink}, gg);
-      const t = el('text', {x: x + dw / 2, y: -12 + bs * 0.35, 'text-anchor': 'middle', style: `font-family:${NM};font-size:${bs}px;fill:#fff`}, gg); t.textContent = b;
-    });
-    const c = el('text', {x: 0, y: dh / 2 + 8, 'text-anchor': 'middle', style: `font-family:${NM};font-size:${cs}px;fill:${S.red}`}, gg); c.textContent = d.title;
-    if (!skShown(d)) gg.style.display = 'none';
-    SK_EL[d.id] = {d, g: gg, wh};
+  for (const m of MEAS) {
+    const gg = el('g', {style: 'cursor:move'}, gn); gg.dataset.sk = m.id;
+    const fr = m.kind === 'none' ? null : el('rect', {fill: '#fff', stroke: S.ink, 'stroke-width': 0.9, 'stroke-dasharray': m.status === 2 ? DASH : null}, gg);
+    const inner = el('g', {}, gg), [w, h] = drawMeasure(m, inner), CW = Math.max(w, 150), cap = wrapText(m.title, NM, GFS, Math.max(CW, 190)), pad = fr ? 10 : 0;
+    const TW = Math.max(w + 2 * pad, cap.w), TH = h + 2 * pad + 6 + cap.lines.length * (GFS + 2.5);
+    inner.setAttribute('transform', `translate(${(-w / 2).toFixed(1)} ${(-TH / 2 + pad).toFixed(1)})`);
+    if (fr) { fr.setAttribute('x', (-w / 2 - pad).toFixed(1)); fr.setAttribute('y', (-TH / 2).toFixed(1)); fr.setAttribute('width', (w + 2 * pad).toFixed(1)); fr.setAttribute('height', (h + 2 * pad).toFixed(1)); }
+    cap.lines.forEach((l, i) => { const t = el('text', {x: 0, y: (-TH / 2 + h + 2 * pad + 6 + (i + 0.8) * (GFS + 2.5)).toFixed(1), 'text-anchor': 'middle', style: `font-family:${NM};font-size:${GFS}px;fill:${S.red}`}, gg); t.textContent = l; });
+    SK_EL[m.id] = {d: {id: m.id, near: m.host, m}, g: gg, wh: [TW + 6, TH + 6]};
   }
-  SK_EL._lines = SK.lines.map(([a, b]) => ({a, b, p: el('path', {fill: 'none', stroke: S.red, 'stroke-width': LW, 'stroke-dasharray': DASH}, g), h: el('path', {fill: 'none', stroke: S.red, 'stroke-width': LW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, g)}));
-  SK_EL._leads = SK.docs.map(d => ({d, p: el('path', {fill: 'none', stroke: S.red, 'stroke-width': 0.8, style: skShown(d) ? null : 'display:none'}, g)}));
+  SK_EL._lines = SK.lines.map(l => ({...l,
+    p: el('path', {fill: 'none', stroke: S.red, 'stroke-width': LW, 'stroke-dasharray': l.style === 2 ? DASH : null}, gl),
+    h: l.style === 3 ? null : el('path', {fill: 'none', stroke: S.red, 'stroke-width': LW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, gl),
+    tag: (() => { const t = el('text', {class: 'click', 'text-anchor': 'middle', dy: '5.6', style: `font-family:${NM};font-size:16.12px;fill:${S.red}`}, gl); t.textContent = l.id; t.dataset.act = 'skl:' + l.id; return t; })()}));
+  SK_EL._leads = MEAS.map(m => ({id: m.id, host: m.host, p: el('path', {fill: 'none', stroke: S.red, 'stroke-width': 0.8}, gl)}));
   g.style.display = SKON ? '' : 'none';
 }
 function placeSketch() {
   if (!SK) return; SKBOX = [];
-  const order = [...SK.nodes, ...SK.docs].filter(skShown);
-  for (const d of order) if (SK_HAND[d.id]) { SK_OFF[d.id] = SK_HAND[d.id]; const p = skPos(d.id), w = SK_EL[d.id].wh; if (p) SKBOX.push([p[0] - w[0] / 2, p[1] - w[1] / 2, p[0] + w[0] / 2, p[1] + w[1] / 2]); }
+  const order = skList(), box = (p, w) => [p[0] - w[0] / 2, p[1] - w[1] / 2, p[0] + w[0] / 2, p[1] + w[1] / 2];
+  for (const d of order) if (SK_HAND[d.id]) { SK_OFF[d.id] = SK_HAND[d.id]; const p = skPos(d.id); if (p) SKBOX.push(box(p, SK_EL[d.id].wh)); }
+  const {R, pts} = obstacles();
   for (const d of order) {
     if (SK_HAND[d.id]) continue;
-    const {R, pts} = obstacles(), A = skPos(d.near); if (!A) continue; const w = SK_EL[d.id].wh, hn = skHalf(d.near); let best = null;
-    for (let r = Math.max(hn[0], hn[1]) + 60; r <= 560; r += 50) for (let k = 0; k < 24; k++) {
+    const A = skPos(d.near); if (!A) continue; const w = SK_EL[d.id].wh, hn = skHalf(d.near), isM = !!d.m; let best = null;
+    for (let r = Math.max(hn[0], hn[1]) + (isM ? 50 : 115); r <= (isM ? 1000 : 660); r += 45) for (let k = 0; k < 24; k++) {
       const a = k * Math.PI / 12, cx = A[0] + Math.cos(a) * (r + w[0] / 3), cy = A[1] + Math.sin(a) * (r * 0.8 + w[1] / 3), b = [cx - w[0] / 2, cy - w[1] / 2, cx + w[0] / 2, cy + w[1] / 2];
-      let c = 0.6 * r;
-      for (const q of R) if (b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) c += q[4];
-      for (const p of pts) if (p[0] > b[0] && p[0] < b[2] && p[1] > b[1] && p[1] < b[3]) c += d.boxes ? 6 : 4;
+      let c = (isM ? 0.9 : 0.6) * r;
+      for (const q of R) if (b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) c += q[4] * (isM ? 8 : 1);
+      for (const q of SKBOX) if (b[0] < q[2] + 12 && b[2] + 12 > q[0] && b[1] < q[3] + 12 && b[3] + 12 > q[1]) c += 20000;
+      for (const p of pts) if (p[0] > b[0] && p[0] < b[2] && p[1] > b[1] && p[1] < b[3]) c += isM ? 40 : 4;
       if (!best || c < best[0]) best = [c, cx - A[0], cy - A[1], b];
     }
     SK_OFF[d.id] = [best[1], best[2]]; SKBOX.push(best[3]);
@@ -928,26 +1020,53 @@ function updateSketch() {
   for (const [id, it] of Object.entries(SK_EL)) { if (id.startsWith('_')) continue; const p = skPos(id); if (p) it.g.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`); }
   for (const l of SK_EL._lines) {
     const A = skPos(l.a), B = skPos(l.b); if (!A || !B) continue;
-    const uv = arcUV(A, B, 0.12), Dx = B[0] - A[0], Dy = B[1] - A[1], P = trimPts(uv.map(([u, v]) => [A[0] + u * Dx - v * Dy, A[1] + u * Dy + v * Dx]), l.a, l.b);
-    if (P.length < 2) { l.p.setAttribute('d', ''); l.h.setAttribute('d', ''); continue; }
-    l.p.setAttribute('d', dstr(P)); const e = P[P.length - 1], q = P[P.length - 2], dl = Math.hypot(e[0] - q[0], e[1] - q[1]) || 1; l.h.setAttribute('d', arrowD(e, [(e[0] - q[0]) / dl, (e[1] - q[1]) / dl]));
+    const uv = arcUV(A, B, 0.12), Dx = B[0] - A[0], Dy = B[1] - A[1]; let P = trimPts(uv.map(([u, v]) => [A[0] + u * Dx - v * Dy, A[1] + u * Dy + v * Dx]), l.a, l.b);
+    if (P.length < 2) { l.p.setAttribute('d', ''); if (l.h) l.h.setAttribute('d', ''); l.tag.style.display = 'none'; continue; }
+    l.tag.style.display = '';
+    if (l.style === 3) P = cut(P, 72);
+    l.p.setAttribute('d', dstr(P)); const e = P[P.length - 1], q = P[Math.max(0, P.length - 2)], dl = Math.hypot(e[0] - q[0], e[1] - q[1]) || 1;
+    if (l.h) l.h.setAttribute('d', arrowD(e, [(e[0] - q[0]) / dl, (e[1] - q[1]) / dl]));
+    const mi = Math.floor(P.length / 2), m = P[mi], m2 = P[Math.max(0, mi - 1)], tl = Math.hypot(m[0] - m2[0], m[1] - m2[1]) || 1, nx = -(m[1] - m2[1]) / tl, ny = (m[0] - m2[0]) / tl;
+    l.tag.setAttribute('transform', `translate(${(m[0] + nx * 13).toFixed(1)} ${(m[1] + ny * 13).toFixed(1)})`);
   }
   for (const ld of SK_EL._leads) {
-    if (!skShown(ld.d)) continue;
-    const A = skPos(ld.d.near), B = skPos(ld.d.id); if (!A || !B) continue;
-    const ha = skHalf(ld.d.near), hb = SK_EL[ld.d.id].wh, clip = (c, h, t) => { const dx = t[0] - c[0], dy = t[1] - c[1], k = Math.min(h[0] / Math.abs(dx || 1e-9), h[1] / Math.abs(dy || 1e-9), 1); return [c[0] + dx * k, c[1] + dy * k]; };
-    const p0 = clip(A, [ha[0] + 6, ha[1] + 6], B), p1 = clip(B, [hb[0] / 2 + 4, hb[1] / 2 + 4], A);
+    const A = skPos(ld.host), B = skPos(ld.id); if (!A || !B) continue;
+    const ha = skHalf(ld.host), hb = SK_EL[ld.id].wh, clip = (c, h, t) => { const dx = t[0] - c[0], dy = t[1] - c[1], k = Math.min(h[0] / Math.abs(dx || 1e-9), h[1] / Math.abs(dy || 1e-9), 1); return [c[0] + dx * k, c[1] + dy * k]; };
+    const p0 = clip(A, [ha[0] + 6, ha[1] + 6], B), p1 = clip(B, [hb[0] / 2 + 2, hb[1] / 2 + 2], A);
     ld.p.setAttribute('d', `M${p0[0].toFixed(1)} ${p0[1].toFixed(1)}L${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`);
   }
 }
 $('bSketch').onclick = () => { SKON = !SKON; $('bSketch').classList.toggle('on', SKON); L.sketch.style.display = SKON ? '' : 'none'; };
-function slotLabel() { const n1 = SK ? SK.docs.filter(d => (d.tier || 1) === 1).length : 4, n2 = SK ? SK.docs.length : 4; return `Slots: ${SLOTS === 2 ? n2 : n1}${SLOTS === 2 ? ' (all candidates)' : ''}`; }
-function setSlots(m, quiet) {
-  SLOTS = m === 2 ? 2 : 1; try { localStorage.setItem('aptmap-slots', SLOTS); } catch (e) {}
-  $('bSlots').textContent = slotLabel(); $('bSlots').classList.toggle('on', SLOTS === 2);
-  if (SK && L.sketch) { buildSketch(); placeSketch(); } if (!quiet) toast(slotLabel());
+const MSTAT = {1: 'Source read', 2: 'To check — number from a pasted text or a secondary source', 3: 'No number yet'};
+function relLink(num) {
+  if (num.startsWith('B–')) { const l = SK.lines.find(x => x.id === num); return l ? `<div class="rel" data-skl="${esc(num)}"><span class="en" style="color:${S.red}">${esc(num)}</span> · <span class="en">${esc(skName(l.a))} → ${esc(skName(l.b))}</span><br><span class="k">sketch · ${STYLE_KO[l.style]}</span></div>` : ''; }
+  const i = S.pieces.findIndex(pc => pc.num === num); if (i < 0) return ''; const pc = S.pieces[i];
+  return `<div class="rel" data-pi="${i}"><span class="en">${esc(num)}</span> · <span class="en">${esc(nodeName(pc.n1))} → ${esc(nodeName(pc.n2))}</span><br><span class="k">${STYLE_KO[pc.style]}</span></div>`;
 }
-$('bSlots').onclick = () => setSlots(SLOTS === 2 ? 1 : 2);
+function measCard(m) {
+  return `<div class="rel" data-meas="${esc(m.id)}"><span class="en">${esc(m.id)}</span> · <span class="en">${esc(m.title)}</span><br><span class="k">${MSTAT[m.status]}</span></div>`;
+}
+function showMeasure(id) {
+  const m = MEAS.find(x => x.id === id); if (!m) return;
+  const ps = new Set(), ns = new Set(S.nodes[m.host] ? [m.host] : []); for (const num of m.nums) S.pieces.forEach((pc, i) => { if (pc.num === num) { ps.add(i); ns.add(pc.n1); ns.add(pc.n2); } });
+  highlight(ps, ns);
+  const L1 = (t, u) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(t)}</a> <a class="ext" href="${esc(u)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : esc(t);
+  openPanel(`<h3>${esc(m.title)}</h3><div class="k">${esc(m.id)} · measured form · ${MSTAT[m.status]}${m.n ? ' · ' + esc(m.n) : ''}</div>
+    <div class="en" style="margin-top:8px">${m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(m.text)}</a>` : esc(m.text)}</div>
+    ${m.src ? `<div class="k" style="margin-top:6px">${L1(m.src, m.url)}</div>` : ''}${(m.more || []).map(([t, u]) => `<div class="k">${L1(t, u)}</div>`).join('')}
+    <div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">Attached to · ${esc(skName(m.host))}</div>` + m.nums.map(relLink).join(''));
+}
+function showSketchLine(id) {
+  const l = SK.lines.find(x => x.id === id); if (!l) return; const ms = MEAS.filter(m => m.nums.includes(id));
+  highlight(new Set(), new Set([l.a, l.b].filter(k => S.nodes[k])));
+  openPanel(`<h3 style="color:${S.red}">${esc(id)}</h3><div class="en">${esc(skName(l.a))} → ${esc(skName(l.b))}</div>
+    <div class="k" style="margin:2px 0 8px">Sketch · ${STYLE_KO[l.style]} · proposed, not counted</div><div class="en">${esc(l.t || '')}</div>
+    <div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">Measured forms · ${ms.length}</div>` + (ms.length ? ms.map(measCard).join('') : `<div class="k" style="margin-top:4px">None yet.</div>`));
+}
+$('pBody').addEventListener('click', ev => {
+  const a = ev.target.closest('[data-meas]'), b = ev.target.closest('[data-skl]'), c = ev.target.closest('.rel[data-pi]');
+  if (a) { ev.preventDefault(); showMeasure(a.dataset.meas); } else if (b) showSketchLine(b.dataset.skl); else if (c && !c.onclick) showPiece(+c.dataset.pi);
+});
 function setRead(m, quiet) {
   READ = READS.includes(m) ? m : 'hand1'; try { localStorage.setItem('aptmap-read', READ); } catch (e) {}
   const h = HANDS[READ];
@@ -1161,13 +1280,14 @@ let VERBS = true;
 $('bVerb').onclick = () => { VERBS = !VERBS; $('bVerb').classList.toggle('on', VERBS); world.classList.toggle('verbs-off', !VERBS); };
 Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {records: []}).catch(() => ({records: []})),
              fetch('grammar.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-             fetch('sketch.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([j, lg, gm, sk]) => {
-  S = j; LEDGER = lg || {records: []}; GRAM = gm || {}; SK = sk; S.red = '#C0304C';   // 35판 PDF의 빨강
+             fetch('sketch.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null),
+             fetch('measures.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {measures: []}).catch(() => ({measures: []}))]).then(([j, lg, gm, sk, ms]) => {
+  S = j; LEDGER = lg || {records: []}; GRAM = gm || {}; SK = sk; MEAS = (ms && ms.measures) || []; S.red = '#C0304C';   // 35판 PDF의 빨강
   applyGrammar();
   for (const pc of S.pieces) { pc.style0 = pc.style; if (LEDGER.verdicts && LEDGER.verdicts[pc.num]) pc.style = LEDGER.verdicts[pc.num]; }
   for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y];
   load();
-  const go = () => { build(); fit(); status(); setNote(NOTE, true); buildSketch(); placeSketch(); $('bSlots').textContent = slotLabel(); $('bSlots').classList.toggle('on', SLOTS === 2); };
+  const go = () => { build(); status(); setNote(NOTE, true); buildSketch(); placeSketch(); fit(); };
   if (document.fonts && document.fonts.load) Promise.all(['NimbusMonoLive', 'HandA', 'HandB', 'HandC', 'Noto Sans KR'].map(f => document.fonts.load(`20px "${f}"`))).then(go, go); else go();
 });
 window.addEventListener('resize', () => { if (S) fit(); });
