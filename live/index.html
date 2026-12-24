@@ -703,7 +703,7 @@ function ledgerHTML(num) {
     <div class="k">${esc(r.date)} · ${KIND[r.kind] || ''}</div>
     <div class="en">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(r.text)}</a>` : esc(r.text)}</div>
     <div class="k" style="margin-top:3px">${esc(r.src)}${r.url ? ` <a class="ext" href="${esc(r.url)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : ''}</div>
-    ${r.proposal || r.why ? `<div style="margin-top:3px">${r.proposal ? '<b style="font-weight:600">Proposed verdict: ' + esc(r.proposal) + '</b> — ' : ''}${esc(r.why || '')}</div>` : ''}</div>`).join('');
+    ${r.proposal || r.why ? `<div style="margin-top:3px">${r.proposal ? '<b style="font-weight:600">' + esc(r.proposal) + '</b> — ' : ''}${esc(r.why || '')}</div>` : ''}</div>`).join('');
 }
 function noteHTML(num) {
   const nt = S.notes[num];
