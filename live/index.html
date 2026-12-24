@@ -10,6 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'NimbusMonoLive';src:url(fonts/NimbusMonoPS-Regular.otf) format('opentype');font-display:block}
+@font-face{font-family:'HandA';src:url(fonts/architects-daughter-latin-400-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:'HandB';src:url(fonts/caveat-latin-400-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:'HandC';src:url(fonts/nanum-pen-script-latin-400-normal.woff2) format('woff2');font-display:block}
 html,body{margin:0;height:100%;background:#fff;overflow:hidden;color:#151515;
   font-family:'NimbusMonoLive','Courier New',Courier,monospace,'Noto Sans KR',sans-serif;-webkit-text-size-adjust:100%}
 #stage{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
@@ -49,7 +52,7 @@ button.on{background:#151515;color:#fff}
   #bar{font-size:11px}
 }
 @media print{
-  #stage,#bar,#panel,#zoom,#toast{display:none!important}
+  #stage,#bar,#panel,#zoom,#toast,#lifeView{display:none!important}
   #print{display:block}
   #print svg{width:100%;height:auto;display:block}
   html,body{overflow:visible;height:auto}
@@ -75,10 +78,13 @@ button.on{background:#151515;color:#fff}
         <div class="k" style="color:#666">지금 상태로 (인쇄 창 → PDF로 저장 · 여백 없음)</div>
         <a href="#" data-pdf="map">지도 — 지금 배치</a><br>
         <a href="#" data-pdf="legend">범례 — 지금 판정 수</a><br>
-        <a href="#" data-pdf="data">데이터 — 주석 + 새로 찾은 기록</a>
+        <a href="#" data-pdf="data">데이터 — 주석 + 새로 찾은 기록</a><br>
+        <a href="#" data-pdf="life">A Life — 지금 글꼴</a>
         <div class="k" style="color:#666;margin-top:6px">35판 원본 PDF</div>
         <a href="../studies/A01_apartment_map_v35_en_map.pdf" target="_blank">지도</a> · <a href="../studies/A01_apartment_map_v35_en_legend.pdf" target="_blank">범례</a> · <a href="../studies/A01_apartment_map_v35_en_data.pdf" target="_blank">데이터</a> · <a href="../studies/A01_apartment_map_v35_en_life.pdf" target="_blank">A Life</a>
       </div></span>
+    <button id="bRead" title="작가의 읽기(붉은 문장)의 글꼴과 색">해석</button>
+    <button id="bLife" title="붉은 문장만으로 된 한 장">A Life</button>
     <button id="bWeak" title="점선 · 자료 없음 · 기록 없는 선만">약한 곳</button>
     <button id="bHelp">읽는 법</button>
   </div>
@@ -86,6 +92,13 @@ button.on{background:#151515;color:#fff}
 <div id="zoom"><button id="zIn">+</button><button id="zOut">−</button><button id="zFit" title="전체 보기">◻</button></div>
 <div id="panel"><button class="x" id="pX">×</button><div id="pBody"></div></div>
 <div id="toast"></div>
+<div id="lifeView" style="display:none;position:fixed;inset:0;background:#fff;z-index:7">
+  <div style="position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;align-items:center;font-size:12px;z-index:2">
+    <b style="font-weight:400;letter-spacing:.04em;margin-right:8px">A LIFE FOR THE APARTMENT</b>
+    <button id="lRead">해석</button><button id="lPdf">PDF</button><button id="lClose">닫기</button>
+  </div>
+  <div id="lifeBox" style="position:absolute;top:46px;left:10px;right:10px;bottom:10px;display:flex;align-items:center;justify-content:center"></div>
+</div>
 <div id="print"></div>
 <script>
 'use strict';
@@ -102,7 +115,7 @@ let S, pos = {}, items = [], dep = new Map(), view = {k: 0.3, tx: 0, ty: 0}, sna
 const $ = id => document.getElementById(id);
 const stage = $('stage'), world = $('world');
 function el(tag, at, parent) { const e = document.createElementNS(NS, tag); for (const k in at) if (at[k] != null) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
-function fixStyle(s) { return (s || '').replace(/'Noto Sans CJK KR','Space Mono',monospace/g, KO).replace(/'Space Mono',monospace/g, NM); }
+function fixStyle(s) { return (s || '').replace(/#B44338/gi, '#C0304C').replace(/'Noto Sans CJK KR','Space Mono',monospace/g, KO).replace(/'Space Mono',monospace/g, NM); }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 function toast(t) { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = 'none', 2200); }
 
@@ -181,7 +194,7 @@ function addItem(deps, update, meta) { const it = {deps, update, ...meta}; items
 function build() {
   world.innerHTML = '';
   for (const n of ['fixed', 'faint', 'lines', 'circles', 'labels', 'extras', 'hits', 'tags', 'reds', 'names', 'codes']) layer(n);
-  el('style', {}, world).textContent = fixStyle(S.css) + `.lname{font-family:${NM};fill:${S.ink}}`;
+  STYLE_EL = el('style', {}, world); setRead(READ, true);
   for (const f of S.fixed) el('circle', {cx: 0, cy: 0, r: f.r, fill: 'none', stroke: S.ink, 'stroke-opacity': f.faint ? 0.22 : null, 'stroke-width': f.faint ? FAINTW : LW, class: f.faint ? 'fc' : null}, L.fixed);
   // 고리 원 · 고리 이름
   for (const lp of S.loops) {
@@ -235,6 +248,7 @@ function build() {
     for (const l of n.label) {
       const t = el('text', {x: l.dx, y: l.dy, class: l.cls || null, style: fixStyle(l.style) || null, 'text-anchor': l.anchor !== 'start' ? l.anchor : null}, g);
       t.textContent = l.t;
+      if (/#C0304C|#B44338/i.test(l.style || '')) t.classList.add('rdx');
       if (l.href) { t.classList.add('click'); t.dataset.act = 'href:' + l.href; }
     }
     const ex = el('g', {}, L.extras); els.push(ex);
@@ -265,9 +279,18 @@ function build() {
   // 붉은 문장
   S.reds.forEach((rd, ri) => {
     const pc = S.pieces[rd.piece];
-    const g = el('g', {'text-anchor': 'middle', class: 'click', style: `font-family:${NM};font-size:${rd.size}px;fill:${S.red}`}, L.reds);
+    const g0 = el('g', {class: 'click'}, L.reds); g0.dataset.act = 'red:' + ri;
+    const g = el('g', {'text-anchor': 'middle', class: 'rdchar', style: `font-family:${NM};font-size:${rd.size}px;fill:${S.red}`}, g0);
     const lines = rd.lines.map(ln => ln.chars.map(ch => { const t = el('text', {y: ch.dy}, g); t.textContent = ch.c; return t; }));
-    g.dataset.act = 'red:' + ri;
+    const gp = el('g', {class: 'rdpath', 'text-anchor': 'middle', style: `font-size:${rd.size}px`}, g0);
+    const a_ = 0.6 * rd.size;
+    const paths = rd.lines.map((ln, li) => {
+      let txt = '';
+      ln.chars.forEach((ch, j) => { if (j) { const p = ln.chars[j - 1]; if (Math.hypot(ch.dx - p.dx, ch.dy0 - p.dy0) > 1.5 * a_) txt += ' '; } txt += ch.c; });
+      const id = `rp-${ri}-${li}`, pth = el('path', {id, fill: 'none', stroke: 'none'}, gp);
+      const t = el('text', {}, gp), tp = el('textPath', {href: '#' + id, startOffset: '50%'}, t); tp.textContent = txt;
+      return pth;
+    });
     addItem([pc.n1, pc.n2], () => {
       const a = pos[pc.n1], b = pos[pc.n2], A1 = S.nodes[pc.n1], A2 = S.nodes[pc.n2];
       let th = 0;
@@ -275,12 +298,20 @@ function build() {
       const co = Math.cos(th), si = Math.sin(th), Dx = b[0] - a[0], Dy = b[1] - a[1], deg = th * 180 / Math.PI;
       rd.lines.forEach((ln, li) => {
         const ax = pc.mode === 'rel' ? a[0] + ln.u : a[0] + ln.u * Dx - ln.v * Dy, ay = pc.mode === 'rel' ? a[1] + ln.v : a[1] + ln.u * Dy + ln.v * Dx;
+        const B = [];
         ln.chars.forEach((ch, j) => {
-          const x = ax + co * ch.dx - si * ch.dy0, y = ay + si * ch.dx + co * ch.dy0;
+          const x = ax + co * ch.dx - si * ch.dy0, y = ay + si * ch.dx + co * ch.dy0, r = (ch.r + deg) * Math.PI / 180;
           lines[li][j].setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(ch.r + deg).toFixed(1)})`);
+          B.push([x - Math.sin(r) * ch.dy, y + Math.cos(r) * ch.dy, r]);
         });
+        if (B.length === 1) B.push([B[0][0] + Math.cos(B[0][2]), B[0][1] + Math.sin(B[0][2]), B[0][2]]);
+        let Lr = 0; for (let j = 1; j < B.length; j++) Lr += Math.hypot(B[j][0] - B[j - 1][0], B[j][1] - B[j - 1][1]);
+        const E = Math.max(0.6 * Lr, 60), n = B.length;
+        const u0 = [B[0][0] - B[1][0], B[0][1] - B[1][1]], l0 = Math.hypot(...u0) || 1, u1 = [B[n - 1][0] - B[n - 2][0], B[n - 1][1] - B[n - 2][1]], l1 = Math.hypot(...u1) || 1;
+        const P = [[B[0][0] + u0[0] / l0 * E, B[0][1] + u0[1] / l0 * E], ...B.map(b => [b[0], b[1]]), [B[n - 1][0] + u1[0] / l1 * E, B[n - 1][1] + u1[1] / l1 * E]];
+        paths[li].setAttribute('d', dstr(P));
       });
-    }, {kind: 'red', pi: rd.piece, els: [g]});
+    }, {kind: 'red', pi: rd.piece, els: [g0]});
   });
   // 파란 코드
   for (const cd of S.codes) {
@@ -454,9 +485,10 @@ function legendSVG() {
   o += T(X0, 151.8, '*', 6.58) + T(TX, 152.1, 'TWO RECORDS SIDE BY SIDE, NO VERDICT');
   o += T(X0, 162.1, 'RING', 6.58) + T(TX, 162.3, 'THE FIVE WAYS THE APARTMENT IS HELD');
   o += T(X0, 172.2, 'RING 2', 6.58) + T(TX, 172.5, 'THE FIVE TERMS SHARED BY LOOPS, ON A 36° GRID');
-  o += T(X0, 182.4, 'RED', 6.58, S.red) + T(TX, 182.6, "THE AUTHOR'S READING");
+  const HH = HANDS[READ], RC = HH ? S.ink : S.red, RF = HH ? HH.fam : NM, RK = HH ? HH.k : 1;
+  o += (HH ? T(X0, 181.6, 'reading', 6.58 * RK, RC, RF) : T(X0, 182.4, 'RED', 6.58, S.red)) + T(TX, 182.6, "THE AUTHOR'S READING");
   o += T(X0, 188.9 + 4, '코드', 6.58, '#0050FF', KO) + T(TX, 192.8, 'A DOCUMENT OR OBJECT THAT RUNS THE SYSTEM,') + T(TX, 199.7, 'AND WHAT IT CONVERTS; TO BE INSERTED');
-  o += T(X0, 216.6, 'A life that fits the apartment.', 9.87, S.red) + T(X0, 229.9, 'A city that fits the apartment.', 9.87, S.red);
+  o += T(X0, 216.6, 'A life that fits the apartment.', 9.87 * RK, RC, RF) + T(X0, 229.9, 'A city that fits the apartment.', 9.87 * RK, RC, RF);
   return o + '</svg>';
 }
 function printLegend() {
@@ -499,7 +531,7 @@ function printData() {
 $('bPdf').onclick = ev => { ev.stopPropagation(); const m = $('pdfMenu'); m.style.display = m.style.display === 'none' ? 'block' : 'none'; };
 $('pdfMenu').addEventListener('click', ev => {
   const a = ev.target.closest('[data-pdf]'); if (!a) return; ev.preventDefault(); $('pdfMenu').style.display = 'none';
-  ({map: printMap, legend: printLegend, data: printData})[a.dataset.pdf]();
+  ({map: printMap, legend: printLegend, data: printData, life: printLife})[a.dataset.pdf]();
 });
 document.addEventListener('click', ev => { if (!ev.target.closest('#pdfMenu') && ev.target.id !== 'bPdf') $('pdfMenu').style.display = 'none'; });
 
@@ -599,6 +631,60 @@ $('bHelp').onclick = () => openPanel(`<h3>읽는 법 · 쓰는 법</h3>
   · PDF는 35판과 같은 축척이라 인디자인에 같은 크기로 들어간다. 인쇄 창에서 ‘PDF로 저장’, 여백 없음.</p>
   <p class="k">고리를 따라 옮기면 고리의 연한 원은 항들에 가장 가깝게 다시 맞춰진다. 선 하나하나는 제 호를 유지하므로, 많이 옮기면 선이 연한 원에서 벗어난다.</p>`);
 
+// ---------------- 해석 층: 손글씨(검정) / 원래(빨강)
+const HANDS = {
+  hand1: {name: '손글씨 A', fam: "'HandA',cursive", k: 1.0},
+  hand2: {name: '손글씨 B', fam: "'HandB',cursive", k: 1.3},
+  hand3: {name: '손글씨 C', fam: "'HandC',cursive", k: 1.45},
+};
+const READS = ['hand1', 'hand2', 'hand3', 'red'];
+let READ = (() => { try { return localStorage.getItem('aptmap-read') || 'hand1'; } catch (e) { return 'hand1'; } })(), STYLE_EL = null;
+function readLabel() { return READ === 'red' ? '해석: 원래 (빨강 · Courier)' : `해석: ${HANDS[READ].name} · 검정`; }
+function readCSS(scope) {
+  const h = HANDS[READ];
+  if (!h) return `${scope} .rdpath{display:none}`;
+  return `${scope} .rdchar{display:none}
+    ${scope} .rdpath text{font-family:${h.fam};fill:${S.ink}}
+    ${scope} .rdpath{font-size-adjust:none}
+    ${scope} .rdx{font-family:${h.fam} !important;fill:${S.ink} !important}`;
+}
+function setRead(m, quiet) {
+  READ = READS.includes(m) ? m : 'hand1'; try { localStorage.setItem('aptmap-read', READ); } catch (e) {}
+  const h = HANDS[READ];
+  if (STYLE_EL) STYLE_EL.textContent = fixStyle(S.css) + `.lname{font-family:${NM};fill:${S.ink}}` + readCSS('') +
+    (h ? S.reds.map((rd, ri) => `[data-act="red:${ri}"] .rdpath{font-size:${(rd.size * h.k).toFixed(2)}px}`).join('') : '');
+  $('bRead').textContent = readLabel(); $('lRead').textContent = readLabel();
+  const lv = document.getElementById('lifeSvg'); if (lv) styleLife(lv);
+  if (!quiet) toast(readLabel());
+}
+$('bRead').onclick = $('lRead').onclick = () => setRead(READS[(READS.indexOf(READ) + 1) % READS.length]);
+// A Life: 붉은 문장만으로 된 한 장(35판 life_page.py)
+let LIFE_SRC = null;
+function styleLife(svg) {
+  let st = svg.querySelector('style#lifeRead'); if (!st) { st = document.createElementNS(NS, 'style'); st.id = 'lifeRead'; svg.insertBefore(st, svg.firstChild); }
+  const h = HANDS[READ];
+  st.textContent = h ? `.rd{font-family:${h.fam} !important;fill:${S.ink} !important;font-size:${(5.26 * h.k).toFixed(2)}px !important}.rdl{stroke:${S.ink} !important}.rdf{fill:${S.ink} !important}` : '';
+}
+function lifeNode() {
+  const box = document.createElement('div'); box.innerHTML = LIFE_SRC; const svg = box.querySelector('svg'); svg.id = 'lifeSvg';
+  svg.querySelectorAll('[style*="#C0304C"]').forEach(e => e.classList.add('rd'));
+  svg.querySelectorAll('[stroke="#C0304C"]').forEach(e => e.classList.add('rdl'));
+  svg.querySelectorAll('[fill="#C0304C"]').forEach(e => e.classList.add('rdf'));
+  styleLife(svg); return svg;
+}
+async function openLife() {
+  if (!LIFE_SRC) LIFE_SRC = await fetch('life_v35.svg').then(r => r.text());
+  const svg = lifeNode(); svg.style.maxWidth = '100%'; svg.style.maxHeight = '100%'; svg.style.width = 'auto'; svg.style.height = '100%';
+  $('lifeBox').innerHTML = ''; $('lifeBox').appendChild(svg); $('lifeView').style.display = 'block';
+}
+async function printLife() {
+  if (!LIFE_SRC) LIFE_SRC = await fetch('life_v35.svg').then(r => r.text());
+  const svg = lifeNode(); svg.id = 'lifePrint'; svg.setAttribute('style', 'width:1103.53pt;height:716.5pt;display:block');
+  $('pagesize').textContent = '@page{size:1103.53pt 717.45pt;margin:0}';
+  $('print').innerHTML = ''; $('print').appendChild(svg); setTimeout(() => window.print(), 80);
+}
+$('bLife').onclick = openLife; $('lClose').onclick = () => $('lifeView').style.display = 'none'; $('lPdf').onclick = printLife;
+
 // ---------------- 시작
 let LEDGER = {records: [], verdicts: {}};
 function newRec(num) { return (LEDGER.records || []).filter(r => r.num === num).length; }
@@ -608,7 +694,7 @@ Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {
   for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y];
   load();
   const go = () => { build(); fit(); status(); };
-  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load(`20px NimbusMonoLive`), document.fonts.load(`20px "Noto Sans KR"`)]).then(go, go); else go();
+  if (document.fonts && document.fonts.load) Promise.all(['NimbusMonoLive', 'HandA', 'HandB', 'HandC', 'Noto Sans KR'].map(f => document.fonts.load(`20px "${f}"`))).then(go, go); else go();
 });
 window.addEventListener('resize', () => { if (S) fit(); });
 </script>
