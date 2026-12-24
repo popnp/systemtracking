@@ -108,7 +108,8 @@
    "boxes": [
     "GAEPO",
     "MYEONGJI"
-   ]
+   ],
+   "tier": 1
   },
   {
    "id": "D_SITE",
@@ -117,7 +118,8 @@
    "boxes": [
     "GAEPO",
     "MYEONGJI"
-   ]
+   ],
+   "tier": 1
   },
   {
    "id": "D_UNIT",
@@ -126,7 +128,8 @@
    "boxes": [
     "GAEPO",
     "MYEONGJI"
-   ]
+   ],
+   "tier": 1
   },
   {
    "id": "D_ELEV",
@@ -135,8 +138,119 @@
    "boxes": [
     "GAEPO",
     "MYEONGJI"
-   ]
+   ],
+   "tier": 1
+  },
+  {
+   "id": "D_BLOCK",
+   "near": "LAYOUT",
+   "title": "BLOCK PLAN · SLAB / TOWER, SAME SCALE",
+   "boxes": [
+    "GAEPO",
+    "MYEONGJI"
+   ],
+   "tier": 2
+  },
+  {
+   "id": "D_SUN",
+   "near": "SUN",
+   "title": "SECTION · SUNLIGHT ENVELOPE, BLOCK SPACING",
+   "boxes": [
+    "GAEPO",
+    "MYEONGJI"
+   ],
+   "tier": 2
+  },
+  {
+   "id": "D_FAR",
+   "near": "FAR",
+   "title": "SECTION · BEFORE / AFTER, SAME SCALE",
+   "boxes": [
+    "GAEPO",
+    "MYEONGJI"
+   ],
+   "tier": 2
+  },
+  {
+   "id": "D_FACADE",
+   "near": "FACADE",
+   "title": "ELEVATION · CONTINUOUS FACE / ARTICULATED TOP",
+   "boxes": [
+    "GAEPO",
+    "MYEONGJI"
+   ],
+   "tier": 2
+  },
+  {
+   "id": "D_BALC",
+   "near": "BALCONY",
+   "title": "UNIT PLAN · LEGAL AREA / EXTENDED AREA",
+   "boxes": [
+    "GAEPO",
+    "MYEONGJI"
+   ],
+   "tier": 2
+  },
+  {
+   "id": "D_TENSITE",
+   "near": "MIX",
+   "title": "SITE PLAN · BLOCKS BY TENURE, ORIENTATION, HEIGHT",
+   "boxes": [
+    "GAEPO",
+    "MYEONGJI"
+   ],
+   "tier": 2
+  },
+  {
+   "id": "D_BOUND",
+   "near": "RULES",
+   "title": "BOUNDARY SECTION · STREET / FENCE / ESTATE",
+   "boxes": [
+    "GAEPO",
+    "MYEONGJI"
+   ],
+   "tier": 2
+  },
+  {
+   "id": "D_COMM",
+   "near": "RULES",
+   "title": "PLAN · COMMUNITY FACILITY, ENTRY BY CARD",
+   "boxes": [
+    "GAEPO",
+    "MYEONGJI"
+   ],
+   "tier": 2
+  },
+  {
+   "id": "D_GATE",
+   "near": "VALUES",
+   "title": "ELEVATION · ESTATE GATE AND NAME",
+   "boxes": [
+    "GAEPO",
+    "MYEONGJI"
+   ],
+   "tier": 2
+  },
+  {
+   "id": "D_AGE",
+   "near": "AGEING",
+   "title": "MAP · ESTATES BY COMPLETION YEAR",
+   "boxes": [
+    "GAEPO-DONG"
+   ],
+   "tier": 2
+  },
+  {
+   "id": "D_SALE",
+   "near": "SALE",
+   "title": "SALE NOTICE · TYPES AND PRICES, AS FOUND",
+   "boxes": [
+    "GAEPO",
+    "MYEONGJI"
+   ],
+   "tier": 2
   }
  ],
- "drawing_rule": "같은 축척, 흑백, 건축 도면 관례(형태 · 바닥, 배치, 평면, 입면 띠)로 두 단지를 똑같이 그린다. 화살표 · 색 · 개념도는 쓰지 않는다. 웹에서 가져온 사진은 넣지 않는다(작가가 찍은 명지 사진은 된다)."
+ "drawing_rule": "같은 축척, 흑백, 건축 도면 관례(형태 · 바닥, 배치, 평면, 입면 띠)로 두 단지를 똑같이 그린다. 화살표 · 색 · 개념도는 쓰지 않는다. 웹에서 가져온 사진은 넣지 않는다(작가가 찍은 명지 사진은 된다).",
+ "tiers": "1 = 처음 네 쌍(지적 · 배치 · 평면 · 입면). 2 = 후보 — 지도의 다른 항에 붙는 도면 · 문서. 'Slots' 버튼으로 둘째 단을 켜고 끈다."
 }
