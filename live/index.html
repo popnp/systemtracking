@@ -23,6 +23,9 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden;color:#151515;
 .hit.fixed{cursor:default}
 .loophit{fill:none;stroke:#151515;stroke-opacity:0;stroke-width:46;cursor:move;pointer-events:stroke}
 .loophit:hover{stroke-opacity:.045}
+.lifehit{fill:none;stroke:#151515;stroke-opacity:0;stroke-width:5;pointer-events:stroke;cursor:pointer}
+.lifehit:hover{stroke-opacity:.06}
+.lifestop{fill:#151515;fill-opacity:0;cursor:pointer}
 .click{cursor:pointer}
 .dim{opacity:.13}
 #bar{position:fixed;top:10px;left:10px;background:#fff;border:1px solid #151515;padding:8px 10px;font-size:12px;line-height:1.35;max-width:calc(100% - 42px);z-index:3}
@@ -485,7 +488,7 @@ stage.addEventListener('pointerdown', ev => {
   const act = tg.closest ? tg.closest('[data-act]') : null;
   const skg = tg.closest ? tg.closest('[data-sk]') : null, rg = tg.closest ? tg.closest('[data-act^="red:"]') : null;
   const pan = a => ({type: 'pan', act: a, sx: ev.clientX, sy: ev.clientY, tx: view.tx, ty: view.ty, moved: false});
-  if (LIFE_ON || lifeRaf) { drag = pan(null); drag.life = true; stage.classList.add('panning'); }
+  if (LIFE_ON || lifeRaf) { const la = tg.closest ? tg.closest('[data-lact]') : null; drag = pan(la && LIFE_T > 0.99 ? la.dataset.lact : null); drag.life = true; stage.classList.add('panning'); }
   else if (skg) {
     const id = skg.dataset.sk;
     drag = {type: 'sk', id, start: w, o0: (SK_OFF[id] || [0, 0]).slice(), moved: false, sx: ev.clientX, sy: ev.clientY};
@@ -682,6 +685,8 @@ function doAct(a) {
   else if (kind === 'red') showRed(S.reds[+v]);
   else if (kind === 'code') showNode(v);
   else if (kind === 'href') window.open(v, '_blank', 'noopener');
+  else if (kind === 'lstep') showLifeStep(+v);
+  else if (kind === 'lstop') showLifeStop(v);
 }
 function nodeName(k) { const n = S.nodes[k]; return n ? n.en : k; }
 function openPanel(html) { $('pBody').innerHTML = html; $('panel').style.display = 'block'; }
@@ -701,11 +706,14 @@ const KIND = {support: 'supporting record', counter: 'record pointing the other 
 function ledgerHTML(num) {
   const rs = (LEDGER.records || []).filter(r => r.num === num);
   if (!rs.length) return '';
-  return `<div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">New records · ${rs.length}</div>` + rs.map(r => `<div style="margin-top:8px">
+  return `<div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">New records · ${rs.length}</div>` + rs.map(recHTML).join('');
+}
+function recHTML(r) {
+  return `<div style="margin-top:8px">
     <div class="k">${esc(r.date)} · ${KIND[r.kind] || ''}</div>
     <div class="en">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(r.text)}</a>` : esc(r.text)}</div>
     <div class="k" style="margin-top:3px">${esc(r.src)}${r.url ? ` <a class="ext" href="${esc(r.url)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : ''}</div>
-    ${r.proposal || r.why ? `<div style="margin-top:3px">${r.proposal ? '<b style="font-weight:600">' + esc(r.proposal) + '</b> — ' : ''}${esc(r.why || '')}</div>` : ''}</div>`).join('');
+    ${r.proposal || r.why ? `<div style="margin-top:3px">${r.proposal ? '<b style="font-weight:600">' + esc(r.proposal) + '</b> — ' : ''}${esc(r.why || '')}</div>` : ''}</div>`;
 }
 function noteHTML(num) {
   const nt = S.notes[num];
@@ -982,6 +990,9 @@ $('lClose').onclick = () => $('lifeView').style.display = 'none'; $('lPdf').oncl
 // A Life (지도 안에서): 생애 문장과 그 선 · 항만 남고, 문장이 제 선에서 떨어져 나와 생애 원으로 옮겨 간다
 let LIFE_ON = false, LIFE_T = 0, LIFE = null, lifeRaf = 0;
 const ROMANS = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv'];
+const LSLOT = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiv', 'xv'];   // life_page.py의 큰 원 14칸 (xiii은 안쪽 갈래)
+const LSTEPS = [...LSLOT.map((r, j) => [r, LSLOT[(j + 1) % 14]]), ['xi', 'xiii'], ['xiii', 'xiv']];
+const stepKey = j => LSTEPS[j][0] + '→' + LSTEPS[j][1];
 const LIFE_C = [1103.53 / 2, 717.45 / 2], LIFE_K = 1 / PT;        // life_v35.svg(pt) → 지도 단위, 가운데 = APARTMENT
 const toW = (x, y) => [(x - LIFE_C[0]) * LIFE_K, (y - LIFE_C[1]) * LIFE_K];
 const seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a))), ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -1002,12 +1013,19 @@ async function lifePrep() {
   for (const rd of S.reds) if (ROMANS.includes(rd.roman)) sent[rd.roman] = norm(rd.text).slice(rd.roman.length);
   for (const t of g.querySelectorAll('text')) {
     const f = norm(t.textContent); let r = null;
-    if (t.classList.contains('rd') && f.length > 2) r = ROMANS.find(r => sent[r] && sent[r].startsWith((col[r] || '') + f)) || ROMANS.find(r => sent[r] && sent[r].includes(f));
+    if (t.classList.contains('rd') && f !== 'start' && f.length > 2) r = ROMANS.find(r => sent[r] && sent[r].startsWith((col[r] || '') + f)) || (f.length >= 8 ? ROMANS.find(r => sent[r] && sent[r].includes(f)) : null);
     if (r) { col[r] = (col[r] || '') + f; (tgt[r] = tgt[r] || []).push(t); } else rest.push(t);
   }
   const dots = [...g.querySelectorAll('circle')].filter(c => c.getAttribute('r') === '1.1'), tick = [...g.querySelectorAll('path')].find(p => p.getAttribute('stroke-width') === '1.2');
   const arcs = [...g.querySelectorAll('path')].filter(p => p !== tick), faintC = [...g.querySelectorAll('circle')].filter(c => !dots.includes(c));
   for (const e of [...g.querySelectorAll('path,circle,text')]) e.style.opacity = 0;
+  const stepPaths = arcs.length === 48 ? LSTEPS.map((_, j) => arcs.slice(3 * j, 3 * j + 3)) : [];
+  const hits = el('g', {}, g);
+  stepPaths.forEach((ps, j) => { const h = el('path', {d: ps[0].getAttribute('d'), class: 'lifehit'}, hits); h.dataset.lact = 'lstep:' + j; });
+  for (const [r, ts] of Object.entries(tgt)) {
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const t of ts) { const b = t.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); }
+    const h = el('rect', {x: x0 - 1.5, y: y0 - 1.5, width: x1 - x0 + 3, height: y1 - y0 + 3, class: 'lifestop'}, hits); h.dataset.lact = 'lstop:' + r;
+  }
   // 지도 쪽: 생애 문장이 걸린 선과 그 양 끝 항만 남는다
   const hostP = new Set(S.reds.map(rd => rd.piece)), hostN = new Set(); for (const pi of hostP) { hostN.add(S.pieces[pi].n1); hostN.add(S.pieces[pi].n2); }
   const fadeA = [L.fixed, L.sketch], fadeH = [], orig = [];
@@ -1021,34 +1039,34 @@ async function lifePrep() {
   ROMANS.forEach((r, k) => {
     const rd = S.reds.find(x => x.roman === r); if (!rd || !tgt[r] || !rd._anchor) return;
     const W = wrapText(rd._text, f.fam, f.size, MEMO_W);
-    const cg = el('g', {'text-anchor': 'middle', style: `font-family:${f.fam};font-size:${f.size.toFixed(2)}px;fill:${f.col};opacity:0`}, lay);
+    const cg = el('g', {'text-anchor': 'middle', 'pointer-events': 'none', style: `font-family:${f.fam};font-size:${f.size.toFixed(2)}px;fill:${f.col};opacity:0`}, lay);
     W.lines.forEach((l, i) => { const t = el('text', {x: 0, y: ((i - (W.lines.length - 1) / 2) * W.lh + f.size * 0.35).toFixed(1)}, cg); t.textContent = l; });
     const dp = k === 0 ? (b => toW(b.x + b.width / 2, b.y + b.height / 2))(tick.getBBox()) : toW(+dots[k - 1].getAttribute('cx'), +dots[k - 1].getAttribute('cy'));
-    const dot = el('circle', {r: 0, class: 'rdf', fill: S.red}, lay);
+    const dot = el('circle', {r: 0, class: 'rdf', fill: S.red, 'pointer-events': 'none'}, lay);
     list.push({k, cg, dot, m0: NOTE === 'memo' && rd._off ? memoWorld(rd) : rd._anchor.slice(), m1: center(tgt[r]), s1: lfs / f.size, d0: rd._anchor.slice(), d1: dp, texts: tgt[r]});
   });
   const r = stage.getBoundingClientRect(), k1 = Math.min((r.width - 120) / bb.width, (r.height - 170) / bb.height);
   const V1 = {k: k1, tx: r.width / 2 - (bb.x + bb.width / 2) * k1, ty: (r.height + 50) / 2 - (bb.y + bb.height / 2) * k1};
-  LIFE = {lay, list, arcs, faintC, rest, tick, fadeA, fadeH, orig, V0: {...view}, V1};
+  LIFE = {lay, list, arcs, faintC, rest, tick, fadeA, fadeH, orig, stepPaths, sel: null, V0: {...view}, V1};
 }
 function lifeView(t) {          // 화면 가운데를 옮기며, 배율은 곱으로
-  const r = stage.getBoundingClientRect(), A = LIFE.V0, B = LIFE.V1, p = ease(seg(t, 0.28, 0.9));
+  const r = stage.getBoundingClientRect(), A = LIFE.V0, B = LIFE.V1, p = ease(seg(t, 0.46, 0.88));
   const c0 = [(r.width / 2 - A.tx) / A.k, (r.height / 2 - A.ty) / A.k], c1 = [(r.width / 2 - B.tx) / B.k, (r.height / 2 - B.ty) / B.k];
   const k = A.k * Math.pow(B.k / A.k, p), c = lerp2(c0, c1, p); view = {k, tx: r.width / 2 - c[0] * k, ty: r.height / 2 - c[1] * k}; applyView();
 }
 function lifeApply(t) {
   const Lf = LIFE; if (!Lf) return;
-  const A = 1 - seg(t, 0, 0.25), H = 1 - seg(t, 0.35, 0.6), X = seg(t, 0.86, 0.97), I = seg(t, 0, 0.25);
+  const A = 1 - seg(t, 0, 0.14), H = 1 - seg(t, 0.5, 0.68), X = seg(t, 0.87, 0.97), I = seg(t, 0, 0.14);
   for (const e of Lf.fadeA) e.style.opacity = A; for (const e of Lf.fadeH) e.style.opacity = H; for (const e of Lf.orig) e.style.opacity = A;
   for (const it of Lf.list) {
-    const p = ease(seg(t, 0.36 + it.k * 0.006, 0.8 + it.k * 0.006)), m = lerp2(it.m0, it.m1, p), sc = 1 + (it.s1 - 1) * p, d = lerp2(it.d0, it.d1, p);
+    const p = ease(seg(t, 0.5 + it.k * 0.004, 0.8 + it.k * 0.004)), m = lerp2(it.m0, it.m1, p), sc = 1 + (it.s1 - 1) * p, d = lerp2(it.d0, it.d1, p);
     it.cg.setAttribute('transform', `translate(${m[0].toFixed(1)} ${m[1].toFixed(1)}) scale(${sc.toFixed(4)})`); it.cg.style.opacity = Math.min(I, 1 - X);
-    it.dot.setAttribute('cx', d[0].toFixed(1)); it.dot.setAttribute('cy', d[1].toFixed(1)); it.dot.setAttribute('r', (1.1 * LIFE_K * seg(t, 0.06, 0.3)).toFixed(2));
+    it.dot.setAttribute('cx', d[0].toFixed(1)); it.dot.setAttribute('cy', d[1].toFixed(1)); it.dot.setAttribute('r', (1.1 * LIFE_K * seg(t, 0.04, 0.18)).toFixed(2));
     it.dot.style.opacity = it.k === 0 ? 1 - X : 1;
     for (const e of it.texts) e.style.opacity = X;
   }
-  Lf.arcs.forEach((e, j) => { const q = j / Math.max(1, Lf.arcs.length - 1); e.style.opacity = seg(t, 0.5 + 0.32 * q, 0.6 + 0.32 * q); });
-  const O = seg(t, 0.78, 0.96); for (const e of [...Lf.rest, ...Lf.faintC]) e.style.opacity = O; Lf.tick.style.opacity = X;
+  Lf.arcs.forEach((e, j) => { const q = j / Math.max(1, Lf.arcs.length - 1); e.style.opacity = seg(t, 0.62 + 0.28 * q, 0.7 + 0.28 * q); });
+  const O = seg(t, 0.8, 0.96); for (const e of [...Lf.rest, ...Lf.faintC]) e.style.opacity = O; Lf.tick.style.opacity = X;
   lifeView(t);
 }
 function lifeCleanup() {
@@ -1058,7 +1076,7 @@ function lifeCleanup() {
 }
 function lifeRun(on) {
   if (lifeRaf) cancelAnimationFrame(lifeRaf);
-  const from = LIFE_T, to = on ? 1 : 0, dur = Math.max(1, 2800 * Math.abs(to - from)), t0 = performance.now();
+  const from = LIFE_T, to = on ? 1 : 0, dur = Math.max(1, (on ? 5600 : 2800) * Math.abs(to - from)), t0 = performance.now();
   const step = now => { const u = Math.min(1, (now - t0) / dur); LIFE_T = from + (to - from) * u; lifeApply(LIFE_T); if (u < 1) lifeRaf = requestAnimationFrame(step); else { lifeRaf = 0; if (!on) lifeCleanup(); } };
   lifeRaf = requestAnimationFrame(step);
 }
@@ -1067,12 +1085,45 @@ async function lifeToggle() {
     if (lifeRaf || LIFE) { LIFE_ON = true; LIFE.V1 = LIFE.V1; } else { physStop(); clearSel(); $('panel').style.display = 'none'; await lifePrep(); LIFE_ON = true; }
     lifeRun(true); $('bLife').textContent = 'Back to map'; $('bLife').classList.add('on');
   } else {
-    LIFE_ON = false; if (LIFE && !lifeRaf) LIFE.V1 = {...view};   // 생애 원에서 옮겨 본 자리에서부터 돌아간다
+    LIFE_ON = false; lifeSel(null); clearSel(); $('panel').style.display = 'none'; if (LIFE && !lifeRaf) LIFE.V1 = {...view};   // 생애 원에서 옮겨 본 자리에서부터 돌아간다
     lifeRun(false); $('bLife').textContent = 'A Life'; $('bLife').classList.remove('on');
   }
 }
 function lifeJump() { if (lifeRaf) cancelAnimationFrame(lifeRaf); lifeRaf = 0; if (LIFE) { LIFE_T = 0; lifeApply(0); lifeCleanup(); } LIFE_ON = false; LIFE_T = 0; $('bLife').textContent = 'A Life'; $('bLife').classList.remove('on'); }
 $('bLife').onclick = lifeToggle;
+function lifeSel(j) {
+  if (!LIFE) return;
+  LIFE.stepPaths.forEach((ps, i) => ps.forEach(p => p.setAttribute('stroke-width', i === j ? '1.1' : '0.45')));
+  LIFE.sel = j;
+}
+function stepRelations(a, b) {      // 두 단계의 항 사이에 지도가 이미 그린 관계
+  const hn = r => { const l = S.life.find(x => x.num === r); return l ? new Set([l.host[1], l.host[2]]) : new Set(); }, A = hn(a), B = hn(b), out = [];
+  S.pieces.forEach((pc, i) => { if (!pc.num || pc.n1 === pc.n2) return; const f = A.has(pc.n1) && B.has(pc.n2), r = B.has(pc.n1) && A.has(pc.n2); if ((f || r) && !out.some(([q]) => q.num === pc.num && q.n1 === pc.n1 && q.n2 === pc.n2)) out.push([pc, i, f]); });
+  return out;
+}
+function lifeText(r) { const rd = S.reds.find(x => x.roman === r); return rd ? rd._text : r; }
+function showLifeStep(j) {
+  lifeSel(j);
+  const [a, b] = LSTEPS[j], la = S.life.find(l => l.num === a), lb = S.life.find(l => l.num === b), key = stepKey(j);
+  const recs = (LEDGER.records || []).filter(r => r.life === key), rel = stepRelations(a, b);
+  openPanel(`<h3>${esc(a)} → ${esc(b)}</h3><div class="k">${esc(la ? la.stage : '')} → ${esc(lb ? lb.stage : '')} · a step of the life circle${j >= 14 ? ' · the inner branch (sell and trade up)' : j === 10 || j === 11 ? ' · the outer branch (stay and wait)' : ''}</div>
+    <div class="en" style="margin-top:8px">${esc(lifeText(a))}</div><div class="k" style="margin:2px 0">↓</div><div class="en">${esc(lifeText(b))}</div>
+    <div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">Records for this step · ${recs.length}</div>
+    ${recs.length ? recs.map(recHTML).join('') : `<div class="k" style="margin-top:4px">No record yet — the step is the author's claim.</div>`}
+    <div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">Map relations between the two stages · ${rel.length}</div>
+    ${rel.length ? rel.map(([pc, i, f]) => `<div class="rel" data-pi="${i}"><span class="en">${esc(pc.num)}</span> · <span class="en">${esc(nodeName(pc.n1))} → ${esc(nodeName(pc.n2))}</span><br><span class="k">${STYLE_KO[pc.style]}${f ? '' : ' · runs the other way'}</span></div>`).join('') : `<div class="k" style="margin-top:4px">None — the map does not link these two stages directly.</div>`}`);
+  $('pBody').querySelectorAll('.rel').forEach(d => d.onclick = () => showPiece(+d.dataset.pi));
+}
+function showLifeStop(r) {
+  const rd = S.reds.find(x => x.roman === r), lf = S.life.find(l => l.num === r); if (!rd) return;
+  const pc = S.pieces[rd.piece], ins = LSTEPS.map((st, j) => [st, j]).filter(([st]) => st[1] === r || st[0] === r);
+  lifeSel(null);
+  openPanel(`<h3>${esc(rd._text)}</h3><div class="k">${esc(lf ? lf.stage : '')} · on the map: ${esc(pc.num || '(ring)')} ${esc(nodeName(pc.n1))} → ${esc(nodeName(pc.n2))}</div>` +
+    (pc.num ? noteHTML(pc.num) : `<div class="k" style="margin-top:8px">The line is an arc of the first ring — not counted as a relation.</div>`) +
+    `<div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">Steps in and out</div>` +
+    ins.map(([st, j]) => `<div class="rel" data-j="${j}"><span class="en">${esc(st[0])} → ${esc(st[1])}</span> · <span class="k">${(LEDGER.records || []).filter(x => x.life === stepKey(j)).length} records</span></div>`).join(''));
+  $('pBody').querySelectorAll('.rel').forEach(d => d.onclick = () => showLifeStep(+d.dataset.j));
+}
 
 // ---------------- 시작
 let LEDGER = {records: [], verdicts: {}};

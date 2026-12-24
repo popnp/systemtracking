@@ -127,5 +127,6 @@
    "proposal_ko": "점선 유지 · *"
   }
  ],
- "about_display": "Panel shows: verdict in a few words, then what is still missing. Korean working notes stay in why_ko / proposal_ko (not shown)."
+ "about_display": "Panel shows: verdict in a few words, then what is still missing. Korean working notes stay in why_ko / proposal_ko (not shown).",
+ "about_life": "A record with \"life\": \"i→ii\" (instead of \"num\") belongs to a step (arrow) of the life circle. Steps: i→ii … xiv→xv, xv→i, and the branch xi→xii→xiv (stay) / xi→xiii→xiv (sell and trade up)."
 }
