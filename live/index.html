@@ -70,6 +70,7 @@ button.on{background:#151515;color:#fff}
     <label class="btn" title="저장한 배치 파일 열기">배치 열기<input id="fOpen" type="file" accept=".json,application/json" hidden></label>
     <button id="bSvg">SVG</button>
     <button id="bPdf" title="35판과 같은 축척으로 PDF 인쇄">PDF</button>
+    <button id="bWeak" title="점선 · 자료 없음 · 기록 없는 선만">약한 곳</button>
     <button id="bHelp">읽는 법</button>
   </div>
 </div>
@@ -472,6 +473,26 @@ function showRed(rd) {
   highlight(new Set([rd.piece]), new Set([pc.n1, pc.n2]));
   openPanel(`<h3 style="color:${S.red}">${esc(rd.text)}</h3><div class="k">${lf ? esc(lf.stage) + ' · ' : ''}작가의 읽기 · 걸린 선 ${esc(pc.num)} ${esc(nodeName(pc.n1))} → ${esc(nodeName(pc.n2))}</div>`);
 }
+$('bWeak').onclick = () => {
+  const weak = new Set(), nb = new Set(), groups = {};
+  S.pieces.forEach((pc, i) => {
+    const noRec = !pc.num || !S.notes[pc.num];
+    if (pc.style >= 2 || noRec) {
+      weak.add(i); nb.add(pc.n1); nb.add(pc.n2);
+      const g = pc.num ? pc.num.split('–')[0] : 'RING';
+      const key = pc.num + '|' + pc.n1 + '|' + pc.n2;
+      (groups[g] = groups[g] || {})[key] = [pc, i, noRec];
+    }
+  });
+  highlight(weak, nb);
+  const lname = g => { const l = S.loops.find(l => l.id === g); return l ? l.name : (g === 'RING' ? 'FIRST RING — 기록 없이 실선' : ''); };
+  const tot = {}; S.pieces.forEach(pc => { const g = pc.num ? pc.num.split('–')[0] : 'RING'; tot[g] = (tot[g] || new Set()).add(pc.num + pc.n1 + pc.n2); });
+  openPanel(`<h3>약한 곳</h3><div class="k">점선(일부만) · 자료 없음 · 기록이 붙지 않은 선. 묶음마다 약한 선 수 / 전체 선 수</div>` +
+    Object.keys(groups).sort().map(g => { const rows = Object.values(groups[g]);
+      return `<div style="margin-top:10px" class="en">${esc(g)} ${esc(lname(g))} · ${rows.length}/${tot[g].size}</div>` +
+        rows.map(([pc, i, noRec]) => `<div class="rel" data-pi="${i}"><span class="en">${esc(pc.num || '—')}</span> · <span class="en">${esc(nodeName(pc.n1))} → ${esc(pc.n2 === pc.n1 ? '(열린 끝)' : nodeName(pc.n2))}</span><br><span class="k">${noRec && pc.style === 1 ? '실선인데 기록 없음' : STYLE_KO[pc.style]}</span></div>`).join(''); }).join(''));
+  $('pBody').querySelectorAll('.rel').forEach(d => d.onclick = () => showPiece(+d.dataset.pi));
+};
 $('bHelp').onclick = () => openPanel(`<h3>읽는 법 · 쓰는 법</h3>
   <p>이 지도는 고리마다 증거를 찾아가는 진행 중인 작업이다. 35판 배치에서 시작한다.</p>
   <p>· 항(노드)을 끌면 그 항에 걸린 선, 번호, 붉은 문장, 파란 코드가 따라온다. 선은 모양을 그대로 둔 채 늘고 돈다.<br>
