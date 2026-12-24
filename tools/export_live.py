@@ -21,6 +21,8 @@ async def main():
         await pg.evaluate("setTurn(true);$('panel').style.display='none'"); await pg.evaluate(SHEET,F); await pdf('A01_live_what_turns.pdf'); await pg.evaluate("setTurn(false)")
         await pg.evaluate("printLife()"); await pdf('A01_live_life.pdf')
         await pg.evaluate("printLegend()"); await pdf('A01_live_legend.pdf')
-        await pg.evaluate("printData()"); await pdf('A01_live_data.pdf')
+        await pg.evaluate("printData()"); await pdf('_data_all.pdf')
+        # 인디자인에는 한 장씩 넣으므로 쪽마다 파일 하나: A01_live_data_1.pdf, _2.pdf …
+        import subprocess,os; subprocess.run(['qpdf','--split-pages=1',OUT+'_data_all.pdf',OUT+'A01_live_data_%d.pdf'],check=True); os.remove(OUT+'_data_all.pdf')
         print(errs); await b.close()
 asyncio.run(main())
