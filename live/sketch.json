@@ -1,0 +1,141 @@
+{
+ "about": "가정 스케치 — 건축 · 도시 스케일의 관계를 만들기 위해 더해야 할 항(빨강) · 선(빨강 점선) · 문서 자리(검은 상자). 확인 전. '스케치' 버튼으로 켜고 끈다.",
+ "nodes": [
+  {
+   "id": "SK_PARCELS",
+   "en": [
+    "LARGE-SCALE",
+    "PARCELS"
+   ],
+   "near": "ASSEMBLY"
+  },
+  {
+   "id": "SK_PERMEAB",
+   "en": [
+    "STREET",
+    "PERMEABILITY"
+   ],
+   "near": "SK_PARCELS"
+  },
+  {
+   "id": "SK_PASSAGE",
+   "en": [
+    "PUBLIC PASSAGE",
+    "IN THE PLAN"
+   ],
+   "near": "CONTRIB"
+  },
+  {
+   "id": "SK_NHS85",
+   "en": [
+    "NATIONAL HOUSING",
+    "SIZE ≤ 85 SQ M"
+   ],
+   "near": "PLAN84"
+  },
+  {
+   "id": "SK_TENURE",
+   "en": [
+    "BLOCK · FINISH ·",
+    "ENTRANCE BY TENURE"
+   ],
+   "near": "MIX"
+  },
+  {
+   "id": "SK_BRIEF",
+   "en": [
+    "PRODUCT PLAN ·",
+    "DESIGN BRIEF"
+   ],
+   "near": "LAYOUT"
+  },
+  {
+   "id": "SK_PRELAND",
+   "en": [
+    "LAND BEFORE",
+    "THE NEW TOWN"
+   ],
+   "near": "NEWTOWN"
+  }
+ ],
+ "lines": [
+  [
+   "ASSEMBLY",
+   "SK_PARCELS"
+  ],
+  [
+   "SK_PARCELS",
+   "SK_PERMEAB"
+  ],
+  [
+   "CONTRIB",
+   "SK_PASSAGE"
+  ],
+  [
+   "SK_PASSAGE",
+   "RULES"
+  ],
+  [
+   "SK_NHS85",
+   "PLAN84"
+  ],
+  [
+   "MIX",
+   "SK_TENURE"
+  ],
+  [
+   "SK_TENURE",
+   "RULES"
+  ],
+  [
+   "HPD",
+   "SK_BRIEF"
+  ],
+  [
+   "SK_BRIEF",
+   "LAYOUT"
+  ],
+  [
+   "SK_PRELAND",
+   "NEWTOWN"
+  ]
+ ],
+ "docs": [
+  {
+   "id": "D_CAD",
+   "near": "SK_PARCELS",
+   "title": "CADASTRAL MAP · BEFORE / AFTER",
+   "boxes": [
+    "GAEPO",
+    "MYEONGJI"
+   ]
+  },
+  {
+   "id": "D_SITE",
+   "near": "SK_PASSAGE",
+   "title": "SITE PLAN · PLANNED PASSAGE / ACTUAL ACCESS",
+   "boxes": [
+    "GAEPO",
+    "MYEONGJI"
+   ]
+  },
+  {
+   "id": "D_UNIT",
+   "near": "PLAN84",
+   "title": "UNIT PLAN · 84 SQ M (SALE NOTICE)",
+   "boxes": [
+    "GAEPO",
+    "MYEONGJI"
+   ]
+  },
+  {
+   "id": "D_ELEV",
+   "near": "SK_TENURE",
+   "title": "ELEVATION SALE / RENTAL · STONE, RULES, BILL",
+   "boxes": [
+    "GAEPO",
+    "MYEONGJI"
+   ]
+  }
+ ]
+}

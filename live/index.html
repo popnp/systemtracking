@@ -88,7 +88,8 @@ button.on{background:#151515;color:#fff}
       </div></span>
     <button id="bRead" title="작가의 읽기(붉은 문장)의 글꼴과 색">해석</button>
     <button id="bNote" title="작가의 읽기를 선 옆 가로 메모로 / 선을 따라">해석 배치</button>
-    <button id="bMemo" title="메모 자리를 다시 계산 (손으로 옮긴 메모는 그대로)">메모 다시 놓기</button>
+    <button id="bMemo" title="메모 · 스케치 자리를 다시 계산 (손으로 옮긴 것은 그대로)">자리 다시 놓기</button>
+    <button id="bSketch" class="on" title="건축 · 도시 스케일에 더할 항 · 선 · 문서 자리(가정)">스케치 · 건축/도시</button>
     <button id="bVerb" class="on" title="고리 10의 선에 관계 동사(시험)">동사 · 고리 10</button>
     <button id="bLife" title="붉은 문장만으로 된 한 장">A Life</button>
     <button id="bWeak" title="점선 · 자료 없음 · 기록 없는 선만">약한 곳</button>
@@ -199,7 +200,7 @@ function addItem(deps, update, meta) { const it = {deps, update, ...meta}; items
 
 function build() {
   world.innerHTML = '';
-  for (const n of ['fixed', 'faint', 'lines', 'circles', 'labels', 'extras', 'hits', 'tags', 'reds', 'names', 'codes']) layer(n);
+  for (const n of ['fixed', 'faint', 'lines', 'circles', 'labels', 'extras', 'hits', 'tags', 'reds', 'names', 'codes', 'sketch']) layer(n);
   STYLE_EL = el('style', {}, world); setRead(READ, true);
   if (GRAM.ring_as_frame) el('circle', {cx: 0, cy: 0, r: S.RR, fill: 'none', stroke: S.ink, 'stroke-width': LW}, L.fixed);
   for (const f of S.fixed) el('circle', {cx: 0, cy: 0, r: f.r, fill: 'none', stroke: S.ink, 'stroke-opacity': f.faint ? 0.22 : null, 'stroke-width': f.faint ? FAINTW : LW, class: f.faint ? 'fc' : null}, L.fixed);
@@ -370,6 +371,7 @@ function refresh(ids) {
   for (const k of ids) for (const it of dep.get(k) || []) if (!seen.has(it)) { seen.add(it); list.push(it); }
   list.sort((a, b) => (a.kind === 'piece' ? 0 : 1) - (b.kind === 'piece' ? 0 : 1));
   for (const it of list) it.update();
+  updateSketch();
 }
 function setFaint(on) { faint = on; world.querySelectorAll('.fc').forEach(e => e.style.display = on ? '' : 'none'); $('bFaint').classList.toggle('on', on); }
 
@@ -408,8 +410,11 @@ stage.addEventListener('pointerdown', ev => {
   if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = {d: Math.hypot(a[0] - b[0], a[1] - b[1]), k: view.k}; drag = null; return; }
   const tg = ev.target, w = toWorld(ev);
   const act = tg.closest ? tg.closest('[data-act]') : null;
-  const mg = tg.closest ? tg.closest('[data-memo]') : null;
-  if (mg) {
+  const skg = tg.closest ? tg.closest('[data-sk]') : null, mg = tg.closest ? tg.closest('[data-memo]') : null;
+  if (skg) {
+    const id = skg.dataset.sk;
+    drag = {type: 'sk', id, start: w, o0: (SK_OFF[id] || [0, 0]).slice(), moved: false, sx: ev.clientX, sy: ev.clientY};
+  } else if (mg) {
     const rd = S.reds[+mg.dataset.memo];
     drag = {type: 'memo', rd, start: w, o0: (rd._off || [0, 0]).slice(), act: 'red:' + mg.dataset.memo, moved: false, sx: ev.clientX, sy: ev.clientY};
   } else if (tg.dataset && tg.dataset.node) {
@@ -441,6 +446,8 @@ stage.addEventListener('pointermove', ev => {
     for (const k of drag.ks) pos[k] = [drag.p0[k][0] + mx, drag.p0[k][1] + my]; pending = drag.ks;
   } else if (drag.type === 'memo') {
     drag.rd._off = [drag.o0[0] + mx, drag.o0[1] + my]; positionMemo(drag.rd); return;
+  } else if (drag.type === 'sk') {
+    SK_OFF[drag.id] = [drag.o0[0] + mx, drag.o0[1] + my]; updateSketch(); return;
   }
   if (pending && !raf) raf = requestAnimationFrame(() => { raf = 0; if (pending) refresh(pending); pending = null; });
 });
@@ -449,6 +456,7 @@ function endPtr(ev) {
   if (!drag) return;
   stage.classList.remove('panning');
   if (drag.moved && (drag.type === 'node' || drag.type === 'loop')) { save(); status(); }
+  if (drag.moved && drag.type === 'sk') { SK_HAND[drag.id] = SK_OFF[drag.id].map(v => +v.toFixed(1)); try { localStorage.setItem('aptmap-sketch', JSON.stringify(SK_HAND)); } catch (e) {} }
   if (drag.moved && drag.type === 'memo') { MEMO_HAND[drag.rd.key || drag.rd.roman] = drag.rd._off.map(v => +v.toFixed(1)); try { localStorage.setItem('aptmap-memo', JSON.stringify(MEMO_HAND)); } catch (e) {} }
   if (!drag.moved) {
     if (drag.type === 'node') showNode(drag.k);
@@ -470,17 +478,17 @@ function status() {
   const c = relCounts(), tot = c[1] + c[2] + c[3], m = Object.keys(moved()).length;
   $('sub').textContent = `35판에서 시작 · 관계 ${tot} (실선 ${c[1]} · 점선 ${c[2]} · 자료 없음 ${c[3]}) · 새 기록 ${(LEDGER.records || []).length} · 옮긴 노드 ${m}개 · 이 브라우저에 자동 저장`;
 }
-function doUndo() { const s = undo.pop(); if (!s) { toast('되돌릴 것이 없어요'); return; } pos = JSON.parse(s); for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); save(); status(); }
+function doUndo() { const s = undo.pop(); if (!s) { toast('되돌릴 것이 없어요'); return; } pos = JSON.parse(s); for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); updateSketch(); save(); status(); }
 function download(name, text, type) { const b = new Blob([text], {type}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
 function stamp() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`; }
 $('bUndo').onclick = doUndo;
 $('bSnap').onclick = () => { snap = !snap; $('bSnap').classList.toggle('on', snap); toast(snap ? '원 위 노드: 36° 격자에 붙임' : '원 위 노드: 자유 각도'); };
 $('bFaint').onclick = () => setFaint(!faint);
-$('bReset').onclick = () => { if (!confirm('35판 배치로 돌아갈까요? (지금 배치는 되돌리기로 다시 부를 수 있어요)')) return; pushUndo(); for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y]; for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); save(); status(); };
+$('bReset').onclick = () => { if (!confirm('35판 배치로 돌아갈까요? (지금 배치는 되돌리기로 다시 부를 수 있어요)')) return; pushUndo(); for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y]; for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); updateSketch(); save(); status(); };
 $('bSave').onclick = () => download(`A01_live_layout_${stamp()}.json`, JSON.stringify({version: VERSION, moved: moved(), at: new Date().toISOString()}, null, 1), 'application/json');
 $('fOpen').onchange = ev => {
   const f = ev.target.files[0]; if (!f) return; const r = new FileReader();
-  r.onload = () => { try { const j = JSON.parse(r.result); pushUndo(); for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y]; for (const [k, q] of Object.entries(j.moved || {})) if (pos[k]) pos[k] = q; for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); save(); status(); toast('배치를 불러왔어요'); } catch (e) { toast('배치 파일을 읽지 못했어요'); } };
+  r.onload = () => { try { const j = JSON.parse(r.result); pushUndo(); for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y]; for (const [k, q] of Object.entries(j.moved || {})) if (pos[k]) pos[k] = q; for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); updateSketch(); save(); status(); toast('배치를 불러왔어요'); } catch (e) { toast('배치 파일을 읽지 못했어요'); } };
   r.readAsText(f); ev.target.value = '';
 };
 
@@ -494,6 +502,7 @@ function cleanSVG() {
   g.querySelector('#L-hits').remove(); g.querySelectorAll('.click').forEach(e => e.classList.remove('click'));
   g.querySelectorAll('[class=""]').forEach(e => e.removeAttribute('class'));
   if (!faint) g.querySelectorAll('.fc').forEach(e => e.remove());
+  if (!SKON) { const z = g.querySelector('#L-sketch'); if (z) z.remove(); }
   const Wpt = w * PT, Hpt = h * PT;
   const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" width="${Wpt.toFixed(2)}pt" height="${Hpt.toFixed(2)}pt">` +
     new XMLSerializer().serializeToString(g).replace(/ xmlns="http:\/\/www\.w3\.org\/2000\/svg"/, '') + '</svg>';
@@ -539,6 +548,10 @@ function legendSVG() {
   rows.push([y => HH ? T(X0, y - 0.8, 'reading', 6.58 * RK, RC, RF) : T(X0, y - 0.2, 'RED', 6.58, S.red), ["THE AUTHOR'S READING"]]);
   rows.push([y => GRAM.code_frame ? `<rect x="${X0 - 1.5}" y="${y - 1.3}" width="15" height="9" fill="none" stroke="${S.ink}" stroke-width="0.28"/>` + T(X0, y + 0.1, '코드', 5.6, S.ink, KO) : T(X0, y - 3.9, '코드', 6.58, '#0050FF', KO),
              ['A DOCUMENT OR OBJECT THAT RUNS THE SYSTEM,', 'AND WHAT IT CONVERTS; TO BE INSERTED']]);
+  if (SKON && SK) {
+    rows.push([y => `<path d="M${X0} ${y + 1.34}H${X1}" stroke="${S.red}" stroke-width="${ln}" stroke-dasharray="1.21 0.84"/>` + T(X0 + 27, y - 0.2, '', 6.2), ['RED: TERMS AND LINES PROPOSED FOR THE ARCHITECTURAL', 'AND URBAN SCALE; A SKETCH, NOT YET CHECKED']]);
+    rows.push([y => `<rect x="${X0}" y="${y - 0.5}" width="11" height="7.5" fill="${S.ink}"/><rect x="${X0 + 13}" y="${y - 0.5}" width="11" height="7.5" fill="${S.ink}"/>`, ['A DOCUMENT TO BE INSERTED: GAEPO | MYEONGJI']]);
+  }
   if (VERBS && Object.keys(GRAM.verbs || {}).length) rows.push([y => T(X0, y + 0.4, 'SHAPES', 4.53), ['A VERB ON A LINE: THE KIND OF RELATION (LOOP 10, TRIAL)']]);
   let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 347 303" width="347pt" height="303pt" style="width:347pt;height:302pt">` + T(X0, 53.2, 'LEGEND', 6.58);
   let y = 63.6;
@@ -732,6 +745,8 @@ function obstacles() {
     if (m) { const hw = b.width / 2 + 4; R.push([+m[1] - hw, +m[2] - hw, +m[1] + hw, +m[2] + hw, 200]); } else R.push([b.x - 3, b.y - 3, b.x + b.width + 3, b.y + b.height + 3, 250]);
   });
   L.names.querySelectorAll('text').forEach(t => { const m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(t.getAttribute('transform') || ''); if (m) R.push([+m[1] - 8, +m[2] - 8, +m[1] + 8, +m[2] + 8, 40]); });
+  for (const rd of S.reds) if (rd._off && rd._mw && NOTE === 'memo') R.push([...memoBox(rd), 900]);
+  for (const b of SKBOX) R.push([...b, 1200]);
   const pts = []; for (const pc of S.pieces) { if (!pc._C || !pc._v) continue; for (let i = Math.ceil(pc._v[0]); i <= pc._v[1]; i += 3) pts.push(pc._C[i]); }
   return {R, pts};
 }
@@ -760,7 +775,85 @@ function setNote(m, quiet) {
   setRead(READ, true); if (NOTE === 'memo') placeMemos(); if (!quiet) toast($('bNote').textContent);
 }
 $('bNote').onclick = () => setNote(NOTE === 'memo' ? 'curve' : 'memo');
-$('bMemo').onclick = () => { if (Object.keys(MEMO_HAND).length && confirm('손으로 옮긴 메모 자리도 다시 계산할까요?')) { MEMO_HAND = {}; try { localStorage.removeItem('aptmap-memo'); } catch (e) {} } placeMemos(); toast('메모 자리를 다시 놓았어요'); };
+$('bMemo').onclick = () => {
+  if ((Object.keys(MEMO_HAND).length || Object.keys(SK_HAND).length) && confirm('손으로 옮긴 메모 · 스케치 자리도 다시 계산할까요?')) { MEMO_HAND = {}; SK_HAND = {}; try { localStorage.removeItem('aptmap-memo'); localStorage.removeItem('aptmap-sketch'); } catch (e) {} }
+  placeMemos(); placeSketch(); toast('자리를 다시 놓았어요');
+};
+// ---------------- 스케치(가정): 건축 · 도시 스케일에 더할 항 · 선 · 문서 자리 — 빨강, 확인 전
+let SK = null, SKON = true, SK_OFF = {}, SKBOX = [], SK_EL = {};
+let SK_HAND = (() => { try { return JSON.parse(localStorage.getItem('aptmap-sketch') || '{}'); } catch (e) { return {}; } })();
+const SKFS = 23.4, DOCW = 170, DOCH = 120;
+function skSize(it) {
+  if (it.en) { _cv.font = `${SKFS}px ${NM}`; return [Math.max(...it.en.map(l => _cv.measureText(l).width)) + 10, it.en.length * SKFS * 1.1 + 8]; }
+  return [DOCW * it.boxes.length + 10 * (it.boxes.length - 1), DOCH + 30];
+}
+function skPos(id) {
+  if (S.nodes[id]) return pos[id];
+  const it = SK_EL[id]; if (!it || !SK_OFF[id]) return null;
+  const a = skPos(it.d.near); return a ? [a[0] + SK_OFF[id][0], a[1] + SK_OFF[id][1]] : null;
+}
+function skHalf(id) { if (S.nodes[id]) { const n = S.nodes[id]; return n.shape === 1 ? [n.rad, n.rad] : [n.hw, n.hh]; } const w = SK_EL[id].wh; return [w[0] / 2, w[1] / 2]; }
+function buildSketch() {
+  const g = L.sketch; g.innerHTML = ''; SK_EL = {};
+  if (!SK) return;
+  for (const d of SK.nodes) {
+    const gg = el('g', {'text-anchor': 'middle', style: `font-family:${NM};font-size:${SKFS}px;fill:${S.red};cursor:move`}, g); gg.dataset.sk = d.id;
+    d.en.forEach((l, i) => { const t = el('text', {x: 0, y: ((i - (d.en.length - 1) / 2) * SKFS * 1.1 + SKFS * 0.35).toFixed(1)}, gg); t.textContent = l; });
+    SK_EL[d.id] = {d, g: gg, wh: skSize(d)};
+  }
+  for (const d of SK.docs) {
+    const gg = el('g', {style: 'cursor:move'}, g); gg.dataset.sk = d.id; const wh = skSize(d), x0 = -wh[0] / 2;
+    d.boxes.forEach((b, i) => {
+      const x = x0 + i * (DOCW + 10);
+      el('rect', {x, y: -DOCH / 2 - 12, width: DOCW, height: DOCH, fill: S.ink}, gg);
+      const t = el('text', {x: x + DOCW / 2, y: -12 + 5, 'text-anchor': 'middle', style: `font-family:${NM};font-size:14px;fill:#fff`}, gg); t.textContent = b;
+    });
+    const c = el('text', {x: 0, y: DOCH / 2 + 8, 'text-anchor': 'middle', style: `font-family:${NM};font-size:15px;fill:${S.red}`}, gg); c.textContent = d.title;
+    SK_EL[d.id] = {d, g: gg, wh};
+  }
+  SK_EL._lines = SK.lines.map(([a, b]) => ({a, b, p: el('path', {fill: 'none', stroke: S.red, 'stroke-width': LW, 'stroke-dasharray': DASH}, g), h: el('path', {fill: 'none', stroke: S.red, 'stroke-width': LW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, g)}));
+  SK_EL._leads = SK.docs.map(d => ({d, p: el('path', {fill: 'none', stroke: S.red, 'stroke-width': 0.8}, g)}));
+  g.style.display = SKON ? '' : 'none';
+}
+function placeSketch() {
+  if (!SK) return; SKBOX = [];
+  const order = [...SK.nodes, ...SK.docs];
+  for (const d of order) if (SK_HAND[d.id]) { SK_OFF[d.id] = SK_HAND[d.id]; const p = skPos(d.id), w = SK_EL[d.id].wh; if (p) SKBOX.push([p[0] - w[0] / 2, p[1] - w[1] / 2, p[0] + w[0] / 2, p[1] + w[1] / 2]); }
+  for (const d of order) {
+    if (SK_HAND[d.id]) continue;
+    const {R, pts} = obstacles(), A = skPos(d.near); if (!A) continue; const w = SK_EL[d.id].wh, hn = skHalf(d.near); let best = null;
+    for (let r = Math.max(hn[0], hn[1]) + 60; r <= 560; r += 50) for (let k = 0; k < 24; k++) {
+      const a = k * Math.PI / 12, cx = A[0] + Math.cos(a) * (r + w[0] / 3), cy = A[1] + Math.sin(a) * (r * 0.8 + w[1] / 3), b = [cx - w[0] / 2, cy - w[1] / 2, cx + w[0] / 2, cy + w[1] / 2];
+      let c = 0.6 * r;
+      for (const q of R) if (b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) c += q[4];
+      for (const p of pts) if (p[0] > b[0] && p[0] < b[2] && p[1] > b[1] && p[1] < b[3]) c += d.boxes ? 6 : 4;
+      if (!best || c < best[0]) best = [c, cx - A[0], cy - A[1], b];
+    }
+    SK_OFF[d.id] = [best[1], best[2]]; SKBOX.push(best[3]);
+  }
+  updateSketch();
+}
+function trimPts(P, a, b) {
+  const ins = (id, p) => { const c = skPos(id), h = skHalf(id); return Math.abs(p[0] - c[0]) < h[0] + 6 && Math.abs(p[1] - c[1]) < h[1] + 6 || (S.nodes[id] && inside(id, p)); };
+  let i0 = 0, i1 = P.length - 1; while (i0 < i1 && ins(a, P[i0])) i0++; while (i1 > i0 && ins(b, P[i1])) i1--; return P.slice(i0, i1 + 1);
+}
+function updateSketch() {
+  if (!SK || !SK_EL._lines) return;
+  for (const [id, it] of Object.entries(SK_EL)) { if (id.startsWith('_')) continue; const p = skPos(id); if (p) it.g.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`); }
+  for (const l of SK_EL._lines) {
+    const A = skPos(l.a), B = skPos(l.b); if (!A || !B) continue;
+    const uv = arcUV(A, B, 0.12), Dx = B[0] - A[0], Dy = B[1] - A[1], P = trimPts(uv.map(([u, v]) => [A[0] + u * Dx - v * Dy, A[1] + u * Dy + v * Dx]), l.a, l.b);
+    if (P.length < 2) { l.p.setAttribute('d', ''); l.h.setAttribute('d', ''); continue; }
+    l.p.setAttribute('d', dstr(P)); const e = P[P.length - 1], q = P[P.length - 2], dl = Math.hypot(e[0] - q[0], e[1] - q[1]) || 1; l.h.setAttribute('d', arrowD(e, [(e[0] - q[0]) / dl, (e[1] - q[1]) / dl]));
+  }
+  for (const ld of SK_EL._leads) {
+    const A = skPos(ld.d.near), B = skPos(ld.d.id); if (!A || !B) continue;
+    const ha = skHalf(ld.d.near), hb = SK_EL[ld.d.id].wh, clip = (c, h, t) => { const dx = t[0] - c[0], dy = t[1] - c[1], k = Math.min(h[0] / Math.abs(dx || 1e-9), h[1] / Math.abs(dy || 1e-9), 1); return [c[0] + dx * k, c[1] + dy * k]; };
+    const p0 = clip(A, [ha[0] + 6, ha[1] + 6], B), p1 = clip(B, [hb[0] / 2 + 4, hb[1] / 2 + 4], A);
+    ld.p.setAttribute('d', `M${p0[0].toFixed(1)} ${p0[1].toFixed(1)}L${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`);
+  }
+}
+$('bSketch').onclick = () => { SKON = !SKON; $('bSketch').classList.toggle('on', SKON); L.sketch.style.display = SKON ? '' : 'none'; };
 function setRead(m, quiet) {
   READ = READS.includes(m) ? m : 'hand1'; try { localStorage.setItem('aptmap-read', READ); } catch (e) {}
   const h = HANDS[READ];
@@ -833,13 +926,14 @@ function applyGrammar() {
 let VERBS = true;
 $('bVerb').onclick = () => { VERBS = !VERBS; $('bVerb').classList.toggle('on', VERBS); world.classList.toggle('verbs-off', !VERBS); };
 Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {records: []}).catch(() => ({records: []})),
-             fetch('grammar.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({}))]).then(([j, lg, gm]) => {
-  S = j; LEDGER = lg || {records: []}; GRAM = gm || {}; S.red = '#C0304C';   // 35판 PDF의 빨강
+             fetch('grammar.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+             fetch('sketch.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([j, lg, gm, sk]) => {
+  S = j; LEDGER = lg || {records: []}; GRAM = gm || {}; SK = sk; S.red = '#C0304C';   // 35판 PDF의 빨강
   applyGrammar();
   for (const pc of S.pieces) { pc.style0 = pc.style; if (LEDGER.verdicts && LEDGER.verdicts[pc.num]) pc.style = LEDGER.verdicts[pc.num]; }
   for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y];
   load();
-  const go = () => { build(); fit(); status(); setNote(NOTE, true); };
+  const go = () => { build(); fit(); status(); setNote(NOTE, true); buildSketch(); placeSketch(); };
   if (document.fonts && document.fonts.load) Promise.all(['NimbusMonoLive', 'HandA', 'HandB', 'HandC', 'Noto Sans KR'].map(f => document.fonts.load(`20px "${f}"`))).then(go, go); else go();
 });
 window.addEventListener('resize', () => { if (S) fit(); });
