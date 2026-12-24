@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>APARTMENT SYSTEM — live map · ongoing</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'NimbusMonoLive';src:url(fonts/NimbusMonoPS-Regular.otf) format('opentype');font-display:block}
+html,body{margin:0;height:100%;background:#fff;overflow:hidden;color:#151515;
+  font-family:'NimbusMonoLive','Courier New',Courier,monospace,'Noto Sans KR',sans-serif;-webkit-text-size-adjust:100%}
+#stage{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#stage.panning{cursor:grabbing}
+.hit{fill:#151515;fill-opacity:0;cursor:move}
+.hit:hover{fill-opacity:.045}
+.hit.ring{cursor:ew-resize}
+.hit.fixed{cursor:default}
+.loophit{fill:none;stroke:#151515;stroke-opacity:0;stroke-width:46;cursor:move;pointer-events:stroke}
+.loophit:hover{stroke-opacity:.045}
+.click{cursor:pointer}
+.dim{opacity:.13}
+#bar{position:fixed;top:10px;left:10px;background:#fff;border:1px solid #151515;padding:8px 10px;font-size:12px;line-height:1.35;max-width:calc(100% - 42px);z-index:3}
+#bar b{font-weight:400;letter-spacing:.04em}
+#bar .sub{color:#555;font-family:'Noto Sans KR',sans-serif;font-size:11.5px}
+#bar .btns{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+button,label.btn{font:inherit;font-family:'Noto Sans KR',sans-serif;font-size:12px;background:#fff;color:#151515;border:1px solid #151515;padding:3px 8px;cursor:pointer;border-radius:0}
+button:hover,label.btn:hover{background:#151515;color:#fff}
+button.on{background:#151515;color:#fff}
+#zoom{position:fixed;right:10px;bottom:10px;display:flex;flex-direction:column;gap:4px;z-index:3}
+#zoom button{width:32px;height:32px;padding:0;font-size:16px}
+#panel{position:fixed;top:10px;right:10px;width:360px;max-height:calc(100% - 70px);overflow:auto;background:#fff;border:1px solid #151515;
+  padding:14px 16px 16px;display:none;font-size:13px;line-height:1.5;z-index:4;font-family:'Noto Sans KR',sans-serif}
+#panel .en{font-family:'NimbusMonoLive','Courier New',monospace;font-size:13.5px}
+#panel h3{font-family:'NimbusMonoLive','Courier New',monospace;font-weight:400;font-size:15px;margin:0 22px 6px 0;letter-spacing:.03em}
+#panel .k{color:#666;font-size:11.5px}
+#panel .rel{border-top:1px solid #ddd;padding:7px 0;cursor:pointer}
+#panel .rel:hover{background:#f4f4f4}
+#panel a{color:#151515}
+#panel .x{position:absolute;top:8px;right:10px;border:0;font-size:18px;padding:0 4px}
+#panel .x:hover{background:#fff;color:#151515}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#151515;color:#fff;padding:6px 12px;font-size:12px;font-family:'Noto Sans KR',sans-serif;display:none;z-index:5}
+#print{display:none}
+@media (max-width:720px){
+  #panel{top:auto;bottom:0;right:0;left:0;width:auto;max-height:46%;border-width:1px 0 0}
+  #bar{font-size:11px}
+}
+@media print{
+  #stage,#bar,#panel,#zoom,#toast{display:none!important}
+  #print{display:block}
+  #print svg{width:100%;height:auto;display:block}
+  html,body{overflow:visible;height:auto}
+}
+</style>
+<style id="pagesize"></style>
+</head>
+<body>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg"><g id="world"></g></svg>
+<div id="bar">
+  <b>APARTMENT SYSTEM — LIVE MAP · ONGOING</b><br>
+  <span class="sub" id="sub">35판에서 시작</span>
+  <div class="btns">
+    <button id="bUndo" title="되돌리기 (Ctrl+Z)">되돌리기</button>
+    <button id="bSnap" class="on" title="원 위 노드를 36° 격자에 붙임">격자 36°</button>
+    <button id="bFaint" class="on" title="고리마다의 연한 원">연한 원</button>
+    <button id="bReset">35판 배치로</button>
+    <button id="bSave" title="옮긴 자리를 파일로">배치 저장</button>
+    <label class="btn" title="저장한 배치 파일 열기">배치 열기<input id="fOpen" type="file" accept=".json,application/json" hidden></label>
+    <button id="bSvg">SVG</button>
+    <button id="bPdf" title="35판과 같은 축척으로 PDF 인쇄">PDF</button>
+    <button id="bHelp">읽는 법</button>
+  </div>
+</div>
+<div id="zoom"><button id="zIn">+</button><button id="zOut">−</button><button id="zFit" title="전체 보기">◻</button></div>
+<div id="panel"><button class="x" id="pX">×</button><div id="pBody"></div></div>
+<div id="toast"></div>
+<div id="print"></div>
+<script>
+'use strict';
+const VERSION = 'v35';
+const STORE = 'aptmap-live-' + VERSION;
+const NS = 'http://www.w3.org/2000/svg';
+const NM = "'NimbusMonoLive','Nimbus Mono PS','Courier New',Courier,monospace";
+const KO = "'Noto Sans KR','Noto Sans CJK KR',sans-serif";
+const W = 0.7;                 // 32판부터: 선 굵기 · 화살표 머리 70%
+const LW = 2.3 * W, BARW = 4.37 * W, FAINTW = 0.534, DASH = '4.3 3';
+const PT = 0.3905 * 0.72;      // 지도 1단위 = 35판 PDF의 0.281 pt
+const STYLE_KO = {1: '실선 — 기록이 받쳐 준다', 2: '점선 — 일부만 받쳐 준다', 3: '자료 없음 — 끊긴 선'};
+let S, pos = {}, items = [], dep = new Map(), view = {k: 0.3, tx: 0, ty: 0}, snap = true, faint = true, undo = [], selected = null;
+const $ = id => document.getElementById(id);
+const stage = $('stage'), world = $('world');
+function el(tag, at, parent) { const e = document.createElementNS(NS, tag); for (const k in at) if (at[k] != null) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
+function fixStyle(s) { return (s || '').replace(/'Noto Sans CJK KR','Space Mono',monospace/g, KO).replace(/'Space Mono',monospace/g, NM); }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function toast(t) { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = 'none', 2200); }
+
+// ---------------- 기하
+function curve(pc) {
+  const a = pos[pc.n1], b = pos[pc.n2];
+  if (pc.mode === 'rel') return pc.rel.map(([dx, dy]) => [a[0] + dx, a[1] + dy]);
+  const Dx = b[0] - a[0], Dy = b[1] - a[1];
+  return pc.uv.map(([u, v]) => [a[0] + u * Dx - v * Dy, a[1] + u * Dy + v * Dx]);
+}
+function inside(k, p, pad = 4) {
+  const n = S.nodes[k], q = pos[k], dx = p[0] - q[0], dy = p[1] - q[1];
+  return n.shape === 1 ? Math.hypot(dx, dy) < n.rad + pad : Math.abs(dx) < n.hw + pad && Math.abs(dy) < n.hh + pad;
+}
+function lerp(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
+function at(C, fi) { const i = Math.max(0, Math.min(C.length - 1.000001, fi)), j = Math.floor(i); return lerp(C[j], C[Math.min(j + 1, C.length - 1)], i - j); }
+function tangentAt(C, fi) {
+  const n = C.length, i = Math.max(0, Math.min(n - 1, Math.round(fi))), a = C[Math.max(0, i - 1)], b = C[Math.min(n - 1, i + 1)];
+  const tx = b[0] - a[0], ty = b[1] - a[1], l = Math.hypot(tx, ty) || 1; return [tx / l, ty / l];
+}
+function refine(a, b, okf) { let lo = 0, hi = 1; for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; if (okf(lerp(a, b, m))) hi = m; else lo = m; } return hi; }
+function visible(pc, C) {          // 양 끝 글자 밖, 가운데 쪽의 연속 구간 (draw.py clip과 같은 규칙)
+  const okf = p => !(inside(pc.n1, p) || inside(pc.n2, p));
+  const ok = C.map(okf), n = C.length; let mid = Math.floor(n / 2);
+  if (!ok[mid]) { let best = -1, bd = 1e9; ok.forEach((v, i) => { if (v && Math.abs(i - mid) < bd) { bd = Math.abs(i - mid); best = i; } }); if (best < 0) return null; mid = best; }
+  let i0 = mid, i1 = mid; while (i0 > 0 && ok[i0 - 1]) i0--; while (i1 < n - 1 && ok[i1 + 1]) i1++;
+  const t0 = i0 > 0 ? i0 - 1 + refine(C[i0 - 1], C[i0], okf) : 0;
+  const t1 = i1 < n - 1 ? i1 + 1 - refine(C[i1 + 1], C[i1], okf) : n - 1;
+  return [t0, t1];
+}
+function slice(C, t0, t1) { const out = [at(C, t0)]; for (let i = Math.ceil(t0); i <= Math.floor(t1); i++) if (i > t0 && i < t1) out.push(C[i]); out.push(at(C, t1)); return out; }
+function cut(P, len) {              // 앞에서 len만큼만
+  const out = [P[0]]; let acc = 0;
+  for (let i = 1; i < P.length; i++) { const d = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); if (acc + d >= len) { out.push(lerp(P[i - 1], P[i], (len - acc) / (d || 1))); return out; } acc += d; out.push(P[i]); }
+  return out;
+}
+function dstr(P) { return 'M' + P.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L'); }
+function arrowD(tip, d, s = 17 * W, a = 29) {
+  const pts = [];
+  for (const sg of [1, -1]) { const t = a * sg * Math.PI / 180; const bx = -(d[0] * Math.cos(t) - d[1] * Math.sin(t)), by = -(d[0] * Math.sin(t) + d[1] * Math.cos(t)); pts.push([tip[0] + bx * s, tip[1] + by * s]); }
+  return `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}L${tip[0].toFixed(1)} ${tip[1].toFixed(1)}L${pts[1][0].toFixed(1)} ${pts[1][1].toFixed(1)}`;
+}
+function offsetPoly(C, off) {
+  const n = C.length, Q = [];
+  for (let i = 0; i < n; i++) { const [tx, ty] = tangentAt(C, i); Q.push([C[i][0] - ty * off, C[i][1] + tx * off]); }
+  const [sx, sy] = tangentAt(C, 0), [ex, ey] = tangentAt(C, n - 1), E = 3000;
+  const Q2 = [[Q[0][0] - sx * E, Q[0][1] - sy * E], ...Q, [Q[n - 1][0] + ex * E, Q[n - 1][1] + ey * E]];
+  const cum = [0]; for (let i = 1; i < Q2.length; i++) cum.push(cum[i - 1] + Math.hypot(Q2[i][0] - Q2[i - 1][0], Q2[i][1] - Q2[i - 1][1]));
+  return {Q: Q2, cum};
+}
+function sAt(O, fi) { const i = fi + 1, j = Math.floor(i), f = i - j; return O.cum[j] + (O.cum[Math.min(j + 1, O.cum.length - 1)] - O.cum[j]) * f; }
+function placeS(O, s) {
+  const {Q, cum} = O; let lo = 0, hi = cum.length - 1;
+  s = Math.max(0, Math.min(cum[hi], s));
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cum[m] <= s) lo = m; else hi = m; }
+  const d = cum[hi] - cum[lo] || 1, p = lerp(Q[lo], Q[hi], (s - cum[lo]) / d);
+  return [p, Math.atan2(Q[hi][1] - Q[lo][1], Q[hi][0] - Q[lo][0]) * 180 / Math.PI];
+}
+function simil(ids) {               // 고리 노드들의 원래 자리 → 지금 자리 (닮음 변환)
+  const X = ids.map(k => [S.nodes[k].x, S.nodes[k].y]), Y = ids.map(k => pos[k]), n = ids.length;
+  const mx = [X.reduce((a, p) => a + p[0], 0) / n, X.reduce((a, p) => a + p[1], 0) / n];
+  const my = [Y.reduce((a, p) => a + p[0], 0) / n, Y.reduce((a, p) => a + p[1], 0) / n];
+  let re = 0, im = 0, den = 0;
+  for (let i = 0; i < n; i++) { const x0 = X[i][0] - mx[0], x1 = X[i][1] - mx[1], y0 = Y[i][0] - my[0], y1 = Y[i][1] - my[1]; re += x0 * y0 + x1 * y1; im += x0 * y1 - x1 * y0; den += x0 * x0 + x1 * x1; }
+  if (n < 2 || den < 1e-9) { re = 1; im = 0; den = 1; }
+  return {re: re / den, im: im / den, mx, my};
+}
+function apply(T, p) { const x = p[0] - T.mx[0], y = p[1] - T.mx[1]; return [T.re * x - T.im * y + T.my[0], T.im * x + T.re * y + T.my[1]]; }
+function upright(a) { a = ((a % 360) + 540) % 360 - 180; if (a > 90) a -= 180; if (a <= -90) a += 180; return a; }
+
+// ---------------- 그리기
+const L = {};
+function layer(name) { return L[name] = el('g', {id: 'L-' + name}, world); }
+function addItem(deps, update, meta) { const it = {deps, update, ...meta}; items.push(it); for (const k of deps) { if (!dep.has(k)) dep.set(k, []); dep.get(k).push(it); } return it; }
+
+function build() {
+  world.innerHTML = '';
+  for (const n of ['fixed', 'faint', 'lines', 'circles', 'labels', 'extras', 'hits', 'tags', 'reds', 'names', 'codes']) layer(n);
+  el('style', {}, world).textContent = fixStyle(S.css) + `.lname{font-family:${NM};fill:${S.ink}}`;
+  for (const f of S.fixed) el('circle', {cx: 0, cy: 0, r: f.r, fill: 'none', stroke: S.ink, 'stroke-opacity': f.faint ? 0.22 : null, 'stroke-width': f.faint ? FAINTW : LW, class: f.faint ? 'fc' : null}, L.fixed);
+  // 고리 원 · 고리 이름
+  for (const lp of S.loops) {
+    if (!lp.circle) continue;
+    const c = el('circle', {fill: 'none', stroke: S.ink, 'stroke-opacity': 0.22, 'stroke-width': FAINTW, class: 'fc'}, L.faint);
+    const g = el('g', {'text-anchor': 'middle', class: 'lname', style: `font-size:${lp.size}px`, 'pointer-events': 'none'}, L.names);
+    const ts = (lp.name_chars || []).map(ch => { const t = el('text', {y: ch.dy}, g); t.textContent = ch.c; return t; });
+    const hit = el('path', {class: 'loophit'}, L.hits); hit.dataset.loop = lp.id;
+    addItem(lp.nodes, () => {
+      const T = simil(lp.nodes), sc = Math.hypot(T.re, T.im), th = Math.atan2(T.im, T.re) * 180 / Math.PI;
+      const [cx, cy, r] = lp.circle, c2 = apply(T, [cx, cy]), r2 = r * sc;
+      c.setAttribute('cx', c2[0].toFixed(1)); c.setAttribute('cy', c2[1].toFixed(1)); c.setAttribute('r', r2.toFixed(1));
+      const ph = lp.name_phi + th; let first = null, last = null, rho0 = 0;
+      (lp.name_chars || []).forEach((ch, i) => {
+        const rho = r2 + (ch.rho - r), dphi = ch.dphi * ch.rho / rho, phi = ph + dphi, a = phi * Math.PI / 180;
+        const x = c2[0] + rho * Math.cos(a), y = c2[1] + rho * Math.sin(a);
+        ts[i].setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(phi + ch.dr).toFixed(1)})`);
+        if (i === 0) first = phi; last = phi; rho0 = rho;
+      });
+      if (first != null) {
+        const a0 = first * Math.PI / 180, a1 = last * Math.PI / 180, R = rho0 - 4;
+        const p0 = [c2[0] + R * Math.cos(a0), c2[1] + R * Math.sin(a0)], p1 = [c2[0] + R * Math.cos(a1), c2[1] + R * Math.sin(a1)];
+        const sw = last > first ? 1 : 0, la = Math.abs(last - first) > 180 ? 1 : 0;
+        hit.setAttribute('d', `M${p0[0].toFixed(1)} ${p0[1].toFixed(1)}A${R.toFixed(1)} ${R.toFixed(1)} 0 ${la} ${sw} ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`);
+      }
+    }, {kind: 'loop', id: lp.id, els: [c, g]});
+  }
+  // 선
+  S.pieces.forEach((pc, pi) => {
+    const dash = pc.style === 2 ? DASH : null;
+    const p = el('path', {fill: 'none', stroke: S.ink, 'stroke-width': LW, 'stroke-dasharray': dash}, L.lines);
+    const ar = pc.arrow && pc.style !== 3 ? el('path', {fill: 'none', stroke: S.ink, 'stroke-width': LW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, L.lines) : null;
+    const bar = pc.bar ? el('path', {fill: 'none', stroke: S.ink, 'stroke-width': BARW}, L.lines) : null;
+    pc._C = null;
+    addItem([pc.n1, pc.n2], () => {
+      const C = curve(pc); pc._C = C; const v = visible(pc, C);
+      if (!v) { p.setAttribute('d', ''); if (ar) ar.setAttribute('d', ''); if (bar) bar.setAttribute('d', ''); return; }
+      let P = slice(C, v[0], v[1]);
+      if (pc.style === 3) P = cut(P, 72);
+      p.setAttribute('d', dstr(P));
+      const e = P[P.length - 1], q = P[Math.max(0, P.length - 2)], dl = Math.hypot(e[0] - q[0], e[1] - q[1]) || 1, d = [(e[0] - q[0]) / dl, (e[1] - q[1]) / dl];
+      if (ar) ar.setAttribute('d', arrowD(e, d));
+      if (bar) { const h = 9; bar.setAttribute('d', `M${(e[0] - d[1] * h).toFixed(1)} ${(e[1] + d[0] * h).toFixed(1)}L${(e[0] + d[1] * h).toFixed(1)} ${(e[1] - d[0] * h).toFixed(1)}`); }
+    }, {kind: 'piece', pi, els: [p, ar, bar].filter(Boolean)});
+  });
+  // 노드
+  for (const [k, n] of Object.entries(S.nodes)) {
+    const els = [];
+    if (n.circle) els.push(el('circle', {r: n.rad, fill: 'none', stroke: S.ink, 'stroke-width': LW}, L.circles));
+    const g = el('g', {}, L.labels); els.push(g);
+    for (const l of n.label) {
+      const t = el('text', {x: l.dx, y: l.dy, class: l.cls || null, style: fixStyle(l.style) || null, 'text-anchor': l.anchor !== 'start' ? l.anchor : null}, g);
+      t.textContent = l.t;
+      if (l.href) { t.classList.add('click'); t.dataset.act = 'href:' + l.href; }
+    }
+    const ex = el('g', {}, L.extras); els.push(ex);
+    for (const x of n.extras) { const w = el('g', {transform: `translate(${-x.ox} ${-x.oy})`}, ex); w.innerHTML = x.svg.replace(/stroke-width="([\d.]+)"/, (m, v) => `stroke-width="${(+v * W).toFixed(2)}"`); }
+    let hit;
+    const cls = 'hit' + (n.kind === 'ring1' || n.kind === 'ring2' ? ' ring' : n.kind === 'center' ? ' fixed' : '');
+    if (n.shape === 1) hit = el('circle', {r: n.rad + 6, class: cls}, L.hits);
+    else hit = el('rect', {x: -n.hw - 8, y: -n.hh - 8, width: 2 * n.hw + 16, height: 2 * n.hh + 16, class: cls}, L.hits);
+    hit.dataset.node = k;
+    addItem([k], () => {
+      const q = pos[k], tr = `translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})`;
+      for (const e of els) e.setAttribute('transform', tr);
+      hit.setAttribute('transform', tr);
+    }, {kind: 'node', id: k, els});
+  }
+  // 선에 걸린 글: 번호 · 길 이름
+  S.tags.forEach((tg, ti) => {
+    const pc = S.pieces[tg.piece];
+    const t = el('text', {class: (tg.cls || '') + ' click', style: fixStyle(tg.style) || null, 'text-anchor': tg.anchor !== 'start' ? tg.anchor : null, dy: tg.dy}, L.tags);
+    t.textContent = tg.t; t.dataset.act = 'tag:' + ti;
+    addItem([pc.n1, pc.n2], () => {
+      const C = pc._C || curve(pc), fi = tg.tt * (C.length - 1), p = at(C, fi), [tx, ty] = tangentAt(C, fi);
+      const x = p[0] - ty * tg.off, y = p[1] + tx * tg.off;
+      if (tg.kind === 'route') { const a = upright(Math.atan2(ty, tx) * 180 / Math.PI + tg.dr); t.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})`); }
+      else { t.setAttribute('x', x.toFixed(1)); t.setAttribute('y', y.toFixed(1)); }
+    }, {kind: 'tag', pi: tg.piece, els: [t]});
+  });
+  // 붉은 문장
+  S.reds.forEach((rd, ri) => {
+    const pc = S.pieces[rd.piece];
+    const g = el('g', {'text-anchor': 'middle', class: 'click', style: `font-family:${NM};font-size:${rd.size}px;fill:${S.red}`}, L.reds);
+    const lines = rd.lines.map(ln => ln.chars.map(ch => { const t = el('text', {y: ch.dy}, g); t.textContent = ch.c; return t; }));
+    g.dataset.act = 'red:' + ri;
+    addItem([pc.n1, pc.n2], () => {
+      const a = pos[pc.n1], b = pos[pc.n2], A1 = S.nodes[pc.n1], A2 = S.nodes[pc.n2];
+      let th = 0;
+      if (pc.mode !== 'rel') th = Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.atan2(A2.y - A1.y, A2.x - A1.x);
+      const co = Math.cos(th), si = Math.sin(th), Dx = b[0] - a[0], Dy = b[1] - a[1], deg = th * 180 / Math.PI;
+      rd.lines.forEach((ln, li) => {
+        const ax = pc.mode === 'rel' ? a[0] + ln.u : a[0] + ln.u * Dx - ln.v * Dy, ay = pc.mode === 'rel' ? a[1] + ln.v : a[1] + ln.u * Dy + ln.v * Dx;
+        ln.chars.forEach((ch, j) => {
+          const x = ax + co * ch.dx - si * ch.dy0, y = ay + si * ch.dx + co * ch.dy0;
+          lines[li][j].setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(ch.r + deg).toFixed(1)})`);
+        });
+      });
+    }, {kind: 'red', pi: rd.piece, els: [g]});
+  });
+  // 파란 코드
+  for (const cd of S.codes) {
+    const t = el('text', {class: 'click', style: fixStyle(cd.style), 'text-anchor': cd.anchor !== 'start' ? cd.anchor : null}, L.codes);
+    t.textContent = cd.t; t.dataset.act = 'code:' + cd.node;
+    addItem([cd.node], () => { const q = pos[cd.node]; t.setAttribute('x', (q[0] + cd.dx).toFixed(1)); t.setAttribute('y', (q[1] + cd.dy).toFixed(1)); }, {kind: 'code', id: cd.node, els: [t]});
+  }
+  // 그리는 순서: 선이 먼저 계산돼야 글이 그 선을 쓴다
+  items.sort((a, b) => (a.kind === 'piece' ? 0 : 1) - (b.kind === 'piece' ? 0 : 1));
+  for (const k of dep.keys()) dep.get(k).sort((a, b) => (a.kind === 'piece' ? 0 : 1) - (b.kind === 'piece' ? 0 : 1));
+  for (const it of items) it.update();
+  setFaint(faint);
+}
+function refresh(ids) {
+  const seen = new Set(), list = [];
+  for (const k of ids) for (const it of dep.get(k) || []) if (!seen.has(it)) { seen.add(it); list.push(it); }
+  list.sort((a, b) => (a.kind === 'piece' ? 0 : 1) - (b.kind === 'piece' ? 0 : 1));
+  for (const it of list) it.update();
+}
+function setFaint(on) { faint = on; world.querySelectorAll('.fc').forEach(e => e.style.display = on ? '' : 'none'); $('bFaint').classList.toggle('on', on); }
+
+// ---------------- 보기(이동 · 확대)
+function applyView() { world.setAttribute('transform', `translate(${view.tx.toFixed(2)} ${view.ty.toFixed(2)}) scale(${view.k.toFixed(5)})`); }
+function fit() {
+  const r = stage.getBoundingClientRect(), b = {x0: -1750, x1: 1900, y0: -1200, y1: 1150};
+  const k = Math.min(r.width / (b.x1 - b.x0), (r.height - 40) / (b.y1 - b.y0));
+  view = {k, tx: r.width / 2 - (b.x0 + b.x1) / 2 * k, ty: (r.height + 40) / 2 - (b.y0 + b.y1) / 2 * k}; applyView();
+}
+function toWorld(ev) { const r = stage.getBoundingClientRect(); return [(ev.clientX - r.left - view.tx) / view.k, (ev.clientY - r.top - view.ty) / view.k]; }
+function zoomAt(f, sx, sy) { const k2 = Math.max(0.05, Math.min(6, view.k * f)); view.tx = sx - (sx - view.tx) * k2 / view.k; view.ty = sy - (sy - view.ty) * k2 / view.k; view.k = k2; applyView(); }
+stage.addEventListener('wheel', ev => { ev.preventDefault(); const r = stage.getBoundingClientRect(); zoomAt(Math.exp(-ev.deltaY * 0.0015), ev.clientX - r.left, ev.clientY - r.top); }, {passive: false});
+$('zIn').onclick = () => { const r = stage.getBoundingClientRect(); zoomAt(1.4, r.width / 2, r.height / 2); };
+$('zOut').onclick = () => { const r = stage.getBoundingClientRect(); zoomAt(1 / 1.4, r.width / 2, r.height / 2); };
+$('zFit').onclick = fit;
+
+// ---------------- 끌기
+const ptrs = new Map(); let drag = null, pinch = null;
+function snapshot() { return JSON.stringify(pos); }
+function pushUndo() { undo.push(snapshot()); if (undo.length > 80) undo.shift(); }
+function ringPos(k, p) {
+  const n = S.nodes[k], R = n.kind === 'ring1' ? S.RR : S.R2;
+  let a = Math.atan2(p[0], -p[1]) * 180 / Math.PI;
+  if (snap) {   // 36° 칸 중 같은 원의 다른 노드가 없는 칸으로
+    const ang = q => ((Math.atan2(q[0], -q[1]) * 180 / Math.PI) + 360) % 360, gap = (x, y) => Math.abs(((x - y + 540) % 360) - 180);
+    const taken = Object.keys(S.nodes).filter(j => j !== k && S.nodes[j].kind === n.kind).map(j => ang(pos[j]));
+    let best = null;
+    for (let s = 0; s < 360; s += 36) { if (taken.some(t => gap(t, s) < 1)) continue; const dd = gap(a, s); if (!best || dd < best[0]) best = [dd, s]; }
+    if (best) a = best[1];
+  }
+  const t = a * Math.PI / 180; return [R * Math.sin(t), -R * Math.cos(t)];
+}
+stage.addEventListener('pointerdown', ev => {
+  ptrs.set(ev.pointerId, [ev.clientX, ev.clientY]);
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = {d: Math.hypot(a[0] - b[0], a[1] - b[1]), k: view.k}; drag = null; return; }
+  const tg = ev.target, w = toWorld(ev);
+  const act = tg.closest ? tg.closest('[data-act]') : null;
+  if (tg.dataset && tg.dataset.node) {
+    const k = tg.dataset.node, n = S.nodes[k];
+    drag = {type: n.kind === 'center' ? 'none' : 'node', k, start: w, p0: pos[k].slice(), moved: false, sx: ev.clientX, sy: ev.clientY};
+  } else if (tg.dataset && tg.dataset.loop) {
+    const lp = S.loops.find(l => l.id === tg.dataset.loop), ks = lp.nodes.filter(k => S.nodes[k].kind === 'free');
+    drag = {type: 'loop', loop: lp, ks, start: w, p0: Object.fromEntries(ks.map(k => [k, pos[k].slice()])), moved: false, sx: ev.clientX, sy: ev.clientY};
+  } else {
+    drag = {type: 'pan', act: act ? act.dataset.act : null, sx: ev.clientX, sy: ev.clientY, tx: view.tx, ty: view.ty, moved: false}; stage.classList.add('panning');
+  }
+  stage.setPointerCapture(ev.pointerId);
+});
+let raf = 0, pending = null;
+stage.addEventListener('pointermove', ev => {
+  if (!ptrs.has(ev.pointerId)) return;
+  ptrs.set(ev.pointerId, [ev.clientX, ev.clientY]);
+  if (pinch && ptrs.size === 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), r = stage.getBoundingClientRect(); zoomAt(pinch.k * d / pinch.d / view.k, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); return; }
+  if (!drag) return;
+  const dx = ev.clientX - drag.sx, dy = ev.clientY - drag.sy;
+  if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+  if (!drag.moved) { drag.moved = true; if (drag.type === 'node' || drag.type === 'loop') pushUndo(); }
+  if (drag.type === 'pan') { view.tx = drag.tx + dx; view.ty = drag.ty + dy; applyView(); return; }
+  const w = toWorld(ev), mx = w[0] - drag.start[0], my = w[1] - drag.start[1];
+  if (drag.type === 'node') {
+    const n = S.nodes[drag.k], p = [drag.p0[0] + mx, drag.p0[1] + my];
+    pos[drag.k] = n.kind === 'free' ? p : ringPos(drag.k, p); pending = [drag.k];
+  } else if (drag.type === 'loop') {
+    for (const k of drag.ks) pos[k] = [drag.p0[k][0] + mx, drag.p0[k][1] + my]; pending = drag.ks;
+  }
+  if (pending && !raf) raf = requestAnimationFrame(() => { raf = 0; if (pending) refresh(pending); pending = null; });
+});
+function endPtr(ev) {
+  ptrs.delete(ev.pointerId); if (ptrs.size < 2) pinch = null;
+  if (!drag) return;
+  stage.classList.remove('panning');
+  if (drag.moved && (drag.type === 'node' || drag.type === 'loop')) { save(); status(); }
+  if (!drag.moved) {
+    if (drag.type === 'node') showNode(drag.k);
+    else if (drag.type === 'loop') showLoop(drag.loop);
+    else if (drag.act) doAct(drag.act);
+    else { clearSel(); $('panel').style.display = 'none'; }
+  }
+  drag = null;
+}
+stage.addEventListener('pointerup', endPtr); stage.addEventListener('pointercancel', endPtr);
+document.addEventListener('keydown', ev => { if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') { ev.preventDefault(); doUndo(); } if (ev.key === 'Escape') clearSel(); });
+
+// ---------------- 저장
+function moved() { const o = {}; for (const [k, n] of Object.entries(S.nodes)) { const q = pos[k]; if (Math.hypot(q[0] - n.x, q[1] - n.y) > 0.05) o[k] = [+q[0].toFixed(2), +q[1].toFixed(2)]; } return o; }
+function save() { try { localStorage.setItem(STORE, JSON.stringify({version: VERSION, moved: moved(), at: new Date().toISOString()})); } catch (e) {} }
+function load() { try { const j = JSON.parse(localStorage.getItem(STORE) || 'null'); if (j && j.moved) for (const [k, q] of Object.entries(j.moved)) if (pos[k]) pos[k] = q; } catch (e) {} }
+function status() {
+  const c = S.counts, tot = (c['1'] || 0) + (c['2'] || 0) + (c['3'] || 0), m = Object.keys(moved()).length;
+  $('sub').textContent = `35판에서 시작 · 관계 ${tot} (실선 ${c['1'] || 0} · 점선 ${c['2'] || 0} · 자료 없음 ${c['3'] || 0}) · 옮긴 노드 ${m}개 · 이 브라우저에 자동 저장`;
+}
+function doUndo() { const s = undo.pop(); if (!s) { toast('되돌릴 것이 없어요'); return; } pos = JSON.parse(s); for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); save(); status(); }
+function download(name, text, type) { const b = new Blob([text], {type}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+function stamp() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`; }
+$('bUndo').onclick = doUndo;
+$('bSnap').onclick = () => { snap = !snap; $('bSnap').classList.toggle('on', snap); toast(snap ? '원 위 노드: 36° 격자에 붙임' : '원 위 노드: 자유 각도'); };
+$('bFaint').onclick = () => setFaint(!faint);
+$('bReset').onclick = () => { if (!confirm('35판 배치로 돌아갈까요? (지금 배치는 되돌리기로 다시 부를 수 있어요)')) return; pushUndo(); for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y]; for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); save(); status(); };
+$('bSave').onclick = () => download(`A01_live_layout_${stamp()}.json`, JSON.stringify({version: VERSION, moved: moved(), at: new Date().toISOString()}, null, 1), 'application/json');
+$('fOpen').onchange = ev => {
+  const f = ev.target.files[0]; if (!f) return; const r = new FileReader();
+  r.onload = () => { try { const j = JSON.parse(r.result); pushUndo(); for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y]; for (const [k, q] of Object.entries(j.moved || {})) if (pos[k]) pos[k] = q; for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); save(); status(); toast('배치를 불러왔어요'); } catch (e) { toast('배치 파일을 읽지 못했어요'); } };
+  r.readAsText(f); ev.target.value = '';
+};
+
+// ---------------- 내보내기 (35판과 같은 축척)
+function cleanSVG() {
+  clearSel(true);
+  const hits = L.hits; hits.style.display = 'none';
+  const bb = world.getBBox(); hits.style.display = '';
+  const pad = 70 / 0.3905, x0 = bb.x - pad, y0 = bb.y - pad, w = bb.width + 2 * pad, h = bb.height + 2 * pad;
+  const g = world.cloneNode(true); g.removeAttribute('transform'); g.removeAttribute('id');
+  g.querySelector('#L-hits').remove(); g.querySelectorAll('.click').forEach(e => e.classList.remove('click'));
+  g.querySelectorAll('[class=""]').forEach(e => e.removeAttribute('class'));
+  if (!faint) g.querySelectorAll('.fc').forEach(e => e.remove());
+  const Wpt = w * PT, Hpt = h * PT;
+  const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" width="${Wpt.toFixed(2)}pt" height="${Hpt.toFixed(2)}pt">` +
+    new XMLSerializer().serializeToString(g).replace(/ xmlns="http:\/\/www\.w3\.org\/2000\/svg"/, '') + '</svg>';
+  return {s, Wpt, Hpt};
+}
+$('bSvg').onclick = () => { const {s} = cleanSVG(); download(`A01_apartment_map_live_${stamp()}.svg`, s, 'image/svg+xml'); };
+$('bPdf').onclick = () => {
+  const {s, Wpt, Hpt} = cleanSVG();
+  $('pagesize').textContent = `@page{size:${Wpt.toFixed(1)}pt ${Hpt.toFixed(1)}pt;margin:0}`;
+  $('print').innerHTML = s; setTimeout(() => window.print(), 60);
+};
+
+// ---------------- 읽기 창
+function doAct(a) {
+  const i = a.indexOf(':'), kind = a.slice(0, i), v = a.slice(i + 1);
+  if (kind === 'tag') showPiece(S.tags[+v].piece);
+  else if (kind === 'red') showRed(S.reds[+v]);
+  else if (kind === 'code') showNode(v);
+  else if (kind === 'href') window.open(v, '_blank', 'noopener');
+}
+function nodeName(k) { const n = S.nodes[k]; return n ? n.en : k; }
+function openPanel(html) { $('pBody').innerHTML = html; $('panel').style.display = 'block'; }
+$('pX').onclick = () => { $('panel').style.display = 'none'; clearSel(); };
+function clearSel(keepPanel) { selected = null; world.querySelectorAll('.dim').forEach(e => e.classList.remove('dim')); if (!keepPanel) {} }
+function highlight(keepPieces, keepNodes) {
+  for (const it of items) {
+    let on = true;
+    if (it.kind === 'piece' || it.kind === 'tag' || it.kind === 'red') on = keepPieces.has(it.pi);
+    else if (it.kind === 'node' || it.kind === 'code') on = keepNodes.has(it.id);
+    else if (it.kind === 'loop') on = false;
+    for (const e of it.els) e.classList.toggle('dim', !on);
+  }
+}
+function noteHTML(num) {
+  const nt = S.notes[num];
+  if (!nt) return `<div class="k">기록 없음 — 이 선은 아직 기록을 붙이지 않았다</div>`;
+  return `<div class="en">${esc(nt.text)}</div><div class="k" style="margin-top:6px">${esc(nt.src)}${nt.url ? ` · <a href="${esc(nt.url)}" target="_blank" rel="noopener">출처 열기</a>` : ''}</div>`;
+}
+function showPiece(pi, label) {
+  const pc = S.pieces[pi], nt = S.notes[pc.num];
+  highlight(new Set([pi]), new Set([pc.n1, pc.n2]));
+  openPanel(`<h3>${esc(pc.num)}${nt ? ' · ' + esc(nt.loop) + ' ' + esc(nt.loopname) : ''}</h3>
+    <div class="en">${esc(nodeName(pc.n1))} → ${esc(pc.n2 === pc.n1 ? '(열린 끝)' : nodeName(pc.n2))}</div>
+    <div class="k" style="margin:2px 0 8px">${STYLE_KO[pc.style]}${pc.note ? ' · 35판에서 시작점이 노드가 아니던 선 — 바로잡음' : ''}</div>${noteHTML(pc.num)}`);
+}
+function showNode(k) {
+  const n = S.nodes[k], rel = S.pieces.map((pc, i) => [pc, i]).filter(([pc]) => pc.n1 === k || pc.n2 === k);
+  const nb = new Set([k]); rel.forEach(([pc]) => { nb.add(pc.n1); nb.add(pc.n2); });
+  highlight(new Set(rel.map(([, i]) => i)), nb);
+  const codes = S.codes.filter(c => c.node === k).map(c => `<div style="color:#0050FF">${esc(c.t)}</div>`).join('');
+  const kind = {center: '가운데', ring1: '첫째 원 — 아파트를 쥐는 방식', ring2: '둘째 원 — 여러 고리가 지나는 원형', free: '항'}[n.kind];
+  openPanel(`<h3>${esc(n.en)}</h3><div class="k">${esc(n.ko || '')} · ${kind} · 관계 ${rel.length}</div>${codes ? `<div style="margin:8px 0">${codes}</div>` : ''}` +
+    rel.map(([pc, i]) => `<div class="rel" data-pi="${i}"><span class="en">${esc(pc.num)}</span> · <span class="en">${esc(nodeName(pc.n1))} → ${esc(pc.n2 === pc.n1 ? '(열린 끝)' : nodeName(pc.n2))}</span><br><span class="k">${STYLE_KO[pc.style]}</span></div>`).join(''));
+  $('pBody').querySelectorAll('.rel').forEach(d => d.onclick = () => showPiece(+d.dataset.pi));
+}
+function showLoop(lp) {
+  const ps = new Set(S.pieces.map((pc, i) => [pc, i]).filter(([pc]) => pc.num.startsWith(lp.id + '–')).map(([, i]) => i));
+  highlight(ps, new Set(lp.nodes));
+  openPanel(`<h3>${esc(lp.id)} ${esc(lp.name)}</h3><div class="k">고리 이름을 끌면 이 고리의 항(원 위 노드 제외)이 함께 옮겨진다</div>` +
+    [...ps].map(i => { const pc = S.pieces[i]; return `<div class="rel" data-pi="${i}"><span class="en">${esc(pc.num)}</span> · <span class="en">${esc(nodeName(pc.n1))} → ${esc(nodeName(pc.n2))}</span><br><span class="k">${STYLE_KO[pc.style]}</span></div>`; }).join(''));
+  $('pBody').querySelectorAll('.rel').forEach(d => d.onclick = () => showPiece(+d.dataset.pi));
+}
+function showRed(rd) {
+  const pc = S.pieces[rd.piece], lf = S.life.find(l => l.num === rd.roman);
+  highlight(new Set([rd.piece]), new Set([pc.n1, pc.n2]));
+  openPanel(`<h3 style="color:${S.red}">${esc(rd.text)}</h3><div class="k">${lf ? esc(lf.stage) + ' · ' : ''}작가의 읽기 · 걸린 선 ${esc(pc.num)} ${esc(nodeName(pc.n1))} → ${esc(nodeName(pc.n2))}</div>`);
+}
+$('bHelp').onclick = () => openPanel(`<h3>읽는 법 · 쓰는 법</h3>
+  <p>이 지도는 고리마다 증거를 찾아가는 진행 중인 작업이다. 35판 배치에서 시작한다.</p>
+  <p>· 항(노드)을 끌면 그 항에 걸린 선, 번호, 붉은 문장, 파란 코드가 따라온다. 선은 모양을 그대로 둔 채 늘고 돈다.<br>
+  · 다섯 접점은 첫째 원, 원형 다섯은 둘째 원 위에서만 돈다. ‘격자 36°’를 끄면 자유 각도.<br>
+  · 고리 이름을 끌면 그 고리의 항이 함께 옮겨진다(원 위 항은 그대로).<br>
+  · 번호를 누르면 그 관계의 기록과 출처, 항을 누르면 그 항의 관계 목록이 뜬다. 빈 곳을 누르면 원래대로.<br>
+  · 옮긴 자리는 이 브라우저에 저장된다. 다른 기기로 가져가려면 ‘배치 저장’ → ‘배치 열기’.<br>
+  · PDF는 35판과 같은 축척이라 인디자인에 같은 크기로 들어간다. 인쇄 창에서 ‘PDF로 저장’, 여백 없음.</p>
+  <p class="k">고리를 따라 옮기면 고리의 연한 원은 항들에 가장 가깝게 다시 맞춰진다. 선 하나하나는 제 호를 유지하므로, 많이 옮기면 선이 연한 원에서 벗어난다.</p>`);
+
+// ---------------- 시작
+fetch('scene_v35.json').then(r => r.json()).then(j => {
+  S = j; for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y];
+  load();
+  const go = () => { build(); fit(); status(); };
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load(`20px NimbusMonoLive`), document.fonts.load(`20px "Noto Sans KR"`)]).then(go, go); else go();
+});
+window.addEventListener('resize', () => { if (S) fit(); });
+</script>
+</body>
+</html>

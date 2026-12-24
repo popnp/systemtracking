@@ -70,3 +70,12 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
 - A LIFE 제목 → 'A Life for the Apartment'(32판 life 덮어씀).
 - 판 번호 정리: 첫째 원 안을 비운 판(141fa64의 33판)을 34판으로 옮김 — `studies/A01_apartment_map_v34_en_map.pdf` · `_legend.pdf`, 배치 `tools/full/best_v34.json`(그리기: `BEST=best_v34.json python3 draw33.py`, CLEAR=1 기본). 33판은 그 전 판(51ba999, 36° 격자 · 원 안 비우기 전)으로 되돌림 — 배치 `best_v33.json`(그리기: `CLEAR=0 python3 draw33.py`). 33판 범례 파일은 따로 없음(32판 범례).
 - 35판 세트 = 33판(36° 격자, 첫째 원 안 비우기 전) 지도 + 범례(32판 범례에 'RING 2 — THE FIVE TERMS SHARED BY LOOPS, ON A 36° GRID' 한 줄, `ARCS=0 leg33.py`) + 32판 데이터 + A Life for the Apartment.
+
+## 움직이는 지도 (live)
+
+- `live/index.html` — 35판 지도를 웹에서 직접 옮겨 보는 판(진행 중). https://popnp.github.io/systemtracking/live/
+  항을 끌면 그 항에 걸린 선 · 번호 · 붉은 문장 · 파란 코드가 따라온다. 다섯 접점은 첫째 원, 원형 다섯은 둘째 원 위에서만 돈다(36° 칸, 빈 칸으로만).
+  고리 이름을 끌면 그 고리의 항이 함께 옮겨진다. 번호를 누르면 기록과 출처. 옮긴 자리는 브라우저에 저장, '배치 저장'으로 파일로.
+  'PDF'는 35판과 같은 축척(1단위 = 0.281 pt)이라 인디자인에 같은 크기로 들어간다.
+- `live/scene_v35.json` — 바탕 자료. `tools/live/extract.py`가 35판 계산(best_v33.json, CLEAR=0)에서 노드 · 선(현 좌표계) · 선에 걸린 글 · 노드에 걸린 글 · 고리 원과 이름을 뽑는다.
+  build32의 문장 v · viii 교체와 항 이름 행간 1.10을 같이 적용. 35판에서 X–5 선이 MEMBERS' CONTRIBUTION이 아니라 가운데에서 출발하던 것을 두 항을 잇는 호로 바로잡음.
