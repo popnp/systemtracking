@@ -93,7 +93,7 @@ button.on{background:#151515;color:#fff}
     <button id="bSketch" class="on" title="Terms, lines and drawing slots to add at the architectural and urban scale (a hypothesis)">Sketch · architecture / urban</button>
     <button id="bSlots" title="Drawing slots: the first four, or every candidate">Slots: 4</button>
     <button id="bVerb" class="on" title="Relation verbs on the lines of loop 10 (a test)">Verbs · loop 10</button>
-    <button id="bLife" title="One sheet made of the red sentences only">A Life</button>
+    <button id="bLife" title="Only the life sentences stay, and move onto the life circle">A Life</button>
     <button id="bWeak" title="Only dashed lines, no-data lines and lines with no record">Weak spots</button>
     <button id="bHelp">How to read</button>
   </div>
@@ -485,7 +485,8 @@ stage.addEventListener('pointerdown', ev => {
   const act = tg.closest ? tg.closest('[data-act]') : null;
   const skg = tg.closest ? tg.closest('[data-sk]') : null, rg = tg.closest ? tg.closest('[data-act^="red:"]') : null;
   const pan = a => ({type: 'pan', act: a, sx: ev.clientX, sy: ev.clientY, tx: view.tx, ty: view.ty, moved: false});
-  if (skg) {
+  if (LIFE_ON || lifeRaf) { drag = pan(null); drag.life = true; stage.classList.add('panning'); }
+  else if (skg) {
     const id = skg.dataset.sk;
     drag = {type: 'sk', id, start: w, o0: (SK_OFF[id] || [0, 0]).slice(), moved: false, sx: ev.clientX, sy: ev.clientY};
   } else if (rg) {             // 손글씨 해석은 제 선에 붙어 있다: 해석을 끌면 선(양 끝 항)이 함께 움직인다
@@ -532,12 +533,12 @@ function endPtr(ev) {
     if (drag.type === 'node') showNode(drag.k);
     else if (drag.type === 'loop') showLoop(drag.loop);
     else if (drag.act) doAct(drag.act);
-    else { clearSel(); $('panel').style.display = 'none'; }
+    else if (!drag.life) { clearSel(); $('panel').style.display = 'none'; }
   }
   drag = null; kick();
 }
 stage.addEventListener('pointerup', endPtr); stage.addEventListener('pointercancel', endPtr);
-document.addEventListener('keydown', ev => { if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') { ev.preventDefault(); doUndo(); } if (ev.key === 'Escape') clearSel(); });
+document.addEventListener('keydown', ev => { if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') { ev.preventDefault(); doUndo(); } if (ev.key === 'Escape') { if (LIFE_ON) lifeToggle(); else clearSel(); } });
 
 // ---------------- 저장
 function moved() { const o = {}; for (const [k, n] of Object.entries(S.nodes)) { const q = home(k); if (Math.hypot(q[0] - n.x, q[1] - n.y) > 0.05) o[k] = [+q[0].toFixed(2), +q[1].toFixed(2)]; } return o; }
@@ -563,6 +564,7 @@ $('fOpen').onchange = ev => {
 
 // ---------------- 내보내기 (35판과 같은 축척)
 function cleanSVG() {
+  if (LIFE_ON || LIFE) lifeJump();
   clearSel(true);
   const hits = L.hits; hits.style.display = 'none';
   const bb = world.getBBox(); hits.style.display = '';
@@ -769,6 +771,7 @@ $('bHelp').onclick = () => openPanel(`<h3>How to read · how to use</h3>
   · Drag a loop name and the loop's terms move together (terms on the rings stay).<br>
   · A handwritten note belongs to its line: drag the note and the line moves with it.<br>
   · Red (Sketch): terms, lines and drawing slots proposed for the architectural and urban scale — a hypothesis, not counted. ‘Slots’ shows the first four or every candidate.<br>
+  · A Life: only the life sentences, their lines and terms stay; then the sentences leave their lines and settle on the life circle. Press again (or Esc) to go back.<br>
   · Tap a number for that relation's record and source, a term for its list of relations. Tap empty space to clear.<br>
   · Moved positions are saved in this browser. To take them to another device: ‘Save layout’ → ‘Open layout’.<br>
   · The PDFs are at the v35 scale and go into InDesign at the same size. In the print dialog choose ‘Save as PDF’, no margins.</p>
@@ -946,6 +949,7 @@ function setRead(m, quiet) {
     (h ? S.reds.map((rd, ri) => `[data-act="red:${ri}"] .rdpath{font-size:${(rd.size * h.k).toFixed(2)}px}`).join('') : '');
   $('bRead').textContent = readLabel(); $('lRead').textContent = readLabel();
   const lv = document.getElementById('lifeSvg'); if (lv) styleLife(lv);
+  const lg = L.life && L.life.querySelector('g'); if (lg) styleLife(lg);
   if (!quiet) { toast(readLabel()); if (NOTE === 'memo') placeMemos(); }
 }
 $('bRead').onclick = $('lRead').onclick = () => setRead(READS[(READS.indexOf(READ) + 1) % READS.length]);
@@ -974,7 +978,101 @@ async function printLife() {
   $('pagesize').textContent = '@page{size:1103.53pt 717.45pt;margin:0}';
   $('print').innerHTML = ''; $('print').appendChild(svg); setTimeout(() => window.print(), 80);
 }
-$('bLife').onclick = openLife; $('lClose').onclick = () => $('lifeView').style.display = 'none'; $('lPdf').onclick = printLife;
+$('lClose').onclick = () => $('lifeView').style.display = 'none'; $('lPdf').onclick = printLife;
+// A Life (지도 안에서): 생애 문장과 그 선 · 항만 남고, 문장이 제 선에서 떨어져 나와 생애 원으로 옮겨 간다
+let LIFE_ON = false, LIFE_T = 0, LIFE = null, lifeRaf = 0;
+const ROMANS = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv'];
+const LIFE_C = [1103.53 / 2, 717.45 / 2], LIFE_K = 1 / PT;        // life_v35.svg(pt) → 지도 단위, 가운데 = APARTMENT
+const toW = (x, y) => [(x - LIFE_C[0]) * LIFE_K, (y - LIFE_C[1]) * LIFE_K];
+const seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a))), ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const lerp2 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+async function lifePrep() {
+  if (!LIFE_SRC) LIFE_SRC = await fetch('life_v35.svg').then(r => r.text());
+  const lay = L.life || (L.life = el('g', {id: 'L-life'}, world)); lay.innerHTML = ''; lay.style.display = '';
+  const box = document.createElement('div'); box.innerHTML = LIFE_SRC; const src = box.querySelector('svg');
+  const g = el('g', {transform: `scale(${LIFE_K}) translate(${-LIFE_C[0]} ${-LIFE_C[1]})`}, lay);
+  let first = true; for (const c of [...src.childNodes]) { if (first && c.nodeName === 'rect') { first = false; continue; } g.appendChild(c); }
+  g.querySelectorAll('[style*="#C0304C"]').forEach(e => e.classList.add('rd'));
+  g.querySelectorAll('[stroke="#C0304C"]').forEach(e => e.classList.add('rdl'));
+  g.querySelectorAll('[fill="#C0304C"]').forEach(e => e.classList.add('rdf'));
+  styleLife(g);
+  const bb = lay.getBBox();
+  // 원 위의 것들
+  const norm = t => t.replace(/\s+/g, '').toLowerCase(), sent = {}, col = {}, tgt = {}, rest = [];
+  for (const rd of S.reds) if (ROMANS.includes(rd.roman)) sent[rd.roman] = norm(rd.text).slice(rd.roman.length);
+  for (const t of g.querySelectorAll('text')) {
+    const f = norm(t.textContent); let r = null;
+    if (t.classList.contains('rd') && f.length > 2) r = ROMANS.find(r => sent[r] && sent[r].startsWith((col[r] || '') + f)) || ROMANS.find(r => sent[r] && sent[r].includes(f));
+    if (r) { col[r] = (col[r] || '') + f; (tgt[r] = tgt[r] || []).push(t); } else rest.push(t);
+  }
+  const dots = [...g.querySelectorAll('circle')].filter(c => c.getAttribute('r') === '1.1'), tick = [...g.querySelectorAll('path')].find(p => p.getAttribute('stroke-width') === '1.2');
+  const arcs = [...g.querySelectorAll('path')].filter(p => p !== tick), faintC = [...g.querySelectorAll('circle')].filter(c => !dots.includes(c));
+  for (const e of [...g.querySelectorAll('path,circle,text')]) e.style.opacity = 0;
+  // 지도 쪽: 생애 문장이 걸린 선과 그 양 끝 항만 남는다
+  const hostP = new Set(S.reds.map(rd => rd.piece)), hostN = new Set(); for (const pi of hostP) { hostN.add(S.pieces[pi].n1); hostN.add(S.pieces[pi].n2); }
+  const fadeA = [L.fixed, L.sketch], fadeH = [], orig = [];
+  for (const it of items) {
+    if (it.kind === 'red') { (ROMANS.includes(S.reds.find(rd => rd.piece === it.pi && it.els[0] === rd._gm.parentNode)?.roman) ? orig : fadeH).push(...it.els); continue; }
+    const keep = it.kind === 'piece' || it.kind === 'tag' ? hostP.has(it.pi) : it.kind === 'node' ? hostN.has(it.id) : false;
+    (keep ? fadeH : fadeA).push(...it.els);
+  }
+  const f = memoFont(), lfs = 5.26 * (HANDS[READ] ? HANDS[READ].k : 1) * LIFE_K, list = [];
+  const center = ts => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const t of ts) { const b = t.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); } return toW((x0 + x1) / 2, (y0 + y1) / 2); };
+  ROMANS.forEach((r, k) => {
+    const rd = S.reds.find(x => x.roman === r); if (!rd || !tgt[r] || !rd._anchor) return;
+    const W = wrapText(rd._text, f.fam, f.size, MEMO_W);
+    const cg = el('g', {'text-anchor': 'middle', style: `font-family:${f.fam};font-size:${f.size.toFixed(2)}px;fill:${f.col};opacity:0`}, lay);
+    W.lines.forEach((l, i) => { const t = el('text', {x: 0, y: ((i - (W.lines.length - 1) / 2) * W.lh + f.size * 0.35).toFixed(1)}, cg); t.textContent = l; });
+    const dp = k === 0 ? (b => toW(b.x + b.width / 2, b.y + b.height / 2))(tick.getBBox()) : toW(+dots[k - 1].getAttribute('cx'), +dots[k - 1].getAttribute('cy'));
+    const dot = el('circle', {r: 0, class: 'rdf', fill: S.red}, lay);
+    list.push({k, cg, dot, m0: NOTE === 'memo' && rd._off ? memoWorld(rd) : rd._anchor.slice(), m1: center(tgt[r]), s1: lfs / f.size, d0: rd._anchor.slice(), d1: dp, texts: tgt[r]});
+  });
+  const r = stage.getBoundingClientRect(), k1 = Math.min((r.width - 120) / bb.width, (r.height - 170) / bb.height);
+  const V1 = {k: k1, tx: r.width / 2 - (bb.x + bb.width / 2) * k1, ty: (r.height + 50) / 2 - (bb.y + bb.height / 2) * k1};
+  LIFE = {lay, list, arcs, faintC, rest, tick, fadeA, fadeH, orig, V0: {...view}, V1};
+}
+function lifeView(t) {          // 화면 가운데를 옮기며, 배율은 곱으로
+  const r = stage.getBoundingClientRect(), A = LIFE.V0, B = LIFE.V1, p = ease(seg(t, 0.28, 0.9));
+  const c0 = [(r.width / 2 - A.tx) / A.k, (r.height / 2 - A.ty) / A.k], c1 = [(r.width / 2 - B.tx) / B.k, (r.height / 2 - B.ty) / B.k];
+  const k = A.k * Math.pow(B.k / A.k, p), c = lerp2(c0, c1, p); view = {k, tx: r.width / 2 - c[0] * k, ty: r.height / 2 - c[1] * k}; applyView();
+}
+function lifeApply(t) {
+  const Lf = LIFE; if (!Lf) return;
+  const A = 1 - seg(t, 0, 0.25), H = 1 - seg(t, 0.35, 0.6), X = seg(t, 0.86, 0.97), I = seg(t, 0, 0.25);
+  for (const e of Lf.fadeA) e.style.opacity = A; for (const e of Lf.fadeH) e.style.opacity = H; for (const e of Lf.orig) e.style.opacity = A;
+  for (const it of Lf.list) {
+    const p = ease(seg(t, 0.36 + it.k * 0.006, 0.8 + it.k * 0.006)), m = lerp2(it.m0, it.m1, p), sc = 1 + (it.s1 - 1) * p, d = lerp2(it.d0, it.d1, p);
+    it.cg.setAttribute('transform', `translate(${m[0].toFixed(1)} ${m[1].toFixed(1)}) scale(${sc.toFixed(4)})`); it.cg.style.opacity = Math.min(I, 1 - X);
+    it.dot.setAttribute('cx', d[0].toFixed(1)); it.dot.setAttribute('cy', d[1].toFixed(1)); it.dot.setAttribute('r', (1.1 * LIFE_K * seg(t, 0.06, 0.3)).toFixed(2));
+    it.dot.style.opacity = it.k === 0 ? 1 - X : 1;
+    for (const e of it.texts) e.style.opacity = X;
+  }
+  Lf.arcs.forEach((e, j) => { const q = j / Math.max(1, Lf.arcs.length - 1); e.style.opacity = seg(t, 0.5 + 0.32 * q, 0.6 + 0.32 * q); });
+  const O = seg(t, 0.78, 0.96); for (const e of [...Lf.rest, ...Lf.faintC]) e.style.opacity = O; Lf.tick.style.opacity = X;
+  lifeView(t);
+}
+function lifeCleanup() {
+  if (!LIFE) return;
+  for (const e of [...LIFE.fadeA, ...LIFE.fadeH, ...LIFE.orig]) e.style.opacity = '';
+  LIFE.lay.innerHTML = ''; LIFE = null;
+}
+function lifeRun(on) {
+  if (lifeRaf) cancelAnimationFrame(lifeRaf);
+  const from = LIFE_T, to = on ? 1 : 0, dur = Math.max(1, 2800 * Math.abs(to - from)), t0 = performance.now();
+  const step = now => { const u = Math.min(1, (now - t0) / dur); LIFE_T = from + (to - from) * u; lifeApply(LIFE_T); if (u < 1) lifeRaf = requestAnimationFrame(step); else { lifeRaf = 0; if (!on) lifeCleanup(); } };
+  lifeRaf = requestAnimationFrame(step);
+}
+async function lifeToggle() {
+  if (!LIFE_ON) {
+    if (lifeRaf || LIFE) { LIFE_ON = true; LIFE.V1 = LIFE.V1; } else { physStop(); clearSel(); $('panel').style.display = 'none'; await lifePrep(); LIFE_ON = true; }
+    lifeRun(true); $('bLife').textContent = 'Back to map'; $('bLife').classList.add('on');
+  } else {
+    LIFE_ON = false; if (LIFE && !lifeRaf) LIFE.V1 = {...view};   // 생애 원에서 옮겨 본 자리에서부터 돌아간다
+    lifeRun(false); $('bLife').textContent = 'A Life'; $('bLife').classList.remove('on');
+  }
+}
+function lifeJump() { if (lifeRaf) cancelAnimationFrame(lifeRaf); lifeRaf = 0; if (LIFE) { LIFE_T = 0; lifeApply(0); lifeCleanup(); } LIFE_ON = false; LIFE_T = 0; $('bLife').textContent = 'A Life'; $('bLife').classList.remove('on'); }
+$('bLife').onclick = lifeToggle;
 
 // ---------------- 시작
 let LEDGER = {records: [], verdicts: {}};
