@@ -104,7 +104,7 @@
   {
    "id": "D_CAD",
    "near": "SK_PARCELS",
-   "title": "CADASTRAL MAP · BEFORE / AFTER",
+   "title": "FIGURE-GROUND FROM THE CADASTRE · BEFORE / AFTER",
    "boxes": [
     "GAEPO",
     "MYEONGJI"
@@ -113,7 +113,7 @@
   {
    "id": "D_SITE",
    "near": "SK_PASSAGE",
-   "title": "SITE PLAN · PLANNED PASSAGE / ACTUAL ACCESS",
+   "title": "SITE PLAN · PLANNED PASSAGE / ACTUAL GATES",
    "boxes": [
     "GAEPO",
     "MYEONGJI"
@@ -122,7 +122,7 @@
   {
    "id": "D_UNIT",
    "near": "PLAN84",
-   "title": "UNIT PLAN · 84 SQ M (SALE NOTICE)",
+   "title": "UNIT PLAN · 84 SQ M, SAME SCALE",
    "boxes": [
     "GAEPO",
     "MYEONGJI"
@@ -131,11 +131,12 @@
   {
    "id": "D_ELEV",
    "near": "SK_TENURE",
-   "title": "ELEVATION SALE / RENTAL · STONE, RULES, BILL",
+   "title": "ELEVATION STRIP · SALE / RENTAL | STONE · RULES",
    "boxes": [
     "GAEPO",
     "MYEONGJI"
    ]
   }
- ]
+ ],
+ "drawing_rule": "같은 축척, 흑백, 건축 도면 관례(형태 · 바닥, 배치, 평면, 입면 띠)로 두 단지를 똑같이 그린다. 화살표 · 색 · 개념도는 쓰지 않는다. 웹에서 가져온 사진은 넣지 않는다(작가가 찍은 명지 사진은 된다)."
 }
