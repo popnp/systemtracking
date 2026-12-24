@@ -212,7 +212,8 @@ for e in d.svg:
 
 # ---------- 문장 v · viii (build32.py와 같은 교체)
 REPL = {'v': "v Pay a deposit that becomes someone else's home.",
-        'viii': "viii Buy a home with your parents' money, a tenant's deposit and your future wages."}
+        'viii': "viii Buy a home with your parents' money, a tenant's deposit and your future wages.",
+        'xii': "xii Live in a home valued for the one that will be rebuilt on it."}   # xii: A Life 장의 문장으로 맞춤(2026-12-24)
 
 def split_lines(cs, a):
     lines = [[cs[0]]]

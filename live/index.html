@@ -206,8 +206,9 @@ function build() {
   // 고리 원 · 고리 이름
   for (const lp of S.loops) {
     if (!lp.circle) continue;
-    const c = el('circle', {fill: 'none', stroke: S.ink, 'stroke-opacity': 0.22, 'stroke-width': FAINTW, class: 'fc'}, L.faint);
-    const g = el('g', {'text-anchor': 'middle', class: 'lname', style: `font-size:${lp.size}px`, 'pointer-events': 'none'}, L.names);
+    const tier = loopTier(lp), LT = GRAM.loop_tiers, ks = LT ? LT.name_size[tier] / lp.size : 1;
+    const c = el('circle', {fill: 'none', stroke: S.ink, 'stroke-opacity': LT ? LT.faint_opacity[tier] : 0.22, 'stroke-width': FAINTW, class: 'fc'}, L.faint);
+    const g = el('g', {'text-anchor': 'middle', class: 'lname', style: `font-size:${(lp.size * ks).toFixed(2)}px`, 'pointer-events': 'none'}, L.names);
     const ts = (lp.name_chars || []).map(ch => { const t = el('text', {y: ch.dy}, g); t.textContent = ch.c; return t; });
     const hit = el('path', {class: 'loophit'}, L.hits); hit.dataset.loop = lp.id;
     addItem(lp.nodes, () => {
@@ -216,7 +217,7 @@ function build() {
       c.setAttribute('cx', c2[0].toFixed(1)); c.setAttribute('cy', c2[1].toFixed(1)); c.setAttribute('r', r2.toFixed(1));
       const ph = lp.name_phi + th; let first = null, last = null, rho0 = 0;
       (lp.name_chars || []).forEach((ch, i) => {
-        const rho = r2 + (ch.rho - r), dphi = ch.dphi * ch.rho / rho, phi = ph + dphi, a = phi * Math.PI / 180;
+        const rho = r2 + (ch.rho - r) * ks, dphi = ch.dphi * ks * ch.rho / rho, phi = ph + dphi, a = phi * Math.PI / 180;
         const x = c2[0] + rho * Math.cos(a), y = c2[1] + rho * Math.sin(a);
         ts[i].setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(phi + ch.dr).toFixed(1)})`);
         if (i === 0) first = phi; last = phi; rho0 = rho;
@@ -532,6 +533,7 @@ function legendSVG() {
     [y => T(X0, y - 0.3, '*', 6.58), ['TWO RECORDS SIDE BY SIDE, NO VERDICT']],
   ];
   if ((GRAM.add_pieces || []).length) rows.push([y => `<path d="M${X0} ${y + 2.4}H58.5C63 ${y + 2.4} 64 ${y - 0.4} ${X1} ${y - 0.4}M58.5 ${y + 2.4}C63 ${y + 2.4} 64 ${y + 5.2} 70.5 ${y + 5.2}M70.5 ${y + 3.1}V${y + 7.3}" fill="none" stroke="${S.ink}" stroke-width="${ln}"/>`, ['FORK: ONE GROUP DIVIDED; A SHARE ONLY WHERE ONE RECORD GIVES IT']]);
+  if (GRAM.loop_tiers) rows.push([y => T(X0, y - 1.6, '02', 6.58 * 23.4 / 18.72) + T(X0 + 13, y + 0.6, '08', 6.58 * 17 / 18.72), ['LOOP NAME SIZE: HOW MANY OF THE TEN FRAME TERMS', '(RING AND RING 2) THE LOOP PASSES: 3+, 2, 1']]);
   rows.push([y => T(X0, y - 0.2, 'RING', 6.58), ['THE FIVE WAYS THE APARTMENT IS HELD']]);
   rows.push([y => T(X0, y - 0.3, 'RING 2', 6.58), ['THE FIVE TERMS SHARED BY LOOPS, ON A 36° GRID']]);
   rows.push([y => HH ? T(X0, y - 0.8, 'reading', 6.58 * RK, RC, RF) : T(X0, y - 0.2, 'RED', 6.58, S.red), ["THE AUTHOR'S READING"]]);
@@ -800,6 +802,10 @@ $('bLife').onclick = openLife; $('lClose').onclick = () => $('lifeView').style.d
 let LEDGER = {records: [], verdicts: {}};
 function newRec(num) { return (LEDGER.records || []).filter(r => r.num === num).length; }
 let GRAM = {};
+function loopTier(lp) {               // 자료로 정한 단: 뼈대 항을 몇 개 지나는가
+  const sk = new Set([...Object.keys(S.hubang), ...Object.keys(S.fixedang)]), n = lp.nodes.filter(k => sk.has(k)).length;
+  return n >= 3 ? '1' : n === 2 ? '2' : '3';
+}
 function arcUV(a, b, bulge) {        // 두 항을 잇는 완만한 호(원 밖으로 불룩), 현 좌표계
   const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, nx = -(b[1] - a[1]), ny = b[0] - a[0];
   let sg = bulge; if (Math.hypot(mx + sg * nx, my + sg * ny) < Math.hypot(mx - sg * nx, my - sg * ny)) sg = -sg;
