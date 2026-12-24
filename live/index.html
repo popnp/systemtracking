@@ -497,7 +497,7 @@ const ringR = k => S.nodes[k].kind === 'ring1' ? S.RR : S.R2;
 const angOf = q => Math.atan2(q[0], -q[1]);
 function onRing(k, a) { const R = ringR(k); return [R * Math.sin(a), -R * Math.cos(a)]; }
 function home(k) { const p = PHYS.get(k), r = RANIM.get(k); return p ? p.h : r ? onRing(k, r.a1) : pos[k]; }
-function snapshot() { const o = {}; for (const k in pos) o[k] = home(k).slice(); return JSON.stringify(o); }
+function snapshot() { const o = {}; for (const k in pos) o[k] = home(k).slice(); return JSON.stringify({pos: o, off: SK_OFF, hand: SK_HAND}); }
 function pushUndo() { undo.push(snapshot()); if (undo.length > 80) undo.shift(); }
 function slotFor(k, a) {            // 36° 칸 중 같은 원의 다른 노드가 없는 가장 가까운 칸 (라디안)
   const deg = q => ((angOf(q) * 180 / Math.PI) + 360) % 360, gap = (x, y) => Math.abs(((x - y + 540) % 360) - 180), ad = ((a * 180 / Math.PI) % 360 + 360) % 360;
@@ -515,6 +515,18 @@ function buildAdj() {
     add(pc.n1, pc.n2); add(pc.n2, pc.n1);
   }
 }
+let SKHOLD = null, LEADON = null;      // 끌고 있는 도식의 절대 자리 · 이음선을 보일 도식
+function skHold() { if (!SKHOLD) return; const it = SK_EL[SKHOLD.id], a = it && skPos(it.d.near); if (a) SK_OFF[SKHOLD.id] = [SKHOLD.abs[0] - a[0], SKHOLD.abs[1] - a[1]]; }
+function skPhysStart(id) {            // 도식 · 빨간 항을 끌면 이어진 항이 따라오고, 그 이웃도 조금 따라온다
+  physStop(); SRC.set(id, skPos(id).slice()); if (!ADJ) buildAdj();
+  const it = SK_EL[id], first = new Map(); if (S.nodes[it.d.near]) first.set(it.d.near, it.d.m ? 0.34 : 0.22);
+  if (!it.d.m) for (const l of SK.lines) { const o = l.a === id ? l.b : l.b === id ? l.a : null; if (o && S.nodes[o] && !first.has(o)) first.set(o, 0.1); }
+  const put = (j, w, kk, cc) => { if (S.nodes[j].kind === 'center' || PHYS.has(j)) return false; PHYS.set(j, {h: pos[j].slice(), o: [0, 0], v: [0, 0], src: id, w: isRing(j) ? w * 0.6 : w, ring: isRing(j), kk, cc}); return true; };
+  for (const [j, w] of first) put(j, w, 105, 12);
+  for (const j of first.keys()) if (!isRing(j)) for (const q of ADJ.get(j) || []) put(q, 0.05, 70, 9.5);
+}
+function skStore() { if (!SKHOLD) return; skHold(); SK_HAND[SKHOLD.id] = SK_OFF[SKHOLD.id].map(v => +v.toFixed(1)); storeHand(); SKHOLD = null; }
+function storeHand() { try { localStorage.setItem('aptmap-sketch4', JSON.stringify(SK_HAND)); } catch (e) {} }
 function physStart(ks) {           // 끄는 항에서 두 걸음까지. 원 위 항(허브)을 지나서는 퍼지지 않는다
   SRC.clear(); for (const k of ks) { SRC.set(k, pos[k].slice()); PHYS.delete(k); RANIM.delete(k); }
   for (const p of PHYS.values()) p.src = null;
@@ -549,7 +561,7 @@ function tick(now) {
   tickId = 0; const dt = lastT && now - lastT < 100 ? Math.min(0.034, (now - lastT) / 1000) : 0.016; lastT = now; const h = dt / 3;
   for (const [k, p] of PHYS) {
     let t = [0, 0];
-    if (p.src && SRC.has(p.src)) { const b = SRC.get(p.src), q = pos[p.src], D = [q[0] - b[0], q[1] - b[1]], f = p.w / (1 + Math.hypot(D[0], D[1]) / 900); t = [D[0] * f, D[1] * f]; }
+    if (p.src && SRC.has(p.src)) { const b = SRC.get(p.src), q = S.nodes[p.src] ? pos[p.src] : SKHOLD ? SKHOLD.abs : b, D = [q[0] - b[0], q[1] - b[1]], f = p.w / (1 + Math.hypot(D[0], D[1]) / 900); t = [D[0] * f, D[1] * f]; }
     p.t = t;
     for (let i = 0; i < 3; i++) for (const c of [0, 1]) { p.v[c] += (p.kk * (t[c] - p.o[c]) - p.cc * p.v[c]) * h; p.o[c] += p.v[c] * h; }
     const q0 = pos[k];
@@ -565,6 +577,7 @@ function tick(now) {
   }
   if (dirty.size) { const ids = [...dirty]; dirty.clear(); refresh(ids); }
   if (PHYS.size || RANIM.size) kick();
+  else if (SKHOLD && !drag) { skStore(); LEADON = null; updateSketch(); placeKeys(); if (saveAfter) { saveAfter = false; save(); status(); } }
   else if (saveAfter && !drag) { saveAfter = false; save(); status(); }
 }
 function setPhys(m, quiet) {
@@ -583,7 +596,7 @@ stage.addEventListener('pointerdown', ev => {
   if (LIFE_ON || lifeRaf) { const la = tg.closest ? tg.closest('[data-lact]') : null; drag = pan(la && LIFE_T > 0.99 ? la.dataset.lact : null); drag.life = true; stage.classList.add('panning'); }
   else if (skg) {
     const id = skg.dataset.sk;
-    drag = {type: 'sk', id, start: w, o0: (SK_OFF[id] || [0, 0]).slice(), moved: false, sx: ev.clientX, sy: ev.clientY};
+    skStore(); drag = {type: 'sk', id, start: w, p0: skPos(id).slice(), moved: false, sx: ev.clientX, sy: ev.clientY};
   } else if (rg) {             // 손글씨 해석은 제 선에 붙어 있다: 해석을 끌면 선(양 끝 항)이 함께 움직인다
     const ri = +rg.dataset.act.slice(4), pc = S.pieces[S.reds[ri].piece], ks = [...new Set([pc.n1, pc.n2])].filter(k => S.nodes[k].kind !== 'center');
     drag = ks.length ? {type: 'line', ks, start: w, p0: Object.fromEntries(ks.map(k => [k, pos[k].slice()])), act: 'red:' + ri, moved: false, sx: ev.clientX, sy: ev.clientY} : pan('red:' + ri);
@@ -604,13 +617,13 @@ stage.addEventListener('pointermove', ev => {
   if (!drag) return;
   const dx = ev.clientX - drag.sx, dy = ev.clientY - drag.sy;
   if (!drag.moved && Math.hypot(dx, dy) < 4) return;
-  if (!drag.moved) { drag.moved = true; if (MOVERS.includes(drag.type)) { pushUndo(); physStart(drag.type === 'node' ? [drag.k] : drag.ks); } }
+  if (!drag.moved) { drag.moved = true; if (MOVERS.includes(drag.type)) { skStore(); pushUndo(); physStart(drag.type === 'node' ? [drag.k] : drag.ks); } else if (drag.type === 'sk') { pushUndo(); skPhysStart(drag.id); LEADON = drag.id; } }
   if (drag.type === 'pan') { view.tx = drag.tx + dx; view.ty = drag.ty + dy; applyView(); return; }
   const w = toWorld(ev), mx = w[0] - drag.start[0], my = w[1] - drag.start[1];
   const place = (k, p0) => { const p = [p0[0] + mx, p0[1] + my]; pos[k] = S.nodes[k].kind === 'free' ? p : onRing(k, angOf(p)); dirty.add(k); };   // 원 위: 끄는 동안은 자유롭게 돈다
   if (drag.type === 'node') place(drag.k, drag.p0);
   else if (drag.type === 'loop' || drag.type === 'line') for (const k of drag.ks) place(k, drag.p0[k]);
-  else if (drag.type === 'sk') { SK_OFF[drag.id] = [drag.o0[0] + mx, drag.o0[1] + my]; updateSketch(); return; }
+  else if (drag.type === 'sk') { SKHOLD = {id: drag.id, abs: [drag.p0[0] + mx, drag.p0[1] + my]}; updateSketch(); }
   else return;
   kick();
 });
@@ -624,7 +637,7 @@ function endPtr(ev) {
     physRelease(); saveAfter = true;
   }
   if (!drag.moved && drag.type === 'sk' && MEAS.some(m => m.id === drag.id)) showMeasure(drag.id);
-  if (drag.moved && drag.type === 'sk') { SK_HAND[drag.id] = SK_OFF[drag.id].map(v => +v.toFixed(1)); try { localStorage.setItem('aptmap-sketch4', JSON.stringify(SK_HAND)); } catch (e) {} }
+  if (drag.moved && drag.type === 'sk') { physRelease(); saveAfter = true; }
   if (!drag.moved) {
     if (drag.type === 'node') showNode(drag.k);
     else if (drag.type === 'loop') showLoop(drag.loop);
@@ -645,17 +658,17 @@ function status() {
   const c = relCounts(), tot = c[1] + c[2] + c[3], m = Object.keys(moved()).length;
   $('sub').textContent = `Started from v35 · ${tot} relations (solid ${c[1]} · dashed ${c[2]} · no data ${c[3]}) · ${(LEDGER.records || []).length} new records · ${MEAS.filter(x => x.kind !== 'mark').length} measured forms · ${m} nodes moved · saved in this browser`;
 }
-function doUndo() { physStop(); const s = undo.pop(); if (!s) { toast('Nothing to undo'); return; } pos = JSON.parse(s); for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); updateSketch(); save(); status(); }
+function doUndo() { SKHOLD = null; physStop(); const s = undo.pop(); if (!s) { toast('Nothing to undo'); return; } const u = JSON.parse(s); pos = u.pos; SK_OFF = u.off; SK_HAND = u.hand; storeHand(); for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); updateSketch(); save(); status(); }
 function download(name, text, type) { const b = new Blob([text], {type}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
 function stamp() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`; }
 $('bUndo').onclick = doUndo;
 $('bSnap').onclick = () => { snap = !snap; $('bSnap').classList.toggle('on', snap); toast(snap ? 'Ring nodes settle on the 36° grid' : 'Ring nodes: free angle'); };
 $('bFaint').onclick = () => setFaint(!faint);
 $('bReset').onclick = () => { if (!confirm('Go back to the v35 layout? (Undo brings the current one back.)')) return; physStop(); pushUndo(); for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y]; for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); updateSketch(); save(); status(); };
-$('bSave').onclick = () => download(`A01_live_layout_${stamp()}.json`, JSON.stringify({version: VERSION, moved: moved(), at: new Date().toISOString()}, null, 1), 'application/json');
+$('bSave').onclick = () => download(`A01_live_layout_${stamp()}.json`, JSON.stringify({version: VERSION, moved: moved(), sketch: SK_HAND, at: new Date().toISOString()}, null, 1), 'application/json');
 $('fOpen').onchange = ev => {
   const f = ev.target.files[0]; if (!f) return; const r = new FileReader();
-  r.onload = () => { try { const j = JSON.parse(r.result); physStop(); pushUndo(); for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y]; for (const [k, q] of Object.entries(j.moved || {})) if (pos[k]) pos[k] = q; for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); updateSketch(); save(); status(); toast('Layout opened'); } catch (e) { toast('Could not read the layout file'); } };
+  r.onload = () => { try { const j = JSON.parse(r.result); physStop(); pushUndo(); for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y]; for (const [k, q] of Object.entries(j.moved || {})) if (pos[k]) pos[k] = q; for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); if (j.sketch) { SK_HAND = j.sketch; storeHand(); placeSketch(); placeKeys(); } updateSketch(); save(); status(); toast('Layout opened'); } catch (e) { toast('Could not read the layout file'); } };
   r.readAsText(f); ev.target.value = '';
 };
 
@@ -882,7 +895,7 @@ $('bHelp').onclick = () => openPanel(`<h3>How to read · how to use</h3>
   · A handwritten note belongs to its line: drag the note and the line moves with it.<br>
   · Red (Sketch): terms and lines proposed for the architectural and urban scale, numbered B–1 … — a hypothesis, not counted. They use the same line grammar: solid, dashed, broken.<br>
   · A code sits on a line as a gate: what has to be met before the relation goes on. Two bars: a figure to meet. Dotted box: who may pass. Broken bars: the day a rule changed. The small word below says what gives it force: law, lending rule, trade custom.<br>
-  · The drawings are measured forms: the result of the conditions, each standing at its own term. A red term and its drawing move together; a drawing of a black term hangs on a thin line. Tap a drawing to see what it measures, what was assumed to draw it, and the source.<br>
+  · The drawings are measured forms: the result of the conditions, each standing at its own term. A red term and its drawing move together; drag a drawing and its term follows a little, with a thin line showing which term it belongs to. Tap a drawing to see what it measures, what was assumed to draw it, and the source.<br>
   · ◌ marks a number still under survey.<br>
   · A Life: only the life sentences, their lines and terms stay; then the sentences leave their lines and settle on the life circle. Press again (or Esc) to go back.<br>
   · Tap a number for that relation's record and source, a term for its list of relations. Tap empty space to clear.<br>
@@ -1140,7 +1153,7 @@ function trimPts(P, a, b) {
   let i0 = 0, i1 = P.length - 1; while (i0 < i1 && ins(a, P[i0])) i0++; while (i1 > i0 && ins(b, P[i1])) i1--; return P.slice(i0, i1 + 1);
 }
 function updateSketch() {
-  if (!SK || !SK_EL._lines) return;
+  if (!SK || !SK_EL._lines) return; skHold();
   for (const [id, it] of Object.entries(SK_EL)) { if (id.startsWith('_')) continue; const p = skPos(id); if (p) it.g.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`); }
   for (const l of SK_EL._lines) {
     const A = skPos(l.a), B = skPos(l.b); if (!A || !B) continue;
@@ -1155,7 +1168,7 @@ function updateSketch() {
   }
   for (const m of MEAS) { const it = SK_EL[m.id]; if (!it || !it.lead) continue; const A = skPos(m.host), B = skPos(m.id); if (!A || !B) continue; const ha = skHalf(m.host), hb = skHalf(m.id);
     const cl = (v, a, b) => Math.max(a, Math.min(b, v)), b0 = [cl(A[0], B[0] - hb[0], B[0] + hb[0]), cl(A[1], B[1] - hb[1], B[1] + hb[1])]; let dx = b0[0] - A[0], dy = b0[1] - A[1]; const l = Math.hypot(dx, dy) || 1, rd = S.nodes[m.host].shape === 1;
-    const t = rd ? ha[0] / l : Math.min(ha[0] / Math.abs(dx || 1e-9), ha[1] / Math.abs(dy || 1e-9)); const far = l * (1 - t) > 230; it.far = far; it.lead.setAttribute('d', t < 1 && !far ? `M${(A[0] + dx * t).toFixed(1)} ${(A[1] + dy * t).toFixed(1)}L${b0[0].toFixed(1)} ${b0[1].toFixed(1)}` : ''); }
+    const t = rd ? ha[0] / l : Math.min(ha[0] / Math.abs(dx || 1e-9), ha[1] / Math.abs(dy || 1e-9)); const far = l * (1 - t) > 230; it.far = far; it.lead.setAttribute('d', t < 1 && (!far || LEADON === m.id) ? `M${(A[0] + dx * t).toFixed(1)} ${(A[1] + dy * t).toFixed(1)}L${b0[0].toFixed(1)} ${b0[1].toFixed(1)}` : ''); }
   for (const q of SK_EL._keys) { const p = skPos(q.k); if (!p) continue; const h = skHalf(q.k), n = S.nodes[q.k], rd = n && n.shape === 1, d = (KEYDIR[q.k] || [0, 1]); q.t.setAttribute('text-anchor', d[0] > 0 ? 'start' : d[0] < 0 ? 'end' : 'middle'); q.t.setAttribute('x', (p[0] + d[0] * (h[0] + 6)).toFixed(1)); q.t.setAttribute('y', (p[1] + d[1] * (h[1] + (rd ? 8 : 2)) + (d[1] > 0 ? 11 : d[1] < 0 ? -2 : 4)).toFixed(1)); }
 }
 $('bSketch').onclick = () => { SKON = !SKON; $('bSketch').classList.toggle('on', SKON); L.sketch.style.display = SKON ? '' : 'none'; };
@@ -1168,7 +1181,7 @@ function relLink(num) {
 function measCard(m) {
   return `<div class="rel" data-meas="${esc(m.id)}"><span class="en">${esc(m.id)}</span> · <span class="en">${esc(m.title)}</span><br><span class="k">${MSTAT[m.status]}</span></div>`;
 }
-function showLead() {}
+function showLead(id) { if (drag && drag.moved) return; if (LEADON !== (id || null)) { LEADON = id || null; updateSketch(); } }
 function formSVG(m) {
   if (m.kind === 'mark') return ''; const g = el('g', {}, L.sketch), [w, h] = drawMeasure(m, g); g.remove();
   return `<svg viewBox="-4 -8 ${(w + 8).toFixed(0)} ${(h + 14).toFixed(0)}" style="width:100%;max-height:260px;display:block;margin:10px 0 4px">${g.innerHTML}</svg><div class="k">${esc(m.note || '')}</div>`;
