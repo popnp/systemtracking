@@ -964,13 +964,14 @@ let LIFE_SRC = null;
 function styleLife(svg) {
   let st = svg.querySelector('style#lifeRead'); if (!st) { st = document.createElementNS(NS, 'style'); st.id = 'lifeRead'; svg.insertBefore(st, svg.firstChild); }
   const h = HANDS[READ];
-  st.textContent = h ? `.rd{font-family:${h.fam} !important;fill:${S.ink} !important;font-size:${(5.26 * h.k).toFixed(2)}px !important}.rdl{stroke:${S.ink} !important}.rdf{fill:${S.ink} !important}` : '';
+  st.textContent = (h ? `.rd{font-family:${h.fam} !important;fill:${S.ink} !important;font-size:${(5.26 * h.k).toFixed(2)}px !important}.rdl{stroke:${S.ink} !important}.rdf{fill:${S.ink} !important}.rdstart{fill:${S.ink} !important}` : '') + `.rdstart{font-family:${NM} !important}`;
 }
 function lifeNode() {
   const box = document.createElement('div'); box.innerHTML = LIFE_SRC; const svg = box.querySelector('svg'); svg.id = 'lifeSvg';
   svg.querySelectorAll('[style*="#C0304C"]').forEach(e => e.classList.add('rd'));
   svg.querySelectorAll('[stroke="#C0304C"]').forEach(e => e.classList.add('rdl'));
   svg.querySelectorAll('[fill="#C0304C"]').forEach(e => e.classList.add('rdf'));
+  svg.querySelectorAll('text').forEach(t => { if (t.textContent.trim() === 'START') { t.classList.remove('rd'); t.classList.add('rdstart'); } });   // START는 데이터 글꼴
   styleLife(svg); return svg;
 }
 async function openLife() {
@@ -1004,6 +1005,7 @@ async function lifePrep() {
   g.querySelectorAll('[style*="#C0304C"]').forEach(e => e.classList.add('rd'));
   g.querySelectorAll('[stroke="#C0304C"]').forEach(e => e.classList.add('rdl'));
   g.querySelectorAll('[fill="#C0304C"]').forEach(e => e.classList.add('rdf'));
+  g.querySelectorAll('text').forEach(t => { if (t.textContent.trim() === 'START') { t.classList.remove('rd'); t.classList.add('rdstart'); } });   // START는 데이터 글꼴
   styleLife(g);
   const bb = lay.getBBox();
   // 원 위의 것들
@@ -1119,7 +1121,7 @@ function showLifeStop(r) {
   openPanel(`<h3>${esc(rd._text)}</h3><div class="k">${esc(lf ? lf.stage : '')} · on the map: ${esc(pc.num || '(ring)')} ${esc(nodeName(pc.n1))} → ${esc(nodeName(pc.n2))}</div>` +
     (pc.num ? noteHTML(pc.num) : `<div class="k" style="margin-top:8px">The line is an arc of the first ring — not counted as a relation.</div>`) +
     `<div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">Steps in and out</div>` +
-    ins.map(([st, j]) => `<div class="rel" data-j="${j}"><span class="en">${esc(st[0])} → ${esc(st[1])}</span> · <span class="k">${(LEDGER.records || []).filter(x => x.life === stepKey(j)).length} records</span></div>`).join(''));
+    ins.map(([st, j]) => `<div class="rel" data-j="${j}"><span class="en">${esc(st[0])} → ${esc(st[1])}</span> · <span class="k">${(LEDGER.records || []).filter(x => x.life === stepKey(j)).length} step records · ${stepRelations(st[0], st[1]).length} map relations</span></div>`).join(''));
   $('pBody').querySelectorAll('.rel').forEach(d => d.onclick = () => showLifeStep(+d.dataset.j));
 }
 
