@@ -160,12 +160,19 @@ for e in d.svg:
         if col == RED:
             cen = (np.mean([c['x'] for c in cs]), np.mean([c['y'] for c in cs]))
             best = None
+            mrn = re.match(r'([ivx]+)(?=[A-Z])', txt)
+            if mrn and mrn[1] in life_hosts:     # 문장 앞의 서수로 고른다(같은 선에 두 문장이 걸린 경우)
+                host = life_hosts[mrn[1]]
+                cand = [i for i, pc in enumerate(pieces) if pc['num'] == host[0] and pc['n1'] == host[1] and pc['n2'] == host[2]]
+                if cand:
+                    i = min(cand, key=lambda i: np.mean([dist_to_piece(i, (c['x'], c['y'])) for c in cs]))
+                    reds.append(dict(piece=i, roman=mrn[1], size=fs, chars=cs, _dm=0.0)); continue
             for rn, host in life_hosts.items():
                 cand = [i for i, pc in enumerate(pieces) if pc['num'] == host[0] and pc['n1'] == host[1] and pc['n2'] == host[2]]
                 for i in cand:
                     dm = np.mean([dist_to_piece(i, (c['x'], c['y'])) for c in cs])
                     if best is None or dm < best[0]: best = (dm, i, rn)
-            reds.append(dict(piece=best[1], roman=best[2], size=fs, chars=cs, _dm=best[0])); continue
+            reds.append(dict(piece=best[1], roman=best[2] if mrn else '', size=fs, chars=cs, _dm=best[0])); continue
         m = re.match(r'(\d+)', txt)
         if col == INK and m and m[1] in loop_by_id:
             loop_by_id[m[1]]['chars'] = cs; loop_by_id[m[1]]['size'] = fs; continue
@@ -258,7 +265,7 @@ for R in reds:
         if pc['mode'] == 'rel': u, v = float(A[0] - a1[0]), float(A[1] - a1[1])
         else: u, v = float((A - a1) @ D / L2), float((A - a1) @ Nn / L2)
         out_lines.append(dict(u=round(u, 5), v=round(v, 5), chars=[dict(c=c['c'], dx=round(c['x'] - A[0], 2), dy0=round(c['y'] - A[1], 2), r=round(c['r'], 2), dy=c['dy']) for c in L]))
-    red_out.append(dict(piece=i, roman=R['roman'], size=R['size'], lines=out_lines, text=REPL.get(R['roman']) or ''.join(c['c'] for c in cs)))
+    red_out.append(dict(piece=i, roman=R['roman'], key=R['roman'] or f'c{len(red_out)}', size=R['size'], lines=out_lines, text=REPL.get(R['roman']) or ''.join(c['c'] for c in cs)))
 
 # ---------- 고리 이름: 고리 원 위의 각도 · 반지름으로
 for L in loops:

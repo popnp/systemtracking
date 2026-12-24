@@ -30,6 +30,9 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden;color:#151515;
 #bar .sub{color:#555;font-family:'Noto Sans KR',sans-serif;font-size:11.5px}
 #bar .btns{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
 #pdfMenu a{color:#151515}
+#panel a.ext{display:inline-block;padding:0 2px;color:#151515}
+#panel a.ext:hover{background:#151515;color:#fff}
+.rdmemo{cursor:move}
 button,label.btn{font:inherit;font-family:'Noto Sans KR',sans-serif;font-size:12px;background:#fff;color:#151515;border:1px solid #151515;padding:3px 8px;cursor:pointer;border-radius:0}
 button:hover,label.btn:hover{background:#151515;color:#fff}
 button.on{background:#151515;color:#fff}
@@ -84,6 +87,8 @@ button.on{background:#151515;color:#fff}
         <a href="../studies/A01_apartment_map_v35_en_map.pdf" target="_blank">지도</a> · <a href="../studies/A01_apartment_map_v35_en_legend.pdf" target="_blank">범례</a> · <a href="../studies/A01_apartment_map_v35_en_data.pdf" target="_blank">데이터</a> · <a href="../studies/A01_apartment_map_v35_en_life.pdf" target="_blank">A Life</a>
       </div></span>
     <button id="bRead" title="작가의 읽기(붉은 문장)의 글꼴과 색">해석</button>
+    <button id="bNote" title="작가의 읽기를 선 옆 가로 메모로 / 선을 따라">해석 배치</button>
+    <button id="bMemo" title="메모 자리를 다시 계산 (손으로 옮긴 메모는 그대로)">메모 다시 놓기</button>
     <button id="bVerb" class="on" title="고리 10의 선에 관계 동사(시험)">동사 · 고리 10</button>
     <button id="bLife" title="붉은 문장만으로 된 한 장">A Life</button>
     <button id="bWeak" title="점선 · 자료 없음 · 기록 없는 선만">약한 곳</button>
@@ -288,21 +293,24 @@ function build() {
     const g = el('g', {'text-anchor': 'middle', class: 'rdchar', style: `font-family:${NM};font-size:${rd.size}px;fill:${S.red}`}, g0);
     const lines = rd.lines.map(ln => ln.chars.map(ch => { const t = el('text', {y: ch.dy}, g); t.textContent = ch.c; return t; }));
     const gp = el('g', {class: 'rdpath', 'text-anchor': 'middle', style: `font-size:${rd.size}px`}, g0);
-    const a_ = 0.6 * rd.size;
+    const a_ = 0.6 * rd.size, lineTexts = [];
     const paths = rd.lines.map((ln, li) => {
       let txt = '';
       ln.chars.forEach((ch, j) => { if (j) { const p = ln.chars[j - 1]; if (Math.hypot(ch.dx - p.dx, ch.dy0 - p.dy0) > 1.5 * a_) txt += ' '; } txt += ch.c; });
       const id = `rp-${ri}-${li}`, pth = el('path', {id, fill: 'none', stroke: 'none'}, gp);
-      const t = el('text', {}, gp), tp = el('textPath', {href: '#' + id, startOffset: '50%'}, t); tp.textContent = txt;
+      const t = el('text', {}, gp), tp = el('textPath', {href: '#' + id, startOffset: '50%'}, t); tp.textContent = txt; lineTexts.push(txt);
       return pth;
     });
+    rd._text = lineTexts.join(' '); rd._gm = el('g', {class: 'rdmemo', 'text-anchor': 'middle'}, g0); rd._gm.dataset.memo = ri;
     addItem([pc.n1, pc.n2], () => {
       const a = pos[pc.n1], b = pos[pc.n2], A1 = S.nodes[pc.n1], A2 = S.nodes[pc.n2];
       let th = 0;
       if (pc.mode !== 'rel') th = Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.atan2(A2.y - A1.y, A2.x - A1.x);
       const co = Math.cos(th), si = Math.sin(th), Dx = b[0] - a[0], Dy = b[1] - a[1], deg = th * 180 / Math.PI;
+      let sx = 0, sy = 0, sn = 0;
       rd.lines.forEach((ln, li) => {
         const ax = pc.mode === 'rel' ? a[0] + ln.u : a[0] + ln.u * Dx - ln.v * Dy, ay = pc.mode === 'rel' ? a[1] + ln.v : a[1] + ln.u * Dy + ln.v * Dx;
+        sx += ax * ln.chars.length; sy += ay * ln.chars.length; sn += ln.chars.length;
         const B = [];
         ln.chars.forEach((ch, j) => {
           const x = ax + co * ch.dx - si * ch.dy0, y = ay + si * ch.dx + co * ch.dy0, r = (ch.r + deg) * Math.PI / 180;
@@ -316,6 +324,7 @@ function build() {
         const P = [[B[0][0] + u0[0] / l0 * E, B[0][1] + u0[1] / l0 * E], ...B.map(b => [b[0], b[1]]), [B[n - 1][0] + u1[0] / l1 * E, B[n - 1][1] + u1[1] / l1 * E]];
         paths[li].setAttribute('d', dstr(P));
       });
+      rd._anchor = [sx / sn, sy / sn]; positionMemo(rd);
     }, {kind: 'red', pi: rd.piece, els: [g0]});
   });
   // 파란 코드
@@ -398,7 +407,11 @@ stage.addEventListener('pointerdown', ev => {
   if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = {d: Math.hypot(a[0] - b[0], a[1] - b[1]), k: view.k}; drag = null; return; }
   const tg = ev.target, w = toWorld(ev);
   const act = tg.closest ? tg.closest('[data-act]') : null;
-  if (tg.dataset && tg.dataset.node) {
+  const mg = tg.closest ? tg.closest('[data-memo]') : null;
+  if (mg) {
+    const rd = S.reds[+mg.dataset.memo];
+    drag = {type: 'memo', rd, start: w, o0: (rd._off || [0, 0]).slice(), act: 'red:' + mg.dataset.memo, moved: false, sx: ev.clientX, sy: ev.clientY};
+  } else if (tg.dataset && tg.dataset.node) {
     const k = tg.dataset.node, n = S.nodes[k];
     drag = {type: n.kind === 'center' ? 'none' : 'node', k, start: w, p0: pos[k].slice(), moved: false, sx: ev.clientX, sy: ev.clientY};
   } else if (tg.dataset && tg.dataset.loop) {
@@ -425,6 +438,8 @@ stage.addEventListener('pointermove', ev => {
     pos[drag.k] = n.kind === 'free' ? p : ringPos(drag.k, p); pending = [drag.k];
   } else if (drag.type === 'loop') {
     for (const k of drag.ks) pos[k] = [drag.p0[k][0] + mx, drag.p0[k][1] + my]; pending = drag.ks;
+  } else if (drag.type === 'memo') {
+    drag.rd._off = [drag.o0[0] + mx, drag.o0[1] + my]; positionMemo(drag.rd); return;
   }
   if (pending && !raf) raf = requestAnimationFrame(() => { raf = 0; if (pending) refresh(pending); pending = null; });
 });
@@ -433,9 +448,11 @@ function endPtr(ev) {
   if (!drag) return;
   stage.classList.remove('panning');
   if (drag.moved && (drag.type === 'node' || drag.type === 'loop')) { save(); status(); }
+  if (drag.moved && drag.type === 'memo') { MEMO_HAND[drag.rd.key || drag.rd.roman] = drag.rd._off.map(v => +v.toFixed(1)); try { localStorage.setItem('aptmap-memo', JSON.stringify(MEMO_HAND)); } catch (e) {} }
   if (!drag.moved) {
     if (drag.type === 'node') showNode(drag.k);
     else if (drag.type === 'loop') showLoop(drag.loop);
+    else if (drag.type === 'memo') doAct(drag.act);
     else if (drag.act) doAct(drag.act);
     else { clearSel(); $('panel').style.display = 'none'; }
   }
@@ -593,6 +610,7 @@ function highlight(keepPieces, keepNodes) {
     for (const e of it.els) e.classList.toggle('dim', !on);
   }
 }
+const EXT = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/><path d="M11 13l9-9"/><path d="M15 4h5v5"/></svg>`;
 const KIND = {support: '받치는 기록', counter: '반대 방향의 기록', context: '곁의 기록'};
 function ledgerHTML(num) {
   const rs = (LEDGER.records || []).filter(r => r.num === num);
@@ -600,13 +618,13 @@ function ledgerHTML(num) {
   return `<div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">새로 찾은 기록 ${rs.length}</div>` + rs.map(r => `<div style="margin-top:8px">
     <div class="k">${esc(r.date)} · ${KIND[r.kind] || ''}</div>
     <div class="en">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(r.text)}</a>` : esc(r.text)}</div>
-    <div class="k" style="margin-top:3px">${esc(r.src)}${r.url ? ` · <a href="${esc(r.url)}" target="_blank" rel="noopener">출처 열기</a>` : ''}</div>
+    <div class="k" style="margin-top:3px">${esc(r.src)}${r.url ? ` <a class="ext" href="${esc(r.url)}" target="_blank" rel="noopener" title="출처" aria-label="출처">${EXT}</a>` : ''}</div>
     ${r.proposal || r.why ? `<div style="margin-top:3px">${r.proposal ? '<b style="font-weight:600">판정 제안: ' + esc(r.proposal) + '</b> — ' : ''}${esc(r.why || '')}</div>` : ''}</div>`).join('');
 }
 function noteHTML(num) {
   const nt = S.notes[num];
   const base = !nt ? `<div class="k">기록 없음 — 이 선은 아직 기록을 붙이지 않았다</div>` :
-    `<div class="en">${nt.url ? `<a href="${esc(nt.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(nt.text)}</a>` : esc(nt.text)}</div><div class="k" style="margin-top:6px">${esc(nt.src)}${nt.url ? ` · <a href="${esc(nt.url)}" target="_blank" rel="noopener">출처 열기</a>` : ''}</div>`;
+    `<div class="en">${nt.url ? `<a href="${esc(nt.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(nt.text)}</a>` : esc(nt.text)}</div><div class="k" style="margin-top:6px">${esc(nt.src)}${nt.url ? ` <a class="ext" href="${esc(nt.url)}" target="_blank" rel="noopener" title="출처" aria-label="출처">${EXT}</a>` : ''}</div>`;
   return base + ledgerHTML(num);
 }
 function showPiece(pi, label) {
@@ -680,12 +698,67 @@ let READ = (() => { try { return localStorage.getItem('aptmap-read') || 'hand1';
 function readLabel() { return READ === 'red' ? '해석: 원래 (빨강 · Courier)' : `해석: ${HANDS[READ].name} · 검정`; }
 function readCSS(scope) {
   const h = HANDS[READ];
-  if (!h) return `${scope} .rdpath{display:none}`;
-  return `${scope} .rdchar{display:none}
-    ${scope} .rdpath text{font-family:${h.fam};fill:${S.ink}}
-    ${scope} .rdpath{font-size-adjust:none}
-    ${scope} .rdx{font-family:${h.fam} !important;fill:${S.ink} !important}`;
+  const x = h ? `${scope} .rdx{font-family:${h.fam} !important;fill:${S.ink} !important}` : '';
+  if (NOTE === 'memo') return `${scope} .rdchar,${scope} .rdpath{display:none}` + x;
+  if (!h) return `${scope} .rdpath,${scope} .rdmemo{display:none}`;
+  return `${scope} .rdchar,${scope} .rdmemo{display:none}
+    ${scope} .rdpath text{font-family:${h.fam};fill:${S.ink}}` + x;
 }
+// 가로 메모: 선 옆에 손으로 적은 메모처럼. 자리는 항 · 코드 · 번호 · 고리 이름 · 선을 피해 고른다
+let NOTE = (() => { try { return localStorage.getItem('aptmap-note') || 'memo'; } catch (e) { return 'memo'; } })();
+let MEMO_HAND = (() => { try { return JSON.parse(localStorage.getItem('aptmap-memo') || '{}'); } catch (e) { return {}; } })();
+const MEMO_SIZE = 21, MEMO_W = 300, _cv = document.createElement('canvas').getContext('2d');
+function memoFont() { const h = HANDS[READ]; return h ? {fam: h.fam, size: MEMO_SIZE * h.k, col: S.ink} : {fam: NM, size: 18.72, col: S.red}; }
+function wrapText(txt, fam, size, maxW) {
+  _cv.font = `${size}px ${fam}`; const lines = []; let cur = '';
+  for (const w of txt.split(' ')) { const t = cur ? cur + ' ' + w : w; if (_cv.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }
+  if (cur) lines.push(cur); return {lines, w: Math.max(...lines.map(l => _cv.measureText(l).width)), lh: size * 1.22};
+}
+function fillMemo(rd) {
+  const f = memoFont(), W = wrapText(rd._text, f.fam, f.size, MEMO_W); rd._mw = W; const gm = rd._gm; gm.innerHTML = '';
+  gm.setAttribute('style', `font-family:${f.fam};font-size:${f.size.toFixed(2)}px;fill:${f.col}`);
+  W.lines.forEach((l, i) => { const t = el('text', {x: 0, y: ((i - (W.lines.length - 1) / 2) * W.lh + f.size * 0.35).toFixed(1)}, gm); t.textContent = l; });
+}
+function positionMemo(rd) { if (!rd._gm || !rd._anchor || !rd._off) return; rd._gm.setAttribute('transform', `translate(${(rd._anchor[0] + rd._off[0]).toFixed(1)} ${(rd._anchor[1] + rd._off[1]).toFixed(1)})`); }
+function memoBox(rd) { const w = rd._mw.w + 8, h = rd._mw.lines.length * rd._mw.lh + 6, c = [rd._anchor[0] + rd._off[0], rd._anchor[1] + rd._off[1]]; return [c[0] - w / 2, c[1] - h / 2, c[0] + w / 2, c[1] + h / 2]; }
+function obstacles() {
+  const R = [];
+  for (const [k, n] of Object.entries(S.nodes)) { const q = pos[k], e = n.shape === 1 ? [n.rad, n.rad] : [n.hw, n.hh]; R.push([q[0] - e[0] - 6, q[1] - e[1] - 6, q[0] + e[0] + 6, q[1] + e[1] + 6, 1000]); }
+  world.querySelectorAll('rect.codeframe').forEach(r => { const b = r.getBBox(); R.push([b.x, b.y, b.x + b.width, b.y + b.height, 700]); });
+  L.tags.querySelectorAll('text').forEach(t => {
+    if (getComputedStyle(t).display === 'none') return; const b = t.getBBox(), m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(t.getAttribute('transform') || '');
+    if (m) { const hw = b.width / 2 + 4; R.push([+m[1] - hw, +m[2] - hw, +m[1] + hw, +m[2] + hw, 200]); } else R.push([b.x - 3, b.y - 3, b.x + b.width + 3, b.y + b.height + 3, 250]);
+  });
+  L.names.querySelectorAll('text').forEach(t => { const m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(t.getAttribute('transform') || ''); if (m) R.push([+m[1] - 8, +m[2] - 8, +m[1] + 8, +m[2] + 8, 40]); });
+  const pts = []; for (const pc of S.pieces) { if (!pc._C || !pc._v) continue; for (let i = Math.ceil(pc._v[0]); i <= pc._v[1]; i += 3) pts.push(pc._C[i]); }
+  return {R, pts};
+}
+function placeMemos() {
+  if (NOTE !== 'memo') return;
+  const {R, pts} = obstacles(), placed = [];
+  const ord = S.life.map(l => l.num), reds = S.reds.slice().sort((a, b) => ord.indexOf(a.roman) - ord.indexOf(b.roman));
+  for (const rd of reds) fillMemo(rd);
+  for (const rd of reds) if (MEMO_HAND[rd.key || rd.roman] && rd._anchor) { rd._off = MEMO_HAND[rd.key || rd.roman]; positionMemo(rd); placed.push(memoBox(rd)); }
+  for (const rd of reds) {
+    if (MEMO_HAND[rd.key || rd.roman] || !rd._anchor) continue;
+    const A = rd._anchor, w = rd._mw.w + 8, h = rd._mw.lines.length * rd._mw.lh + 6; let best = null;
+    for (let dx = -320; dx <= 320; dx += 40) for (let dy = -240; dy <= 240; dy += 30) {
+      const cx = A[0] + dx, cy = A[1] + dy, b = [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2]; let c = 0.5 * Math.hypot(dx, dy);
+      for (const r of R) if (b[0] < r[2] && b[2] > r[0] && b[1] < r[3] && b[3] > r[1]) c += r[4];
+      for (const r of placed) if (b[0] < r[2] + 10 && b[2] + 10 > r[0] && b[1] < r[3] + 10 && b[3] + 10 > r[1]) c += 1500;
+      for (const p of pts) if (p[0] > b[0] && p[0] < b[2] && p[1] > b[1] && p[1] < b[3]) c += 4;
+      if (!best || c < best[0]) best = [c, dx, dy];
+    }
+    rd._off = [best[1], best[2]]; positionMemo(rd); placed.push(memoBox(rd));
+  }
+}
+function setNote(m, quiet) {
+  NOTE = m === 'curve' ? 'curve' : 'memo'; try { localStorage.setItem('aptmap-note', NOTE); } catch (e) {}
+  $('bNote').textContent = NOTE === 'memo' ? '해석 배치: 가로 메모' : '해석 배치: 선을 따라'; $('bMemo').style.display = NOTE === 'memo' ? '' : 'none';
+  setRead(READ, true); if (NOTE === 'memo') placeMemos(); if (!quiet) toast($('bNote').textContent);
+}
+$('bNote').onclick = () => setNote(NOTE === 'memo' ? 'curve' : 'memo');
+$('bMemo').onclick = () => { if (Object.keys(MEMO_HAND).length && confirm('손으로 옮긴 메모 자리도 다시 계산할까요?')) { MEMO_HAND = {}; try { localStorage.removeItem('aptmap-memo'); } catch (e) {} } placeMemos(); toast('메모 자리를 다시 놓았어요'); };
 function setRead(m, quiet) {
   READ = READS.includes(m) ? m : 'hand1'; try { localStorage.setItem('aptmap-read', READ); } catch (e) {}
   const h = HANDS[READ];
@@ -693,7 +766,7 @@ function setRead(m, quiet) {
     (h ? S.reds.map((rd, ri) => `[data-act="red:${ri}"] .rdpath{font-size:${(rd.size * h.k).toFixed(2)}px}`).join('') : '');
   $('bRead').textContent = readLabel(); $('lRead').textContent = readLabel();
   const lv = document.getElementById('lifeSvg'); if (lv) styleLife(lv);
-  if (!quiet) toast(readLabel());
+  if (!quiet) { toast(readLabel()); if (NOTE === 'memo') placeMemos(); }
 }
 $('bRead').onclick = $('lRead').onclick = () => setRead(READS[(READS.indexOf(READ) + 1) % READS.length]);
 // A Life: 붉은 문장만으로 된 한 장(35판 life_page.py)
@@ -760,7 +833,7 @@ Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {
   for (const pc of S.pieces) { pc.style0 = pc.style; if (LEDGER.verdicts && LEDGER.verdicts[pc.num]) pc.style = LEDGER.verdicts[pc.num]; }
   for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y];
   load();
-  const go = () => { build(); fit(); status(); };
+  const go = () => { build(); fit(); status(); setNote(NOTE, true); };
   if (document.fonts && document.fonts.load) Promise.all(['NimbusMonoLive', 'HandA', 'HandB', 'HandC', 'Noto Sans KR'].map(f => document.fonts.load(`20px "${f}"`))).then(go, go); else go();
 });
 window.addEventListener('resize', () => { if (S) fit(); });
