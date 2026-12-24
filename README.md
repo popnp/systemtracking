@@ -88,4 +88,4 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
 - `live/measures.json` — 숫자로 그린 도식(measured form) 24개: 기준값(선)과 지어진 값(표시). status 1 = 출처 읽음, 2 = 붙여 넣은 글 · 2차 출처의 숫자(점선 틀, 확인 필요), 3 = 숫자 없음(검은 상자). 도식은 `host` 항 곁에 놓이고 `nums`의 관계에 걸린다. `live/sketch.json`의 빨간 선은 B–1 … B–19로 번호를 붙였고 지도와 같은 선 문법(실선 · 점선 · 끊긴 선)을 쓴다. 판정 셈에는 넣지 않는다. 예전 검은 상자(개포 | 명지) 자리는 sketch.json의 `docs_v1`에 보관.
 - 2026-12-24 검토 반영: 도식을 단면 · 평면 · 칸 · 바닥으로 다시 그리고 네 스케일(UNIT · BUILDING · URBAN FABRIC · GROUND)로 지도 바깥에 묶음(테두리 없음). 굵은 선 = 기준, 검정 = 잰 값, 작은 글씨 = 그리려고 가정한 것, 작은 점선 원 = 조사 중. 항 아래 번호(M05)가 도식과 짝. 서울시 고시 4건에서 헐리는 건물 동수와 가로 연장을 읽음.
 
-- 2026-12-24 코드: 상자 7개를 없애고 관계선 위의 관문 11개로(`live/codes.json`). 굵은 선 둘 = 수치 · 시간, 점선 칸 = 자격, 점선 막대 = 제도 변경. 도식은 셋(M05 · M25 · M11)만 항 안에, 전부는 Evidence sheet에. 빨간 항 NATIONAL HOUSING SIZE와 B–5는 관문 C03으로 합침(`sketch.json`의 merged에 보관).
+- 2026-12-24 코드: 상자 7개를 없애고 관계선 위의 관문 11개로(`live/codes.json`). 굵은 선 둘 = 수치 · 시간, 점선 칸 = 자격, 점선 막대 = 제도 변경. 도식은 셋(M05 · M25 · M11)만 항 안에, 나머지는 자기 항에 붙여 지도 둘레에(자리는 `sketch.json`의 at). 빨간 항 NATIONAL HOUSING SIZE와 B–5는 관문 C03으로 합침(`sketch.json`의 merged에 보관).

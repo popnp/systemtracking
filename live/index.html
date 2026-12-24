@@ -74,7 +74,6 @@ button.on{background:#151515;color:#fff}
   <div class="btns">
     <button id="bLife" title="Only the life sentences stay, and move onto the life circle">A Life</button>
     <button id="bWeak" title="Only dashed lines, no-data lines and lines with no record">Weak spots</button>
-    <button id="bEvid" title="All measured forms on their own sheet, by scale">Evidence sheet</button>
     <button id="bHelp">How to read</button>
   </div>
   <div class="btns">
@@ -87,7 +86,7 @@ button.on{background:#151515;color:#fff}
     <span style="position:relative;display:inline-block"><button id="bPdf" title="Export as PDF">PDF ▾</button>
       <div id="pdfMenu" style="display:none;position:absolute;left:0;top:26px;background:#fff;border:1px solid #151515;padding:6px;z-index:6;min-width:230px;font-family:'Noto Sans KR',sans-serif;font-size:12px;line-height:1.7">
         <div class="k" style="color:#666">Current state (print dialog → Save as PDF · no margins)</div>
-        <a href="#" data-pdf="map">This sheet — map or evidence</a><br>
+        <a href="#" data-pdf="map">Map — current layout</a><br>
         <a href="#" data-pdf="legend">Legend — current verdicts</a><br>
         <a href="#" data-pdf="data">Data — notes + new records</a><br>
         <a href="#" data-pdf="life">A Life — current font</a>
@@ -204,7 +203,7 @@ function addItem(deps, update, meta) { const it = {deps, update, ...meta}; items
 
 function build() {
   world.innerHTML = '';
-  for (const n of ['fixed', 'faint', 'lines', 'circles', 'labels', 'extras', 'hits', 'tags', 'gates', 'reds', 'names', 'codes', 'sketch', 'evid']) layer(n);
+  for (const n of ['fixed', 'faint', 'lines', 'circles', 'labels', 'extras', 'hits', 'tags', 'gates', 'reds', 'names', 'codes', 'sketch']) layer(n);
   STYLE_EL = el('style', {}, world); setRead(READ, true);
   if (GRAM.ring_as_frame) el('circle', {cx: 0, cy: 0, r: S.RR, fill: 'none', stroke: S.ink, 'stroke-width': LW}, L.fixed);
   for (const f of S.fixed) el('circle', {cx: 0, cy: 0, r: f.r, fill: 'none', stroke: S.ink, 'stroke-opacity': f.faint ? 0.22 : null, 'stroke-width': f.faint ? FAINTW : LW, class: f.faint ? 'fc' : null}, L.fixed);
@@ -477,7 +476,6 @@ function applyView() { world.setAttribute('transform', `translate(${view.tx.toFi
 function fit() {
   const r = stage.getBoundingClientRect(), b = {x0: -1750, x1: 1900, y0: -1200, y1: 1150};
   if (typeof SKON !== 'undefined' && SKON) for (const q of SKBOX) { b.x0 = Math.min(b.x0, q[0] - 30); b.y0 = Math.min(b.y0, q[1] - 30); b.x1 = Math.max(b.x1, q[2] + 30); b.y1 = Math.max(b.y1, q[3] + 30); }
-  if (EVID && EVBOX.length) { b.x0 = Math.min(...EVBOX.map(q => q[0])) - 60; b.y0 = Math.min(...EVBOX.map(q => q[1])) - 90; b.x1 = Math.max(...EVBOX.map(q => q[2])) + 60; b.y1 = Math.max(...EVBOX.map(q => q[3])) + 40; }
   const k = Math.min(r.width / (b.x1 - b.x0), (r.height - 40) / (b.y1 - b.y0));
   view = {k, tx: r.width / 2 - (b.x0 + b.x1) / 2 * k, ty: (r.height + 40) / 2 - (b.y0 + b.y1) / 2 * k}; applyView();
 }
@@ -626,7 +624,7 @@ function endPtr(ev) {
     physRelease(); saveAfter = true;
   }
   if (!drag.moved && drag.type === 'sk' && MEAS.some(m => m.id === drag.id)) showMeasure(drag.id);
-  if (drag.moved && drag.type === 'sk') { SK_HAND[drag.id] = SK_OFF[drag.id].map(v => +v.toFixed(1)); try { localStorage.setItem('aptmap-sketch3', JSON.stringify(SK_HAND)); } catch (e) {} }
+  if (drag.moved && drag.type === 'sk') { SK_HAND[drag.id] = SK_OFF[drag.id].map(v => +v.toFixed(1)); try { localStorage.setItem('aptmap-sketch4', JSON.stringify(SK_HAND)); } catch (e) {} }
   if (!drag.moved) {
     if (drag.type === 'node') showNode(drag.k);
     else if (drag.type === 'loop') showLoop(drag.loop);
@@ -884,7 +882,8 @@ $('bHelp').onclick = () => openPanel(`<h3>How to read · how to use</h3>
   · A handwritten note belongs to its line: drag the note and the line moves with it.<br>
   · Red (Sketch): terms and lines proposed for the architectural and urban scale, numbered B–1 … — a hypothesis, not counted. They use the same line grammar: solid, dashed, broken.<br>
   · A code sits on a line as a gate: what has to be met before the relation goes on. Two bars: a figure to meet. Dotted box: who may pass. Broken bars: the day a rule changed. The small word below says what gives it force: law, lending rule, trade custom.<br>
-  · Three terms carry their result as a drawing. All measured forms are on the Evidence sheet, by scale: unit, building, urban fabric, ground. The number beside a term (M03) is its drawing there; tap it to see the drawing, record and source here.<br>
+  · The drawings are measured forms: the result of the conditions, each standing at its own term. A red term and its drawing move together; a drawing of a black term hangs on a thin line. Tap a drawing to see what it measures, what was assumed to draw it, and the source.<br>
+  · ◌ marks a number still under survey.<br>
   · A Life: only the life sentences, their lines and terms stay; then the sentences leave their lines and settle on the life circle. Press again (or Esc) to go back.<br>
   · Tap a number for that relation's record and source, a term for its list of relations. Tap empty space to clear.<br>
   · Moved positions are saved in this browser. To take them to another device: ‘Save layout’ → ‘Open layout’.<br>
@@ -968,20 +967,18 @@ function setNote(m, quiet) {
 }
 $('bNote').onclick = () => setNote(NOTE === 'memo' ? 'curve' : 'memo');
 $('bMemo').onclick = () => {
-  if (Object.keys(SK_HAND).length && confirm('Re-place the sketch items you moved by hand as well?')) { SK_HAND = {}; try { localStorage.removeItem('aptmap-sketch3'); } catch (e) {} }
+  if (Object.keys(SK_HAND).length && confirm('Re-place the sketch items you moved by hand as well?')) { SK_HAND = {}; try { localStorage.removeItem('aptmap-sketch4'); } catch (e) {} }
   placeMemos(); placeGates(); placeSketch(); placeKeys(); toast('Re-placed');
 };
 // ---------------- 스케치(가정): 건축 · 도시 스케일에 더하는 항 · 선(빨강) + 숫자로 그린 도식(measured form)
-let SK = null, MEAS = [], SKON = true, SK_OFF = {}, SKBOX = [], EVBOX = [], SK_EL = {}, EVID = false;
-const EVW = [1780, 1500];
-let SK_HAND = (() => { try { const n = localStorage.getItem('aptmap-sketch3'); if (n) return JSON.parse(n); const o = JSON.parse(localStorage.getItem('aptmap-sketch2') || localStorage.getItem('aptmap-sketch') || '{}'); for (const k in o) if (/^M\d/.test(k)) delete o[k]; return o; } catch (e) { return {}; } })();
+let SK = null, MEAS = [], SKON = true, SK_OFF = {}, SKBOX = [], SK_EL = {};
+let SK_HAND = (() => { try { const n = localStorage.getItem('aptmap-sketch4'); if (n) return JSON.parse(n); const o = JSON.parse(localStorage.getItem('aptmap-sketch3') || localStorage.getItem('aptmap-sketch2') || localStorage.getItem('aptmap-sketch') || '{}'); for (const k in o) if (/^M\d/.test(k)) delete o[k]; return o; } catch (e) { return {}; } })();
 const SKFS = 23.4, GFS = 15, GW = 252, SLOTS = 2;
 const skList = () => SK ? [...SK.nodes, ...MEAS.map(m => ({id: m.id, near: m.host, m}))] : [];
 const fmt = v => String(+(+v).toFixed(2)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 function skPos(id) {
   if (S.nodes[id]) return pos[id];
   const it = SK_EL[id]; if (!it || !SK_OFF[id]) return null;
-  if (it.d.m) return SK_OFF[id];          // 도식은 스케일 묶음 안의 자리(지도 좌표)
   const a = skPos(it.d.near); return a ? [a[0] + SK_OFF[id][0], a[1] + SK_OFF[id][1]] : null;
 }
 function skHalf(id) { if (S.nodes[id]) { const n = S.nodes[id]; return n.shape === 1 ? [n.rad, n.rad] : [n.hw, n.hh]; } const w = SK_EL[id].wh; return [w[0] / 2, w[1] / 2]; }
@@ -1061,65 +1058,76 @@ function drawMeasure(m, g) {
   } else { el('circle', {cx: 7, cy: 7, r: 5, fill: 'none', stroke: ink, 'stroke-width': 1.2, 'stroke-dasharray': '2.4 1.8'}, g); W = 14; H = 14; }
   return [W, H];
 }
+const inTerm = m => Object.values(MINI).some(q => q.m === m), onMap = m => m.kind !== 'mark' && !inTerm(m);
+// 도식 하나 + 작은 제목 한 줄. g의 (0, 0)이 왼쪽 위. 크기를 돌려준다
+function formBlock(m, g) {
+  const k = FSC, f = el('g', {class: 'click', 'text-anchor': 'start', transform: `scale(${k})`}, g); f.dataset.act = 'meas:' + m.id;
+  let [w, h] = drawMeasure(m, f); w *= k; h *= k; el('rect', {x: 0, y: 0, width: w / k, height: h / k, fill: '#fff', 'fill-opacity': 0}, f);
+  const cap = wrapText(m.id + ' ' + m.title, NM, FCAP, Math.max(w, 170));
+  cap.lines.forEach((l, i) => { const t = el('text', {class: 'click', x: 0, y: (h + 16 + i * FCAP * 1.12).toFixed(1), 'text-anchor': 'start', style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, g); t.textContent = l; t.dataset.act = 'meas:' + m.id; });
+  return [Math.max(w, cap.w), h + 18 + cap.lines.length * FCAP * 1.12];
+}
+const FSC = 0.95, FCAP = 13;
 function buildSketch() {
-  const g = L.sketch; g.innerHTML = ''; L.evid.innerHTML = ''; SK_EL = {};
+  const g = L.sketch; g.innerHTML = ''; SK_EL = {};
   if (!SK) return;
   const gl = el('g', {}, g), gn = el('g', {}, g);        // 선이 아래, 항 · 도식이 위
-  for (const d of SK.nodes) {
+  for (const d of SK.nodes) {                           // 빨간 항 + 그 항의 도식 = 한 덩어리
     const gg = el('g', {'text-anchor': 'middle', style: `font-family:${NM};font-size:${SKFS}px;fill:${S.red};cursor:move`}, gn); gg.dataset.sk = d.id;
-    d.en.forEach((l, i) => { const t = el('text', {x: 0, y: ((i - (d.en.length - 1) / 2) * SKFS * 1.1 + SKFS * 0.35).toFixed(1)}, gg); t.textContent = l; });
-    _cv.font = `${SKFS}px ${NM}`; SK_EL[d.id] = {d, g: gg, wh: [Math.max(...d.en.map(l => _cv.measureText(l).width)) + 10, d.en.length * SKFS * 1.1 + 8]};
+    _cv.font = `${SKFS}px ${NM}`; const lw = Math.max(...d.en.map(l => _cv.measureText(l).width)), lh = d.en.length * SKFS * 1.1, ms = MEAS.filter(m => m.host === d.id), forms = ms.filter(onMap), marks = ms.filter(m => m.kind === 'mark');
+    const fs = forms.map(m => { const q = el('g', {}, gg); return [q, formBlock(m, q)]; }), GAP = 34;
+    const W0 = Math.max(lw, fs.reduce((a, [, b]) => a + b[0], 0) + GAP * Math.max(0, fs.length - 1)), Hf = fs.length ? Math.max(...fs.map(([, b]) => b[1])) + 12 : 0, H = lh + Hf + marks.length * 18, y0 = -H / 2;
+    const bg = el('rect', {x: -W0 / 2 - 2, y: y0 - 2, width: W0 + 4, height: H + 4, fill: '#fff'}, gg); gg.insertBefore(bg, gg.firstChild);
+    d.en.forEach((l, i) => { const t = el('text', {x: 0, y: (y0 + (i + 0.5) * SKFS * 1.1 + SKFS * 0.35).toFixed(1)}, gg); t.textContent = l; });
+    let x = -(fs.reduce((a, [, b]) => a + b[0], 0) + GAP * Math.max(0, fs.length - 1)) / 2; for (const [q, b] of fs) { q.setAttribute('transform', `translate(${x.toFixed(1)} ${(y0 + lh + 12).toFixed(1)})`); x += b[0] + GAP; }
+    marks.forEach((m, i) => { const t = el('text', {class: 'click', x: 0, y: (y0 + lh + Hf + 14 + i * 18).toFixed(1), style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, gg); t.textContent = '◌ ' + m.id + ' UNDER SURVEY'; t.dataset.act = 'meas:' + m.id; });
+    SK_EL[d.id] = {d, g: gg, wh: [W0 + 10, H + 8]};
   }
-  for (const m of MEAS) {
-    const gg = el('g', {style: 'cursor:move'}, L.evid); gg.dataset.sk = m.id; const mark = m.kind === 'mark';
-    const bg = el('rect', {fill: '#fff'}, gg), inner = el('g', {}, gg), [w, h] = drawMeasure(m, inner), tw = mark ? 270 : Math.max(w, 200);
-    const cap = wrapText(m.id + ' ' + m.title, NM, 14, tw), nt = wrapText((m.note || '') + ' · ' + m.nums.join(', '), NM, 11, tw), lh = 16;
-    const TW = mark ? 22 + Math.max(cap.w, nt.w) : Math.max(w, cap.w, nt.w), top = mark ? 0 : h + 12, TH = Math.max(h, top + cap.lines.length * lh + nt.lines.length * 13 + 2), tx0 = mark ? 22 : 0;
-    inner.setAttribute('transform', `translate(${(-TW / 2).toFixed(1)} ${(-TH / 2).toFixed(1)})`);
-    for (const [k, v] of Object.entries({x: -TW / 2 - 4, y: -TH / 2 - 4, width: TW + 8, height: TH + 8})) bg.setAttribute(k, v.toFixed(1));
-    const put = (l, y, fs, op) => { const t = el('text', {x: (-TW / 2 + tx0).toFixed(1), y: (-TH / 2 + top + y).toFixed(1), 'fill-opacity': op, style: `font-family:${NM};font-size:${fs}px;fill:${S.ink}`}, gg); t.textContent = l; };
-    cap.lines.forEach((l, i) => put(l, 12 + i * lh, 14, 1)); nt.lines.forEach((l, i) => put(l, 10 + cap.lines.length * lh + i * 13, 11, 0.6));
-    SK_EL[m.id] = {d: {id: m.id, near: m.host, m}, g: gg, wh: [(TW + 8) * MSC, (TH + 8) * MSC]};
+  const gd = el('g', {}, gl);
+  for (const m of MEAS.filter(m => S.nodes[m.host] && onMap(m))) {      // 검은 항의 도식: 항 곁에, 짧은 선으로 잇는다
+    const gg = el('g', {style: 'cursor:move'}, gn), q = el('g', {}, gg); gg.dataset.sk = m.id; const b = formBlock(m, q); q.setAttribute('transform', `translate(${(-b[0] / 2).toFixed(1)} ${(-b[1] / 2).toFixed(1)})`);
+    gg.insertBefore(el('rect', {x: -b[0] / 2 - 2, y: -b[1] / 2 - 2, width: b[0] + 4, height: b[1] + 4, fill: '#fff'}, gg), gg.firstChild);
+    SK_EL[m.id] = {d: {id: m.id, near: m.host, m}, g: gg, wh: [b[0] + 8, b[1] + 8], lead: el('path', {fill: 'none', stroke: S.ink, 'stroke-width': 0.8}, gd)};
   }
-  SK_EL._heads = [...new Set(MEAS.map(m => m.cluster))].map((c, i) => { const t = el('text', {style: `font-family:${NM};font-size:34px;fill:${S.ink}`}, L.evid); t.textContent = '0' + (i + 1) + ' ' + c; return {c, t}; });
-  // 항 곁의 작은 번호 = 그 항에 걸린 도식
-  SK_EL._keys = [...new Set(MEAS.map(m => m.host))].map(k => { const t = el('text', {'text-anchor': 'middle', 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 4, style: `font-family:${NM};font-size:13px;fill:${S.ink}`}, gn); MEAS.filter(m => m.host === k).forEach((m, i) => { const q = el('tspan', {class: 'click'}, t); q.textContent = (i ? ' ' : '') + m.id; q.dataset.act = 'meas:' + m.id; }); return {k, t}; });
+  // 항 안의 도식 셋과 조사 중인 것만 번호로
+  SK_EL._keys = [...new Set([...MEAS.filter(m => S.nodes[m.host]).map(m => m.host), 'ASSEMBLY'])].map(k => ({k, t: el('text', {'text-anchor': 'middle', 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 4, style: `font-family:${NM};font-size:14px;fill:${S.ink}`}, gn)}));
   SK_EL._lines = SK.lines.map(l => ({...l,
     p: el('path', {fill: 'none', stroke: S.red, 'stroke-width': LW, 'stroke-dasharray': l.style === 2 ? DASH : null}, gl),
     h: l.style === 3 ? null : el('path', {fill: 'none', stroke: S.red, 'stroke-width': LW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, gl),
     tag: (() => { const t = el('text', {class: 'click', 'text-anchor': 'middle', dy: '5.6', style: `font-family:${NM};font-size:16.12px;fill:${S.red}`}, gl); t.textContent = l.id; t.dataset.act = 'skl:' + l.id; return t; })()}));
-  L.evid.style.display = EVID ? '' : 'none';
   g.style.display = SKON ? '' : 'none';
 }
-function placeSketch() {
+function placeSketch() {      // 빈자리 찾기: 글 · 선 · 손글씨를 칸에 칠해 두고, 항에서 가장 가까운 빈칸에 놓는다
   if (!SK) return; SKBOX = [];
-  const box = (p, w) => [p[0] - w[0] / 2, p[1] - w[1] / 2, p[0] + w[0] / 2, p[1] + w[1] / 2], terms = SK.nodes;
-  for (const d of terms) if (SK_HAND[d.id]) { SK_OFF[d.id] = SK_HAND[d.id]; const p = skPos(d.id); if (p) SKBOX.push(box(p, SK_EL[d.id].wh)); }
-  const {R, pts} = obstacles();
-  for (const d of terms) {
-    if (SK_HAND[d.id]) continue;
-    const A = skPos(d.near); if (!A) continue; const w = SK_EL[d.id].wh, hn = skHalf(d.near); let best = null;
-    for (let r = Math.max(hn[0], hn[1]) + 115; r <= 660; r += 45) for (let k = 0; k < 24; k++) {
-      const a = k * Math.PI / 12, cx = A[0] + Math.cos(a) * (r + w[0] / 3), cy = A[1] + Math.sin(a) * (r * 0.8 + w[1] / 3), b = box([cx, cy], w); let c = 0.6 * r;
-      for (const q of R) if (b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) c += q[4];
-      for (const q of SKBOX) if (b[0] < q[2] + 12 && b[2] + 12 > q[0] && b[1] < q[3] + 12 && b[3] + 12 > q[1]) c += 20000;
-      for (const p of pts) if (p[0] > b[0] && p[0] < b[2] && p[1] > b[1] && p[1] < b[3]) c += 4;
-      if (!best || c < best[0]) best = [c, cx - A[0], cy - A[1], b];
+  const box = (p, w) => [p[0] - w[0] / 2, p[1] - w[1] / 2, p[0] + w[0] / 2, p[1] + w[1] / 2];
+  const {R, pts} = obstacles(), U = 10, X0 = -2600, Y0 = -1900, NX = 540, NY = 380, G = new Float64Array(NX * NY), I = new Float64Array((NX + 1) * (NY + 1));
+  const add = (b, v) => { for (let j = Math.max(0, Math.floor((b[1] - Y0) / U)); j <= Math.min(NY - 1, Math.floor((b[3] - Y0) / U)); j++) for (let i = Math.max(0, Math.floor((b[0] - X0) / U)); i <= Math.min(NX - 1, Math.floor((b[2] - X0) / U)); i++) G[j * NX + i] = Math.max(G[j * NX + i], v); };
+  const integ = () => { for (let j = 0; j < NY; j++) { let a = 0; for (let i = 0; i < NX; i++) { a += G[j * NX + i]; I[(j + 1) * (NX + 1) + i + 1] = I[j * (NX + 1) + i + 1] + a; } } };
+  const sum = b => { const i0 = Math.max(0, Math.floor((b[0] - X0) / U)), j0 = Math.max(0, Math.floor((b[1] - Y0) / U)), i1 = Math.min(NX, Math.ceil((b[2] - X0) / U)), j1 = Math.min(NY, Math.ceil((b[3] - Y0) / U)); return I[j1 * (NX + 1) + i1] - I[j0 * (NX + 1) + i1] - I[j1 * (NX + 1) + i0] + I[j0 * (NX + 1) + i0]; };
+  for (const q of R) add(q, q[4] >= 150 ? 160 : 60);
+  for (const p of pts) add([p[0] - 3, p[1] - 3, p[0] + 3, p[1] + 3], 160);
+  for (const rd of S.reds) for (const B of rd._pp || []) for (const q of B) add([q[0] - 12, q[1] - 12, q[0] + 12, q[1] + 12], 150);
+  const all = [...SK.nodes.map(d => d.id), ...MEAS.filter(m => SK_EL[m.id]).map(m => m.id).sort((a, b) => SK_EL[b].wh[0] * SK_EL[b].wh[1] - SK_EL[a].wh[0] * SK_EL[a].wh[1])];
+  const FIX = {}; for (const [id, q] of Object.entries(SK.at || {})) if (SK_EL[id] && !SK_HAND[id]) { const n = S.nodes[SK_EL[id].d.near]; if (n) FIX[id] = [q[0] - n.x, q[1] - n.y]; }   // 정해 둔 자리(항 기준 거리로 기억)
+  for (const id of all) if (SK_HAND[id] || FIX[id]) { SK_OFF[id] = SK_HAND[id] || FIX[id]; const p = skPos(id); if (p) { const b = box(p, SK_EL[id].wh); SKBOX.push(b); add(b, 400); } }
+  let lined = false;
+  for (const id of all) {
+    if (!lined && SK_EL[id].d.m) { lined = true; updateSketch(); for (const l of SK_EL._lines) for (const q of l._P || []) add([q[0] - 3, q[1] - 3, q[0] + 3, q[1] + 3], 160); }
+    if (SK_HAND[id] || FIX[id]) continue; const it = SK_EL[id], A = skPos(it.d.near); if (!A) continue; const w = it.wh, h = skHalf(it.d.near), red = !it.d.m; integ(); let best = null;
+    const near = red ? 40 : 14;
+    for (let cx = -2300; cx <= 2500; cx += 20) for (let cy = -1600; cy <= 1700; cy += 20) {
+      const gx = Math.max(0, Math.abs(cx - A[0]) - h[0] - w[0] / 2), gy = Math.max(0, Math.abs(cy - A[1]) - h[1] - w[1] / 2), dist = Math.hypot(gx, gy); if (dist < near || dist > 900) continue;
+      const b = [cx - w[0] / 2 - 10, cy - w[1] / 2 - 10, cx + w[0] / 2 + 10, cy + w[1] / 2 + 10];
+      let c = dist * (red ? 2.4 : 3) + 2.2 * (Math.max(0, -1720 - b[0]) + Math.max(0, b[2] - 1840) + 2 * Math.max(0, -1230 - b[1]) + 2 * Math.max(0, b[3] - 1190)); if (best && c >= best[0]) continue;
+      c += sum(b); if (!best || c < best[0]) best = [c, cx, cy];
     }
-    SK_OFF[d.id] = [best[1], best[2]]; SKBOX.push(best[3]);
+    SK_OFF[id] = [best[1] - A[0], best[2] - A[1]]; const b = box([best[1], best[2]], w); SKBOX.push(b); add([b[0] - 8, b[1] - 8, b[2] + 8, b[3] + 8], 400); it._cost = best[0];
   }
-  // 증거 판: 네 스케일. 지도와 따로 한 장, 테두리 없이 정렬과 여백으로만 묶는다
-  EVBOX = [];
-  const flow = (c, x0, y0, wid) => {
-    const h = SK_EL._heads.find(q => q.c === c); h.t.setAttribute('x', x0); h.t.setAttribute('y', y0 + 26); let x = x0, y = y0 + 70, rh = 0; EVBOX.push([x0, y0, x0 + 300, y0 + 40]);
-    for (const m of MEAS.filter(q => q.cluster === c)) { const w = SK_EL[m.id].wh; if (x > x0 && x + w[0] > x0 + wid) { x = x0; y += rh + 52; rh = 0; } SK_OFF[m.id] = SK_HAND[m.id] || [x + w[0] / 2, y + w[1] / 2]; EVBOX.push(box(SK_OFF[m.id], w)); x += w[0] + 70; rh = Math.max(rh, w[1]); }
-    return y + rh;
-  };
-  flow('BUILDING', -1750, flow('UNIT', -1750, -1100, EVW[0]) + 100, EVW[0]); flow('GROUND · ACCESS', -1750 + EVW[0] + 130, flow('URBAN FABRIC', -1750 + EVW[0] + 130, -1100, EVW[1]) + 100, EVW[1]);
   updateSketch();
 }
 let KEYDIR = {};
 function placeKeys() {
+  for (const {k, t} of SK_EL._keys) { t.innerHTML = ''; MEAS.filter(m => (m.host === k && (m.kind === 'mark' || (SK_EL[m.id] && SK_EL[m.id].far))) || (MINI[k] && MINI[k].m === m)).forEach((m, i) => { const q = el('tspan', {class: 'click'}, t); q.textContent = (i ? ' ' : '') + (m.kind === 'mark' ? '◌ ' : '') + m.id; q.dataset.act = 'meas:' + m.id; }); }
   KEYDIR = {}; const {R, pts} = obstacles();
   for (const q of SK_EL._keys) { const p = skPos(q.k); if (!p) continue; const h = skHalf(q.k), w = q.t.getBBox().width; let best = null;
     for (const d of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { const cx = p[0] + d[0] * (h[0] + 8 + w / 2), cy = p[1] + d[1] * (h[1] + 14); let c = d[1] > 0 ? 0 : 30;
@@ -1127,30 +1135,27 @@ function placeKeys() {
       if (!best || c < best[0]) best = [c, d]; } KEYDIR[q.k] = best[1]; }
   updateSketch();
 }
-function setEvid(on) {
-  if (LIFE_ON || LIFE) lifeJump(); EVID = on; clearSel(); $('panel').style.display = 'none';
-  for (const [k, l] of Object.entries(L)) if (k !== 'life') l.style.display = k === 'evid' ? (on ? '' : 'none') : on ? 'none' : k === 'sketch' && !SKON ? 'none' : '';
-  $('bEvid').textContent = on ? 'Back to map' : 'Evidence sheet'; $('bEvid').classList.toggle('on', on); fit();
-}
-$('bEvid').onclick = () => setEvid(!EVID);
 function trimPts(P, a, b) {
   const ins = (id, p) => { const c = skPos(id), h = skHalf(id); return Math.abs(p[0] - c[0]) < h[0] + 6 && Math.abs(p[1] - c[1]) < h[1] + 6 || (S.nodes[id] && inside(id, p)); };
   let i0 = 0, i1 = P.length - 1; while (i0 < i1 && ins(a, P[i0])) i0++; while (i1 > i0 && ins(b, P[i1])) i1--; return P.slice(i0, i1 + 1);
 }
 function updateSketch() {
   if (!SK || !SK_EL._lines) return;
-  for (const [id, it] of Object.entries(SK_EL)) { if (id.startsWith('_')) continue; const p = skPos(id); if (p) it.g.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})` + (it.d.m ? ` scale(${MSC})` : '')); }
+  for (const [id, it] of Object.entries(SK_EL)) { if (id.startsWith('_')) continue; const p = skPos(id); if (p) it.g.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`); }
   for (const l of SK_EL._lines) {
     const A = skPos(l.a), B = skPos(l.b); if (!A || !B) continue;
     const uv = arcUV(A, B, 0.12), Dx = B[0] - A[0], Dy = B[1] - A[1]; let P = trimPts(uv.map(([u, v]) => [A[0] + u * Dx - v * Dy, A[1] + u * Dy + v * Dx]), l.a, l.b);
     if (P.length < 2) { l.p.setAttribute('d', ''); if (l.h) l.h.setAttribute('d', ''); l.tag.style.display = 'none'; continue; }
     l.tag.style.display = '';
     if (l.style === 3) P = cut(P, 72);
-    l.p.setAttribute('d', dstr(P)); const e = P[P.length - 1], q = P[Math.max(0, P.length - 2)], dl = Math.hypot(e[0] - q[0], e[1] - q[1]) || 1;
+    l.p.setAttribute('d', dstr(P)); l._P = P; const e = P[P.length - 1], q = P[Math.max(0, P.length - 2)], dl = Math.hypot(e[0] - q[0], e[1] - q[1]) || 1;
     if (l.h) l.h.setAttribute('d', arrowD(e, [(e[0] - q[0]) / dl, (e[1] - q[1]) / dl]));
     const mi = Math.floor(P.length / 2), m = P[mi], m2 = P[Math.max(0, mi - 1)], tl = Math.hypot(m[0] - m2[0], m[1] - m2[1]) || 1, nx = -(m[1] - m2[1]) / tl, ny = (m[0] - m2[0]) / tl;
     l.tag.setAttribute('transform', `translate(${(m[0] + nx * 13).toFixed(1)} ${(m[1] + ny * 13).toFixed(1)})`);
   }
+  for (const m of MEAS) { const it = SK_EL[m.id]; if (!it || !it.lead) continue; const A = skPos(m.host), B = skPos(m.id); if (!A || !B) continue; const ha = skHalf(m.host), hb = skHalf(m.id);
+    const cl = (v, a, b) => Math.max(a, Math.min(b, v)), b0 = [cl(A[0], B[0] - hb[0], B[0] + hb[0]), cl(A[1], B[1] - hb[1], B[1] + hb[1])]; let dx = b0[0] - A[0], dy = b0[1] - A[1]; const l = Math.hypot(dx, dy) || 1, rd = S.nodes[m.host].shape === 1;
+    const t = rd ? ha[0] / l : Math.min(ha[0] / Math.abs(dx || 1e-9), ha[1] / Math.abs(dy || 1e-9)); const far = l * (1 - t) > 230; it.far = far; it.lead.setAttribute('d', t < 1 && !far ? `M${(A[0] + dx * t).toFixed(1)} ${(A[1] + dy * t).toFixed(1)}L${b0[0].toFixed(1)} ${b0[1].toFixed(1)}` : ''); }
   for (const q of SK_EL._keys) { const p = skPos(q.k); if (!p) continue; const h = skHalf(q.k), n = S.nodes[q.k], rd = n && n.shape === 1, d = (KEYDIR[q.k] || [0, 1]); q.t.setAttribute('text-anchor', d[0] > 0 ? 'start' : d[0] < 0 ? 'end' : 'middle'); q.t.setAttribute('x', (p[0] + d[0] * (h[0] + 6)).toFixed(1)); q.t.setAttribute('y', (p[1] + d[1] * (h[1] + (rd ? 8 : 2)) + (d[1] > 0 ? 11 : d[1] < 0 ? -2 : 4)).toFixed(1)); }
 }
 $('bSketch').onclick = () => { SKON = !SKON; $('bSketch').classList.toggle('on', SKON); L.sketch.style.display = SKON ? '' : 'none'; };
@@ -1323,7 +1328,6 @@ function lifeRun(on) {
   lifeRaf = requestAnimationFrame(step);
 }
 async function lifeToggle() {
-  if (EVID) setEvid(false);
   if (!LIFE_ON) {
     if (lifeRaf || LIFE) { LIFE_ON = true; LIFE.V1 = LIFE.V1; } else { physStop(); clearSel(); $('panel').style.display = 'none'; await lifePrep(); LIFE_ON = true; }
     L.hits.style.pointerEvents = 'none';
