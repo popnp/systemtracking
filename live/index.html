@@ -72,11 +72,14 @@ button.on{background:#151515;color:#fff}
   <b>APARTMENT SYSTEM — LIVE MAP · ONGOING</b><br>
   <span class="sub" id="sub">Started from v35</span>
   <div class="btns">
+    <button id="bLife" title="Only the life sentences stay, and move onto the life circle">A Life</button>
+    <button id="bWeak" title="Only dashed lines, no-data lines and lines with no record">Weak spots</button>
+    <button id="bHelp">How to read</button>
+  </div>
+  <div class="btns">
     <button id="bUndo" title="Undo (Ctrl+Z)">Undo</button>
-    <button id="bSnap" class="on" title="Ring nodes slide while you drag and settle on the 36° grid when you let go">Snap 36°</button>
-    <button id="bPhys" class="on" title="How the neighbouring terms respond while you drag">Physics</button>
-    <button id="bFaint" class="on" title="The faint circle of each loop">Faint circles</button>
-    <button id="bReset">Reset to v35</button>
+    <button id="bReset" title="Back to the v35 layout (Undo brings the current one back)">Reset to v35</button>
+    <button id="bMemo" title="Place the sketch items again (items you moved by hand stay)">Re-place</button>
     <button id="bSave" title="Save the moved positions as a file">Save layout</button>
     <label class="btn" title="Open a saved layout file">Open layout<input id="fOpen" type="file" accept=".json,application/json" hidden></label>
     <button id="bSvg">SVG</button>
@@ -90,15 +93,10 @@ button.on{background:#151515;color:#fff}
         <div class="k" style="color:#666;margin-top:6px">v35 original PDFs</div>
         <a href="../studies/A01_apartment_map_v35_en_map.pdf" target="_blank">Map</a> · <a href="../studies/A01_apartment_map_v35_en_legend.pdf" target="_blank">Legend</a> · <a href="../studies/A01_apartment_map_v35_en_data.pdf" target="_blank">Data</a> · <a href="../studies/A01_apartment_map_v35_en_life.pdf" target="_blank">A Life</a>
       </div></span>
-    <button id="bRead" title="Font and colour of the author's reading (the red sentences)">Reading</button>
-    <button id="bNote" title="The author's reading as notes beside the line, or along the line">Notes</button>
-    <button id="bMemo" title="Place the notes and sketch items again (sketch items you moved by hand stay)">Re-place</button>
-    <button id="bSketch" class="on" title="Terms, lines and drawing slots to add at the architectural and urban scale (a hypothesis)">Sketch · architecture / urban</button>
-    <button id="bSlots" title="Drawing slots: the first four, or every candidate">Slots: 4</button>
-    <button id="bVerb" class="on" title="Relation verbs on the lines of loop 10 (a test)">Verbs · loop 10</button>
-    <button id="bLife" title="Only the life sentences stay, and move onto the life circle">A Life</button>
-    <button id="bWeak" title="Only dashed lines, no-data lines and lines with no record">Weak spots</button>
-    <button id="bHelp">How to read</button>
+  </div>
+  <div hidden>   <!-- 고정한 설정(2026-12-24): Snap 36° 켬 · Physics drag along · Faint circles 켬 · Hand B 검정 · 선을 따라 · Sketch 켬, 15묶음 · 동사 켬 -->
+    <button id="bSnap" class="on"></button><button id="bPhys"></button><button id="bFaint" class="on"></button><button id="bRead"></button>
+    <button id="bNote"></button><button id="bSketch" class="on"></button><button id="bSlots"></button><button id="bVerb" class="on"></button>
   </div>
 </div>
 <div id="zoom"><button id="zIn">+</button><button id="zOut">−</button><button id="zFit" title="Fit all">◻</button></div>
@@ -397,7 +395,7 @@ $('zFit').onclick = fit;
 // ---------------- 끌기 · 물리 (끄는 항의 이웃이 조금 따라오고, 놓으면 출렁이며 자리 잡는다)
 const ptrs = new Map(); let drag = null, pinch = null;
 const PHYS = new Map(), RANIM = new Map(), SRC = new Map();   // 따라오는 이웃 · 원 위에서 칸에 앉는 노드 · 지금 끄는 항(시작 자리)
-let PHYSMODE = (() => { try { return localStorage.getItem('aptmap-phys') || 'spring'; } catch (e) { return 'spring'; } })();
+let PHYSMODE = 'keep';            // 고정: drag along
 const PHYSLABEL = {spring: 'Physics: spring back', keep: 'Physics: drag along', off: 'Physics: off'}, PHYSNEXT = {spring: 'keep', keep: 'off', off: 'spring'};
 let ADJ = null, tickId = 0, lastT = 0, saveAfter = false; const dirty = new Set();
 const isRing = k => S.nodes[k].kind === 'ring1' || S.nodes[k].kind === 'ring2';
@@ -774,11 +772,11 @@ $('bWeak').onclick = () => {
 $('bHelp').onclick = () => openPanel(`<h3>How to read · how to use</h3>
   <p>This map is ongoing work: each loop is being backed with evidence, one record at a time. It starts from the v35 layout.</p>
   <p>· Drag a term (node) and its lines, numbers, notes and codes follow. Each line keeps its shape and stretches or turns.<br>
-  · With Physics on, the neighbouring terms follow a little and settle when you let go. ‘spring back’ returns them to their places; ‘drag along’ keeps them where they come to rest.<br>
-  · The five contact points move only on the first ring, the five archetypes only on the second. They slide while you drag and settle on the 36° grid when you let go. Turn off ‘Snap 36°’ for free angles.<br>
+  · The neighbouring terms follow a little and stay where they come to rest. ‘Reset to v35’ brings back the original layout; ‘Undo’ steps back.<br>
+  · The five contact points move only on the first ring, the five archetypes only on the second. They slide while you drag and settle on the 36° grid when you let go.<br>
   · Drag a loop name and the loop's terms move together (terms on the rings stay).<br>
   · A handwritten note belongs to its line: drag the note and the line moves with it.<br>
-  · Red (Sketch): terms, lines and drawing slots proposed for the architectural and urban scale — a hypothesis, not counted. ‘Slots’ shows the first four or every candidate.<br>
+  · Red (Sketch): terms, lines and drawing slots proposed for the architectural and urban scale — a hypothesis, not counted. Black boxes are the slots for drawings and documents.<br>
   · A Life: only the life sentences, their lines and terms stay; then the sentences leave their lines and settle on the life circle. Press again (or Esc) to go back.<br>
   · Tap a number for that relation's record and source, a term for its list of relations. Tap empty space to clear.<br>
   · Moved positions are saved in this browser. To take them to another device: ‘Save layout’ → ‘Open layout’.<br>
@@ -792,7 +790,7 @@ const HANDS = {
   hand3: {name: 'Hand C', fam: "'HandC',cursive", k: 1.45},
 };
 const READS = ['hand1', 'hand2', 'hand3', 'red'];
-let READ = (() => { try { return localStorage.getItem('aptmap-read') || 'hand1'; } catch (e) { return 'hand1'; } })(), STYLE_EL = null;
+let READ = 'hand2', STYLE_EL = null;   // 고정: Hand B · 검정
 function readLabel() { return READ === 'red' ? 'Reading: original (red · Courier)' : `Reading: ${HANDS[READ].name} · black`; }
 function readCSS(scope) {
   const h = HANDS[READ];
@@ -803,7 +801,7 @@ function readCSS(scope) {
     ${scope} .rdpath text{font-family:${h.fam};fill:${S.ink}}` + x;
 }
 // 가로 메모: 선 옆에 손으로 적은 메모처럼. 자리는 항 · 코드 · 번호 · 고리 이름 · 선을 피해 고른다
-let NOTE = (() => { try { return localStorage.getItem('aptmap-note') || 'memo'; } catch (e) { return 'memo'; } })();
+let NOTE = 'curve';               // 고정: 선을 따라
 try { localStorage.removeItem('aptmap-memo'); } catch (e) {}   // 해석은 더 이상 따로 옮기지 않는다
 const MEMO_SIZE = 21, MEMO_W = 300, _cv = document.createElement('canvas').getContext('2d');
 function memoFont() { const h = HANDS[READ]; return h ? {fam: h.fam, size: MEMO_SIZE * h.k, col: S.ink} : {fam: NM, size: 18.72, col: S.red}; }
@@ -854,7 +852,7 @@ function placeMemos() {
 }
 function setNote(m, quiet) {
   NOTE = m === 'curve' ? 'curve' : 'memo'; try { localStorage.setItem('aptmap-note', NOTE); } catch (e) {}
-  $('bNote').textContent = NOTE === 'memo' ? 'Notes: beside the line' : 'Notes: along the line'; $('bMemo').style.display = NOTE === 'memo' ? '' : 'none';
+  $('bNote').textContent = NOTE === 'memo' ? 'Notes: beside the line' : 'Notes: along the line'; 
   setRead(READ, true); if (NOTE === 'memo') placeMemos(); if (!quiet) toast($('bNote').textContent);
 }
 $('bNote').onclick = () => setNote(NOTE === 'memo' ? 'curve' : 'memo');
@@ -866,7 +864,7 @@ $('bMemo').onclick = () => {
 let SK = null, SKON = true, SK_OFF = {}, SKBOX = [], SK_EL = {};
 let SK_HAND = (() => { try { return JSON.parse(localStorage.getItem('aptmap-sketch') || '{}'); } catch (e) { return {}; } })();
 const SKFS = 23.4, DOCW = 170, DOCH = 120, DOCW2 = 112, DOCH2 = 80;
-let SLOTS = (() => { try { return +localStorage.getItem('aptmap-slots') === 2 ? 2 : 1; } catch (e) { return 1; } })();
+let SLOTS = 2;                    // 고정: 문서 자리 15묶음
 const docDim = it => (it.tier || 1) === 2 ? [DOCW2, DOCH2, 12, 13] : [DOCW, DOCH, 14, 15];
 const skShown = it => !it.boxes || (it.tier || 1) <= SLOTS;
 function skSize(it) {
