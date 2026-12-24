@@ -159,6 +159,7 @@ function visible(pc, C) {          // 양 끝 글자 밖, 가운데 쪽의 연�
   const okf = p => !(inside(pc.n1, p) || inside(pc.n2, p));
   const ok = C.map(okf), n = C.length; let mid = Math.floor(n / 2);
   if (!ok[mid]) { let best = -1, bd = 1e9; ok.forEach((v, i) => { if (v && Math.abs(i - mid) < bd) { bd = Math.abs(i - mid); best = i; } }); if (best < 0) return null; mid = best; }
+  if (FB[pc.n1] || FB[pc.n2]) { let run = 0, top = 0; ok.forEach((v, i) => { run = v ? run + 1 : 0; if (run > top) { top = run; mid = i; } }); }   // 도식이 붙은 항: 가장 긴 구간을 보인다
   let i0 = mid, i1 = mid; while (i0 > 0 && ok[i0 - 1]) i0--; while (i1 < n - 1 && ok[i1 + 1]) i1++;
   const t0 = i0 > 0 ? i0 - 1 + refine(C[i0 - 1], C[i0], okf) : 0;
   const t1 = i1 < n - 1 ? i1 + 1 - refine(C[i1 + 1], C[i1], okf) : n - 1;
