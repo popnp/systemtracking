@@ -73,6 +73,7 @@ button.on{background:#151515;color:#fff}
   <span class="sub" id="sub">Started from v35</span>
   <div class="btns">
     <button id="bLife" title="Only the life sentences stay, and move onto the life circle">A Life</button>
+    <button id="bTurn" title="Only solid lines that close into a circuit are heavy; where a line ends is medium; the rest steps back">What turns</button>
     <button id="bWeak" title="Only dashed lines, no-data lines and lines with no record">Weak spots</button>
     <button id="bHelp">How to read</button>
   </div>
@@ -872,7 +873,46 @@ function showRed(rd) {
   highlight(new Set([rd.piece]), new Set([pc.n1, pc.n2]));
   openPanel(`<h3 style="color:${S.red}">${esc(rd.text)}</h3><div class="k">${lf ? esc(lf.stage) + ' · ' : ''}the author's reading · on line ${esc(pc.num)} ${esc(nodeName(pc.n1))} → ${esc(nodeName(pc.n2))}</div>`);
 }
-$('bWeak').onclick = () => {
+// 도는 것: 실선만 따라가 제자리로 돌아오는 순환. 판정이 바뀌면 다시 계산된다
+let TURN = false;
+function solidCircuits() {
+  const out = {}, key = (a, b) => a + '|' + b, best = {}; for (const pc of S.pieces) if (pc.num && pc.n1 !== pc.n2) best[key(pc.n1, pc.n2)] = Math.min(best[key(pc.n1, pc.n2)] || 9, pc.style);
+  for (const k in best) if (best[k] === 1) { const [a, b] = k.split('|'); (out[a] = out[a] || []).push(b); }
+  const ids = Object.keys(S.nodes), rank = Object.fromEntries(ids.map((k, i) => [k, i])), cyc = [];
+  for (const st of ids) { const path = [st], on = new Set([st]); (function go(k) { for (const n of out[k] || []) { if (n === st) cyc.push(path.slice()); else if (!on.has(n) && rank[n] > rank[st]) { on.add(n); path.push(n); go(n); path.pop(); on.delete(n); } } })(st); }
+  const all = new Set(), any = new Set(); for (const pc of S.pieces) if (pc.num) { any.add(pc.n1); any.add(pc.n2); }
+  const outs = new Set(S.pieces.filter(pc => pc.num && pc.n1 !== pc.n2).map(pc => pc.n1)), ends = [...any].filter(k => !outs.has(k));
+  const edge = new Set(); for (const c of cyc) c.forEach((k, i) => { all.add(k); edge.add(key(k, c[(i + 1) % c.length])); });
+  return {cyc: cyc.sort((a, b) => b.length - a.length), nodes: all, edge, ends};
+}
+function setTurn(on) {
+  if (on && (LIFE_ON || LIFE)) lifeJump(); clearSel(); TURN = on; $('bTurn').classList.toggle('on', on);
+  const T = on ? solidCircuits() : null, lo = 0.1, op = (els, v) => { for (const e of els) e.style.opacity = on && v < 1 ? v : ''; };
+  const inC = pc => T.edge.has(pc.n1 + '|' + pc.n2) && pc.style === 1, toEnd = pc => T.ends.includes(pc.n2);
+  for (const it of items) {
+    if (!on) { op(it.els, 1); if (it.kind === 'piece') for (const e of it.els) e.style.strokeWidth = ''; continue; }
+    if (it.kind === 'piece') { const pc = S.pieces[it.pi], c = inC(pc); op(it.els, c ? 1 : toEnd(pc) ? 0.75 : lo); for (const e of it.els) e.style.strokeWidth = c ? '4.6' : ''; }
+    else if (it.kind === 'gate') op(it.els, inC(S.pieces[it.pi]) ? 1 : lo);
+    else if (it.kind === 'tag') op(it.els, S.tags[+(it.els[0].dataset.act || ':0').split(':')[1]].kind === 'num' && inC(S.pieces[it.pi]) ? 1 : lo);
+    else if (it.kind === 'node') op(it.els, T.nodes.has(it.id) || T.ends.includes(it.id) || it.id === 'D' || S.nodes[it.id].kind === 'center' ? 1 : 0.2);
+    else op(it.els, it.kind === 'red' ? 0 : lo);
+  }
+  L.fixed.style.opacity = on ? 0.15 : ''; L.reds.style.pointerEvents = on ? 'none' : '';
+  if (SK_EL._lines) {
+    for (const l of SK_EL._lines) op([l.p, l.h, l.tag].filter(Boolean), 0);
+    for (const [id, it] of Object.entries(SK_EL)) if (!id.startsWith('_')) op([it.g, it.lead].filter(Boolean), it.d.m && on && T.nodes.has(it.d.m.host) ? 1 : 0);
+    for (const q of SK_EL._keys) op([q.t], on && MINI[q.k] && T.nodes.has(q.k) ? 1 : 0);
+  }
+  if (!on) { $('panel').style.display = 'none'; return; }
+  const nm = k => esc(nodeName(k)), seen = new Set(T.cyc.flat());
+  openPanel(`<h3>What turns</h3><div class="k">Follow only the solid lines. A circuit is a path that comes back to where it began.</div>
+    <div class="en" style="margin-top:10px">${T.cyc.length} circuits · ${T.nodes.size} of ${new Set(S.pieces.filter(p => p.num).flatMap(p => [p.n1, p.n2])).size} terms</div>` +
+    T.cyc.map(c => `<div class="rel"><span class="en">${c.map(nm).join(' → ')} ↺</span></div>`).join('') +
+    `<div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">Contact points outside every circuit</div><div class="en">${Object.keys(S.nodes).filter(k => S.nodes[k].kind === 'ring1' && !seen.has(k)).map(nm).join(' · ')}</div>
+    <div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">Where a line arrives and none leaves · ${T.ends.length}. Some end here only because no line has been drawn yet.</div><div class="en">${T.ends.map(nm).join(' · ')}</div>`);
+}
+$('bTurn').onclick = () => setTurn(!TURN);
+$('bWeak').onclick = () => { if (TURN) setTurn(false);
   const weak = new Set(), nb = new Set(), groups = {};
   S.pieces.forEach((pc, i) => {
     if (!pc.num && GRAM.ring_as_frame) return;
@@ -904,6 +944,7 @@ $('bHelp').onclick = () => openPanel(`<h3>How to read · how to use</h3>
   · A code sits on a line as a gate: what has to be met before the relation goes on. Two bars: a figure to meet. Dotted box: who may pass. Broken bars: the day a rule changed. The small word below says what gives it force: law, lending rule, trade custom.<br>
   · The drawings are measured forms: the result of the conditions, each standing at its own term. A red term and its drawing move together; every drawing stands beside its term and moves with it. On the map it shows only the first and last values; tap it for the full series. Tap a drawing to see what it measures, what was assumed to draw it, and the source.<br>
   · ◌ marks a number still under survey.<br>
+  · What turns: only the circuits that solid lines close by themselves are heavy; the places where a line arrives and none leaves stay readable; the rest steps back.<br>
   · A Life: only the life sentences, their lines and terms stay; then the sentences leave their lines and settle on the life circle. Press again (or Esc) to go back.<br>
   · Tap a number for that relation's record and source, a term for its list of relations. Tap empty space to clear.<br>
   · Moved positions are saved in this browser. To take them to another device: ‘Save layout’ → ‘Open layout’.<br>
@@ -1348,6 +1389,7 @@ function lifeRun(on) {
   lifeRaf = requestAnimationFrame(step);
 }
 async function lifeToggle() {
+  if (TURN) setTurn(false);
   if (!LIFE_ON) {
     if (lifeRaf || LIFE) { LIFE_ON = true; LIFE.V1 = LIFE.V1; } else { physStop(); clearSel(); $('panel').style.display = 'none'; await lifePrep(); LIFE_ON = true; }
     L.hits.style.pointerEvents = 'none';
