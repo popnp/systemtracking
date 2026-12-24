@@ -206,6 +206,168 @@
    "b": "FEES",
    "style": 2,
    "t": "The larger the estate, the lower the common fee per sq m. Secondary source, to check."
+  },
+  {
+   "id": "B–20",
+   "a": "REPAY",
+   "b": "PROFIT",
+   "style": 1,
+   "t": "Repayment carries the interest: the five largest banks earned KRW 21.47tn in interest on mortgages in 2025.",
+   "from": [
+    "05–2"
+   ],
+   "loop": true,
+   "src": "The Financial Supervisory Service figure already on 05–2."
+  },
+  {
+   "id": "B–21",
+   "a": "HOLDTAX",
+   "b": "TAX",
+   "style": 1,
+   "t": "Holding tax is part of tax revenue: KRW 18.6tn, 16.3% of local tax in 2024.",
+   "from": [
+    "07–1",
+    "07–5"
+   ],
+   "loop": true
+  },
+  {
+   "id": "B–22",
+   "a": "BIRTH",
+   "b": "KIDS",
+   "style": 1,
+   "t": "A first birth is the first child. From here F–4 and F–5 lead back to buying a home.",
+   "from": [
+    "F–3",
+    "F–4"
+   ],
+   "loop": true
+  },
+  {
+   "id": "B–23",
+   "a": "HPEN",
+   "b": "D",
+   "style": 1,
+   "t": "The housing pension pays monthly while the couple goes on living in the home they pledged.",
+   "from": [
+    "L–3"
+   ],
+   "loop": true,
+   "src": "Korea Housing Finance Corporation, the source of code C09."
+  },
+  {
+   "id": "B–24",
+   "a": "JOB",
+   "b": "FUTINC",
+   "style": 2,
+   "t": "The lender counts the income earned now as the income of the years to come. That the two match is assumed, not recorded.",
+   "from": [
+    "05–6"
+   ],
+   "loop": true
+  },
+  {
+   "id": "B–25",
+   "a": "UNRET",
+   "b": "LOANS",
+   "style": 2,
+   "t": "Of homes bought with a tenant's deposit, 28% would need cash, a loan or a sale to give it back. How many borrowed is not recorded.",
+   "from": [
+    "J–2"
+   ],
+   "loop": true
+  },
+  {
+   "id": "B–26",
+   "a": "MOVELOAN",
+   "b": "RELOC",
+   "style": 2,
+   "t": "The loan is lent for the move. How many households move with it is not recorded.",
+   "from": [
+    "X–4",
+    "E–1"
+   ],
+   "loop": true
+  },
+  {
+   "id": "B–27",
+   "a": "TENANTCOMP",
+   "b": "RELOC",
+   "style": 2,
+   "t": "The allowance is paid to tenants for leaving. The 27.7% who resettle are not split into owners and tenants.",
+   "from": [
+    "X–3",
+    "E–2"
+   ],
+   "loop": true
+  },
+  {
+   "id": "B–28",
+   "a": "UNSOLD",
+   "b": "TAXRELIEF",
+   "style": 2,
+   "t": "Local tax law also gives relief for unsold homes. Whether the relief sells them is not recorded.",
+   "from": [
+    "07–6",
+    "W–1"
+   ],
+   "loop": true
+  },
+  {
+   "id": "?1",
+   "a": "D",
+   "b": "AGEING",
+   "style": 4,
+   "t": "Does the way a home is lived in change when it is torn down? The rule counts only years (03–1).",
+   "from": [
+    "03–1"
+   ],
+   "loop": true
+  },
+  {
+   "id": "?2",
+   "a": "OLDPOV",
+   "b": "RESALE",
+   "style": 4,
+   "t": "When income runs out, is the home sold?",
+   "from": [
+    "L–2"
+   ],
+   "loop": true
+  },
+  {
+   "id": "?3",
+   "a": "EMPTY",
+   "b": "S",
+   "style": 4,
+   "t": "Do empty homes slow the building of new ones?",
+   "from": [
+    "W–2"
+   ],
+   "loop": true
+  },
+  {
+   "id": "?4",
+   "a": "RENTUP",
+   "b": "HPROB",
+   "style": 4,
+   "t": "Do risen rents come back as a vote?",
+   "from": [
+    "14–1",
+    "08–1"
+   ],
+   "loop": true
+  },
+  {
+   "id": "?5",
+   "a": "ADS",
+   "b": "HPD",
+   "style": 4,
+   "t": "Does advertising make the demand, or only speak to it?",
+   "from": [
+    "09–4"
+   ],
+   "loop": true
   }
  ],
  "drawing_rule": "같은 축척, 흑백, 건축 도면 관례(형태 · 바닥, 배치, 평면, 입면 띠)로 두 단지를 똑같이 그린다. 화살표 · 색 · 개념도는 쓰지 않는다. 웹에서 가져온 사진은 넣지 않는다(작가가 찍은 명지 사진은 된다).",

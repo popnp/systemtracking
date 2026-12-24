@@ -89,3 +89,5 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
 - 2026-12-24 검토 반영: 도식을 단면 · 평면 · 칸 · 바닥으로 다시 그리고 네 스케일(UNIT · BUILDING · URBAN FABRIC · GROUND)로 지도 바깥에 묶음(테두리 없음). 굵은 선 = 기준, 검정 = 잰 값, 작은 글씨 = 그리려고 가정한 것, 작은 점선 원 = 조사 중. 항 아래 번호(M05)가 도식과 짝. 서울시 고시 4건에서 헐리는 건물 동수와 가로 연장을 읽음.
 
 - 2026-12-24 코드: 상자 7개를 없애고 관계선 위의 관문 11개로(`live/codes.json`). 굵은 선 둘 = 수치 · 시간, 점선 칸 = 자격, 점선 막대 = 제도 변경. 도식은 셋(M05 · M25 · M11)만 항 안에, 나머지는 자기 항에 붙여 지도 둘레에(자리는 `sketch.json`의 at). 빨간 항 NATIONAL HOUSING SIZE와 B–5는 관문 C03으로 합침(`sketch.json`의 merged에 보관).
+
+- 2026-12-24 What turns: 실선만으로 닫히는 순환 6개(항 16/71). 있는 기록에서 읽은 새 선 B–20…B–28(제안, 셈에 넣지 않음)과 질문 ?1…?5는 이 보기에서만 보인다(`live/sketch.json`의 loop).
