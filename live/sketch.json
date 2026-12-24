@@ -26,14 +26,6 @@
    "near": "CONTRIB"
   },
   {
-   "id": "SK_NHS85",
-   "en": [
-    "NATIONAL HOUSING",
-    "SIZE ≤ 85 SQ M"
-   ],
-   "near": "PLAN84"
-  },
-  {
    "id": "SK_TENURE",
    "en": [
     "BLOCK · FINISH ·",
@@ -116,13 +108,6 @@
    "b": "RULES",
    "style": 2,
    "t": "After completion the planned passage meets the estate's fences and gates. Cases only."
-  },
-  {
-   "id": "B–5",
-   "a": "SK_NHS85",
-   "b": "PLAN84",
-   "style": 1,
-   "t": "A size set in law (85 sq m or less) becomes the size that is drawn: plans gather at 59–60 and 84–85 sq m."
   },
   {
    "id": "B–6",
@@ -374,5 +359,27 @@
    ],
    "tier": 2
   }
- ]
+ ],
+ "merged": {
+  "node": [
+   {
+    "id": "SK_NHS85",
+    "en": [
+     "NATIONAL HOUSING",
+     "SIZE ≤ 85 SQ M"
+    ],
+    "near": "PLAN84"
+   }
+  ],
+  "line": [
+   {
+    "id": "B–5",
+    "a": "SK_NHS85",
+    "b": "PLAN84",
+    "style": 1,
+    "t": "A size set in law (85 sq m or less) becomes the size that is drawn: plans gather at 59–60 and 84–85 sq m."
+   }
+  ],
+  "into": "codes.json C03"
+ }
 }

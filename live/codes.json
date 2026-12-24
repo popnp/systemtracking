@@ -1,0 +1,206 @@
+{
+ "about": "코드 = 선 위의 관문. sign: limit(굵은 세로선 둘 = 채우거나 넘지 말아야 할 수치·시간), who(점선 칸 = 누가 통과하는가), change(점선 세로선 = 규칙이 바뀐 날). by = 어떤 힘으로 작동하는가(법·금융 심사·관행). replaces = 상자를 대신한 옛 코드 자리. nudge = 관문이 들어갈 만큼만 옮긴 항의 자리. f · side = 손으로 정한 자리(선의 어디, 이름이 어느 쪽).",
+ "codes": [
+  {
+   "id": "C01",
+   "num": "Q–1",
+   "n1": "S",
+   "n2": "A",
+   "sign": "who",
+   "value": "SCORE / 84",
+   "name": "SUBSCRIPTION POINTS",
+   "by": "LAW",
+   "replaces": "A",
+   "text": "Homes sold by points go to the highest scores. Years without a home, up to 32; dependants, up to 35; years of the subscription account, up to 17; 84 in all.",
+   "src": "Housing Supply Rules, annex 1 · calculator guide 2026",
+   "url": "https://realty.daangn.com/tools/subscription-score",
+   "f": 0.46,
+   "side": 1
+  },
+  {
+   "id": "C02",
+   "num": "05–1",
+   "n1": "A",
+   "n2": "LOANS",
+   "sign": "limit",
+   "value": "≤ 40%",
+   "name": "DSR",
+   "by": "LENDING RULE",
+   "replaces": "LOANS",
+   "text": "Banks may lend up to the point where yearly repayments reach 40% of yearly income (50% at other lenders). It applies to borrowers with more than 100 million won of loans in total.",
+   "src": "Financial Services Commission 2026",
+   "url": "https://fsc.go.kr/no040000?cnId=3374",
+   "f": 0.76,
+   "side": 1
+  },
+  {
+   "id": "C03",
+   "num": "N–1",
+   "n1": "S",
+   "n2": "PLAN84",
+   "sign": "limit",
+   "value": "≤ 85 M²",
+   "name": "NATIONAL HOUSING SIZE",
+   "by": "LAW",
+   "replaces": "PLAN84",
+   "m": [
+    "M05",
+    "M08"
+   ],
+   "text": "The legal size that decides subscription accounts and tax treatment. Of plans under 85 sq m, 85.0% of those drawn since 2001 sit at exactly 59–60 or 84–85.",
+   "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2)",
+   "url": "https://koreascience.kr/article/JAKO201414753675382.pdf",
+   "f": 0.62,
+   "side": -1
+  },
+  {
+   "id": "C04",
+   "num": "N–3",
+   "n1": "PLAN84",
+   "n2": "BALCONY",
+   "sign": "change",
+   "value": "2005",
+   "name": "BALCONY BECOMES ROOM",
+   "by": "LAW CHANGED",
+   "m": [
+    "M05",
+    "M06"
+   ],
+   "text": "From December 2005 a balcony may be converted into rooms. Up to 1.5 m of depth is not counted as floor area.",
+   "src": "Park, Park & Chun 2014 · Building Act decree",
+   "url": "https://koreascience.kr/article/JAKO201414753675382.pdf",
+   "f": 0.42,
+   "side": -1
+  },
+  {
+   "id": "C05",
+   "num": "03–2",
+   "n1": "AGEING",
+   "n2": "R",
+   "sign": "limit",
+   "value": "≥ 30 YEARS",
+   "name": "AGE OF THE ESTATE",
+   "by": "LAW",
+   "m": [
+    "M03",
+    "M14"
+   ],
+   "text": "Since June 2025 an estate more than 30 years old can begin reconstruction without passing the safety diagnosis first; it has to be finished before the project is approved.",
+   "src": "Law Times 2025 · Urban Renewal Act art. 12",
+   "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=205426"
+  },
+  {
+   "id": "C06",
+   "num": "U–3",
+   "n1": "FAR",
+   "n2": "R",
+   "sign": "limit",
+   "value": "≤ 300%",
+   "name": "RATIO, CLASS 3 LAND",
+   "by": "LAW",
+   "m": [
+    "M01",
+    "M03"
+   ],
+   "text": "The legal ceiling for class 3 general residential land. Seoul's own ordinance sets 250%, below the law; renewal plans climb back towards 300%.",
+   "src": "Hankyung · National Land Planning Act decree art. 85",
+   "url": "https://landvalueup.hankyung.com/?p=8790",
+   "f": 0.14,
+   "side": 1
+  },
+  {
+   "id": "C07",
+   "num": "G–1",
+   "n1": "CONTRIB",
+   "n2": "FAR",
+   "sign": "limit",
+   "value": "19%",
+   "name": "LAND GIVEN",
+   "by": "ONE CASE",
+   "replaces": "CONTRIB",
+   "m": [
+    "M16",
+    "M17"
+   ],
+   "text": "One case, Sinimun Station: 19.0% of the zone is given as roads and parks. The plan's base ratio is 218.8%, its upper ratio 276.7%. How much of the rise comes from the land alone has not been separated here.",
+   "src": "Seoul renewal plan notice, Sinimun Station 2026",
+   "url": "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11230TTC202610120006/%EC%8B%A0%EC%9D%B4%EB%AC%B8%EC%97%AD%EC%84%B8%EA%B6%8C%20%EC%A0%95%EB%B9%84%EA%B3%84%ED%9A%8D%20%EA%B2%BD%EB%AF%B8%ED%95%9C%20%EB%B3%80%EA%B2%BD%20%EA%B3%A0%EC%8B%9C%EB%AC%B8.pdf"
+  },
+  {
+   "id": "C08",
+   "num": "18–1",
+   "n1": "V",
+   "n2": "RESALE",
+   "sign": "limit",
+   "value": "≤ ₩1.2 BN",
+   "name": "ONE HOME, HELD 2 YEARS",
+   "by": "TAX LAW",
+   "replaces": "RESALE",
+   "text": "A household's only home, held for two years, is sold without capital gains tax up to 1.2 billion won. Homes bought in a designated area must also have been lived in for two years.",
+   "src": "National Assembly bill notes · tax guide 2026",
+   "url": "https://opinion.lawmaking.go.kr/gcom/nsmLmSts/out/2218197/detailRP?yType=I",
+   "f": 0.5,
+   "side": 1
+  },
+  {
+   "id": "C09",
+   "num": "L–3",
+   "n1": "OLDRE",
+   "n2": "HPEN",
+   "sign": "who",
+   "value": "55+",
+   "name": "AGE",
+   "by": "PUBLIC FINANCE",
+   "replaces": "HPEN",
+   "text": "One of the couple is 55 or older and the home has an official price of 1.2 billion won or less. Age and price are then turned into a monthly payment.",
+   "src": "Korea Housing Finance Corporation",
+   "url": "https://www.hf.go.kr/ko/sub03/sub03_01_01_01.do"
+  },
+  {
+   "id": "C10",
+   "num": "01–1",
+   "n1": "D",
+   "n2": "SCHOOLING",
+   "sign": "who",
+   "value": "ADDRESS",
+   "name": "SCHOOL ZONE",
+   "by": "PUBLIC RULE",
+   "replaces": "SCHOOLING",
+   "text": "In Seoul 40% of general high-school places are allocated by lottery within the school zone of residence. It follows the registered address, not the housing type.",
+   "src": "Naeil Education 2025",
+   "url": "https://www.localnaeil.com/News/View/653692/1"
+  },
+  {
+   "id": "C11",
+   "num": "I–4",
+   "n1": "NEWTOWN",
+   "n2": "AGEING",
+   "sign": "limit",
+   "value": "≤ 180%",
+   "name": "RATIO THAT STILL PAYS",
+   "by": "TRADE CUSTOM",
+   "m": [
+    "M04"
+   ],
+   "text": "The trade treats 180% as the line above which rebuilding does not pay. It is not a law. The first five new towns average 188%.",
+   "src": "New Daily 2023 · Bizwatch 2023",
+   "url": "https://biz.newdaily.co.kr/site/data/html/2023/11/02/2023110200356.amp.html"
+  }
+ ],
+ "nudge": {
+  "HPEN": [
+   -1100,
+   100
+  ]
+ },
+ "tags": {
+  "I–1": {
+   "tt": 0.56,
+   "off": 26
+  },
+  "U–1": {
+   "tt": 0.74,
+   "off": 28
+  }
+ }
+}
