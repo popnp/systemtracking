@@ -1287,6 +1287,571 @@
    "src": "",
    "url": "",
    "cluster": "GROUND · ACCESS"
+  },
+  {
+   "id": "M30",
+   "host": "MIX",
+   "nums": [
+    "G–3"
+   ],
+   "title": "WHO LIVED THERE, WHAT IS BUILT · 63 ZONES",
+   "kind": "rows",
+   "status": 1,
+   "g": {
+    "k": 0.0046,
+    "kw": 400,
+    "cats": [
+     "TENANTS / RENTAL",
+     "OWNERS / FOR SALE"
+    ],
+    "items": [
+     {
+      "t": "BEFORE · HOUSEHOLDS",
+      "v": [
+       49970,
+       23143
+      ],
+      "p": [
+       0,
+       3
+      ]
+     },
+     {
+      "t": "AFTER · HOMES",
+      "v": [
+       11035,
+       67313
+      ],
+      "p": [
+       0,
+       3
+      ]
+     }
+    ],
+    "cp": [
+     0,
+     3
+    ]
+   },
+   "scope": "SEOUL, 43 REDEVELOPMENT + 20 RECONSTRUCTION ZONES",
+   "text": "In 63 Seoul zones 73,113 households lived before the project; 49,970 (68.3%) were tenants, 70.2% in redevelopment and 60.0% in reconstruction. 78,348 homes will be built: 67,313 for sale and 11,035 (14.1%) public rental. Homes for sale may be let again, so this compares households with a plan; it is not a rate of return.",
+   "n": "63 of 203 zones that answered a disclosure request",
+   "src": "CCEJ analysis, Dec 2026 · Global Economic",
+   "url": "https://www.g-enews.com/article/Economy/2026/12/2026120814302932792aa6f4cdad_1",
+   "off": true,
+   "cluster": "BEFORE · AFTER"
+  },
+  {
+   "id": "M31",
+   "host": "RELOC",
+   "nums": [
+    "E–1"
+   ],
+   "title": "HANNAM 3 · HOUSEHOLDS BEFORE, HOMES AFTER",
+   "kind": "rows",
+   "status": 1,
+   "g": {
+    "k": 0.043,
+    "kw": 400,
+    "cats": [
+     "TENANT HOUSEHOLDS",
+     "OWNER HOUSEHOLDS",
+     "HOMES TO BE BUILT"
+    ],
+    "items": [
+     {
+      "t": "BEFORE",
+      "v": [
+       6555,
+       1818
+      ],
+      "p": [
+       0,
+       1
+      ]
+     },
+     {
+      "t": "AFTER",
+      "v": [
+       5970
+      ],
+      "p": [
+       2
+      ]
+     }
+    ]
+   },
+   "scope": "ONE ZONE, YONGSAN, SEOUL",
+   "text": "8,373 households lived in Hannam 3, 6,555 of them tenants (78.3%). 5,970 homes will be built. Counted in households, not in registered homes, the zone holds fewer dwellings after than before: several households shared one house.",
+   "n": "One zone",
+   "src": "CCEJ via Asia Time 2026 · Seoul Economic Daily 2026",
+   "url": "https://www.asiatime.co.kr/article/20261208500200",
+   "more": [
+    [
+     "Homes to be built",
+     "https://m.sedaily.com/article/20091954"
+    ]
+   ],
+   "off": true,
+   "cluster": "BEFORE · AFTER"
+  },
+  {
+   "id": "M32",
+   "host": "RELOC",
+   "nums": [
+    "E–1"
+   ],
+   "title": "GILEUM 5 · WHO STAYED, OF EVERY 100",
+   "kind": "grids",
+   "status": 1,
+   "g": {
+    "cols": 10,
+    "u": 7,
+    "items": [
+     {
+      "t": "OWNERS",
+      "fill": 22,
+      "l": "21.7"
+     },
+     {
+      "t": "TENANTS",
+      "fill": 13,
+      "l": "12.9"
+     }
+    ]
+   },
+   "scope": "COOPERATIVE FORMED 2001, TRACED IN 2010 · BLACK = STAYED",
+   "text": "Of 249 homes sold to members of the Gileum 5 cooperative, 54 (21.7%) were still held by people who owned land or a house there before 2001; 195 had been bought by outsiders. Of 308 tenant households 40 (12.9%) moved into the rental block; 129 did not meet the residence or income terms and 139 took moving money. All 90 rental homes were one size, about 50 sq m gross.",
+   "n": "One zone; ownership read from the land register",
+   "src": "Kyunghyang Shinmun, Apr 2010",
+   "url": "https://www.khan.co.kr/article/201004041823375",
+   "off": true,
+   "cluster": "BEFORE · AFTER"
+  },
+  {
+   "id": "M33",
+   "host": "LOWRISE",
+   "nums": [
+    "04–1"
+   ],
+   "title": "HOMES A TENANT COULD PAY FOR, OF EVERY 100",
+   "kind": "grids",
+   "status": 1,
+   "g": {
+    "cols": 10,
+    "u": 7,
+    "items": [
+     {
+      "t": "BEFORE",
+      "fill": 83,
+      "l": "83"
+     },
+     {
+      "t": "AFTER",
+      "fill": 0,
+      "l": "0"
+     }
+    ]
+   },
+   "scope": "NEW TOWN DISTRICTS, SEOUL, 2009 · BLACK = JEONSE UNDER KRW 40M",
+   "text": "Homes on jeonse for less than KRW 40m were 83% before renewal and 0% after. Homes priced under KRW 500m went from 86% to 30%.",
+   "n": "Seoul new town districts, advisory committee survey",
+   "src": "Seoul Advisory Committee 2009, quoted in Seoul's 2025 Renewal Master Plan",
+   "url": "https://news.seoul.go.kr/citybuild/files/2015/12/567a42a67fcb36.54426128.pdf",
+   "off": true,
+   "cluster": "BEFORE · AFTER"
+  },
+  {
+   "id": "M34",
+   "host": "PLAN84",
+   "nums": [
+    "N–1",
+    "16–1"
+   ],
+   "title": "HOME SIZES BEFORE AND AFTER · NEW TOWNS",
+   "kind": "rows",
+   "status": 1,
+   "g": {
+    "k": 3.4,
+    "kw": 400,
+    "cats": [
+     "≤ 60 M²",
+     "60–85 M²",
+     "> 85 M²"
+    ],
+    "items": [
+     {
+      "t": "BEFORE",
+      "v": [
+       63.1,
+       20.8,
+       16.1
+      ],
+      "p": [
+       0,
+       1,
+       3
+      ]
+     },
+     {
+      "t": "AFTER · PLANNED",
+      "v": [
+       29.8,
+       43.3,
+       26.9
+      ],
+      "p": [
+       0,
+       1,
+       3
+      ]
+     }
+    ],
+    "cp": [
+     0,
+     1,
+     3
+    ]
+   },
+   "scope": "SEOUL, 2007 · BEFORE: 4 DISTRICTS, AFTER: 8 OTHERS",
+   "text": "Homes of 60 sq m or less fell from 63.1% to 29.8%; homes of 60–85 sq m rose from 20.8% to 43.3%, those above 85 from 16.1% to 26.9%. The two rows come from different districts (four sampled before renewal, eight planned), so this is a comparison of types of area, not of the same ground.",
+   "n": "12 districts",
+   "src": "Seoul Metropolitan Government 2007, in Seoul Studies 10(1), 2009",
+   "url": "https://www.si.re.kr/atch/filePreview.do?cnncSn=903310015&cnncTy=bbs&ordr=1",
+   "off": true,
+   "cluster": "BEFORE · AFTER"
+  },
+  {
+   "id": "M35",
+   "host": "PLAN84",
+   "nums": [
+    "N–1"
+   ],
+   "title": "FIVE SIZES FOR 1,536 HOMES · SINSA 200",
+   "kind": "rows",
+   "status": 1,
+   "g": {
+    "k": 0.2214,
+    "kw": 400,
+    "items": [
+     {
+      "t": "AFTER · PLANNED, 2025",
+      "v": [
+       278,
+       307,
+       561,
+       315,
+       75
+      ],
+      "p": [
+       3,
+       1,
+       0,
+       1,
+       3
+      ],
+      "l": [
+       "39",
+       "49",
+       "59",
+       "74",
+       "84"
+      ]
+     }
+    ]
+   },
+   "scope": "ONE ZONE, EUNPYEONG, SEOUL · HOMES BY TYPE, M²",
+   "text": "280 buildings holding 1,148 households become 1,536 homes in five types: 39 (278), 49 (307), 59 (561), 74 (315), 84 (75). Three in four are 59 or smaller. The sizes of the homes to be cleared are not in the notice.",
+   "n": "One zone",
+   "src": "Seoul Notice 2025-582",
+   "url": "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11380TTC202511200007/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A0%9C2025-582%ED%98%B8_%EA%B3%A0%EC%8B%9C.pdf",
+   "off": true,
+   "cluster": "BEFORE · AFTER"
+  },
+  {
+   "id": "M36",
+   "host": "SK_PERMEAB",
+   "nums": [
+    "B–2"
+   ],
+   "title": "WALKING ON THE MAIN STREETS AFTER RENEWAL",
+   "kind": "grids",
+   "status": 2,
+   "g": {
+    "cols": 10,
+    "u": 7,
+    "items": [
+     {
+      "t": "BEFORE",
+      "fill": 100,
+      "l": "100"
+     },
+     {
+      "t": "AFTER",
+      "fill": 42,
+      "l": "42"
+     }
+    ]
+   },
+   "scope": "JANGWI NEW TOWN · SIMULATED, THE LARGEST FALL",
+   "text": "In a network model of Jangwi New Town, movement on main streets falls by up to 58% after renewal while paths inside the estates gain up to twenty times. Opening the passages raises movement on the main streets by 78–113%. A simulation weighted by site survey, read from the abstract; the figure drawn is the largest fall, not the average.",
+   "n": "One district, model",
+   "src": "Min, Lee & Woo, J. Urban Design Institute of Korea 26(1)",
+   "url": "https://paper.cricit.kr/user/listview/udik2021/doc_rdoc.asp?dn=254400&page=1&returnVal=CMAG&seid=&step=4&usernum=0&yearmonth=202502",
+   "off": true,
+   "cluster": "BEFORE · AFTER"
+  },
+  {
+   "id": "M37",
+   "host": "CONTRIB",
+   "nums": [
+    "I–1"
+   ],
+   "title": "SHOP AREA IN THE PLAN, FIRST AND REVISED",
+   "kind": "rows",
+   "status": 1,
+   "g": {
+    "k": 0.0243,
+    "items": [
+     {
+      "t": "YEOUIDO GONGJAK · FIRST",
+      "v": [
+       14000
+      ],
+      "p": [
+       0
+      ],
+      "l": [
+       "14,000 M²"
+      ]
+     },
+     {
+      "t": "REVISED",
+      "v": [
+       5200
+      ],
+      "p": [
+       0
+      ],
+      "l": [
+       "5,200"
+      ]
+     },
+     {
+      "t": "NORYANGJIN 1 · FIRST",
+      "v": [
+       13879
+      ],
+      "p": [
+       0
+      ],
+      "l": [
+       "13,879"
+      ]
+     },
+     {
+      "t": "REVISED",
+      "v": [
+       7801
+      ],
+      "p": [
+       0
+      ],
+      "l": [
+       "7,801"
+      ]
+     }
+    ]
+   },
+   "scope": "TWO SEOUL PROJECTS · PLANS, NOT STREETS",
+   "text": "Projects cut the shops out of the plan: Yeouido Gongjak 14,000 → 5,200 sq m, Noryangjin 1 13,879 → 7,801, Noryangjin 4 none. At Noryangjin 1 the area for homes on sale rose by 25,294 sq m. At Olympic Park Foreon 303 of 477 shops were without a contract about a year after move-in. The number of street shops cleared before is still missing.",
+   "n": "Cases",
+   "src": "Seoul Economic Daily, Jan 2026",
+   "url": "https://www.sedaily.com/article/14172332",
+   "off": true,
+   "cluster": "BEFORE · AFTER"
+  },
+  {
+   "id": "M38",
+   "host": "SK_PARK",
+   "nums": [
+    "B–16"
+   ],
+   "title": "HOW PEOPLE MOVE, BY TYPE OF HOME",
+   "kind": "rows",
+   "status": 1,
+   "g": {
+    "k": 3.4,
+    "kw": 400,
+    "cats": [
+     "CAR",
+     "WALK",
+     "BUS",
+     "RAIL",
+     "OTHER"
+    ],
+    "items": [
+     {
+      "t": "MULTI-HOUSEHOLD · 0.67 CARS A HOME",
+      "v": [
+       23.4,
+       36.0,
+       21.1,
+       15.6,
+       3.9
+      ],
+      "p": [
+       0,
+       3,
+       1,
+       2,
+       4
+      ]
+     },
+     {
+      "t": "DETACHED · 0.87",
+      "v": [
+       32.7,
+       28.3,
+       22.8,
+       12.9,
+       3.3
+      ],
+      "p": [
+       0,
+       3,
+       1,
+       2,
+       4
+      ]
+     },
+     {
+      "t": "APARTMENT · 1.08",
+      "v": [
+       34.6,
+       32.1,
+       18.7,
+       11.8,
+       2.8
+      ],
+      "p": [
+       0,
+       3,
+       1,
+       2,
+       4
+      ]
+     }
+    ],
+    "cp": [
+     0,
+     3,
+     1,
+     2,
+     4
+    ]
+   },
+   "scope": "CAPITAL AREA, 2010 · SIDE BY SIDE, NOT BEFORE AND AFTER",
+   "text": "Share of trips by car: 34.55% from apartments, 32.66% from detached houses, 23.37% from multi-household houses. Cars per home: 1.08, 0.87, 0.67. Income and household size are not controlled, so the home is not shown to be the cause. The distance to a subway station is almost the same: 742, 728 and 735 m.",
+   "n": "222,862 households",
+   "src": "Lee, Park & Choi 2014, household travel survey 2010",
+   "url": "https://koreascience.kr/article/JAKO201409972440156.pdf",
+   "off": true,
+   "cluster": "BEFORE · AFTER"
+  },
+  {
+   "id": "M39",
+   "host": "NEWTOWN",
+   "nums": [
+    "I–3"
+   ],
+   "title": "WHAT A NEW TOWN IS MADE OF",
+   "kind": "rows",
+   "status": 1,
+   "g": {
+    "k": 3.4,
+    "kw": 400,
+    "cats": [
+     "HOUSING",
+     "SHOPS · OFFICES",
+     "ROADS",
+     "PARKS · GREEN",
+     "OTHER"
+    ],
+    "items": [
+     {
+      "t": "FIRST FIVE, 1989– · 233 PEOPLE/HA",
+      "v": [
+       34.4,
+       7.7,
+       20.7,
+       19.0,
+       18.2
+      ],
+      "p": [
+       0,
+       3,
+       1,
+       2,
+       4
+      ]
+     },
+     {
+      "t": "PANGYO · 98",
+      "v": [
+       26.6,
+       3.1,
+       17.6,
+       37.5,
+       15.2
+      ],
+      "p": [
+       0,
+       3,
+       1,
+       2,
+       4
+      ]
+     },
+     {
+      "t": "GWANGGYO · 69",
+      "v": [
+       18.4,
+       4.9,
+       14.6,
+       43.8,
+       18.3
+      ],
+      "p": [
+       0,
+       3,
+       1,
+       2,
+       4
+      ]
+     }
+    ],
+    "cp": [
+     0,
+     3,
+     1,
+     2,
+     4
+    ]
+   },
+   "scope": "LAND USE PLANS, % OF THE SITE",
+   "text": "The first five new towns gave 19.0% of their land to parks and green, 20.7% to roads, 7.7% to shops and offices. Pangyo gives 37.5% to green and 3.1% to shops and offices, Gwanggyo 43.8% and 4.9%. Across the ten second-generation towns green ranges from 25.6% to 43.8%. The people per hectare fall with it.",
+   "n": "National land use plans",
+   "src": "Ministry of Land, Infrastructure and Transport",
+   "url": "https://www.molit.go.kr/USR/policyData/m_34681/dtl?id=524",
+   "more": [
+    [
+     "First five new towns",
+     "https://www.molit.go.kr/USR/policyData/m_34681/dtl?id=523"
+    ]
+   ],
+   "off": true,
+   "cluster": "BEFORE · AFTER"
   }
  ]
 }

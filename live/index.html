@@ -1095,6 +1095,11 @@ function drawMeasure(m, g, small) {
   } else if (K === 'spacing') {
     const Hb = G.h || 96, wb = 24, gap = Hb * G.ratio; for (const x of [30, 30 + wb + gap]) { bx(x, 0, wb, Hb, false, 1.2); for (let y = 6; y < Hb; y += 6) ln(x, y, x + wb, y, 1.2); }
     ln(8, Hb, 60 + 2 * wb + gap, Hb, 1.4); ln(18, 0, 18, Hb); tx(12, Hb / 2, 'H', 'end'); ln(30 + wb, Hb + 9, 30 + wb + gap, Hb + 9, 1.8); tx(30 + wb + gap / 2, Hb + 25, G.ratio + ' H', 'middle'); W = 60 + 2 * wb + gap; H = Hb + 28;
+  } else if (K === 'rows') {
+    const bh = 24; let y = 0; W = 0; const seg = (x, y, w, h, q) => { bx(x, y, w, h, q === 0, 0.9); if (q === 4) for (let b = 3; b < h - 0.5; b += 3) ln(x, y + b, x + w, y + b, 0.7); if (q === 1 || q === 2) for (let a = q === 1 ? 2.5 : 5; a < w - 0.5; a += q === 1 ? 2.5 : 5) ln(x + a, y, x + a, y + h, 0.8); };
+    let kx = 0; (G.cats || []).forEach((c, q) => { const cw = 18 + c.length * UFS * 0.6 + 14; if (kx && kx + cw > (G.kw || 380)) { kx = 0; y += 18; } seg(kx, y, 12, 12, G.cp ? G.cp[q] : q); tx(kx + 17, y + 11, c); kx += cw; W = Math.max(W, kx - 14); }); if (G.cats) y += 26;
+    for (const i of G.items) { tx(0, y + 11, i.t); y += 16; let x = 0; i.v.forEach((v, q) => { const w = v * G.k; seg(x, y, w, bh, i.p ? i.p[q] : q); const t = (i.l && i.l[q]) || fmt(v); if (w > t.length * UFS * 0.6 + 2) tx(x + w / 2, y + bh + 13, t, 'middle'); x += w; }); W = Math.max(W, x); y += bh + 24; }
+    H = y - 8;
   } else if (K === 'plots') {
     let x = 0; const S0 = a => Math.sqrt(a) * G.k, sm = Math.max(...G.items.map(i => S0(i.a)));
     for (const i of G.items) { const s = S0(i.a), c = Math.ceil(Math.sqrt(i.n)), u = s / c, y0 = sm - s;
@@ -1130,7 +1135,7 @@ function drawMeasure(m, g, small) {
   } else { el('circle', {cx: 7, cy: 7, r: 5, fill: 'none', stroke: ink, 'stroke-width': 1.2, 'stroke-dasharray': '2.4 1.8'}, g); W = 14; H = 14; }
   return [W, H];
 }
-const inTerm = m => Object.values(MINI).some(q => q.m === m), onMap = m => m.kind !== 'mark' && !inTerm(m);
+const inTerm = m => Object.values(MINI).some(q => q.m === m), onMap = m => m.kind !== 'mark' && !m.off && !inTerm(m);
 // 도식 하나 + 작은 제목 한 줄. g의 (0, 0)이 왼쪽 위. 크기를 돌려준다
 function formBlock(m, g, small) {
   const k = FSC, f = el('g', {class: 'click', 'text-anchor': 'start', transform: `scale(${k})`}, g); f.dataset.act = 'meas:' + m.id;
@@ -1482,9 +1487,21 @@ function ringGate(g, hg, p, tn, n, G, side, num, act) {      // side −1: 원 �
   const s = [n[0] * side, n[1] * side], d = GH + 11;
   ringLabel(g, hg, [p[0] + s[0] * d, p[1] + s[1] * d], s, [{t: G.value, fs: GVS, b: 1}, ...G.name.map(t => ({t, fs: GNS})), {t: G.by + ' · ' + num, fs: GBS, o: 0.7}], act);
 }
+function ringSheet(c, lay) {        // 무엇이 무엇으로 바뀌는가: 기둥마다 도식을 쌓는다
+  const g = el('g', {}, lay), hg = el('g', {}, g), T = (x, y, t, fs, o) => { const e = el('text', {x, y, 'fill-opacity': o || null, style: `font-family:${NM};font-size:${fs}px;fill:${S.ink}`}, g); e.textContent = t; };
+  let x = 0; for (const col of c.sheet) {
+    T(x, 0, col.t, 23.4); col.q.forEach((l, i) => T(x, 26 + i * 18, l, GNS, 0.75)); el('path', {d: `M${x} ${78}H${x + col.w}`, stroke: S.ink, 'stroke-width': 1.2}, g); let y = 104;
+    for (const id of col.m) { const m = MEAS.find(q => q.id === id); if (!m) continue; const q = el('g', {transform: `translate(${x} ${y})`}, g), b = formBlock(m, q); let yy = b[1] + 4;
+      if (m.scope) { for (const l of wrapText(m.scope, NM, FCAP, col.w).lines) { const e = el('text', {x: 0, y: yy + 8, 'fill-opacity': 0.6, style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, q); e.textContent = l; yy += 15; } }
+      const h = el('rect', {x: x - 4, y: y - 4, width: col.w + 8, height: yy + 8, class: 'lifestop'}, hg); h.dataset.lact = 'cmeas:' + id; y += yy + 40; }
+    x += col.w + 90; }
+  const b2 = lay.getBBox(), r = stage.getBoundingClientRect(), k1 = Math.min((r.width - 80) / b2.width, (r.height - 170) / b2.height);
+  g.appendChild(hg); RING = {c, on: false, V0: {...view}, V1: {k: k1, tx: r.width / 2 - (b2.x + b2.width / 2) * k1, ty: (r.height + 90) / 2 - (b2.y + b2.height / 2) * k1}};
+}
 function ringBuild(c) {
   if (!L.ring || !L.ring.isConnected) L.ring = el('g', {id: 'L-ring'}, world);
   const lay = L.ring; lay.innerHTML = ''; lay.style.display = ''; lay.style.opacity = 0;
+  if (c.sheet) { ringSheet(c, lay); return; }
   const g = el('g', {}, lay), ga = el('g', {}, g), gs = el('g', {}, g), hg = el('g', {}, g);
   const P = (ri, a) => { const r = c.rings[ri]; return [r.c[0] + r.R * Math.cos(rad(a)), r.c[1] + r.R * Math.sin(rad(a))]; };
   const stop = Object.fromEntries(c.stops.map(s => [s.id, s]));
@@ -1563,7 +1580,7 @@ function ringToggle(id) {
   }
   L.hits.style.pointerEvents = 'none'; const b = $('bC_' + id); if (b) { b.textContent = 'Back to map'; b.classList.add('on'); } else toast('Esc — back to the map'); ringRun(true);
 }
-function ringSel(j) { if (!RING) return; RING.c.arcs.forEach((a, i) => { if (a._g) a._g.style.opacity = j == null || i === j ? '' : 0.28; }); }
+function ringSel(j) { if (!RING || RING.c.sheet) return; RING.c.arcs.forEach((a, i) => { if (a._g) a._g.style.opacity = j == null || i === j ? '' : 0.28; }); }
 function ringRecs(rs) {
   return (rs || []).map(r => `<div style="margin-top:8px"><div class="en">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(r.text)}</a>` : esc(r.text)}</div><div class="k" style="margin-top:3px">${esc(r.src)}${r.url ? ` <a class="ext" href="${esc(r.url)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : ''}</div></div>`).join('');
 }

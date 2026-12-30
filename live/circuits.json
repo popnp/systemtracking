@@ -584,6 +584,59 @@
     "OUTSIDE · WHAT THE STEP LEAVES BUILT, AS MEASURED",
     "LINE · AS ON THE MAP: SOLID, A RECORD SUPPORTS IT · DASHED, PART OF IT"
    ]
+  },
+  {
+   "id": "change",
+   "button": "What replaces what",
+   "hidden": true,
+   "draft": "2026-12-30 초안",
+   "title": [
+    "What replaces what"
+   ],
+   "sheet": [
+    {
+     "t": "THE CITY",
+     "w": 420,
+     "q": [
+      "Scattered houses become one closed estate.",
+      "What does the city get, and what gives way?"
+     ],
+     "m": [
+      "M25",
+      "M36",
+      "M37",
+      "M38",
+      "M39"
+     ]
+    },
+    {
+     "t": "THE PLAN",
+     "w": 420,
+     "q": [
+      "Which homes are cleared,",
+      "and which sizes take their place?"
+     ],
+     "m": [
+      "M34",
+      "M35",
+      "M08"
+     ]
+    },
+    {
+     "t": "THE PEOPLE",
+     "w": 420,
+     "q": [
+      "Who lived there,",
+      "and who can live there after?"
+     ],
+     "m": [
+      "M30",
+      "M31",
+      "M32",
+      "M33"
+     ]
+    }
+   ]
   }
  ]
 }
