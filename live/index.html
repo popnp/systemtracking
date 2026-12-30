@@ -75,6 +75,7 @@ button.ico{padding:3px 6px;display:inline-flex;align-items:center}
 #panel .rel{position:relative;padding-right:20px}
 #panel .rel:after{content:"+";position:absolute;right:3px;top:6px;font-family:'NimbusMonoLive','Courier New',monospace;font-size:15px}
 #panel .rel.open:after{content:"\2212"}
+#panel .law{border:1px dashed #151515;padding:7px 9px;margin:2px 0 8px;font-family:'NimbusMonoLive','Noto Sans KR','Courier New',monospace;font-size:13px;line-height:1.5}#panel .law a{display:block;margin-top:4px;font-size:11px;color:#151515;text-decoration:none;opacity:.7}
 #panel .rel.pct{display:flex;align-items:center;gap:14px;border-top:0;padding:7px 22px 7px 0}#panel .rel.pct .en{font-size:27px;letter-spacing:0}#panel .rel.pct:after{top:18px}
 #panel .relx{padding:0 0 12px 10px;margin:0 0 8px 2px}
 #panel .relx .ev:first-child{margin-top:8px}
@@ -893,11 +894,12 @@ function cmpHTML(q) {             // 비교: 같은 단위의 막대 몇 개. �
 }
 function evItem(q) {              // {text, src, url, more, bars, m}
   if (!q || !q.text) return ''; const A = (t, u) => `${esc(t)}${u ? ` <a class="ext" href="${esc(u)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : ''}`;
-  return `<div class="ev">${q.head ? `<div class="en" style="font-weight:700">${esc(q.head)}</div>` : ''}<div class="en">${q.url ? `<a href="${esc(q.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(q.text)}</a>` : esc(q.text)}</div>${cmpHTML(q)}` +
+  const law = q.law ? `<div class="law" lang="ko"><div class="nt">${esc(q.law.q)}</div><a class="nt" href="${esc(q.law.url)}" target="_blank" rel="noopener">${esc(q.law.ref)} ${EXT}</a></div>` : '';
+  return `<div class="ev">${q.head ? `<div class="en" style="font-weight:700">${esc(q.head)}</div>` : ''}${law}<div class="en">${q.url ? `<a href="${esc(q.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(q.text)}</a>` : esc(q.text)}</div>${cmpHTML(q)}` +
     (q.src ? `<div class="k">${A(q.src, q.url)}</div>` : '') + (q.more || []).map(a => `<div class="k" style="margin-top:1px">${A(a.length > 2 ? (KOD ? a[1] : a[0]) : a[0], a[a.length - 1])}</div>`).join('') +
     (q.m ? `<div class="rel" data-meas="${esc(q.m)}" style="border:0;padding:3px 20px 0 0"><span class="k">${esc(q.m)}</span></div>` : '') + `</div>`;
 }
-const dataRec = d => ({text: KOD ? d.ko : d.text, src: KOD ? d.sko : d.src, url: d.url, more: d.more, bars: d.bars, barsko: d.barsko, cap: d.cap, capko: d.capko});
+const dataRec = d => ({text: KOD ? d.ko : d.text, src: KOD ? d.sko : d.src, url: d.url, more: d.more, bars: d.bars, barsko: d.barsko, cap: d.cap, capko: d.capko, law: d.law});
 function recHTML(r) { return evItem({text: r.text, src: r.src, url: r.url, m: r.m}); }
 function ledgerHTML(num) { return (LEDGER.records || []).filter(r => r.num === num).map(recHTML).join(''); }
 function noteHTML(num, skip) {          // 원자료 먼저, 그다음 주석, 그다음 뒤에 찾은 기록
