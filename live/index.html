@@ -724,7 +724,7 @@ function resetSync() { const b = $('bResetAll'); if (!b || !S) return; b.style.d
 $('bResetAll').onclick = () => {
   physStop(); pushUndo(); for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y]; SK_HAND = {}; try { localStorage.removeItem('aptmap-sketch4'); } catch (e) {}
   for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update();
-  placeMemos(); placeGates(); placeSketch(); placeKeys(); updateSketch(); save(); status(); fit(); toast('Back in place');
+  placeMemos(); placeGates(); placeSketch(); placeKeys(); updateSketch(); save(); status(); toast('Back in place');
 };
 $('bSave').onclick = () => download(`A01_live_layout_${stamp()}.json`, JSON.stringify({version: VERSION, moved: moved(), sketch: SK_HAND, at: new Date().toISOString()}, null, 1), 'application/json');
 $('fOpen').onchange = ev => {

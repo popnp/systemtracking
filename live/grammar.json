@@ -204,7 +204,7 @@
   "05–5": "Of buyers filing funding-source statements (homes over KRW 600m or in regulated areas, Jan–Aug 2024), 68.7% listed a loan from a financial institution; 44.1% in 2023.",
   "07–2": "Acquisition tax in 15 provinces and cities fell 10.4% in H1 2026; Daejeon halted 8 projects worth KRW 525.9bn.",
   "07–6": "Local tax law relieves acquisition tax for first-time buyers and for households having or raising children (also unsold homes, depopulating areas).",
-  "10–5": "Meeting the standards lets design costs up to 5% of construction cost be added to the sale price.",
+  "10–5": "",
   "*": "South-facing preference. Subscription ratios, slab against tower: 144.63 : 31.74 (2018), 17.28 : 5.65 (2026). Survey: \"if the view is good, it need not face south\" 42.6%, \"it must face south\" 35.8% (2005, 704 respondents).",
   "12–1": "New towns were planned with their own roads and rail; the renewal of the first new towns now comes with a three-stage regional transport plan.",
   "12–2": "Apartments within 500 m rose about 6.5% when a rail extension passed its feasibility review (Suwon, Q1 2020); the rise came at the announcement, before the line opened. These are nearby apartment prices, not land prices.",
@@ -228,7 +228,7 @@
   "12–3": "",
   "13–3": ""
  },
- "note_text_about": "35판 주석 글에서 '자료가 없다 / 아직 / 여기서 재지 않았다' 같은 문장과 지도 만드는 과정의 말을 뺀 것(2026-12-31). scene_v35.json은 그대로 둔다.",
+ "note_text_about": "35판 주석 글에서 '자료가 없다 / 아직 / 여기서 재지 않았다' 같은 문장과 지도 만드는 과정의 말을 뺀 것(2026-12-31). scene_v35.json은 그대로 둔다. 2026-12-31: 10–5의 글(설계비를 건축비의 5%까지 분양가에)은 아파트에 해당하지 않는다는 저자의 지적으로 지웠다. 선 자체는 35판 원본에 남아 있다.",
  "life_codes_about": "2026-12-31: A Life에서 문장 옆에 코드 문서가 갑자기 뜨는 것은 뺐다(저자: 작위적). 짝은 life_codes_off에 남겨 둔다.",
  "life_docs": {
   "C01": {
