@@ -836,7 +836,12 @@
    "capko": "새집 건물분 부가가치세",
    "src": "Restriction of Special Taxation Act, art. 106",
    "sko": "조세특례제한법 제106조",
-   "url": "https://www.law.go.kr/법령/조세특례제한법/제106조"
+   "url": "https://www.law.go.kr/법령/조세특례제한법/제106조",
+   "law": {
+    "q": "대통령령으로 정하는 국민주택 및 그 주택의 건설용역",
+    "ref": "조세특례제한법 제106조 제1항 제4호 (부가가치세의 면제)",
+    "url": "https://www.law.go.kr/법령/조세특례제한법/제106조"
+   }
   },
   {
    "id": "D23",
@@ -875,7 +880,12 @@
      "순천시 세율표",
      "https://www.suncheon.go.kr/board/file/bbs_0000000000011018/212/FILE_000001000018160/2020122216154914125"
     ]
-   ]
+   ],
+   "law": {
+    "q": "대통령령으로 정하는 서민주택 및 농가주택에 대한 취득세",
+    "ref": "농어촌특별세법 제4조 제11호 (비과세)",
+    "url": "https://www.law.go.kr/법령/농어촌특별세법/제4조"
+   }
   },
   {
    "id": "D24",
@@ -1032,7 +1042,12 @@
    "capko": "입주 세대, 2021년~2025년 11월 20일",
    "src": "Real Estate R114, in Newsis 12 Jan 2026",
    "sko": "부동산R114, 뉴시스 2026.1.12",
-   "url": "https://mobile.newsis.com/view/NISX20260112_0003472962"
+   "url": "https://mobile.newsis.com/view/NISX20260112_0003472962",
+   "law": {
+    "q": "주거의 용도로만 쓰이는 면적(이하 “주거전용면적”이라 한다)이 1호(戶) 또는 1세대당 85제곱미터 이하인 주택",
+    "ref": "주택법 제2조 제6호 (국민주택규모)",
+    "url": "https://www.law.go.kr/법령/주택법/제2조"
+   }
   },
   {
    "id": "D27",
@@ -1095,9 +1110,9 @@
     ]
    ],
    "law": {
-    "q": "동지일을 기준으로 09:00~15:00 사이 6시간 중 일조시간이 연속하여 2시간 이상 확보되거나",
-    "ref": "대법원 2004. 9. 13. 선고 2003다64602 판결",
-    "url": "https://www.lawtalk.co.kr/posts/190779"
+    "q": "그 대지의 모든 세대가 동지(冬至)를 기준으로 9시에서 15시 사이에 2시간 이상을 계속하여 일조(日照)를 확보할 수 있는 거리 이상으로 할 수 있다",
+    "ref": "건축법 시행령 제86조 제3항 제2호 단서",
+    "url": "https://www.law.go.kr/법령/건축법시행령/제86조"
    }
   },
   {
@@ -1368,7 +1383,12 @@
      "제27조, M09의 기록",
      "https://v.daum.net/v/20250410121011428?f=p"
     ]
-   ]
+   ],
+   "law": {
+    "q": "세대당 주차대수가 1대(세대당 전용면적이 60제곱미터 이하인 경우에는 0.7대)이상이 되도록",
+    "ref": "주택건설기준 등에 관한 규정 제27조 제1항 제1호",
+    "url": "https://www.law.go.kr/법령/주택건설기준등에관한규정/제27조"
+   }
   },
   {
    "id": "D36",
@@ -1394,6 +1414,119 @@
    }
   },
   {
+   "id": "D41",
+   "nums": [
+    "U–3",
+    "03–2"
+   ],
+   "text": "The ceiling came down, and the average followed. On general residential land in Seoul it was 180% in 1979 and 250% in 1985; to build two million homes it was raised twice in 1990, to 300% in April and 400% in November. It was lowered to 300% in 1998 and, for the densest class, to 250% by the ordinance of 2000. The city gave its reasons: since 1990 more apartments got no sun all day, and roads, water and sewers were paid for by everyone while the gain went to the owner and the developer.",
+   "ko": "상한이 내려가자 평균도 내려갔다. 서울 일반주거지역의 상한은 1979년 180%, 1985년 250%였다. 주택 200만 호를 지으려고 1990년에 두 번 올렸다. 4월에 300%, 11월에 400%. 1998년에 300%로, 2000년 조례에서 가장 높은 3종도 250%로 내렸다. 서울시가 든 이유는 이렇다. 1990년 뒤로 하루 내내 볕이 들지 않는 아파트가 늘었고, 이익은 땅주인과 개발업자가 갖는데 도로 · 상하수도 비용은 시민이 냈다.",
+   "law": {
+    "q": "제3종일반주거지역 : 100퍼센트 이상 300퍼센트 이하",
+    "ref": "국토의 계획 및 이용에 관한 법률 시행령 제85조 제1항 제5호",
+    "url": "https://www.law.go.kr/법령/국토의계획및이용에관한법률시행령/제85조"
+   },
+   "bars": [
+    [
+     "1979",
+     "1979년",
+     180,
+     "180%",
+     0
+    ],
+    [
+     "1985",
+     "1985년",
+     250,
+     "250%",
+     0
+    ],
+    [
+     "Nov 1990",
+     "1990년 11월",
+     400,
+     "400%",
+     1
+    ],
+    [
+     "1998",
+     "1998년",
+     300,
+     "300%",
+     0
+    ],
+    [
+     "Since 2000, class 3",
+     "2000년부터, 3종",
+     250,
+     "250%",
+     0
+    ]
+   ],
+   "cap": "ceiling on general residential land, Seoul",
+   "capko": "서울 일반주거지역 용적률 상한",
+   "src": "Asia Economy 11 Jun 2026 · Seoul Shinmun 17 Jun 2000",
+   "sko": "아시아경제 2026.6.11 · 서울신문 2000.6.17",
+   "url": "https://view.asiae.co.kr/en/article/2026061110450308533",
+   "more": [
+    [
+     "Seoul Shinmun: 250%, and why",
+     "서울신문: 250%와 그 이유",
+     "https://www.seoul.co.kr/news/2000/06/17/20000617025006"
+    ],
+    [
+     "Seoul, 15 Sep 2003: 150 · 200 · 250%",
+     "서울시 2003.9.15: 150 · 200 · 250%",
+     "https://mediahub.seoul.go.kr/archives/138525"
+    ]
+   ],
+   "codes": [
+    "C06"
+   ]
+  },
+  {
+   "id": "D42",
+   "nums": [
+    "03–4",
+    "03–2"
+   ],
+   "text": "Thirty years after completion a building may be called worn out. In 2027 the Seoul apartments finished in 1997 reach that age: 279 estates, 54,470 homes. In 35 of them, 14,469 homes, the floor area ratio is already 300% or more, so rebuilding adds little to sell.",
+   "ko": "준공하고 30년이 지나면 ‘노후’라 부를 수 있다. 1997년에 준공한 서울 아파트 279개 단지, 54,470세대가 2027년에 이 나이가 된다. 그 가운데 35곳, 14,469세대는 용적률이 이미 300% 이상이라 다시 지어도 팔 집이 얼마 늘지 않는다.",
+   "law": {
+    "q": "준공된 후 20년 이상 30년 이하의 범위에서 시ㆍ도조례로 정하는 기간이 지난 건축물",
+    "ref": "도시 및 주거환경정비법 시행령 제2조 제3항 제1호",
+    "url": "https://www.law.go.kr/법령/도시및주거환경정비법시행령/제2조"
+   },
+   "bars": [
+    [
+     "Reaching 30 years in 2027",
+     "2027년에 30년이 되는 집",
+     54470,
+     "54,470",
+     0
+    ],
+    [
+     "of which already at 300%+",
+     "그중 이미 300% 이상",
+     14469,
+     "14,469",
+     1
+    ]
+   ],
+   "barsko": [
+    "54,470세대",
+    "14,469세대"
+   ],
+   "cap": "homes in Seoul estates completed in 1997",
+   "capko": "1997년에 준공한 서울 아파트",
+   "src": "Newsis 24 Dec 2026",
+   "sko": "뉴시스 2026.12.24",
+   "url": "https://mobile.newsis.com/view/NISX20261224_0003923559",
+   "codes": [
+    "C05"
+   ]
+  },
+  {
    "id": "D37",
    "nums": [
     "U–3"
@@ -1416,7 +1549,7 @@
      1
     ],
     [
-     "Special act: 150% of the ceiling",
+     "Special act: 150%",
      "특별법: 상한의 150%",
      450,
      "450%",
@@ -1451,7 +1584,12 @@
      "공공보행통로 · 열린 단지 (G–1)",
      "https://biz.sbs.co.kr/amp/article/20000161351"
     ]
-   ]
+   ],
+   "law": {
+    "q": "관계 법률에 따른 용적률의 상한(이하 이 조에서 “법적상한용적률”이라 한다)까지 건축할 수 있다",
+    "ref": "도시 및 주거환경정비법 제54조 제1항 (재건축사업 등의 용적률 완화)",
+    "url": "https://www.law.go.kr/법령/도시및주거환경정비법/제54조"
+   }
   },
   {
    "id": "D38",
@@ -1501,11 +1639,23 @@
   {
    "id": "D39",
    "nums": [],
-   "text": "What stood there before, in four cases. Farmland: Myeongji, 1.922 of 4.483 sq km. Greenbelt: the Changneung and Daejang new towns, over 90% of their area. A low-rise quarter: Hannam 3, 3,244 parcels made into one estate. An apartment estate: Dunchon, 5,930 homes cleared for 12,032.",
-   "ko": "전에 있던 것, 네 사례. 농지: 명지, 4.483㎢ 중 1.922㎢. 그린벨트: 창릉 · 대장 신도시, 면적의 90% 이상. 저층 주거지: 한남3구역, 3,244필지가 한 단지로. 아파트 단지: 둔촌, 5,930세대를 헐고 12,032세대.",
-   "src": "Segye Ilbo 7 May 2019 · records M24, M40 and X–5 of this map",
-   "sko": "세계일보 2019.5.7 · 이 지도의 M24, M40, X–5 기록",
-   "url": "https://www.segye.com/newsView/20190507512010"
+   "text": "What stood there before, in six cases. Paddy and field: Bundang, 69% of its land; Myeongji, 1.922 of 4.483 sq km. Greenbelt: the Changneung and Daejang new towns, over 90%. Hillside: Nangok, lot ‘San 101’, where people cleared from the centre had built 2,600 homes by 1972; now 3,322 apartments. A low-rise quarter: Hannam 3, 3,244 parcels. An apartment estate: Dunchon, 5,930 homes cleared for 12,032.",
+   "ko": "전에 있던 것, 여섯 사례. 논밭: 분당은 땅의 69%, 명지는 4.483㎢ 중 1.922㎢. 그린벨트: 창릉 · 대장 신도시, 90% 이상. 산비탈: 난곡(신림7동 산101). 도심에서 철거된 사람들이 1972년까지 2,600여 가구를 이뤘고, 지금은 아파트 3,322세대다. 저층 주거지: 한남3구역, 3,244필지. 아파트 단지: 둔촌, 5,930세대를 헐고 12,032세대.",
+   "src": "Segye Ilbo 7 May 2019 · Seoul Shinmun 20 Aug 2004 · Hankook Ilbo 9 Feb 2010 · records M24, M40 and X–5 of this map",
+   "sko": "세계일보 2019.5.7 · 서울신문 2004.8.20 · 한국일보 2010.2.9 · 이 지도의 M24, M40, X–5 기록",
+   "url": "https://www.segye.com/newsView/20190507512010",
+   "more": [
+    [
+     "Nangok: 2,600 households to 3,322 homes",
+     "난곡: 2,600여 가구에서 3,322세대로",
+     "https://go.seoul.co.kr/news/newsView.php?id=20040820055001"
+    ],
+    [
+     "Bundang before: 36 · 33 · 23 · 8%",
+     "분당 이전: 논 36 · 밭 33 · 임야 23%",
+     "https://www.hankookilbo.com/news/article/201002090069736019"
+    ]
+   ]
   },
   {
    "id": "D40",
@@ -1549,6 +1699,43 @@
      "History of the 1.5 m: 1988, 2000, 2005",
      "1.5m의 연혁: 1988, 2000, 2005",
      "https://koreascience.kr/article/JAKO200617639066742.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "D43",
+   "nums": [
+    "I–3"
+   ],
+   "text": "Before Bundang was laid out its land was 36% paddy, 33% dry field, 23% forest and 8% other, as the construction minister of the time recalls. Building there had been forbidden, as in the greenbelt.",
+   "ko": "분당 신도시가 되기 전 그 땅은 논 36%, 밭 33%, 임야 23%, 기타 8%였다. 당시 건설부 장관의 회고다. 그전에는 그린벨트처럼 개발이 금지돼 있었다.",
+   "src": "Park Seung, Hankook Ilbo 9 Feb 2010",
+   "sko": "박승 회고, 한국일보 2010.2.9",
+   "url": "https://www.hankookilbo.com/news/article/201002090069736019"
+  },
+  {
+   "id": "D44",
+   "nums": [],
+   "text": "One piece of ground without a public street through it. The most common block in Tokyo is about 1,000 sq m. A Manhattan block is about 180 × 76 m. Olympic Park Foreon, the rebuilt Dunchon estate, stands on 460,000 sq m: about 34 Manhattan blocks (worked out here). New York built such a piece too, Stuyvesant Town in 1947, at most 640 × 660 m.",
+   "ko": "가운데로 길이 지나지 않는 땅 한 덩어리. 도쿄에서 가장 흔한 블록은 약 1,000㎡다. 맨해튼 블록은 약 180 × 76m. 둔촌을 다시 지은 올림픽파크 포레온은 46만㎡, 맨해튼 블록 34개쯤이다(여기서 계산). 뉴욕에도 하나 있다. 1947년 스타이버슨트 타운, 최대 640 × 660m.",
+   "src": "J. Phys. Soc. Jpn. 92, 104801 (2023) · Korea Economic Daily 30 Jul 2025 · E-Today 29 Nov 2022",
+   "sko": "일본물리학회지 92, 104801 (2023) · 한국경제 2025.7.30 · 이투데이 2022.11.29",
+   "url": "https://journals.jps.jp/doi/10.7566/JPSJ.92.104801",
+   "more": [
+    [
+     "Manhattan block, Stuyvesant Town",
+     "맨해튼 블록, 스타이버슨트 타운",
+     "https://www.hankyung.com/article/202507301093i"
+    ],
+    [
+     "Olympic Park Foreon: 460,000 sq m",
+     "올림픽파크 포레온 46만㎡",
+     "https://www.etoday.co.kr/news/view/2197482"
+    ],
+    [
+     "Gangnam superblock: about 500 m a side",
+     "강남 슈퍼블록: 한 변 약 500m",
+     "https://sonomad.tistory.com/146"
     ]
    ]
   }

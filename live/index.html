@@ -77,7 +77,7 @@ button.ico{padding:3px 6px;display:inline-flex;align-items:center}
 #panel .rel.open:after{content:"\2212"}
 #panel .law{border:1px dashed #151515;padding:7px 9px;margin:2px 0 8px;font-family:'NimbusMonoLive','Noto Sans KR','Courier New',monospace;font-size:13px;line-height:1.5}#panel .law a{display:block;margin-top:4px;font-size:11px;color:#151515;text-decoration:none;opacity:.7}
 #panel .rel.pct{display:flex;align-items:center;gap:14px;border-top:0;padding:7px 22px 7px 0}#panel .rel.pct .en{font-size:27px;letter-spacing:0}#panel .rel.pct:after{top:18px}
-#panel .relx{padding:0 0 12px 10px;margin:0 0 8px 2px}
+#panel .has{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:5px;font-size:12px;opacity:.75}#panel .has .cv{border:1.2px solid #151515;padding:0 5px;font-weight:600}#panel .codebox{margin:14px 0 2px 18px}#panel .codebox .v{display:inline-block;border:1.6px solid #151515;padding:2px 9px;font-weight:600;font-size:18px;margin-bottom:5px}#panel .codebox .v.who{border-style:dashed}#panel .fig{margin:18px 0 6px}#panel .relx{padding:0 0 12px 10px;margin:0 0 8px 2px}
 #panel .relx .ev:first-child{margin-top:8px}
 #panel a{color:#151515}
 #panel .x{position:sticky;top:0;float:right;margin:-6px -4px 0 8px;border:0;font-size:18px;padding:2px 6px;background:#fff;z-index:2}
@@ -902,15 +902,27 @@ function evItem(q) {              // {text, src, url, more, bars, m}
 const dataRec = d => ({text: KOD ? d.ko : d.text, src: KOD ? d.sko : d.src, url: d.url, more: d.more, bars: d.bars, barsko: d.barsko, cap: d.cap, capko: d.capko, law: d.law});
 function recHTML(r) { return evItem({text: r.text, src: r.src, url: r.url, m: r.m}); }
 function ledgerHTML(num) { return (LEDGER.records || []).filter(r => r.num === num).map(recHTML).join(''); }
-function noteHTML(num, skip) {          // 원자료 먼저, 그다음 주석, 그다음 뒤에 찾은 기록
+// 선 하나에 딸린 것 전부: 원자료 → 기록 → 코드 → 도식. 어느 창에서 펼쳐도 같다
+function lineCodes(num, pc) { return CODES.filter(c => c.num === num && (!pc || (c.n1 === pc.n1 && c.n2 === pc.n2))); }
+function lineForms(num, pc) {
+  const ids = new Set(); for (const c of lineCodes(num, pc)) for (const id of c.m || []) ids.add(id);
+  let ms = MEAS.filter(m => m.kind !== 'mark' && (m.nums || []).includes(num)); for (const id of ids) { const m = MEAS.find(q => q.id === id); if (m && !ms.includes(m)) ms.push(m); }
+  if (!ms.length && pc) ms = MEAS.filter(m => m.kind !== 'mark' && [pc.n1, pc.n2].some(k => S.nodes[k] && S.nodes[k].kind === 'free' && (m.host === k || (MINI[k] && MINI[k].m === m))));   // 선에 걸린 것이 없으면 그 끝의 항이 가진 도식
+  return ms;
+}
+function skForms(l) { const ms = MEAS.filter(m => m.kind !== 'mark' && m.nums.includes(l.id)); return ms.length ? ms : MEAS.filter(m => m.kind !== 'mark' && (m.host === l.a || m.host === l.b)); }
+function codeBox(c) { return `<div class="codebox"><div class="v${c.sign === 'who' ? ' who' : ''}">${esc(c.value)}</div><div class="en">${esc(c.name)}</div><div class="k">${esc(c.by)}</div></div>` + evItem({text: c.text, src: c.src, url: c.url}); }
+function formsHTML(ms) { return ms.slice(0, 2).map(m => `<div class="fig"><div class="en">${esc(m.id)} · ${esc(m.title)}</div>${formSVG(m)}${evItem({text: m.text, src: m.src, url: m.url, more: m.more})}</div>`).join('') + ms.slice(2).map(measCard).join(''); }
+function noteHTML(num, skip, pc) {
   const nt = S.notes[num];
-  return DATA.filter(d => (d.nums || []).includes(num) && !(skip && (d.codes || []).includes(skip))).map(d => evItem(dataRec(d))).join('') + (nt ? evItem({text: nt.text, src: nt.src === 'no data' ? '' : nt.src, url: nt.url}) : '') + ledgerHTML(num);
+  return DATA.filter(d => (d.nums || []).includes(num) && !(skip && (d.codes || []).includes(skip))).map(d => evItem(dataRec(d))).join('') + (nt && nt.text ? evItem({text: nt.text, src: nt.src === 'no data' ? '' : nt.src, url: nt.url}) : '') + ledgerHTML(num)
+    + (skip ? '' : lineCodes(num, pc).map(codeBox).join('') + formsHTML(lineForms(num, pc)));
 }
 function showPiece(pi, label) {
   const pc = S.pieces[pi], nt = S.notes[pc.num];
   highlight(new Set([pi]), new Set([pc.n1, pc.n2]));
   openPanel(`<h3>${esc(pc.num)}${nt ? ' · ' + esc(nt.loop) + ' ' + esc(nt.loopname) : ''}</h3>
-    <div class="en">${esc(nodeName(pc.n1))}${pc.n2 === pc.n1 ? '' : ' → ' + esc(nodeName(pc.n2))}</div>${noteHTML(pc.num)}`);
+    <div class="en">${esc(nodeName(pc.n1))}${pc.n2 === pc.n1 ? '' : ' → ' + esc(nodeName(pc.n2))}</div>${noteHTML(pc.num, null, pc)}`);
 }
 function showNode(k) {
   if (k === 'APT') { showApt(); return; }
@@ -1111,6 +1123,7 @@ function skHalf(id) { if (S.nodes[id]) { const n = S.nodes[id]; return n.shape =
 function skName(id) { return S.nodes[id] ? S.nodes[id].en : SK_EL[id] && SK_EL[id].d.en ? SK_EL[id].d.en.join(' ') : id; }
 // 숫자 하나가 도식의 치수 하나. 굵은 선 = 기준, 검정 = 잰 값, 점선 = 확인할 숫자. 평면은 모두 1 m = MU
 const MU = 7, UFS = 13, MSC = 1.25;
+const _w = t => { _cv.font = `${UFS}px ${NM}`; return _cv.measureText(t || '').width; };
 function drawMeasure(m, g, small) {
   const G = (small && m.mini && m.mini.g) || m.g || {}, ink = S.ink, K = m.kind;
   const tx = (x, y, s, a, o) => { const t = el('text', {x: x.toFixed(1), y: y.toFixed(1), 'text-anchor': a || null, style: `font-family:${NM};font-size:${(o && o.fs) || UFS}px;fill:${ink}`}, g); t.textContent = s; };
@@ -1176,6 +1189,29 @@ function drawMeasure(m, g, small) {
     W = x - 44; ln(-4, h, W + 4, h, 1.2);
     for (const l of G.lines || []) { ln(-4, h - l.v * sc, W + 4, h - l.v * sc, 1, l.dash); tx(W + 9, h - l.v * sc + (l.dash ? -3 : 12), l.t); } if (G.lines) W += 9 + Math.max(...G.lines.map(l => l.t.length)) * UFS * 0.6;
     H = h + 22;
+  } else if (K === 'steps') {     // 상한의 계단과, 그 아래 실제로 지은 평균
+    const X = v => (v - G.x0) * G.kx, h = 150, Y = v => h - v / G.max * h; ln(0, h, X(G.x1), h, 1.2);
+    const hat = (x, y, w, h) => { bx(x, y, w, h, false, 0.8); for (let q = y + 4; q < y + h - 1; q += 4) ln(x, q, x + w, q, 0.5); };
+    for (const b of G.built) { hat(X(b.a) + 1, Y(b.v), X(b.b) - X(b.a) - 2, h - Y(b.v)); const cx = (X(b.a) + X(b.b)) / 2, w = _w(b.v + '%') + 8; el('rect', {x: (cx - w / 2).toFixed(1), y: (h - 25).toFixed(1), width: w.toFixed(1), height: 17, fill: '#fff'}, g); tx(cx, h - 12, b.v + '%', 'middle'); }
+    let d = `M${X(G.line[0][0]).toFixed(1)} ${Y(G.line[0][1]).toFixed(1)}`; G.line.forEach(([a, v], i) => { if (i) d += `H${X(a).toFixed(1)}V${Y(v).toFixed(1)}`; }); P(d + `H${X(G.x1).toFixed(1)}`, 2.4);
+    G.line.forEach(([a, v, dx, dy, an]) => tx(X(a) + (dx || 0), Y(v) + (dy || -6), v + '%', an || 'start'));
+    for (const v of G.years) { ln(X(v), h, X(v), h + 5, 0.9); tx(X(v), h + 18, String(v), 'middle', {fs: 11}); }
+    ln(0, h + 36, 22, h + 36, 2.4); tx(28, h + 40, G.k[0]); const kx = 28 + _w(G.k[0]) + 18; hat(kx, h + 30, 12, 12); tx(kx + 18, h + 40, G.k[1]); W = Math.max(X(G.x1) + 4, kx + 18 + _w(G.k[1])); H = h + 46;
+  } else if (K === 'areas') {     // 한 덩어리의 땅: 같은 축척
+    const mh = Math.max(...G.items.map(i => i.h)) * G.k; let x = 0;
+    for (const i of G.items) { const w = i.w * G.k, hh = i.h * G.k, tw = Math.max(...[i.t, i.s, i.l].map(_w)); bx(x, mh - hh, w, hh, i.b, 1.1); tx(x, mh + 17, i.t); tx(x, mh + 32, i.s); tx(x, mh + 47, i.l); x += Math.max(w, tw) + 20; if (G.wrap && x > G.wrap) break; }
+    W = x - 20; H = mh + 52;
+  } else if (K === 'become') {    // 전에 있던 것 → 아파트
+    const w = 84, h = 46; let y = 0; W = 0;
+    const tex = (q, x, y) => { bx(x, y, w, h, false, 1.1); const g1 = g; g = el('g', {}, g1);
+      if (q === 'paddy') { for (let a = 1; a < 5; a++) ln(x, y + a * h / 5, x + w, y + a * h / 5, 0.8); [[20, 0], [52, 1], [30, 2], [64, 3], [40, 4]].forEach(([a, r]) => ln(x + a, y + r * h / 5, x + a, y + (r + 1) * h / 5, 0.8)); }
+      else if (q === 'green') for (let r = 0; r < 4; r++) for (let a = 0; a < 7; a++) el('circle', {cx: (x + 8 + a * 11.4 + (r % 2) * 3).toFixed(1), cy: (y + 7 + r * 10.6).toFixed(1), r: 3, fill: 'none', stroke: ink, 'stroke-width': 0.8}, g);
+      else if (q === 'hill') { for (let r = 1; r < 5; r++) P(`M${x} ${y + h - 2 - (4 - r) * 2}Q${x + w * 0.5} ${y + h - 2 - r * 17 + (4 - r) * 5} ${x + w} ${y + h - 2 - (4 - r) * 2}`, 0.6); for (let a = 0; a < 26; a++) { const u = (a % 13) / 12, r = a < 13 ? 0 : 1; bx(x + 6 + u * (w - 15), y + h - 7 - Math.sin(u * Math.PI) * (r ? 17 : 27) - 2, 3.2, 3.2, true, 0); } }
+      else if (q === 'low') for (let r = 0; r < 5; r++) for (let a = 0; a < 9; a++) bx(x + 4 + a * 8.8, y + 4 + r * 8.2, 5.6 - (a + r) % 3 * 0.7, 5.4, true, 0);
+      else for (let r = 0; r < (q === 'apt0' ? 4 : 3); r++) for (let a = 0; a < 3; a++) bx(x + 6 + a * 25, y + (q === 'apt0' ? 6 + r * 10 : 6 + r * 13), 21, q === 'apt0' ? 2.6 : 6.5, true, 0);
+      g = g1; };
+    for (const i of G.rows) { tex(i.q, 0, y); ln(w + 8, y + h / 2, w + 30, y + h / 2, 1.2); P(`M${w + 23} ${y + h / 2 - 5}L${w + 30} ${y + h / 2}L${w + 23} ${y + h / 2 + 5}`, 1.2); tex('apt', w + 38, y); const x = 2 * w + 52; tx(x, y + 13, i.t); tx(x, y + 28, i.p); tx(x, y + 43, i.n); W = Math.max(W, x + Math.max(_w(i.t), _w(i.p), _w(i.n))); y += h + 16; }
+    H = y - 14;
   } else if (K === 'rows') {
     const bh = 24; let y = 0; W = 0; const seg = (x, y, w, h, q) => { bx(x, y, w, h, q === 0, 0.9); if (q === 4) for (let b = 3; b < h - 0.5; b += 3) ln(x, y + b, x + w, y + b, 0.7); if (q === 1 || q === 2) for (let a = q === 1 ? 2.5 : 5; a < w - 0.5; a += q === 1 ? 2.5 : 5) ln(x + a, y, x + a, y + h, 0.8); };
     let kx = 0; (G.cats || []).forEach((c, q) => { _cv.font = `${UFS}px ${NM}`; const cw = 18 + _cv.measureText(c).width + 14; if (kx && kx + cw > (G.kw || 380)) { kx = 0; y += 18; } seg(kx, y, 12, 12, G.cp ? G.cp[q] : q); tx(kx + 17, y + 11, c); kx += cw; W = Math.max(W, kx - 14); }); if (G.cats) y += 26;
@@ -1323,9 +1359,11 @@ function updateSketch() {
 $('bSketch').onclick = () => { SKON = !SKON; $('bSketch').classList.toggle('on', SKON); L.sketch.style.display = SKON ? '' : 'none'; };
 const MSTAT = {1: 'Source read', 2: 'To check — number from a pasted text or a secondary source', 3: 'Under survey'};
 function relLink(num, i) {      // 지도의 선 하나로 가는 줄: 번호와 두 항
-  if (num.startsWith('B–') || num.startsWith('?')) { const l = SK.lines.find(x => x.id === num); return l ? `<div class="rel" data-skl="${esc(num)}"><span class="en">${esc(num)}</span> · <span class="en">${esc(skName(l.a))} → ${esc(skName(l.b))}</span></div>` : ''; }
+  if (num.startsWith('B–') || num.startsWith('?')) { const l = SK.lines.find(x => x.id === num); if (!l) return ''; const fs = skForms(l); return `<div class="rel" data-skl="${esc(num)}"><span class="en">${esc(num)}</span> · <span class="en">${esc(skName(l.a))} → ${esc(skName(l.b))}</span>${fs.length ? `<div class="has">${fs.slice(0, 4).map(m => `<span>${esc(m.id)}</span>`).join('')}</div>` : ''}</div>`; }
   if (i == null) i = S.pieces.findIndex(pc => pc.num === num); if (i < 0) return ''; const pc = S.pieces[i];
-  return `<div class="rel" data-pi="${i}"><span class="en">${esc(num)}</span> · <span class="en">${esc(nodeName(pc.n1))}${pc.n2 === pc.n1 ? '' : ' → ' + esc(nodeName(pc.n2))}</span></div>`;
+  const cs = lineCodes(num, pc), fs = lineForms(num, pc);
+  if (!cs.length && !fs.length && !((S.notes[num] || {}).text) && !DATA.some(d => (d.nums || []).includes(num)) && !(LEDGER.records || []).some(r => r.num === num)) return '';   // 펼칠 것이 없는 줄은 목록에 두지 않는다
+  return `<div class="rel" data-pi="${i}"><span class="en">${esc(num)}</span> · <span class="en">${esc(nodeName(pc.n1))}${pc.n2 === pc.n1 ? '' : ' → ' + esc(nodeName(pc.n2))}</span>${cs.length || fs.length ? `<div class="has">${cs.map(c => `<span class="cv">${esc(c.value)}</span>`).join('')}${fs.slice(0, 4).map(m => `<span>${esc(m.id)}</span>`).join('')}</div>` : ''}</div>`;
 }
 function showSkNode(id) {       // 손으로 더한 항: 그 항의 선과 도식
   const q = SK_EL[id]; if (!q || !q.d || !q.d.en) return; const ls = SK.lines.filter(l => l.a === id || l.b === id), ms = MEAS.filter(m => m.host === id && m.kind !== 'mark');
@@ -1341,7 +1379,7 @@ let APTZ = false;
 function aptZoom() { const r = stage.getBoundingClientRect(), small = r.width < 720, n = pos.APT || [0, 26], k = Math.min(2.2, (Math.min(r.width, 760) - 60) / 330), cy = small ? (96 + r.height * 0.54) / 2 : r.height / 2; view = {k, tx: r.width / 2 - n[0] * k, ty: cy - n[1] * k}; applyView(); APTZ = true; }
 function viewTo(B, ms) { const A = {...view}, t0 = performance.now(), r = stage.getBoundingClientRect(), c0 = [(r.width / 2 - A.tx) / A.k, (r.height / 2 - A.ty) / A.k], c1 = [(r.width / 2 - B.tx) / B.k, (r.height / 2 - B.ty) / B.k]; const step = now => { const u = Math.min(1, (now - t0) / ms), e = ease(u), k = A.k * Math.pow(B.k / A.k, e), cc = lerp2(c0, c1, e); view = {k, tx: r.width / 2 - cc[0] * k, ty: r.height / 2 - cc[1] * k}; applyView(); if (u < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
 function aptOut() { if (!APTZ) return; APTZ = false; const keep = {...view}; fit(); const B = {...view}; view = keep; applyView(); viewTo(B, 1200); }
-$('bar').addEventListener('pointerdown', () => { if (APTZ) { APTZ = false; fit(); } }, true);
+$('bar').addEventListener('pointerdown', ev => { if (APTZ && !ev.target.closest('#bResetAll')) { APTZ = false; fit(); } }, true);
 function showApt() {            // 가운데 제목: 숫자가 먼저, 누르면 내용
   clearSel(); openPanel(`<h3>${esc(S.nodes.APT.en)}</h3>` + (GRAM.apt || []).map(pctRow).join(''));
 }
@@ -1367,19 +1405,19 @@ function pathBack(l) {      // 이 선이 닫는 가장 짧은 고리
   if (!(l.a in prev)) return null; const P = []; for (let k = l.a; k; k = prev[k]) P.unshift(k); return [l.a, ...P.slice(0, -1)];
 }
 function showSketchLine(id) {      // 선의 글, 그리고 그 선에 걸린 그림과 선의 근거를 바로
-  const l = SK.lines.find(x => x.id === id); if (!l) return; const ms = MEAS.filter(m => m.nums.includes(id)), fr = (l.from || []).filter(n => S.notes[n]);
+  const l = SK.lines.find(x => x.id === id); if (!l) return; const ms = skForms(l), fr = (l.from || []).filter(n => S.notes[n]);
   highlight(new Set(), new Set([l.a, l.b].filter(k => S.nodes[k])));
   openPanel(`<h3>${esc(id)}</h3><div class="en">${esc(skName(l.a))} → ${esc(skName(l.b))}</div>${l.t ? `<div class="en" style="margin-top:8px">${esc(l.t)}</div>` : ''}` +
-    (l.src ? evItem({text: l.src, url: l.url}) : '') + ms.map(m => evItem({text: m.text, src: m.src, url: m.url, more: m.more, m: m.id})).join('') +
+    (l.src ? evItem({text: l.src, url: l.url}) : '') + formsHTML(ms) +
     fr.map(n => { const q = S.notes[n]; return evItem({text: q.text, src: q.src, url: q.url}); }).join('') +
     ((l.from || []).length ? `<div class="sub2"></div>` + l.from.map(n => relLink(n)).join('') : ''));
 }
 function relBody(r) {              // 줄 하나를 눌렀을 때 그 아래에 펼칠 것
   if (r.dataset.did) { const d = DATA.find(x => x.id === r.dataset.did); return d ? evItem(dataRec(d)) : ''; }
-  if (r.dataset.pi != null) return noteHTML(S.pieces[+r.dataset.pi].num, $('pBody').dataset.gate);
+  if (r.dataset.pi != null) { const pc = S.pieces[+r.dataset.pi]; return noteHTML(pc.num, $('pBody').dataset.gate, pc); }
   if (r.dataset.meas) { const m = MEAS.find(x => x.id === r.dataset.meas); return m ? formSVG(m) + (r.closest('.ev') ? '' : evItem({text: m.text, src: m.src, url: m.url, more: m.more})) : ''; }   // 근거 안에서 펼칠 때는 그림만: 글은 바로 위에 있다
-  if (r.dataset.skl) { const l = SK.lines.find(x => x.id === r.dataset.skl); if (!l) return ''; const ms = MEAS.filter(m => m.nums.includes(l.id)), fr = (l.from || []).filter(n => S.notes[n]);
-    return (l.t ? `<div class="en" style="margin-top:6px">${esc(l.t)}</div>` : '') + (l.src ? evItem({text: l.src, url: l.url}) : '') + ms.map(m => evItem({text: m.text, src: m.src, url: m.url, more: m.more})).join('') + fr.map(n => { const q = S.notes[n]; return evItem({text: q.text, src: q.src, url: q.url}); }).join(''); }
+  if (r.dataset.skl) { const l = SK.lines.find(x => x.id === r.dataset.skl); if (!l) return ''; const ms = skForms(l), fr = (l.from || []).filter(n => S.notes[n]);
+    return (l.t ? `<div class="en" style="margin-top:6px">${esc(l.t)}</div>` : '') + (l.src ? evItem({text: l.src, url: l.url}) : '') + formsHTML(ms) + fr.map(n => { const q = S.notes[n]; return evItem({text: q.text, src: q.src, url: q.url}); }).join(''); }
   return '';
 }
 $('pBody').addEventListener('click', ev => {      // 창은 그대로 두고, 누른 줄 아래에 펼치고 다시 누르면 접는다
@@ -1710,26 +1748,39 @@ function dataBlock(d, g) {      // 원자료 한 건: 문장, 막대, 출처
   const r = dataRec(d), W = 400; let y = 0; const T = (x, yy, t, fs, o, an) => { const e = el('text', {x, y: yy, 'text-anchor': an || null, 'fill-opacity': o || null, style: `font-family:${NM};font-size:${fs}px;fill:${S.ink}`}, g); e.textContent = t; };
   for (const l of wrapText(r.text, NM, 14, W).lines) { T(0, y + 13, l, 14); y += 18; } y += 6;
   const bs = r.bars || [], mx = Math.max(1e-9, ...bs.map(q => q[2]));
-  bs.forEach((q, i) => { T(0, y + 11, KOD ? q[1] : q[0], 12); el('rect', {x: 190, y: y + 2, width: Math.max(1.5, q[2] / mx * 150).toFixed(1), height: 10, fill: q[4] ? S.ink : '#fff', stroke: S.ink, 'stroke-width': 0.9}, g); T(W, y + 11, (KOD && r.barsko && r.barsko[i]) || q[3], 12, null, 'end'); y += 19; });
+  if (r.law) { const ls = wrapText(r.law.q, NM, 13, W - 24).lines, y0 = y; y += 6; for (const l of ls) { T(12, y + 13, l, 13); y += 17; } for (const l of wrapText(r.law.ref, NM, 11, W - 24).lines) { T(12, y + 13, l, 11, 0.6); y += 14; } y += 10; el('rect', {x: 0.5, y: y0, width: W - 1, height: y - y0, fill: 'none', stroke: S.ink, 'stroke-width': 0.9, 'stroke-dasharray': '3 2.4'}, g); y += 10; }
+  _cv.font = `12px ${NM}`; const vw = Math.max(0, ...bs.map((q, i) => _cv.measureText((KOD && r.barsko && r.barsko[i]) || q[3]).width)), tw = Math.max(100, ...bs.map(q => _cv.measureText(KOD ? q[1] : q[0]).width)) + 14, bw = Math.max(60, W - tw - vw - 12);
+  bs.forEach((q, i) => { T(0, y + 11, KOD ? q[1] : q[0], 12); el('rect', {x: tw.toFixed(1), y: y + 2, width: Math.max(1.5, q[2] / mx * bw).toFixed(1), height: 10, fill: q[4] ? S.ink : '#fff', stroke: S.ink, 'stroke-width': 0.9}, g); T(W, y + 11, (KOD && r.barsko && r.barsko[i]) || q[3], 12, null, 'end'); y += 19; });
   const cap = KOD ? (r.capko || r.cap) : r.cap; if (cap && bs.length) { T(0, y + 12, cap, 11, 0.6); y += 16; }
   for (const l of wrapText(r.src || '', NM, 11, W).lines) { T(0, y + 12, l, 11, 0.6); y += 14; }
   return [W, y + 4];
 }
 function showData(id) { const d = DATA.find(x => x.id === id); if (d) openPanel(evItem(dataRec(d))); }
 function showSec(i) { if (!RING || !RING.secY) return; view = {k: RING.V1.k, tx: RING.V1.tx, ty: RING.top - RING.secY[i] * RING.V1.k}; applyView(); }
+function ringNest(c, g, hg, hit, T, groups, W) {      // 전에 있던 땅이 위에서 들어오고, 안은 포개지고, 30년 뒤 다시 처음으로 돈다
+  const N = c.nest, tw = e => e.getComputedTextLength(), idx = t => groups.findIndex(q => q.t === t || (KOD && q.t === KOD.misc[t])), n = N.in.length, R = 26, mr = 56, bw = W - mr, ln = (d, w) => el('path', {d, fill: 'none', stroke: S.ink, 'stroke-width': w || 1.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, g), ar = (x, y, dx, dy) => ln(arrowD([x, y], [dx, dy]), 1.4);
+  const cw = bw / n, y0 = 62, top = 104; N.in.forEach(([t, s], i) => { const x = i * cw; T(x, 20, KOD ? KOD.misc[t] || t : t, 19); T(x, 40, KOD ? KOD.misc[s] || s : s, 14, 0.65); ln(`M${(x + 14).toFixed(1)} ${y0 - 10}V${top - 8}`); ar(x + 14, top - 6, 0, 1); hit(x - 4, 0, cw - 4, top - 10, 'csec:0'); });
+  let x = 0, y = top, w = bw; const m = N.boxes.length, hd = 42, ins = 13, H = m * hd + (m - 1) * ins + 26;
+  N.boxes.forEach(([t, s], i) => { const h = H - i * (hd + ins); el('rect', {x: x.toFixed(1), y: y.toFixed(1), width: w.toFixed(1), height: h.toFixed(1), fill: '#fff', stroke: S.ink, 'stroke-width': 1.2}, g); T(x + 11, y + 27, KOD ? KOD.misc[t] || t : t, 21); const e = T(x + w - 11, y + 26, KOD ? KOD.misc[s] || s : s, 14, 0.65); e.setAttribute('text-anchor', 'end'); hit(x, y, w, i === m - 1 ? h : hd, 'csec:' + idx(t)); x += ins; y += hd; w -= 2 * ins; });
+  const b = top + H, yl = b + 44, xr = bw + mr - 14, xm = bw * 0.5; ln(`M${xm} ${b + 6}V${yl - 20}`); ar(xm, yl - 18, 0, 1);
+  const a = T(0, yl + 4, KOD ? KOD.misc[N.loop[0]] || N.loop[0] : N.loop[0], 21), a2 = T(0, yl + 24, KOD ? KOD.misc[N.loop[1]] || N.loop[1] : N.loop[1], 14, 0.65); for (const q of [a, a2]) { q.setAttribute('x', xm.toFixed(1)); q.setAttribute('text-anchor', 'middle'); }
+  const lw = Math.max(tw(a), tw(a2)) / 2 + 14; ln(`M${(xm + lw).toFixed(1)} ${yl}H${xr - R}Q${xr} ${yl} ${xr} ${yl - R}V${top + 20 + R}Q${xr} ${top + 20} ${xr - R} ${top + 20}H${bw + 10}`); ar(bw + 8, top + 20, -1, 0);
+  const v = T(0, 0, KOD ? KOD.misc[N.loop[2]] || N.loop[2] : N.loop[2], 14, 0.65); v.setAttribute('text-anchor', 'middle'); v.setAttribute('transform', `translate(${xr + 13} ${(top + yl) / 2}) rotate(90)`); hit(xm - lw, yl - 18, 2 * lw, 48, 'csec:' + idx(N.last)); hit(xr - 16, top + 20, 40, yl - top - 20, 'csec:0');
+  return yl + 34;
+}
 function ringSheet(c, lay) {        // 물리적 환경: 말 하나, 그 말을 받치는 자료, 그 아래 잰 도식
   const g0 = el('g', {}, lay), g = el('g', {}, g0), gm = el('g', {}, g0), hg = el('g', {}, g0), r = stage.getBoundingClientRect(), small = r.width < 720, movers = [];
   const wi = world.getCTM().inverse(), fromOf = id => { const q = document.querySelector('#L-sketch g[data-act="meas:' + id + '"]'); if (!q || !q.getCTM()) return null; const mt = wi.multiply(q.getCTM()); return [mt.e, mt.f]; };
   const T = (x, y, t, fs, o) => { const e = el('text', {x, y, 'fill-opacity': o || null, style: `font-family:${NM};font-size:${fs}px;fill:${S.ink}`}, g); e.textContent = t; return e; };
   const hit = (x, y, w, h, act) => { const q = el('rect', {x: x.toFixed(1), y: y.toFixed(1), width: w.toFixed(1), height: h.toFixed(1), class: 'lifestop'}, hg); q.dataset.lact = act; };
-  const groups = c.sheet.map(col => ({t: col.t, ds: (col.d || []).map(id => DATA.find(q => q.id === id)).filter(Boolean), ms: (col.m ? col.m.map(id => MEAS.find(q => q.id === id)) : MEAS.filter(m => m.cluster === col.cluster || (KOD && m.cluster === KOD.misc[col.cluster]))).filter(m => m && m.kind !== 'mark')})).filter(q => q.ms.length || q.ds.length);
-  const blocks = groups.map(q => [...q.ds.map(d => { const e = el('g', {}, g), b = dataBlock(d, e); return {act: 'cdata:' + d.id, e, w: b[0], h: b[1]}; }), ...q.ms.map(m => { const from = fromOf(m.id), e = el('g', {}, gm), b = formBlock(m, e); let hh = b[1] + 4; if (m.scope) for (const l of wrapText(m.scope, NM, FCAP, Math.max(b[0], 230)).lines) { const t = el('text', {x: 0, y: hh + 8, 'fill-opacity': 0.6, style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, e); t.textContent = l; hh += 15; } return {act: 'cmeas:' + m.id, e, from, mv: 1, w: Math.max(b[0], m.scope ? 230 : 0), h: hh}; })]);
+  const groups = c.sheet.map(col => ({t: col.t, lead: col.lead, ds: (col.d || []).map(id => DATA.find(q => q.id === id)).filter(Boolean), ms: (col.m ? col.m.map(id => MEAS.find(q => q.id === id)) : MEAS.filter(m => m.cluster === col.cluster || (KOD && m.cluster === KOD.misc[col.cluster]))).filter(m => m && m.kind !== 'mark')})).filter(q => q.ms.length || q.ds.length);
+  const blocks = groups.map(q => { const a = [...q.ds.map(d => { const e = el('g', {}, g), b = dataBlock(d, e); return {act: 'cdata:' + d.id, e, w: b[0], h: b[1]}; }), ...q.ms.map(m => { const from = fromOf(m.id), e = el('g', {}, gm), b = formBlock(m, e); let hh = b[1] + 4; if (m.scope) for (const l of wrapText(m.scope, NM, FCAP, Math.max(b[0], 230)).lines) { const t = el('text', {x: 0, y: hh + 8, 'fill-opacity': 0.6, style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, e); t.textContent = l; hh += 15; } return {act: 'cmeas:' + m.id, e, from, mv: 1, w: Math.max(b[0], m.scope ? 230 : 0), h: hh}; })]; if (q.lead) { const i = a.findIndex(f => f.mv); if (i > 0) a.unshift(a.splice(i, 1)[0]); } return a; });
   const wmax = Math.max(...blocks.flat().map(q => q.w)), k0 = small ? (r.width - 36) / (wmax + 8) : 0.66, WC = small ? wmax + 8 : Math.max(wmax, (r.width - 70) / k0), GX = 54, GY = 46;
   let y = 0, ix = 0; const secY = [];
-  groups.forEach((q, i) => { const e = T(ix, y + 30, q.t, 32), w = e.getComputedTextLength(); if (!small && ix > 0 && ix + w > WC) { ix = 0; y += 50; e.setAttribute('x', 0); e.setAttribute('y', y + 30); } hit(ix - 6, y, w + 12, 40, 'csec:' + i); if (small) y += 46; else ix += w + 46; });
+  if (c.nest) y = ringNest(c, g, hg, hit, T, groups, small ? wmax : Math.min(WC, 760)); else groups.forEach((q, i) => { const e = T(ix, y + 30, q.t, 32), w = e.getComputedTextLength(); if (!small && ix > 0 && ix + w > WC) { ix = 0; y += 50; e.setAttribute('x', 0); e.setAttribute('y', y + 30); } hit(ix - 6, y, w + 12, 40, 'csec:' + i); if (small) y += 46; else ix += w + 46; });
   y += small ? 40 : 96;
   groups.forEach((q, gi) => {
-    secY.push(y - 8); T(0, y + 30, q.t, 32); el('path', {d: `M0 ${y + 44}H${WC.toFixed(0)}`, stroke: S.ink, 'stroke-width': 1.2}, g); y += 78;
+    secY.push(y - 8); const he = T(0, y + 30, KOD ? KOD.misc[q.t] || q.t : q.t, 32), hw = he.getComputedTextLength(); if (hw > WC) he.style.fontSize = (32 * WC / hw).toFixed(1) + 'px'; el('path', {d: `M0 ${y + 44}H${WC.toFixed(0)}`, stroke: S.ink, 'stroke-width': 1.2}, g); y += 78;
     let x = 0, rh = 0;
     for (const f of blocks[gi]) {
       if (x > 0 && x + f.w > WC) { x = 0; y += rh + GY; rh = 0; }
@@ -1927,10 +1978,10 @@ function koMerge(a, b) {           // b에 있는 글만 a 위에 덮는다
 function koData(j, lg, gm, sk, ms, cs, cr) {
   const K = KOD;
   for (const [k, n] of Object.entries(j.nodes)) {
-    n.en0 = n.en; n.en = n.ko || n.en;
+    n.en0 = n.en; const br = (n.ko || '').includes('|') ? n.ko.split('|') : null; if (br) n.ko = br.join(' '); n.en = n.ko || n.en;
     if (n.kind === 'center') { n.label.forEach(l => { l.t = K.ui[l.t] || l.t; }); continue; }
     const st = n.label[0], out = []; let cur = ''; const mx = n.shape === 1 ? 5 : 9;
-    for (const w of (n.ko || n.en0).replace('(', ' (').split(' ')) { const t = cur ? cur + ' ' + w : w; if (cur && (w[0] === '(' || t.replace(/[ ·]/g, '').length > mx)) { out.push(cur); cur = w; } else cur = t; } out.push(cur);
+    for (const w of (n.ko || n.en0).replace('(', ' (').split(' ')) { const t = cur ? cur + ' ' + w : w; if (cur && (w[0] === '(' || t.replace(/[ ·]/g, '').length > mx)) { out.push(cur); cur = w; } else cur = t; } out.push(cur); if (br) out.splice(0, out.length, ...br);
     n.label = out.map((t, i) => ({...st, t, dy: 8.4 + (i - (out.length - 1) / 2) * 26})); if (n.shape !== 1) { n.hw = Math.max(...out.map(t => [...t].reduce((a, c) => a + (c.charCodeAt(0) > 0x2E80 ? 22.5 : 11), 0))) / 2 + 4; n.hh = out.length * 13 + 8; }
   }
   for (const [k, t] of Object.entries(K.notes)) if (j.notes[k]) j.notes[k].text = t;
@@ -1988,8 +2039,10 @@ Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {
              fetch('circuits.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {circuits: []}).catch(() => ({circuits: []})),
              LANG === 'ko' ? fetch('ko.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null) : null,
              fetch('data.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {data: []}).catch(() => ({data: []}))]).then(([j, lg, gm, sk, ms, cs, cr, ko, dt]) => {
-  DATA = (dt && dt.data) || []; if (LANG === 'ko') for (const [k, w] of Object.entries((gm && gm.node_words) || {})) if (j.nodes[k] && w.ko) j.nodes[k].ko = w.ko; for (const [k, t] of Object.entries((gm && gm.note_text) || {})) if (j.notes[k]) j.notes[k].text = t;
+  DATA = (dt && dt.data) || []; if (LANG === 'ko') for (const [k, w] of Object.entries((gm && gm.node_words) || {})) if (j.nodes[k] && w.ko) j.nodes[k].ko = w.ko; if (LANG !== 'ko') for (const [k, w] of Object.entries((gm && gm.node_words) || {})) { const n = j.nodes[k]; if (!n || !w.en) continue; const st = n.label[0], keep = n.label.filter(l => l.t === 'MY INTERVENTION'), hx = st.cls === 'a' || n.shape !== 1; n.en = w.en.join(' '); n.label = [...w.en.map((t, i) => ({...st, t, dy: 8.4 + (i - (w.en.length - 1) / 2) * 25.7})), ...keep]; if (n.shape !== 1) { n.hw = Math.max(...w.en.map(t => t.length)) * 7.05 + 4; n.hh = w.en.length * 13 + 8; } }   // 영어 화면도 기록의 말과 숫자로
+  for (const [k, t] of Object.entries((gm && gm.note_text) || {})) if (j.notes[k]) j.notes[k].text = t;
   for (const [k, t] of Object.entries((gm && gm.note_src) || {})) if (j.notes[k]) j.notes[k].src = t;
+  for (const k of (gm && gm.hide_nums) || []) { j.tags = j.tags.filter(t => t.piece == null || !j.pieces[t.piece] || j.pieces[t.piece].num !== k); for (const pc of j.pieces) if (pc.num === k) pc.num = ''; delete j.notes[k]; }   // 저자가 지도에서 내린 관계
   if (ms && ms.measures) ms.measures = ms.measures.filter(m => m.status !== 3);
   if (ko) { KOD = ko; koData(j, lg, gm, sk, ms, cs, cr); }
   S = j; LEDGER = lg || {records: []}; GRAM = gm || {}; for (const [k, u] of Object.entries(GRAM.note_urls || {})) if (j.notes[k]) j.notes[k].url = u; SK = sk; MEAS = (ms && ms.measures) || []; S.red = S.ink;   // 2026-12-24: 빨강을 없앴다. 구분은 선 모양(실선 · 점선 · 끊김 · 점)으로만

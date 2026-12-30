@@ -7,7 +7,7 @@
    "nums": [
     "B–14"
    ],
-   "title": "FRONT AND DEPTH OF THE 84 SQ M UNIT",
+   "title": "SAME 84 M², WIDER FRONT · 2, 3, 4 BAYS",
    "kind": "plans",
    "status": 1,
    "g": {
@@ -29,12 +29,20 @@
      }
     ]
    },
-   "text": "Front and depth of three typical 84 sq m units used in an energy study: two bays 9.3 × 11.7 m, three bays 12.2 × 11.0 m, four bays 14.6 × 9.6 m. The front grows by 57% while the legal area stays. At 1.5 m deep, the uncounted strip along the front alone would be 14.0, 18.3 and 21.9 sq m (calculated here). These are representative models, not a statistical sample.",
-   "n": "3 typical models",
-   "src": "Kim C. 2019, KIEAE Journal",
+   "text": "A bay is one room’s width along the front. The legal area stays 84 sq m while the front goes from 9.3 m with two bays to 14.6 m with four, and the balcony strip in front, which is not counted, from 14.0 to 21.9 sq m (worked out here from three model units). Two bays belong to the 1980s, three to the 1990s, four to the 2000s. In 391 plans the balcony of the 84–85 sq m unit grew from 11.5 sq m before 1980 to 30.11 after 2006; the authors put it down to wider fronts and more bays.",
+   "n": "3 model units · 391 plans",
+   "src": "Kim C. 2019, KIEAE Journal · Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2)",
    "url": "https://www.kieae.kr/_PR/view/?aidx=19463&bidx=2076",
-   "note": "SAME SCALE · TYPICAL MODELS, NOT A SAMPLE",
+   "note": "",
    "more": [
+    [
+     "391 plans: balcony area by period",
+     "https://koreascience.kr/article/JAKO201414753675382.pdf"
+    ],
+    [
+     "Two, three, four rooms on the front, by decade",
+     "https://koreascience.kr/article/CFKO200803657006376.pdf"
+    ],
     [
      "Park et al. 2012: bays increase after the balcony rule",
      "https://koreascience.kr/article/JAKO201230360545273.page?lang=en"
@@ -363,7 +371,7 @@
      }
     ]
    },
-   "text": "Average ratio of Seoul apartments of 100 homes or more by completion: 194.6% before 1990, 288.0% in 1990–2000, 253.1% in 2001–2010. The ceiling for general residential land was raised to 400% in 1990. A separate count of 2,172 complexes gives 186% (1980s), 276% (1990s), 261% (2000s). The 1990s stock sits at the ceiling, which is what later blocks its rebuilding.",
+   "text": "Average ratio of Seoul apartments of 100 homes or more by completion: 194.6% before 1990, 288.0% in 1990–2000, 253.1% in 2001–2010. The ceiling for general residential land was raised to 400% in 1990, lowered to 300% in 1998 and to 250% in 2000. A separate count of 2,172 complexes gives 186% (1980s), 276% (1990s), 261% (2000s). The 1990s stock sits at the ceiling, which is what later blocks its rebuilding.",
    "n": "Seoul, estates of 100+ homes",
    "src": "R114 via Asia Economy 2026 · Hwang 2018 · Seoul Shinmun 2000",
    "url": "https://view.asiae.co.kr/article/2026061209184031001",
@@ -2285,6 +2293,242 @@
     ]
    ],
    "note": "LENGTH OF TIME TO SCALE · PLACE IN THE DAY NOT"
+  },
+  {
+   "id": "M47",
+   "host": "FAR",
+   "nums": [
+    "U–3",
+    "03–2"
+   ],
+   "title": "THE CEILING AND WHAT WAS BUILT · SEOUL, 1979–2026",
+   "kind": "steps",
+   "status": 1,
+   "off": true,
+   "cluster": "BUILDING",
+   "g": {
+    "x0": 1977,
+    "x1": 2027,
+    "kx": 8,
+    "max": 420,
+    "line": [
+     [
+      1979,
+      180,
+      2,
+      -7
+     ],
+     [
+      1985,
+      250,
+      2,
+      -7
+     ],
+     [
+      1990.3,
+      300,
+      -4,
+      -7,
+      "end"
+     ],
+     [
+      1990.9,
+      400,
+      4,
+      -7
+     ],
+     [
+      1998,
+      300,
+      6,
+      -7
+     ],
+     [
+      2000.5,
+      250,
+      6,
+      -7
+     ]
+    ],
+    "built": [
+     {
+      "a": 1979,
+      "b": 1990,
+      "v": 194.6
+     },
+     {
+      "a": 1990,
+      "b": 2001,
+      "v": 288
+     },
+     {
+      "a": 2001,
+      "b": 2011,
+      "v": 253.1
+     }
+    ],
+    "years": [
+     1979,
+     1990,
+     2000,
+     2010,
+     2026
+    ],
+    "k": [
+     "CEILING",
+     "BUILT, AVERAGE"
+    ]
+   },
+   "text": "The ceiling on general residential land in Seoul: 180% in 1979, 250% in 1985, 300% and then 400% in 1990, 300% in 1998, 250% from 2000 for the densest class. Below it, the average of the estates of 100 homes or more finished in each period: 194.6%, 288.0%, 253.1%. The first period includes everything finished before 1990.",
+   "n": "Seoul",
+   "src": "Asia Economy 11 Jun 2026 · R114 via Asia Economy 2026 · Seoul Shinmun 17 Jun 2000",
+   "url": "https://view.asiae.co.kr/en/article/2026061110450308533",
+   "more": [
+    [
+     "Seoul Shinmun 17 Jun 2000",
+     "https://www.seoul.co.kr/news/2000/06/17/20000617025006"
+    ],
+    [
+     "Seoul, 15 Sep 2003",
+     "https://mediahub.seoul.go.kr/archives/138525"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "id": "M48",
+   "host": "NEWTOWN",
+   "nums": [
+    "I–3"
+   ],
+   "title": "WHAT BECAME APARTMENTS",
+   "kind": "become",
+   "status": 1,
+   "off": true,
+   "cluster": "A PLACE",
+   "g": {
+    "rows": [
+     {
+      "q": "paddy",
+      "t": "PADDY · FIELD",
+      "p": "BUNDANG, 1989",
+      "n": "69% OF THE LAND"
+     },
+     {
+      "q": "green",
+      "t": "GREENBELT",
+      "p": "CHANGNEUNG · DAEJANG",
+      "n": "OVER 90%"
+     },
+     {
+      "q": "hill",
+      "t": "HILLSIDE",
+      "p": "NANGOK, 1972 → 2006",
+      "n": "2,600 → 3,322 HOMES"
+     },
+     {
+      "q": "low",
+      "t": "LOW-RISE",
+      "p": "HANNAM 3",
+      "n": "3,244 PARCELS"
+     },
+     {
+      "q": "apt0",
+      "t": "APARTMENTS",
+      "p": "DUNCHON",
+      "n": "5,930 → 12,032 HOMES"
+     }
+    ]
+   },
+   "text": "Five kinds of ground that became apartments. The last kind is apartments. The textures are drawn by hand of the kind of ground, not from a survey.",
+   "n": "6 places",
+   "src": "Hankook Ilbo 9 Feb 2010 · Segye Ilbo 7 May 2019 · Seoul Shinmun 20 Aug 2004",
+   "url": "https://www.hankookilbo.com/news/article/201002090069736019",
+   "more": [
+    [
+     "Greenbelt: Changneung, Daejang",
+     "https://www.segye.com/newsView/20190507512010"
+    ],
+    [
+     "Nangok",
+     "https://go.seoul.co.kr/news/newsView.php?id=20040820055001"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "id": "M49",
+   "host": "SK_PERMEAB",
+   "nums": [
+    "B–2"
+   ],
+   "title": "ONE PIECE OF GROUND · TOKYO, NEW YORK, SEOUL",
+   "kind": "areas",
+   "status": 1,
+   "off": true,
+   "cluster": "URBAN FABRIC",
+   "g": {
+    "k": 0.2,
+    "items": [
+     {
+      "t": "TOKYO",
+      "s": "BLOCK",
+      "l": "1,000 M²",
+      "w": 31.6,
+      "h": 31.6,
+      "b": 1
+     },
+     {
+      "t": "NEW YORK",
+      "s": "BLOCK",
+      "l": "180 × 76 M",
+      "w": 180,
+      "h": 76,
+      "b": 1
+     },
+     {
+      "t": "SEOUL, GANGNAM",
+      "s": "SUPERBLOCK",
+      "l": "500 × 500 M",
+      "w": 500,
+      "h": 500
+     },
+     {
+      "t": "SEOUL, DUNCHON",
+      "s": "ONE ESTATE",
+      "l": "460,000 M²",
+      "w": 678,
+      "h": 678,
+      "b": 1
+     },
+     {
+      "t": "NEW YORK",
+      "s": "STUYVESANT TOWN",
+      "l": "640 × 660 M",
+      "w": 640,
+      "h": 660
+     }
+    ]
+   },
+   "text": "Blocks and estates at the same scale. Tokyo: the most common block area, about 1,000 sq m. New York: a typical Manhattan block. Gangnam: the average superblock, about 500 m a side, which holds many streets inside. Dunchon: Olympic Park Foreon, 460,000 sq m, one estate. Tokyo and Dunchon are drawn as squares of their area. Stuyvesant Town is drawn at its greatest length and width.",
+   "n": "5 pieces of ground",
+   "src": "J. Phys. Soc. Jpn. 92, 104801 (2023) · Korea Economic Daily 30 Jul 2025 · Kim Sung Hong 2016 · E-Today 29 Nov 2022",
+   "url": "https://www.hankyung.com/article/202507301093i",
+   "more": [
+    [
+     "Tokyo block sizes",
+     "https://journals.jps.jp/doi/10.7566/JPSJ.92.104801"
+    ],
+    [
+     "Gangnam superblock",
+     "https://sonomad.tistory.com/146"
+    ],
+    [
+     "Olympic Park Foreon",
+     "https://www.etoday.co.kr/news/view/2197482"
+    ]
+   ],
+   "note": ""
   }
  ]
 }

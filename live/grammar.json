@@ -17,7 +17,7 @@
   {
    "on": "add:0",
    "t": "27.7% RETURN",
-   "tt": 0.1,
+   "tt": 0.72,
    "off": 11
   },
   {
@@ -204,7 +204,6 @@
   "05–5": "Of buyers filing funding-source statements (homes over KRW 600m or in regulated areas, Jan–Aug 2024), 68.7% listed a loan from a financial institution; 44.1% in 2023.",
   "07–2": "Acquisition tax in 15 provinces and cities fell 10.4% in H1 2026; Daejeon halted 8 projects worth KRW 525.9bn.",
   "07–6": "Local tax law relieves acquisition tax for first-time buyers and for households having or raising children (also unsold homes, depopulating areas).",
-  "10–5": "",
   "*": "South-facing preference. Subscription ratios, slab against tower: 144.63 : 31.74 (2018), 17.28 : 5.65 (2026). Survey: \"if the view is good, it need not face south\" 42.6%, \"it must face south\" 35.8% (2005, 704 respondents).",
   "12–1": "New towns were planned with their own roads and rail; the renewal of the first new towns now comes with a three-stage regional transport plan.",
   "12–2": "Apartments within 500 m rose about 6.5% when a rail extension passed its feasibility review (Suwon, Q1 2020); the rise came at the announcement, before the line opened. These are nearby apartment prices, not land prices.",
@@ -228,7 +227,7 @@
   "12–3": "",
   "13–3": ""
  },
- "note_text_about": "35판 주석 글에서 '자료가 없다 / 아직 / 여기서 재지 않았다' 같은 문장과 지도 만드는 과정의 말을 뺀 것(2026-12-31). scene_v35.json은 그대로 둔다. 2026-12-31: 10–5의 글(설계비를 건축비의 5%까지 분양가에)은 아파트에 해당하지 않는다는 저자의 지적으로 지웠다. 선 자체는 35판 원본에 남아 있다.",
+ "note_text_about": "35판 주석 글에서 '자료가 없다 / 아직 / 여기서 재지 않았다' 같은 문장과 지도 만드는 과정의 말을 뺀 것(2026-12-31). scene_v35.json은 그대로 둔다.",
  "life_codes_about": "2026-12-31: A Life에서 문장 옆에 코드 문서가 갑자기 뜨는 것은 뺐다(저자: 작위적). 짝은 life_codes_off에 남겨 둔다.",
  "life_docs": {
   "C01": {
@@ -316,182 +315,410 @@
  },
  "node_words": {
   "V": {
-   "ko": "서울 아파트 14.2억"
+   "ko": "서울 아파트 14.2억",
+   "en": [
+    "SEOUL APT",
+    "KRW",
+    "1.42 BN"
+   ]
   },
   "P": {
-   "ko": "자금 조달 계획서"
+   "ko": "자금 조달 계획서",
+   "en": [
+    "FUNDING",
+    "PLAN FORM"
+   ]
   },
   "HPD": {
-   "ko": "남향 · 판상형"
+   "ko": "남향 · 판상형",
+   "en": [
+    "SOUTH",
+    "· SLAB"
+   ]
   },
   "R": {
-   "ko": "재건축 · 재개발"
+   "ko": "재건축 · 재개발",
+   "en": [
+    "REBUILD ·",
+    "REDEVELOP"
+   ]
   },
   "LJ": {
-   "ko": "전세 13.3%"
+   "ko": "전세 13.3%",
+   "en": [
+    "JEONSE",
+    "13.3%"
+   ]
   },
   "GIFT": {
-   "ko": "증여 29.9%"
+   "ko": "증여 29.9%",
+   "en": [
+    "GIFT 29.9%"
+   ]
   },
   "SCHOOLING": {
-   "ko": "학군"
+   "ko": "학군",
+   "en": [
+    "SCHOOL ZONE"
+   ]
   },
   "UNIV": {
-   "ko": "서울대 12%"
+   "ko": "서울대 12%",
+   "en": [
+    "SEOUL NATIONAL",
+    "UNIV. 12%"
+   ]
   },
   "JOB": {
-   "ko": "임금 +50.5%"
+   "ko": "임금 +50.5%",
+   "en": [
+    "WAGES +50.5%"
+   ]
   },
   "AGEING": {
-   "ko": "30년"
+   "ko": "30년",
+   "en": [
+    "30 YEARS"
+   ]
   },
   "EXPECT": {
-   "ko": "지분 쪼개기"
+   "ko": "지분 쪼개기",
+   "en": [
+    "SPLITTING",
+    "OF SHARES"
+   ]
   },
   "LOANS": {
-   "ko": "가계부채 88.6%"
+   "ko": "가계부채|88.6%",
+   "en": [
+    "HOUSEHOLD",
+    "DEBT 88.6%"
+   ]
   },
   "PROFIT": {
-   "ko": "이자 21.5조"
+   "ko": "이자 21.5조",
+   "en": [
+    "INTEREST",
+    "KRW 21.5 TN"
+   ]
   },
   "INCENT": {
-   "ko": "위험가중치 15→20%"
+   "ko": "위험가중치 15→20%",
+   "en": [
+    "RISK WEIGHT",
+    "15 → 20%"
+   ]
   },
   "REPAY": {
-   "ko": "DSR 40%"
+   "ko": "DSR 40%",
+   "en": [
+    "DSR 40%"
+   ]
   },
   "FUTINC": {
-   "ko": "연 1,833시간"
+   "ko": "연 1,833시간",
+   "en": [
+    "1,833 HOURS",
+    "A YEAR"
+   ]
   },
   "REVENUE": {
-   "ko": "건설사 매출 61%"
+   "ko": "건설사 매출 61%",
+   "en": [
+    "61% OF",
+    "BUILDERS' SALES"
+   ]
   },
   "DEPEND": {
-   "ko": "정비 수주 27.9조"
+   "ko": "정비 수주 27.9조",
+   "en": [
+    "RENEWAL ORDERS",
+    "KRW 27.9 TN"
+   ]
   },
   "TAX": {
-   "ko": "취득세 5.2조"
+   "ko": "취득세 5.2조",
+   "en": [
+    "PURCHASE TAX",
+    "KRW 5.2 TN"
+   ]
   },
   "PUBINV": {
-   "ko": "철도 예타"
+   "ko": "철도 예타",
+   "en": [
+    "RAIL REVIEW"
+   ]
   },
   "HPROB": {
-   "ko": "유권자 관심 1위"
+   "ko": "유권자 관심 1위",
+   "en": [
+    "VOTERS'",
+    "FIRST ISSUE"
+   ]
   },
   "DEMAND": {
-   "ko": "뉴타운 공약"
+   "ko": "뉴타운 공약",
+   "en": [
+    "NEW TOWN",
+    "PLEDGE"
+   ]
   },
   "PLEDGES": {
-   "ko": "특별법 100만 세대"
+   "ko": "특별법 100만 세대",
+   "en": [
+    "SPECIAL ACT",
+    "1M HOMES"
+   ]
   },
   "VOTERS": {
-   "ko": "조합원"
+   "ko": "조합원",
+   "en": [
+    "ASSOCIATION",
+    "MEMBERS"
+   ]
   },
   "SIGN": {
-   "ko": "단지 이름 9.86자"
+   "ko": "단지 이름 9.86자",
+   "en": [
+    "ESTATE NAME",
+    "9.86 CHARACTERS"
+   ]
   },
   "LAYOUT": {
-   "ko": "판상형"
+   "ko": "판상형",
+   "en": [
+    "SLAB BLOCK"
+   ]
   },
   "FACADE": {
-   "ko": "성냥갑"
+   "ko": "성냥갑",
+   "en": [
+    "MATCHBOX"
+   ]
   },
   "ARTIC": {
-   "ko": "입면 2종"
+   "ko": "입면 2종",
+   "en": [
+    "TWO FACADE",
+    "TYPES"
+   ]
   },
   "SALE": {
-   "ko": "분양가 상한"
+   "ko": "분양가 상한",
+   "en": [
+    "SALE PRICE",
+    "CAP"
+   ]
   },
   "SUN": {
-   "ko": "동짓날 2시간"
+   "ko": "동짓날 2시간",
+   "en": [
+    "2 HOURS, ON THE",
+    "SHORTEST DAY"
+   ]
   },
   "UNRET": {
-   "ko": "전세사기 40,278건"
+   "ko": "전세사기 40,278건",
+   "en": [
+    "JEONSE FRAUD",
+    "40,278 CASES"
+   ]
   },
   "JDA": {
-   "ko": "보증금 승계 7,352건"
+   "ko": "보증금 승계 7,352건",
+   "en": [
+    "DEPOSIT TAKEN ON",
+    "7,352 HOMES"
+   ]
   },
   "RELOC": {
-   "ko": "이주 19.5만 가구"
+   "ko": "이주 19.5만 가구",
+   "en": [
+    "195,000 TO",
+    "RELOCATE"
+   ]
   },
   "ASSEMBLY": {
-   "ko": "한 단지"
+   "ko": "한 단지",
+   "en": [
+    "ONE ESTATE"
+   ]
   },
   "FAR": {
-   "ko": "용적률 300%"
+   "ko": "용적률 300%",
+   "en": [
+    "FLOOR AREA",
+    "RATIO 300%"
+   ]
   },
   "PLAN84": {
-   "ko": "84"
+   "ko": "84",
+   "en": [
+    "84"
+   ]
   },
   "BALCONY": {
-   "ko": "확장 1.5m"
+   "ko": "확장 1.5m",
+   "en": [
+    "BALCONY",
+    "+1.5 M"
+   ]
   },
   "MIX": {
-   "ko": "임대동"
+   "ko": "임대동",
+   "en": [
+    "RENTAL BLOCK"
+   ]
   },
   "CONTRIB": {
-   "ko": "기부채납 10%"
+   "ko": "기부채납 10%",
+   "en": [
+    "LAND GIVEN",
+    "10%"
+   ]
   },
   "NEWTOWN": {
-   "ko": "신도시 200만 호"
+   "ko": "신도시 200만 호",
+   "en": [
+    "NEW TOWNS",
+    "2M HOMES"
+   ]
   },
   "UNSOLD": {
-   "ko": "미분양 31,307"
+   "ko": "미분양 31,307",
+   "en": [
+    "UNSOLD",
+    "31,307"
+   ]
   },
   "EMPTY": {
-   "ko": "빈집 8.5%"
+   "ko": "빈집 8.5%",
+   "en": [
+    "EMPTY HOMES",
+    "8.5%"
+   ]
   },
   "TRANSIT": {
-   "ko": "역세권 250m"
+   "ko": "역세권 250m",
+   "en": [
+    "STATION 250 M"
+   ]
   },
   "LANDVAL": {
-   "ko": "역 500m +6.5%"
+   "ko": "역 500m +6.5%",
+   "en": [
+    "STATION 500 M",
+    "+6.5%"
+   ]
   },
   "SORTED": {
-   "ko": "30대 증여 50%"
+   "ko": "30대 증여 50%",
+   "en": [
+    "IN THEIR 30S",
+    "GIFT 50%"
+   ]
   },
   "FEES": {
-   "ko": "관리비 27.6조"
+   "ko": "관리비 27.6조",
+   "en": [
+    "FEES",
+    "KRW 27.6 TN"
+   ]
   },
   "RULES": {
-   "ko": "차단기 · 담장"
+   "ko": "차단기 · 담장",
+   "en": [
+    "BARRIER",
+    "· FENCE"
+   ]
   },
   "VALUES": {
-   "ko": "브랜드 · 투자"
+   "ko": "브랜드 · 투자",
+   "en": [
+    "BRAND",
+    "· INVESTMENT"
+   ]
   },
   "RESALE": {
-   "ko": "집 판 돈 39.6%"
+   "ko": "집 판 돈 39.6%",
+   "en": [
+    "HOME SOLD",
+    "39.6%"
+   ]
   },
   "HOLDTAX": {
-   "ko": "보유세 7.28조"
+   "ko": "보유세 7.28조",
+   "en": [
+    "HOLDING TAX",
+    "KRW 7.28 TN"
+   ]
   },
   "OLDRE": {
-   "ko": "노후 자산 80.1% 집"
+   "ko": "노후 자산|80.1% 집",
+   "en": [
+    "OLD AGE",
+    "80.1% IN HOMES"
+   ]
   },
   "OLDPOV": {
-   "ko": "노인 빈곤 39.7%"
+   "ko": "노인 빈곤|39.7%",
+   "en": [
+    "OLD-AGE",
+    "POVERTY 39.7%"
+   ]
   },
   "HPEN": {
-   "ko": "주택연금 2%"
+   "ko": "주택연금 2%",
+   "en": [
+    "HOUSING",
+    "PENSION 2%"
+   ]
   },
   "BIRTH": {
-   "ko": "출산율 0.80"
+   "ko": "출산율 0.80",
+   "en": [
+    "BIRTHS 0.80"
+   ]
   },
   "NEWLY": {
-   "ko": "신혼 대출 86.9%"
+   "ko": "신혼 대출 86.9%",
+   "en": [
+    "NEWLYWED",
+    "LOANS 86.9%"
+   ]
   },
   "TAXRELIEF": {
-   "ko": "생애최초 감면"
+   "ko": "생애최초 감면",
+   "en": [
+    "FIRST-HOME",
+    "TAX RELIEF"
+   ]
   },
   "SHAREFEE": {
-   "ko": "분담금 1.8억"
+   "ko": "분담금 1.8억",
+   "en": [
+    "MEMBER PAYS",
+    "KRW 180M"
+   ]
   },
   "TENANTCOMP": {
-   "ko": "세입자 보상 없음"
+   "ko": "재건축 세입자|보상 없음",
+   "en": [
+    "REBUILDING: NO",
+    "TENANT PAYMENT"
+   ]
   },
   "MOVELOAN": {
-   "ko": "이주비 6억"
+   "ko": "이주비 6억",
+   "en": [
+    "MOVING LOAN",
+    "KRW 600M"
+   ]
   }
  },
- "node_words_about": "2026-12-31: 다섯 원 밖의 항 이름을 분류어에서 그 항의 선에 걸린 기록의 말과 숫자로(저자 요청, 이름은 Claude의 초안 · 저자 확인 필요). 한국어 화면에만 적용, 영어는 아직 35판 이름. 기록에 없는 말(갭투자, 갈아타기, 특공, 빌라, 입대의)은 쓰지 않았다. 35판 원본(scene_v35.json)은 그대로."
+ "node_words_about": "2026-12-31: 다섯 원 밖의 항 이름을 분류어에서 그 항의 선에 걸린 기록의 말과 숫자로(저자 요청, 이름은 Claude의 초안 · 저자 확인 필요). 영어 화면에도 같은 말로(en). 기록에 없는 말(갭투자, 갈아타기, 특공, 빌라, 입대의)은 쓰지 않았다. 35판 원본(scene_v35.json)은 그대로.",
+ "hide_nums": [
+  "10–5"
+ ],
+ "hide_nums_about": "저자가 지도에서 내린 관계. 2026-12-31: 10–5(입면 → 분양가 → 생산 · 공급). 35판 원본에는 남아 있다."
 }
