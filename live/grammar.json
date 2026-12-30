@@ -76,6 +76,7 @@
   ],
   "ii": [
    "D08",
+   "C10",
    "01–1",
    "01–2",
    "01–4"
@@ -86,12 +87,13 @@
    "01–3"
   ],
   "iv": [
-   "05–6",
    "C02",
+   "05–6",
    "05–5"
   ],
   "v": [
    "D12",
+   "C12",
    "J–1",
    "J–3"
   ],
@@ -108,12 +110,14 @@
   ],
   "viii": [
    "D11",
+   "C13",
    "02–3",
    "J–1",
    "05–5"
   ],
   "ix": [
    "D09",
+   "C03",
    "N–1",
    "M08",
    "16–1"
@@ -125,22 +129,27 @@
   "xi": [
    "D04",
    "D05",
+   "C02",
    "05–6",
    "F–1",
    "05–1"
   ],
   "xii": [
    "D15",
+   "C05",
+   "C06",
    "03–1",
    "04–3",
    "M44"
   ],
   "xiii": [
+   "C08",
    "18–2",
    "18–1"
   ],
   "xiv": [
    "D13",
+   "C09",
    {
     "text": "Home pension: a couple pledge their home, keep living in it for life and receive a payment every month. The state guarantees the payment.",
     "ko": "주택연금: 집을 담보로 맡기고 그 집에 평생 살면서 매달 연금을 받는다. 지급은 국가가 보증한다.",
@@ -148,7 +157,6 @@
     "sko": "한국주택금융공사",
     "url": "https://hf.go.kr/ko/sub03/sub03_01_01_05.do"
    },
-   "C09",
    {
     "text": "The number of households in the home pension passed 150,000 in December 2025.",
     "ko": "주택연금 가입 가구는 2025년 12월 15만을 넘었다.",
@@ -214,5 +222,82 @@
   "12–3": "",
   "13–3": ""
  },
- "note_text_about": "35판 주석 글에서 '자료가 없다 / 아직 / 여기서 재지 않았다' 같은 문장과 지도 만드는 과정의 말을 뺀 것(2026-12-31). scene_v35.json은 그대로 둔다."
+ "note_text_about": "35판 주석 글에서 '자료가 없다 / 아직 / 여기서 재지 않았다' 같은 문장과 지도 만드는 과정의 말을 뺀 것(2026-12-31). scene_v35.json은 그대로 둔다.",
+ "life_codes": {
+  "ii": [
+   "C10"
+  ],
+  "iv": [
+   "C02"
+  ],
+  "v": [
+   "C12"
+  ],
+  "vi": [
+   "C01"
+  ],
+  "viii": [
+   "C13"
+  ],
+  "ix": [
+   "C03"
+  ],
+  "xi": [
+   "C02"
+  ],
+  "xii": [
+   "C05",
+   "C06"
+  ],
+  "xiii": [
+   "C08"
+  ],
+  "xiv": [
+   "C09"
+  ]
+ },
+ "life_codes_about": "A Life의 문장 옆에 놓는 코드 문서. 새로 지은 관계가 아니라 지도에 이미 있는 것만: 코드가 그 문장의 선 위에 있거나(ii, v, vi, viii), 그 문장을 받치는 기록의 선 위에 있거나(ix, xi, xiii), 같은 항에 닿거나(xii, xiv), support에 이미 든 것(iv). 한 선에 코드가 둘이면 내용으로 나눴다(J–1: v에 C12, viii에 C13). 저자 확인 필요.",
+ "life_docs": {
+  "C01": {
+   "ko": "청약 가점표 (입주자모집공고)",
+   "en": "Subscription points table (notice of sale)"
+  },
+  "C02": {
+   "ko": "대출 심사 기준",
+   "en": "Lending criteria"
+  },
+  "C03": {
+   "ko": "84㎡ 평면도",
+   "en": "84 sq m floor plan"
+  },
+  "C05": {
+   "ko": "도시정비법 제12조",
+   "en": "Urban Renewal Act, art. 12"
+  },
+  "C06": {
+   "ko": "국토계획법 시행령 제85조",
+   "en": "National Land Planning Act decree, art. 85"
+  },
+  "C08": {
+   "ko": "1세대 1주택 양도세 비과세",
+   "en": "One-home capital-gains exemption"
+  },
+  "C09": {
+   "ko": "주택연금 월지급금표",
+   "en": "Home pension payment table"
+  },
+  "C10": {
+   "ko": "학군 지도",
+   "en": "School zone map"
+  },
+  "C12": {
+   "ko": "주택임대차보호법 제3조",
+   "en": "Housing Lease Protection Act, art. 3"
+  },
+  "C13": {
+   "ko": "자금조달계획서",
+   "en": "Funding plan form"
+  }
+ },
+ "life_docs_about": "문서 이름. C01 · C02 · C03 · C08 · C09 · C10은 35판에서 저자가 적은 '코드: …' 글 그대로, 나머지는 법 · 서식 이름. 영문은 Claude가 옮긴 것."
 }

@@ -875,7 +875,7 @@ function cmpHTML(q) {             // 비교: 같은 단위의 막대 몇 개. �
 }
 function evItem(q) {              // {text, src, url, more, bars, m}
   if (!q || !q.text) return ''; const A = (t, u) => `${esc(t)}${u ? ` <a class="ext" href="${esc(u)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : ''}`;
-  return `<div class="ev"><div class="en">${q.url ? `<a href="${esc(q.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(q.text)}</a>` : esc(q.text)}</div>${cmpHTML(q)}` +
+  return `<div class="ev">${q.head ? `<div class="en" style="font-weight:700">${esc(q.head)}</div>` : ''}<div class="en">${q.url ? `<a href="${esc(q.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(q.text)}</a>` : esc(q.text)}</div>${cmpHTML(q)}` +
     (q.src ? `<div class="k">${A(q.src, q.url)}</div>` : '') + (q.more || []).map(a => `<div class="k" style="margin-top:1px">${A(a.length > 2 ? (KOD ? a[1] : a[0]) : a[0], a[a.length - 1])}</div>`).join('') +
     (q.m ? `<div class="rel" data-meas="${esc(q.m)}" style="border:0;padding:3px 20px 0 0"><span class="k">${esc(q.m)}</span></div>` : '') + `</div>`;
 }
@@ -1422,13 +1422,36 @@ async function lifePrep() {
     W.lines.forEach((l, i) => { const t = el('text', {x: 0, y: ((i - (W.lines.length - 1) / 2) * W.lh + f.size * 0.35).toFixed(1)}, cg); t.textContent = l; });
     const dp = k === 0 ? (b => toW(b.x + b.width / 2, b.y + b.height / 2))(tick.getBBox()) : toW(+dots[k - 1].getAttribute('cx'), +dots[k - 1].getAttribute('cy'));
     const dot = el('circle', {r: 0, class: 'rdf', fill: S.red, 'pointer-events': 'none'}, lay);
-    list.push({k, cg, dot, m0: NOTE === 'memo' && rd._off ? memoWorld(rd) : rd._anchor.slice(), m1: center(tgt[r]), s1: lfs / f.size, d0: rd._anchor.slice(), d1: dp, texts: tgt[r]});
+    list.push({k, cg, dot, m0: NOTE === 'memo' && rd._off ? memoWorld(rd) : rd._anchor.slice(), m1: center(tgt[r]), s1: lfs / f.size, d0: rd._anchor.slice(), d1: dp, texts: tgt[r], r});
   });
+  // 문장 옆의 코드 문서: 지도에서 그 문장에 이미 걸려 있는 코드만 (grammar.json life_codes). 원 밖 문장은 바깥쪽에, 원 안 문장은 위에
+  const cardG = el('g', {style: 'opacity:0'}, lay), LC = GRAM.life_codes || {}, LD = GRAM.life_docs || {};
+  if (list.length) {
+    const xs = list.map(q => q.d1[0]), ys = list.map(q => q.d1[1]), C0 = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2], R0 = (Math.max(...xs) - Math.min(...xs)) / 2;
+    const f1 = lfs * 0.6, f2 = lfs * 0.95, pad = lfs * 0.5, gap = lfs * 0.55;
+    for (const it of list) {
+      const ids = (LC[it.r] || []).filter(id => CODES.some(c => c.id === id)); if (!ids.length) continue;
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const t of it.texts) { const b = t.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); }
+      const tw = (x1 - x0) * LIFE_K, th = (y1 - y0) * LIFE_K, v = [it.m1[0] - C0[0], it.m1[1] - C0[1]], dl = Math.hypot(v[0], v[1]) || 1, dir = dl < R0 * 0.92 ? [0, -1] : [v[0] / dl, v[1] / dl];
+      let off = Math.abs(dir[0]) * tw / 2 + Math.abs(dir[1]) * th / 2 + gap;
+      for (const id of ids) {
+        const c = CODES.find(q => q.id === id), doc = (LD[id] || {})[KOD ? 'ko' : 'en'] || c.name, W1 = wrapText(doc, NM, f1, lfs * 5.2); _cv.font = `700 ${f2}px ${NM}`; const vw = _cv.measureText(c.value).width;
+        const cw = Math.max(vw, W1.w) + pad * 2, ch = W1.lines.length * f1 * 1.25 + f2 * 1.2 + pad * 1.7;
+        const d = off + Math.abs(dir[0]) * cw / 2 + Math.abs(dir[1]) * ch / 2, inn = dir[0] === 0 && dir[1] === -1, px = inn ? it.m1[0] + tw / 2 + gap + cw / 2 : it.m1[0] + dir[0] * d, py = inn ? it.m1[1] - ch / 2 : it.m1[1] + dir[1] * d, cg = el('g', {transform: `translate(${(px - cw / 2).toFixed(1)} ${(py - ch / 2).toFixed(1)})`}, cardG);
+        el('path', {d: inn ? `M${(it.m1[0] + tw / 2 + gap * 0.2).toFixed(1)} ${(it.m1[1] - th * 0.25).toFixed(1)}H${(px - cw / 2).toFixed(1)}` : `M${(it.m1[0] + dir[0] * (off - gap * 0.75)).toFixed(1)} ${(it.m1[1] + dir[1] * (off - gap * 0.75)).toFixed(1)}L${(px - dir[0] * (d - off)).toFixed(1)} ${(py - dir[1] * (d - off)).toFixed(1)}`, stroke: S.ink, 'stroke-width': (LW * 0.5).toFixed(2), fill: 'none'}, cardG);
+        el('rect', {x: 0, y: 0, width: cw.toFixed(1), height: ch.toFixed(1), fill: '#fff', stroke: S.ink, 'stroke-width': (LW * 0.8).toFixed(2)}, cg);
+        W1.lines.forEach((l, i) => { const t = el('text', {x: pad.toFixed(1), y: (pad * 0.85 + f1 * (0.85 + i * 1.25)).toFixed(1), style: `font-family:${NM};font-size:${f1.toFixed(2)}px;fill:${S.ink}`}, cg); t.textContent = l; });
+        const tv = el('text', {x: pad.toFixed(1), y: (pad * 0.85 + W1.lines.length * f1 * 1.25 + f2 * 0.95).toFixed(1), style: `font-family:${NM};font-size:${f2.toFixed(2)}px;font-weight:700;fill:${S.ink}`}, cg); tv.textContent = c.value;
+        const h = el('rect', {x: 0, y: 0, width: cw.toFixed(1), height: ch.toFixed(1), class: 'lifestop'}, cg); h.dataset.lact = 'gate:' + id;
+        off = d + Math.abs(dir[0]) * cw / 2 + Math.abs(dir[1]) * ch / 2 + gap * 0.5;
+      }
+    }
+  }
   const r = stage.getBoundingClientRect(), nar = r.width < 760;      // 좁은 화면에서는 문장과 원만 재서 폭에 꽉 채운다
-  const bm = nar ? (() => { faintC.forEach(c => { c.style.display = 'none'; }); const b = lay.getBBox(); faintC.forEach(c => { c.style.display = ''; }); return b; })() : bb;
+  const bm = nar ? (() => { faintC.forEach(c => { c.style.display = 'none'; }); const b = lay.getBBox(); faintC.forEach(c => { c.style.display = ''; }); return b; })() : lay.getBBox();
   const k1 = Math.min((r.width - (nar ? 16 : 120)) / bm.width, (r.height - 170) / bm.height);
   const V1 = {k: k1, tx: r.width / 2 - (bm.x + bm.width / 2) * k1, ty: (r.height + 50) / 2 - (bm.y + bm.height / 2) * k1};
-  LIFE = {lay, list, arcs, faintC, rest, tick, fadeA, fadeH, orig, stepPaths, sel: null, V0: {...view}, V1};
+  LIFE = {lay, list, arcs, faintC, rest, tick, fadeA, fadeH, orig, stepPaths, cardG, sel: null, V0: {...view}, V1};
 }
 function lifeView(t) {          // 화면 가운데를 옮기며, 배율은 곱으로
   const r = stage.getBoundingClientRect(), A = LIFE.V0, B = LIFE.V1, p = ease(seg(t, 0.46, 0.88));
@@ -1447,7 +1470,7 @@ function lifeApply(t) {
     for (const e of it.texts) e.style.opacity = X;
   }
   Lf.arcs.forEach((e, j) => { const q = j / Math.max(1, Lf.arcs.length - 1); e.style.opacity = seg(t, 0.62 + 0.28 * q, 0.7 + 0.28 * q); });
-  const O = seg(t, 0.8, 0.96); for (const e of [...Lf.rest, ...Lf.faintC]) e.style.opacity = O; Lf.tick.style.opacity = X;
+  const O = seg(t, 0.8, 0.96); for (const e of [...Lf.rest, ...Lf.faintC]) e.style.opacity = O; Lf.tick.style.opacity = X; if (Lf.cardG) Lf.cardG.style.opacity = seg(t, 0.9, 1);
   lifeView(t);
 }
 function lifeCleanup() {
@@ -1612,7 +1635,7 @@ function showBandStep(i) {       // 걸음 하나: 숫자, 법, 빠지는 쪽, �
     ((d.recs || []).length ? `<div class="sub2"></div>` + ringRecs(d.recs) : ''));
 }
 function supRec(q) {             // 근거 하나. 링크가 없는 것은 싣지 않는다
-  if (typeof q === 'string') { const d = DATA.find(x => x.id === q); if (d) return evItem(dataRec(d)); const n = S.notes[q], c = CODES.find(x => x.id === q), m = MEAS.find(x => x.id === q); q = n || c || m; if (!q) return ''; q = {text: q.text, src: q.src, url: q.url}; }
+  if (typeof q === 'string') { const d = DATA.find(x => x.id === q); if (d) return evItem(dataRec(d)); const n = S.notes[q], c = CODES.find(x => x.id === q), m = MEAS.find(x => x.id === q), hd = c ? (((GRAM.life_docs || {})[c.id] || {})[KOD ? 'ko' : 'en'] || c.name) + ' · ' + c.value : ''; q = n || c || m; if (!q) return ''; q = {text: q.text, src: q.src, url: q.url, head: hd}; }
   else q = {text: KOD && q.ko ? q.ko : q.text, src: KOD && q.sko ? q.sko : q.src, url: q.url};
   return q.url ? evItem(q) : '';
 }
