@@ -1506,6 +1506,51 @@
    "src": "Segye Ilbo 7 May 2019 · records M24, M40 and X–5 of this map",
    "sko": "세계일보 2019.5.7 · 이 지도의 M24, M40, X–5 기록",
    "url": "https://www.segye.com/newsView/20190507512010"
+  },
+  {
+   "id": "D40",
+   "nums": [
+    "N–3"
+   ],
+   "text": "A balcony is not counted as floor area up to 1.5 m of depth along the longest outer wall. What is not counted is in neither the size of the unit nor the floor area ratio; the market calls it ‘service area’. The depth became 1.5 m in 1988, and since December 2005 the balcony may be made into a room. An 84 sq m unit then uses 111.95 sq m.",
+   "ko": "발코니는 가장 긴 외벽을 따라 깊이 1.5m까지 바닥면적에 넣지 않는다. 넣지 않는 면적은 세대 크기에도 용적률에도 잡히지 않는다. 시장은 이것을 ‘서비스 면적’이라 부른다. 이 깊이는 1988년에 1.5m가 됐고, 2005년 12월부터는 발코니를 방으로 바꿀 수 있다. 그렇게 하면 84㎡ 세대가 111.95㎡를 쓴다.",
+   "law": {
+    "q": "노대등이 접한 가장 긴 외벽에 접한 길이에 1.5미터를 곱한 값을 뺀 면적을 바닥면적에 산입한다",
+    "ref": "건축법 시행령 제119조 제1항 제3호 나목",
+    "url": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=689"
+   },
+   "bars": [
+    [
+     "Sold as",
+     "분양할 때의 크기",
+     84.76,
+     "84.76 m²",
+     0
+    ],
+    [
+     "Used, balcony made into rooms",
+     "발코니를 방으로 쓴 면적",
+     111.95,
+     "111.95 m²",
+     1
+    ]
+   ],
+   "barsko": [
+    "84.76㎡",
+    "111.95㎡"
+   ],
+   "cap": "84–85 sq m units in Gangnam, Seocho and Songpa (M05)",
+   "capko": "강남 · 서초 · 송파의 84~85㎡형 (M05)",
+   "src": "Enforcement Decree of the Building Act, art. 119, as set out by MOLIT · Park, Park & Chun 2014",
+   "sko": "건축법 시행령 제119조, 국토교통부 · Park, Park & Chun 2014",
+   "url": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=689",
+   "more": [
+    [
+     "History of the 1.5 m: 1988, 2000, 2005",
+     "1.5m의 연혁: 1988, 2000, 2005",
+     "https://koreascience.kr/article/JAKO200617639066742.pdf"
+    ]
+   ]
   }
  ]
 }

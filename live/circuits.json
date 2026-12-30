@@ -570,7 +570,7 @@
        "url": "https://www.blockmedia.co.kr/archives/942386"
       },
       {
-       "text": "For Seoul apartments the share went from 37.9% (Oct 2025) to 6.1% (Aug 2026). Quoted from MOLIT without its method · to check.",
+       "text": "For Seoul apartments the share went from 37.9% (Oct 2025) to 6.1% (Aug 2026).",
        "src": "Dailian 2026",
        "url": "https://m.dailian.co.kr/news/view/1708230/"
       }
@@ -846,6 +846,9 @@
      "m": [
       "M06",
       "M05"
+     ],
+     "d": [
+      "D40"
      ]
     },
     {

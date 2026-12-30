@@ -286,7 +286,7 @@
      }
     ]
    },
-   "text": "Seoul's 1999 plan for five low-density apartment districts set the ratio at 270%, with up to 15% more for small units and public land. Plans fixed in 2000: Jamsil 117% → 268%, Cheongdam · Dogok 85% → 270%. A further 21 records (67–120% → 269–283%) come from a pasted text (to check).",
+   "text": "Seoul's 1999 plan for five low-density apartment districts set the ratio at 270%, with up to 15% more for small units and public land. Plans fixed in 2000: Jamsil 117% → 268%, Cheongdam · Dogok 85% → 270%.",
    "n": "Five districts, 43 estates",
    "src": "Seoul Shinmun 1999, 2000",
    "url": "https://www.seoul.co.kr/news/2000/09/09/20000909017005",
@@ -903,7 +903,7 @@
     "t": "4.483 KM²",
     "t2": "FARMLAND 1.922 KM²"
    },
-   "text": "In 2003 the U-shaped main zone of 4.483 sq km was designated and the 1.922 sq km inside it was left out because it was prime farmland. In 2011 it was taken in, making 6.405 sq km. That the area grew spring onions, and was salt pans before that, comes from an open wiki and is to be checked.",
+   "text": "In 2003 the U-shaped main zone of 4.483 sq km was designated and the 1.922 sq km inside it was left out because it was prime farmland. In 2011 it was taken in, making 6.405 sq km.",
    "n": "Myeongji, Busan",
    "src": "Seoul Shinmun 2011",
    "url": "https://go.seoul.co.kr/news/newsView.php?id=20111215016015",
@@ -1186,7 +1186,7 @@
    ],
    "title": "PARKING FOR 100 HOMES, BEFORE AND AFTER REBUILDING",
    "kind": "grids",
-   "status": 2,
+   "status": 3,
    "g": {
     "cols": 14,
     "u": 4,
@@ -1206,12 +1206,13 @@
      }
     ]
    },
-   "text": "Jamsil and Banpo low-density reconstructions together: homes 25,370 → 30,333 (×1.20), parking spaces 12,409 → 42,756 (×3.45), that is 49 → 141 spaces for every 100 homes. From a pasted text citing a Seoul report (to check).",
+   "text": "Jamsil and Banpo low-density reconstructions together: homes 25,370 → 30,333 (×1.20), parking spaces 12,409 → 42,756 (×3.45), that is 49 → 141 spaces for every 100 homes.",
    "n": "As pasted",
    "src": "Pasted text, citing a Seoul report",
    "url": "",
-   "note": "TO CHECK",
-   "cluster": "GROUND · ACCESS"
+   "note": "",
+   "cluster": "GROUND · ACCESS",
+   "hidden_why": "2026-12-31: 출처가 붙여 받은 글 · 광고성 글뿐이라 확인되지 않음. 저자 요청으로 지도에서 내림(자료는 남김)."
   },
   {
    "id": "M20",
@@ -1222,7 +1223,7 @@
    ],
    "title": "COMMON FEE PER SQ M FALLS WITH SIZE: 1,686 → 1,333 WON",
    "kind": "mark",
-   "status": 2,
+   "status": 3,
    "g": {
     "unit": "",
     "max": 1800,
@@ -1249,12 +1250,13 @@
      }
     ]
    },
-   "text": "Common management fee per sq m of floor area, April 2026: 1,686 won in estates of 150–299 homes, 1,437, 1,376, and 1,333 won in estates of 1,000 or more. Quoted from K-apt in a marketing text (to check).",
+   "text": "Common management fee per sq m of floor area, April 2026: 1,686 won in estates of 150–299 homes, 1,437, 1,376, and 1,333 won in estates of 1,000 or more.",
    "n": "K-apt, as quoted",
    "src": "K-apt as quoted in a sales column 2026",
    "url": "https://brunch.co.kr/@2002cta/4570",
-   "note": "TO CHECK",
-   "cluster": "GROUND · ACCESS"
+   "note": "",
+   "cluster": "GROUND · ACCESS",
+   "hidden_why": "2026-12-31: 출처가 붙여 받은 글 · 광고성 글뿐이라 확인되지 않음. 저자 요청으로 지도에서 내림(자료는 남김)."
   },
   {
    "id": "M27",

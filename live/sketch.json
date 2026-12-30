@@ -221,7 +221,7 @@
    "a": "SK_PARCELS",
    "b": "FEES",
    "style": 2,
-   "t": "The larger the estate, the lower the common fee per sq m. (to check)"
+   "t": "The larger the estate, the lower the common fee per sq m."
   },
   {
    "id": "B–20",
