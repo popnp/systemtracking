@@ -898,7 +898,9 @@
   "SLAB · SOUTH": "판상형 · 남향",
   "PARKING · PILOTI": "주차 · 필로티",
   "VERANDA": "베란다",
-  "FLOOR AREA RATIO · HEIGHT": "용적률 · 층수"
+  "FLOOR AREA RATIO · HEIGHT": "용적률 · 층수",
+  "WHAT STOOD THERE": "전에 있던 것",
+  "30 YEARS LATER · FLOOR AREA RATIO": "30년 뒤 · 용적률"
  },
  "src": {
   "Annual reports": "연간 보고서",
