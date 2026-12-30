@@ -311,14 +311,35 @@
    "nums": [
     "16–1"
    ],
-   "text": "Of 20.181 million homes, 65.8% are apartments (Nov 2025). In 2000 the share was 47.7%.",
-   "ko": "전국 주택 2,018만 1천 호 가운데 65.8%가 아파트다(2025년 11월). 2000년에는 47.7%였다.",
+   "text": "Of 20.18 million homes, 13.29 million are apartments: 65.8% (Nov 2025). In 1975 the share was 1.9%.",
+   "ko": "전국 주택 2,018만 호 가운데 1,329만 호, 65.8%가 아파트다(2025년 11월). 1975년에는 1.9%였다.",
    "bars": [
+    [
+     "1975",
+     "1975년",
+     1.9,
+     "1.9%",
+     0
+    ],
+    [
+     "1990",
+     "1990년",
+     22.7,
+     "22.7%",
+     0
+    ],
     [
      "2000",
      "2000년",
      47.7,
      "47.7%",
+     0
+    ],
+    [
+     "2010",
+     "2010년",
+     58.4,
+     "58.4%",
      0
     ],
     [
@@ -331,10 +352,20 @@
    ],
    "cap": "apartments, share of all homes",
    "capko": "전체 주택 중 아파트",
-   "src": "Statistics Korea, Population and Housing Census 2025, 28 Jul 2026",
-   "sko": "국가데이터처 「2025년 인구주택총조사」 2026.7.28",
+   "src": "Statistics Korea, Population and Housing Census 2025, 28 Jul 2026 · e-National Index, housing stock by type",
+   "sko": "국가데이터처 「2025년 인구주택총조사」 2026.7.28 · e-나라지표 「유형별 재고주택 현황」",
    "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=284799",
    "more": [
+    [
+     "e-National Index, 2000–2022",
+     "e-나라지표, 2000~2022년",
+     "https://www.index.go.kr/unify/idx-info.do?idxCd=1242"
+    ],
+    [
+     "SBS, census figures for 1975 and 1990",
+     "SBS, 1975 · 1990년 총조사 수치",
+     "https://premium.sbs.co.kr/article/If9QSnppu6"
+    ],
     [
      "Newsis, 28 Jul 2026",
      "뉴시스 2026.7.28",
@@ -626,6 +657,517 @@
      "Census 2025, households",
      "2025년 인구주택총조사, 가구",
      "https://news.jkn.co.kr/post/949393"
+    ]
+   ]
+  },
+  {
+   "id": "D18",
+   "nums": [],
+   "text": "54.5% of households live in an apartment (Nov 2025); 27.2% in a detached house, 10.8% in row or multiplex housing. The share passed half in 2018.",
+   "ko": "가구의 54.5%가 아파트에 산다(2025년 11월). 단독주택 27.2%, 연립 · 다세대 10.8%. 절반을 넘은 것은 2018년이다.",
+   "bars": [
+    [
+     "Apartment",
+     "아파트",
+     54.5,
+     "54.5%",
+     1
+    ],
+    [
+     "Detached house",
+     "단독주택",
+     27.2,
+     "27.2%",
+     0
+    ],
+    [
+     "Row · multiplex",
+     "연립 · 다세대",
+     10.8,
+     "10.8%",
+     0
+    ]
+   ],
+   "cap": "households, by the home they live in",
+   "capko": "사는 집의 종류별 가구",
+   "src": "Statistics Korea, Population and Housing Census 2025, briefing of 28 Jul 2026",
+   "sko": "국가데이터처 「2025년 인구주택총조사」 브리핑 2026.7.28",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=156772432",
+   "more": [
+    [
+     "Newsis, 29 Aug 2019: 50.1% in 2018",
+     "뉴시스 2019.8.29: 2018년 50.1%",
+     "https://www.newsis.com/view/NISX20190829_0000754688"
+    ]
+   ]
+  },
+  {
+   "id": "D19",
+   "nums": [],
+   "text": "Of 601,811 home sales in January–October 2025, 472,373 were apartments: 78.5%. In 2022 the share was 58.2%.",
+   "ko": "2025년 1~10월 주택 매매 601,811건 가운데 472,373건, 78.5%가 아파트다. 2022년에는 58.2%였다.",
+   "bars": [
+    [
+     "Apartment",
+     "아파트",
+     78.5,
+     "78.5%",
+     1
+    ],
+    [
+     "Multiplex",
+     "다세대",
+     11.5,
+     "11.5%",
+     0
+    ],
+    [
+     "Detached",
+     "단독",
+     6.3,
+     "6.3%",
+     0
+    ],
+    [
+     "Row",
+     "연립",
+     2.6,
+     "2.6%",
+     0
+    ],
+    [
+     "Multi-household",
+     "다가구",
+     1.1,
+     "1.1%",
+     0
+    ]
+   ],
+   "cap": "home sales by type, Jan–Oct 2025",
+   "capko": "유형별 주택 매매, 2025년 1~10월",
+   "src": "Korea Real Estate Board, sales by type of home, in Etoday 14 Dec 2025",
+   "sko": "한국부동산원 주택 유형별 매매 현황, 이투데이 2025.12.14",
+   "url": "https://www.etoday.co.kr/news/view/2535722"
+  },
+  {
+   "id": "D20",
+   "nums": [],
+   "text": "Of about 280,000 homes built in January–October 2025, about 250,000 are apartments; 16,000 are detached houses and 10,000 row or multiplex homes.",
+   "ko": "2025년 1~10월에 지은 주택 약 28만 호 가운데 약 25만 호가 아파트다. 단독주택 1만 6천 호, 연립 · 다세대 1만 호.",
+   "bars": [
+    [
+     "Apartment",
+     "아파트",
+     250,
+     "250,000",
+     1
+    ],
+    [
+     "Detached house",
+     "단독주택",
+     16,
+     "16,000",
+     0
+    ],
+    [
+     "Row · multiplex",
+     "연립 · 다세대",
+     10,
+     "10,000",
+     0
+    ]
+   ],
+   "barsko": [
+    "25만 호",
+    "1만 6천 호",
+    "1만 호"
+   ],
+   "cap": "homes built, Jan–Oct 2025",
+   "capko": "지은 주택, 2025년 1~10월",
+   "src": "Statistics Korea, Population and Housing Census 2025, briefing of 28 Jul 2026",
+   "sko": "국가데이터처 「2025년 인구주택총조사」 브리핑 2026.7.28",
+   "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156772432"
+  },
+  {
+   "id": "D21",
+   "nums": [],
+   "text": "By the OECD’s count of flats (apartments together with row and multiplex housing) Korea has the highest share among its members: 75.0% of homes in 2020, with Spain second at 66.1%. In the EU 47.7% of people live in a flat; in Ireland about one in ten.",
+   "ko": "OECD가 세는 공동주택(아파트에 연립 · 다세대를 더한 것) 비율은 한국이 회원국 가운데 가장 높다. 2020년 주택의 75.0%, 2위 스페인이 66.1%. EU에서는 인구의 47.7%가 공동주택에 살고, 아일랜드는 열에 하나쯤이다.",
+   "bars": [
+    [
+     "Korea · OECD 2020",
+     "한국 · OECD 2020",
+     75.0,
+     "75.0%",
+     1
+    ],
+    [
+     "Spain · OECD 2020",
+     "스페인 · OECD 2020",
+     66.1,
+     "66.1%",
+     0
+    ],
+    [
+     "EU · Eurostat 2023",
+     "EU · 유로스타트 2023",
+     47.7,
+     "47.7%",
+     0
+    ],
+    [
+     "Ireland · Eurostat 2023",
+     "아일랜드 · 유로스타트 2023",
+     10,
+     "≈10%",
+     0
+    ]
+   ],
+   "cap": "share in flats · OECD counts homes, Eurostat people",
+   "capko": "공동주택 비율 · OECD는 주택, 유로스타트는 인구 기준",
+   "src": "OECD Affordable Housing Database, HM1.5 · Eurostat, Housing in Europe 2024",
+   "sko": "OECD Affordable Housing Database HM1.5 · 유로스타트 「Housing in Europe 2024」",
+   "url": "https://t4.oecd.org/social/family/HM1-5-Housing-stock-by-dwelling-type.pdf",
+   "more": [
+    [
+     "SBS, the 2020 figures",
+     "SBS, 2020년 수치",
+     "https://premium.sbs.co.kr/article/If9QSnppu6"
+    ],
+    [
+     "Eurostat, Housing in Europe 2024",
+     "유로스타트 Housing in Europe 2024",
+     "https://ec.europa.eu/eurostat/web/interactive-publications/housing-2024"
+    ]
+   ]
+  },
+  {
+   "id": "D22",
+   "nums": [
+    "N–1"
+   ],
+   "codes": [
+    "C03"
+   ],
+   "text": "A new home of 85 sq m or less is sold without VAT. Above the line, 10% is added to the price of the building.",
+   "ko": "85㎡ 이하 새집은 부가가치세 없이 판다. 이 선을 넘으면 건물값에 10%가 붙는다.",
+   "bars": [
+    [
+     "85 sq m or less",
+     "85㎡ 이하",
+     0,
+     "0%",
+     0
+    ],
+    [
+     "Above 85 sq m",
+     "85㎡ 초과",
+     10,
+     "10%",
+     1
+    ]
+   ],
+   "cap": "VAT on the building of a new home",
+   "capko": "새집 건물분 부가가치세",
+   "src": "Restriction of Special Taxation Act, art. 106",
+   "sko": "조세특례제한법 제106조",
+   "url": "https://www.law.go.kr/법령/조세특례제한법/제106조"
+  },
+  {
+   "id": "D23",
+   "nums": [
+    "N–1"
+   ],
+   "codes": [
+    "C03"
+   ],
+   "text": "Buying a home of up to KRW 600 million costs 1.1% in tax at 85 sq m or less and 1.3% above it: the rural special tax, 0.2%, is charged only above the line.",
+   "ko": "6억 원 이하 집을 살 때 세금은 85㎡ 이하 1.1%, 초과 1.3%다. 농어촌특별세 0.2%가 이 선 위에서만 붙는다.",
+   "bars": [
+    [
+     "85 sq m or less",
+     "85㎡ 이하",
+     1.1,
+     "1.1%",
+     0
+    ],
+    [
+     "Above 85 sq m",
+     "85㎡ 초과",
+     1.3,
+     "1.3%",
+     1
+    ]
+   ],
+   "cap": "tax at purchase, home up to KRW 600m",
+   "capko": "취득 때 세금, 6억 원 이하 주택",
+   "src": "Act on Special Rural Development Tax, art. 4 · rate table of Suncheon City, 2020",
+   "sko": "농어촌특별세법 제4조 · 순천시 세율표 2020",
+   "url": "https://www.law.go.kr/법령/농어촌특별세법/제4조",
+   "more": [
+    [
+     "Rate table, Suncheon City",
+     "순천시 세율표",
+     "https://www.suncheon.go.kr/board/file/bbs_0000000000011018/212/FILE_000001000018160/2020122216154914125"
+    ]
+   ]
+  },
+  {
+   "id": "D24",
+   "nums": [
+    "N–1"
+   ],
+   "codes": [
+    "C03"
+   ],
+   "text": "To apply for a private home in Seoul or Busan the deposit is KRW 3 million up to 85 sq m, 6 million up to 102, 10 million up to 135. Loans from the housing fund (Didimdol) and the first-home special supply of private housing end at 85 sq m.",
+   "ko": "서울 · 부산에서 민영주택에 청약하려면 예치금이 85㎡ 이하 300만 원, 102㎡ 이하 600만 원, 135㎡ 이하 1,000만 원이다. 주택도시기금 대출(디딤돌)과 민영주택 생애최초 특별공급은 85㎡에서 끝난다.",
+   "bars": [
+    [
+     "Up to 85 sq m",
+     "85㎡ 이하",
+     3,
+     "KRW 3m",
+     0
+    ],
+    [
+     "Up to 102",
+     "102㎡ 이하",
+     6,
+     "6m",
+     1
+    ],
+    [
+     "Up to 135",
+     "135㎡ 이하",
+     10,
+     "10m",
+     1
+    ],
+    [
+     "Any size",
+     "모든 면적",
+     15,
+     "15m",
+     1
+    ]
+   ],
+   "barsko": [
+    "300만 원",
+    "600만 원",
+    "1,000만 원",
+    "1,500만 원"
+   ],
+   "cap": "deposit needed to apply, Seoul · Busan",
+   "capko": "청약 예치금, 서울 · 부산",
+   "src": "Rules on Housing Supply, table 2 · Housing and Urban Fund, Didimdol loan · measures of 10 Jul 2020",
+   "sko": "주택공급에 관한 규칙 별표 2 · 주택도시기금 디딤돌대출 · 2020.7.10 대책",
+   "url": "https://www.law.go.kr/법령/주택공급에관한규칙",
+   "more": [
+    [
+     "Deposit table, as printed by Hana Bank",
+     "예치금 표, 하나은행 안내문",
+     "https://image.kebhana.com/cont/download/documents/manual/0100152000201_20210423_m.pdf"
+    ],
+    [
+     "Didimdol loan, conditions",
+     "디딤돌대출 조건",
+     "https://kebhana.com/cont/mall/mall08/mall0802/mall080203/1420296_115198.jsp"
+    ],
+    [
+     "Aju News, 10 Jul 2020",
+     "아주경제 2020.7.10",
+     "https://www.ajunews.com/view/20200710111930603"
+    ]
+   ]
+  },
+  {
+   "id": "D25",
+   "nums": [
+    "N–1"
+   ],
+   "codes": [
+    "C03"
+   ],
+   "text": "In renewal projects the size is a quota. The decree lets the minister require homes of 85 sq m or less for up to 90% of the homes in a residential-improvement project, 80% in redevelopment, 60% in rebuilding. A Seoul rebuilding plan of 2026 writes it as ‘60% or more of all homes’.",
+   "ko": "정비사업에서는 이 크기가 할당량이다. 시행령은 85㎡ 이하 주택을 주거환경개선사업 세대수의 90%, 재개발 80%, 재건축 60%까지 짓게 할 수 있도록 한다. 2026년 서울의 한 재건축 계획은 이를 ‘전체 세대수의 60% 이상’으로 적는다.",
+   "bars": [
+    [
+     "Improvement",
+     "주거환경개선",
+     90,
+     "90%",
+     0
+    ],
+    [
+     "Redevelopment",
+     "재개발",
+     80,
+     "80%",
+     0
+    ],
+    [
+     "Rebuilding",
+     "재건축",
+     60,
+     "60%",
+     1
+    ]
+   ],
+   "cap": "ceiling of the quota for homes of 85 sq m or less",
+   "capko": "85㎡ 이하 주택 의무 비율의 상한",
+   "src": "Enforcement Decree of the Act on the Improvement of Urban Areas and Residential Environments, art. 9",
+   "sko": "도시 및 주거환경정비법 시행령 제9조",
+   "url": "https://www.law.go.kr/법령/도시및주거환경정비법시행령/제9조",
+   "more": [
+    [
+     "Text of art. 9",
+     "제9조 조문",
+     "https://www.nepla.ai/wiki/국토와-건설-부동산/재개발-재건축/-유권해석-도시-및-주거환경정비법-시행령-제9조-주택의-규모-및-건설비율-gy3807vk69rx"
+    ],
+    [
+     "Seoul, rebuilding plan notice 2026",
+     "서울시 재건축 정비계획 고시문 2026",
+     "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11470TTC202607280013/%EC%88%98%EC%A0%95%EC%95%84%ED%8C%8C%ED%8A%B8%20%EC%A0%95%EB%B9%84%EA%B3%84%ED%9A%8D%20%EB%B3%80%EA%B2%BD%28%EA%B2%BD%EB%AF%B8%ED%95%9C%20%EB%B3%80%EA%B2%BD%29%20%EA%B3%A0%EC%8B%9C%EB%AC%B8%28%EC%95%88%29.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "D26",
+   "nums": [
+    "N–1"
+   ],
+   "codes": [
+    "C03"
+   ],
+   "text": "Of 1,328,743 homes in estates completed in 2021–2025, 9.4% are larger than 85 sq m. The other figure is worked out here.",
+   "ko": "2021~2025년에 입주한 단지의 1,328,743세대 가운데 85㎡를 넘는 집은 9.4%다. 나머지 값은 여기서 뺀 것.",
+   "bars": [
+    [
+     "85 sq m or less",
+     "85㎡ 이하",
+     90.6,
+     "90.6%",
+     1
+    ],
+    [
+     "Above 85 sq m",
+     "85㎡ 초과",
+     9.4,
+     "9.4%",
+     0
+    ]
+   ],
+   "cap": "homes completed, 2021 – 20 Nov 2025",
+   "capko": "입주 세대, 2021년~2025년 11월 20일",
+   "src": "Real Estate R114, in Newsis 12 Jan 2026",
+   "sko": "부동산R114, 뉴시스 2026.1.12",
+   "url": "https://mobile.newsis.com/view/NISX20260112_0003472962"
+  },
+  {
+   "id": "D27",
+   "nums": [
+    "10–c"
+   ],
+   "text": "The Building Act names a compass direction. In residential zones a building stands back from the boundary to due north: 1.5 m up to a height of 10 m, and half its own height above that. The article is titled ‘height limits to secure sunlight’.",
+   "ko": "건축법은 방위를 적는다. 주거지역의 건축물은 정북 쪽 대지경계선에서 물러난다. 높이 10m까지는 1.5m, 그 위는 높이의 절반. 조문 제목은 ‘일조 등의 확보를 위한 건축물의 높이 제한’이다.",
+   "src": "Building Act art. 61 · Enforcement Decree art. 86(1), as set out by the Ministry of Government Legislation",
+   "sko": "건축법 제61조 · 시행령 제86조 제1항, 법제처 찾기쉬운 생활법령",
+   "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1409/1-2-2-6/parsed/content.view.html"
+  },
+  {
+   "id": "D28",
+   "nums": [
+    "10–c"
+   ],
+   "text": "The sun that is counted is that of the shortest day. Facing blocks may stand closer than the spacing rule if every home still gets 2 hours of sun in a row between 9 and 15 on the winter solstice (in the decree again since 15 Sep 2001). Courts use the same day: 2 hours in a row between 9 and 15, or 4 hours in all between 8 and 16. A home left below both has lost more than it must bear.",
+   "ko": "세는 해는 동짓날의 해다. 모든 세대가 동짓날 9~15시 사이에 2시간 이상 이어서 해를 받으면, 마주 보는 동은 인동간격 기준보다 가까이 설 수 있다(2001년 9월 15일 시행령에 다시 들어옴). 법원도 같은 날을 쓴다. 9~15시 사이 연속 2시간, 또는 8~16시 사이 합계 4시간. 둘 다 못 미치면 참을 한도를 넘은 것으로 본다.",
+   "bars": [
+    [
+     "In a row, 9–15",
+     "연속, 9~15시",
+     2,
+     "2 h",
+     1
+    ],
+    [
+     "In all, 8–16",
+     "합계, 8~16시",
+     4,
+     "4 h",
+     0
+    ]
+   ],
+   "barsko": [
+    "2시간",
+    "4시간"
+   ],
+   "cap": "hours of sun on the winter solstice",
+   "capko": "동짓날 일조 시간",
+   "src": "Enforcement Decree of the Building Act, art. 86 · Supreme Court 2003Da64602 (2004), as set out by the Ministry of Government Legislation",
+   "sko": "건축법 시행령 제86조 · 대법원 2003다64602(2004), 법제처 찾기쉬운 생활법령",
+   "url": "https://www.easylaw.go.kr/CSP/csp3/solomon/getSolomonDetail.do?slmnTrialSeq=1222",
+   "more": [
+    [
+     "History of the 2-hour clause",
+     "2시간 조항의 연혁",
+     "https://www.midascad.com/cad_archive/arhcitectrule-57"
+    ],
+    [
+     "Seoul Shinmun 2005: set by the Seoul High Court in 1996",
+     "서울신문 2005: 1996년 서울고법이 처음 제시",
+     "https://www.seoul.co.kr/news/plan/2005/07/12/20050712012003"
+    ]
+   ]
+  },
+  {
+   "id": "D29",
+   "nums": [
+    "10–2"
+   ],
+   "text": "The official price of each apartment, the base of its taxes, is set with its floor and its orientation. In October 2023 the ministry decided to publish the grades: floors in up to 7 grades, orientation in 8 directions. In March 2024 it withdrew the plan, citing property rights and the stigma of a grade.",
+   "ko": "세금의 기준이 되는 아파트 공시가격은 층과 향을 넣어 정한다. 2023년 10월 국토교통부는 그 등급을 공개하기로 했다. 층은 최대 7등급, 향은 8방. 2024년 3월 재산권 침해와 낙인 우려를 들어 계획을 거두었다.",
+   "src": "MOLIT, plan to improve the official price system, 16 Oct 2023 · Newdaily 25 Mar 2024",
+   "sko": "국토교통부 「부동산 공시제도 개선방안」 2023.10.16 · 뉴데일리 2024.3.25",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148921405",
+   "more": [
+    [
+     "Newdaily, 25 Mar 2024",
+     "뉴데일리 2024.3.25",
+     "https://biz.newdaily.co.kr/site/data/html/2024/03/25/2024032500213.amp.html"
+    ],
+    [
+     "SBS Biz: 7 grades, 8 directions",
+     "SBS Biz: 7등급, 8방",
+     "https://biz.sbs.co.kr/amp/article/20000163020"
+    ]
+   ]
+  },
+  {
+   "id": "D30",
+   "nums": [
+    "10–2"
+   ],
+   "text": "The order the market repeats: south, south-east, east, south-west, west, north. First of all comes the slab block facing south. In a 2026 survey 33% named ‘orientation · view’ among the features of a home that decide the choice. The public register of sale prices records floor and size, not orientation.",
+   "ko": "시장이 되풀이하는 순서: 남, 남동, 동, 남서, 서, 북. 맨 앞은 남향 판상형이다. 2026년 조사에서 집을 고를 때 중요한 상품 요인으로 ‘향 · 조망 · 전망’을 꼽은 사람이 33%. 실거래가 공개 자료에 층과 면적은 있고 향은 없다.",
+   "src": "Real Estate 114, in Wikitree · Toss Feed · Heerim, R2Korea & Gallup Korea, Real Estate Trends 2026",
+   "sko": "부동산114, 위키트리 · 토스피드 · 희림 · 알투코리아 · 한국갤럽 「2026 부동산 트렌드」",
+   "url": "https://www.wikitree.co.kr/articles/556557",
+   "more": [
+    [
+     "Toss Feed: slab facing south comes first",
+     "토스피드: 남향 판상형이 1순위",
+     "https://toss.im/tossfeed/article/home-buyers-guide-04"
+    ],
+    [
+     "Real Estate Trends 2026, as quoted",
+     "「2026 부동산 트렌드」 인용",
+     "https://brunch.co.kr/@2002cta/4883"
+    ],
+    [
+     "The sale register has no orientation",
+     "실거래 자료에는 향이 없다",
+     "https://wikidocs.net/blog/@sinnake_town/29911/"
     ]
    ]
   }

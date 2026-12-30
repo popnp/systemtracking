@@ -71,11 +71,11 @@ button.ico{padding:3px 6px;display:inline-flex;align-items:center}
 #panel .cmp .br{display:block;height:9px;min-width:1px;border:1px solid #151515;box-sizing:border-box}
 #panel .cmp .br.d{background:#151515}
 #panel .cmp .vl{flex:0 0 auto;font-family:'NimbusMonoLive','Courier New','Noto Sans KR',monospace;font-size:12px;min-width:52px;text-align:right}
-#panel .sub2{border-top:1px solid #151515;margin-top:16px;padding-top:2px}
+#panel .sub2{margin-top:10px}
 #panel .rel{position:relative;padding-right:20px}
 #panel .rel:after{content:"+";position:absolute;right:3px;top:6px;font-family:'NimbusMonoLive','Courier New',monospace;font-size:15px}
 #panel .rel.open:after{content:"\2212"}
-#panel .relx{padding:0 0 12px 10px;border-left:1px solid #151515;margin:0 0 8px 2px}
+#panel .relx{padding:0 0 12px 10px;margin:0 0 8px 2px}
 #panel .relx .ev:first-child{margin-top:8px}
 #panel a{color:#151515}
 #panel .x{position:absolute;top:8px;right:10px;border:0;font-size:18px;padding:0 4px}
@@ -85,6 +85,7 @@ button.ico{padding:3px 6px;display:inline-flex;align-items:center}
 @media (max-width:720px){
   #panel{top:auto;bottom:0;right:0;left:0;width:auto;max-height:46%;border-width:1px 0 0}
   #bar{font-size:11px}
+  #bar button,#bar label.btn{padding:3px 6px}
   #panel svg.form{max-height:120px!important}
   #bar .sub,#bar b+br{display:none}
 }
@@ -103,10 +104,10 @@ button.ico{padding:3px 6px;display:inline-flex;align-items:center}
   <b>APARTMENT SYSTEM — LIVE MAP · ONGOING</b><br>
   <span class="sub" id="sub">Started from v35</span>
   <div class="btns">
-    <button id="bLife" title="Only the life sentences stay, and move onto the life circle">A Life</button>
     <button id="bMap">Map</button>
+    <button id="bLife" title="Only the life sentences stay, and move onto the life circle">A Life</button>
     <span class="seg"><button id="bEn" class="nt">ENG</button><button id="bKr" class="nt">KR</button></span>
-    <button id="bResetAll" style="display:none">Reset</button>
+    <button id="bResetAll" class="ico" aria-label="Reset" title="Reset" style="display:none"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>
     <button id="bTools" class="ico" aria-label="Settings"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <button id="bLang" hidden></button>
   </div>
@@ -492,7 +493,7 @@ const GSIGN = {limit: 'a figure to meet', who: 'who may pass', change: 'the day 
 function showGate(id) {
   const c = CODES.find(q => q.id === id); if (!c) return; const pc = S.pieces[c._pi], ms = MEAS.filter(m => (c.m || []).includes(m.id));
   highlight(new Set([c._pi]), new Set([pc.n1, pc.n2]));
-  openPanel(`<h3>${esc(c.value)}</h3><div class="en">${esc(c.name)}</div><div class="k">${esc(c.by)}</div>` + evItem({text: c.text, src: c.src, url: c.url}) + `<div class="sub2"></div>${relLink(c.num)}` + ms.map(measCard).join(''));
+  openPanel(`<h3>${esc(c.value)}</h3><div class="en">${esc(c.name)}</div><div class="k">${esc(c.by)}</div>` + evItem({text: c.text, src: c.src, url: c.url}) + DATA.filter(d => (d.codes || []).includes(c.id)).map(d => evItem(dataRec(d))).join('') + `<div class="sub2"></div>${relLink(c.num)}` + ms.map(measCard).join('')); $('pBody').dataset.gate = c.id;
 }
 function placeVerb(tg, t, pc, C) {      // 보이는 구간 안, 같은 선의 번호 · 길 이름에서 먼 자리. 선이 짧으면 가로로 옆에
   const n = C.length - 1, v = pc._v || [0, n], others = S.tags.filter(o => o !== tg && o.piece === tg.piece && o.kind !== 'verb').map(o => o.tt * n);
@@ -526,12 +527,16 @@ function fit() {
   const k = Math.min(r.width / (b.x1 - b.x0), (r.height - 40) / (b.y1 - b.y0));
   view = {k, tx: r.width / 2 - (b.x0 + b.x1) / 2 * k, ty: (r.height + 40) / 2 - (b.y0 + b.y1) / 2 * k}; applyView();
 }
+function keyAt(x, y) {       // 항 옆의 작은 도식 번호: 손가락으로도 눌리게 둘레를 넉넉히
+  for (const q of ((typeof SK_EL !== 'undefined' && SK_EL._keys) || [])) for (const t of q.t.children) { const r = t.getBoundingClientRect(); if (r.width && x >= r.left - 9 && x <= r.right + 9 && y >= r.top - 9 && y <= r.bottom + 9) return t.dataset.act; }
+  return null;
+}
 function toWorld(ev) { const r = stage.getBoundingClientRect(); return [(ev.clientX - r.left - view.tx) / view.k, (ev.clientY - r.top - view.ty) / view.k]; }
 function zoomAt(f, sx, sy) { const k2 = Math.max(0.05, Math.min(6, view.k * f)); view.tx = sx - (sx - view.tx) * k2 / view.k; view.ty = sy - (sy - view.ty) * k2 / view.k; view.k = k2; applyView(); }
 stage.addEventListener('wheel', ev => { ev.preventDefault(); const r = stage.getBoundingClientRect(); zoomAt(Math.exp(-ev.deltaY * 0.0015), ev.clientX - r.left, ev.clientY - r.top); }, {passive: false});
 $('zIn').onclick = () => { const r = stage.getBoundingClientRect(); zoomAt(1.4, r.width / 2, r.height / 2); };
 $('zOut').onclick = () => { const r = stage.getBoundingClientRect(); zoomAt(1 / 1.4, r.width / 2, r.height / 2); };
-$('zFit').onclick = fit;
+$('zFit').onclick = () => { if (typeof RING !== 'undefined' && RING && RING.on && RING.all) { view = {...RING.all}; applyView(); } else fit(); };
 
 // ---------------- 끌기 · 물리 (끄는 항의 이웃이 조금 따라오고, 놓으면 출렁이며 자리 잡는다)
 const ptrs = new Map(); let drag = null, pinch = null;
@@ -639,21 +644,21 @@ stage.addEventListener('pointerdown', ev => {
   const tg = ev.target, w = toWorld(ev);
   const act = tg.closest ? tg.closest('[data-act]') : null;
   const skg = tg.closest ? tg.closest('[data-sk]') : null, rg = tg.closest ? tg.closest('[data-act^="red:"]') : null;
-  const pan = a => ({type: 'pan', act: a, sx: ev.clientX, sy: ev.clientY, tx: view.tx, ty: view.ty, moved: false});
+  const pan = a => ({type: 'pan', act: a, sx: ev.clientX, sy: ev.clientY, tx: view.tx, ty: view.ty, moved: false}); let ka = null;
   if (LIFE_ON || lifeRaf || RING) { const la = tg.closest ? tg.closest('[data-lact]') : null; drag = pan(la && (RING ? RING_T > 0.99 : LIFE_T > 0.99) ? la.dataset.lact : null); drag.life = true; stage.classList.add('panning'); }
   else if (skg) {
     const id = skg.dataset.sk;
-    skStore(); drag = {type: 'sk', id, start: w, p0: skPos(id).slice(), moved: false, sx: ev.clientX, sy: ev.clientY};
+    skStore(); drag = {type: 'sk', id, fa: act ? act.dataset.act : null, start: w, p0: skPos(id).slice(), moved: false, sx: ev.clientX, sy: ev.clientY};
   } else if (rg) {             // 손글씨 해석은 제 선에 붙어 있다: 해석을 끌면 선(양 끝 항)이 함께 움직인다
     const ri = +rg.dataset.act.slice(4), pc = S.pieces[S.reds[ri].piece], ks = [...new Set([pc.n1, pc.n2])].filter(k => S.nodes[k].kind !== 'center');
     drag = ks.length ? {type: 'line', ks, start: w, p0: Object.fromEntries(ks.map(k => [k, pos[k].slice()])), act: 'red:' + ri, moved: false, sx: ev.clientX, sy: ev.clientY} : pan('red:' + ri);
-  } else if (tg.dataset && tg.dataset.node) {
+  } else if (tg.dataset && tg.dataset.node && !(ka = keyAt(ev.clientX, ev.clientY))) {
     const k = tg.dataset.node, n = S.nodes[k];
     drag = {type: n.kind === 'center' ? 'none' : 'node', k, start: w, p0: pos[k].slice(), moved: false, sx: ev.clientX, sy: ev.clientY};
   } else if (tg.dataset && tg.dataset.loop) {
     const lp = S.loops.find(l => l.id === tg.dataset.loop), ks = lp.nodes.filter(k => S.nodes[k].kind === 'free');
     drag = {type: 'loop', loop: lp, ks, start: w, p0: Object.fromEntries(ks.map(k => [k, pos[k].slice()])), moved: false, sx: ev.clientX, sy: ev.clientY};
-  } else { drag = pan(act ? act.dataset.act : null); stage.classList.add('panning'); }
+  } else { drag = pan(ka || (act ? act.dataset.act : null)); stage.classList.add('panning'); }
   stage.setPointerCapture(ev.pointerId);
 });
 const MOVERS = ['node', 'loop', 'line'];
@@ -683,10 +688,11 @@ function endPtr(ev) {
     if (snap) for (const k of ks) if (isRing(k)) { const a = angOf(pos[k]); RANIM.set(k, {a, va: 0, a1: slotFor(k, a)}); }   // 놓으면 칸에 앉는다
     physRelease(); saveAfter = true;
   }
-  if (!drag.moved && drag.type === 'sk' && MEAS.some(m => m.id === drag.id)) showMeasure(drag.id);
+  if (!drag.moved && drag.type === 'sk') { if (drag.fa && drag.fa.startsWith('meas:')) doAct(drag.fa); else if (MEAS.some(m => m.id === drag.id)) showMeasure(drag.id); else showSkNode(drag.id); }
   if (drag.moved && drag.type === 'sk') { physRelease(); saveAfter = true; }
   if (!drag.moved) {
     if (drag.type === 'node') showNode(drag.k);
+    else if (drag.type === 'none' && drag.k === 'APT') showApt();
     else if (drag.type === 'loop') showLoop(drag.loop);
     else if (drag.act) doAct(drag.act);
     else if (drag.type === 'sk') {}
@@ -864,7 +870,7 @@ function doAct(a) {
   else if (kind === 'bstep') showBandStep(+v);
 }
 function nodeName(k) { const n = S.nodes[k]; return n ? n.en : k; }
-function openPanel(html) { $('pBody').innerHTML = html; $('panel').style.display = 'block'; }
+function openPanel(html) { delete $('pBody').dataset.gate; $('pBody').innerHTML = html; $('panel').style.display = 'block'; }
 $('pX').onclick = () => { $('panel').style.display = 'none'; clearSel(); };
 function clearSel(keepPanel) { selected = null; showLead(null); world.querySelectorAll('.dim').forEach(e => e.classList.remove('dim')); if (!keepPanel) {} }
 function highlight(keepPieces, keepNodes) {
@@ -891,9 +897,9 @@ function evItem(q) {              // {text, src, url, more, bars, m}
 const dataRec = d => ({text: KOD ? d.ko : d.text, src: KOD ? d.sko : d.src, url: d.url, more: d.more, bars: d.bars, barsko: d.barsko, cap: d.cap, capko: d.capko});
 function recHTML(r) { return evItem({text: r.text, src: r.src, url: r.url, m: r.m}); }
 function ledgerHTML(num) { return (LEDGER.records || []).filter(r => r.num === num).map(recHTML).join(''); }
-function noteHTML(num) {          // 원자료 먼저, 그다음 주석, 그다음 뒤에 찾은 기록
+function noteHTML(num, skip) {          // 원자료 먼저, 그다음 주석, 그다음 뒤에 찾은 기록
   const nt = S.notes[num];
-  return DATA.filter(d => (d.nums || []).includes(num)).map(d => evItem(dataRec(d))).join('') + (nt ? evItem({text: nt.text, src: nt.src === 'no data' ? '' : nt.src, url: nt.url}) : '') + ledgerHTML(num);
+  return DATA.filter(d => (d.nums || []).includes(num) && !(skip && (d.codes || []).includes(skip))).map(d => evItem(dataRec(d))).join('') + (nt ? evItem({text: nt.text, src: nt.src === 'no data' ? '' : nt.src, url: nt.url}) : '') + ledgerHTML(num);
 }
 function showPiece(pi, label) {
   const pc = S.pieces[pi], nt = S.notes[pc.num];
@@ -902,6 +908,7 @@ function showPiece(pi, label) {
     <div class="en">${esc(nodeName(pc.n1))}${pc.n2 === pc.n1 ? '' : ' → ' + esc(nodeName(pc.n2))}</div>${noteHTML(pc.num)}`);
 }
 function showNode(k) {
+  if (k === 'APT') { showApt(); return; }
   const n = S.nodes[k], rel = S.pieces.map((pc, i) => [pc, i]).filter(([pc]) => pc.num && (pc.n1 === k || pc.n2 === k));
   const nb = new Set([k]); rel.forEach(([pc]) => { nb.add(pc.n1); nb.add(pc.n2); });
   highlight(new Set(rel.map(([, i]) => i)), nb);
@@ -1143,6 +1150,19 @@ function drawMeasure(m, g, small) {
     tx(0, sd + 16, G.a); tx(x0, sd + 16, G.b); W = x0 + sd; H = sd + 20;
   } else if (K === 'hist') {
     const h = 110, x0 = v => (v - G.x0) * G.kx, mx = Math.max(...G.items.map(i => i[1])); ln(0, h, x0(G.x1), h, 1.2); for (const [v, n] of G.items) bx(x0(v) - 3, h - n / mx * h * 0.86, 6, Math.max(1, n / mx * h * 0.86), true, 0); for (const v of G.lab) tx(x0(v), h + 15, String(v), 'middle'); for (const [v, n] of G.items) if (G.top.includes(v)) tx(x0(v), h - n / mx * h * 0.86 - 4, fmt(n), 'middle'); W = x0(G.x1); H = h + 20;
+  } else if (K === 'cut') {       // 한 선에서 끊기는 것들: 넓이 축 위에, 줄마다 어디까지인지
+    const X = v => (v - G.x0) * G.kx, xe = X(G.x1); let y = 0;
+    for (const i of G.rows) { tx(0, y + 11, i.t); y += 17;
+      if (i.segs) for (const [a, b, t] of i.segs) { bx(X(a), y, X(b) - X(a), 12, a < G.at, 0.9); tx((X(a) + X(b)) / 2, y + 25, t, 'middle', {fs: 11}); }
+      else { bx(0, y, X(i.to), 12, true, 0); bx(X(i.to), y, xe - X(i.to), 12, false, 0.9, true); }
+      ln(X(G.at), y - 3, X(G.at), y + 15, 2.4); y += i.segs ? 34 : 22; }
+    ln(0, y + 2, xe, y + 2, 0.9); for (const v of G.ticks) { ln(X(v), y + 2, X(v), y + 7, 0.9); tx(X(v), y + 20, String(v), 'middle', {fs: 11}); }
+    W = xe; H = y + 24;
+  } else if (K === 'hours') {     // 동짓날, 세는 해의 길이
+    const X = h => (h - G.h0) * G.kx; let y = 0;
+    for (const i of G.rows) { tx(0, y + 11, i.t); y += 17; bx(X(i.a), y, X(i.b) - X(i.a), 14, false, 0.9); let x = X(i.a); for (let n = 0; n < i.n; n++) { bx(x, y, G.kx * i.u - (i.gap || 0), 14, true, 0); x += G.kx * i.u; } y += 30; }
+    ln(0, y, X(G.h1), y, 0.9); for (let h = G.h0; h <= G.h1; h++) { ln(X(h), y, X(h), y + 5, 0.9); tx(X(h), y + 18, String(h), 'middle', {fs: 11}); }
+    W = X(G.h1); H = y + 22;
   } else if (K === 'rows') {
     const bh = 24; let y = 0; W = 0; const seg = (x, y, w, h, q) => { bx(x, y, w, h, q === 0, 0.9); if (q === 4) for (let b = 3; b < h - 0.5; b += 3) ln(x, y + b, x + w, y + b, 0.7); if (q === 1 || q === 2) for (let a = q === 1 ? 2.5 : 5; a < w - 0.5; a += q === 1 ? 2.5 : 5) ln(x + a, y, x + a, y + h, 0.8); };
     let kx = 0; (G.cats || []).forEach((c, q) => { _cv.font = `${UFS}px ${NM}`; const cw = 18 + _cv.measureText(c).width + 14; if (kx && kx + cw > (G.kw || 380)) { kx = 0; y += 18; } seg(kx, y, 12, 12, G.cp ? G.cp[q] : q); tx(kx + 17, y + 11, c); kx += cw; W = Math.max(W, kx - 14); }); if (G.cats) y += 26;
@@ -1294,6 +1314,15 @@ function relLink(num, i) {      // 지도의 선 하나로 가는 줄: 번호와
   if (i == null) i = S.pieces.findIndex(pc => pc.num === num); if (i < 0) return ''; const pc = S.pieces[i];
   return `<div class="rel" data-pi="${i}"><span class="en">${esc(num)}</span> · <span class="en">${esc(nodeName(pc.n1))}${pc.n2 === pc.n1 ? '' : ' → ' + esc(nodeName(pc.n2))}</span></div>`;
 }
+function showSkNode(id) {       // 손으로 더한 항: 그 항의 선과 도식
+  const q = SK_EL[id]; if (!q || !q.d || !q.d.en) return; const ls = SK.lines.filter(l => l.a === id || l.b === id), ms = MEAS.filter(m => m.host === id && m.kind !== 'mark');
+  if (!ls.length && !ms.length) return; clearSel();
+  openPanel(`<h3>${esc(q.d.en.join(' '))}</h3>` + ls.map(l => relLink(l.id)).join('') + ms.map(measCard).join(''));
+}
+function showApt() {            // 가운데 제목: 집 가운데 아파트가 얼마나 되는가
+  clearSel(); const n = S.nodes.APT, h = GRAM.apt_hand, hs = h ? (KOD ? h.ko : h.en) : '';
+  openPanel(`<h3>${esc(n.en)}</h3>` + (hs ? `<div style="font-family:${memoFont().fam};font-size:22px;line-height:1.3;margin:8px 0 2px">${esc(hs)}</div>` : '') + (GRAM.apt || []).map(supRec).join(''));
+}
 function measCard(m) {
   return `<div class="rel" data-meas="${esc(m.id)}"><span class="en">${esc(m.id)}</span> · <span class="en">${esc(m.title)}</span></div>`;
 }
@@ -1324,7 +1353,7 @@ function showSketchLine(id) {      // 선의 글, 그리고 그 선에 걸린 �
     ((l.from || []).length ? `<div class="sub2"></div>` + l.from.map(n => relLink(n)).join('') : ''));
 }
 function relBody(r) {              // 줄 하나를 눌렀을 때 그 아래에 펼칠 것
-  if (r.dataset.pi != null) return noteHTML(S.pieces[+r.dataset.pi].num);
+  if (r.dataset.pi != null) return noteHTML(S.pieces[+r.dataset.pi].num, $('pBody').dataset.gate);
   if (r.dataset.meas) { const m = MEAS.find(x => x.id === r.dataset.meas); return m ? formSVG(m) + (r.closest('.ev') ? '' : evItem({text: m.text, src: m.src, url: m.url, more: m.more})) : ''; }   // 근거 안에서 펼칠 때는 그림만: 글은 바로 위에 있다
   if (r.dataset.skl) { const l = SK.lines.find(x => x.id === r.dataset.skl); if (!l) return ''; const ms = MEAS.filter(m => m.nums.includes(l.id)), fr = (l.from || []).filter(n => S.notes[n]);
     return (l.t ? `<div class="en" style="margin-top:6px">${esc(l.t)}</div>` : '') + (l.src ? evItem({text: l.src, url: l.url}) : '') + ms.map(m => evItem({text: m.text, src: m.src, url: m.url, more: m.more})).join('') + fr.map(n => { const q = S.notes[n]; return evItem({text: q.text, src: q.src, url: q.url}); }).join(''); }
@@ -1654,16 +1683,26 @@ function showSupport(key) {      // 저자의 문장 하나와, 그 문장을 �
 function showRingRead() {
   const c = RING.c; ringSel(null); openPanel(`<h3>${c.band ? 'What this picture shows' : 'What this ring shows'}</h3><div class="k">Draft readings from the records, one place. Written by Claude, not the author's words</div>` + c.readings.map(([t, x], i) => `${HR}${i + 1}</div><div class="en"><b style="font-weight:600">${esc(t)}</b></div><div class="k" style="margin-top:4px">${esc(x)}</div>`).join(''));
 }
-function ringSheet(c, lay) {        // 무엇이 무엇으로 바뀌는가: 기둥마다 도식을 쌓는다
-  const g = el('g', {}, lay), hg = el('g', {}, g), T = (x, y, t, fs, o) => { const e = el('text', {x, y, 'fill-opacity': o || null, style: `font-family:${NM};font-size:${fs}px;fill:${S.ink}`}, g); e.textContent = t; };
-  let x = 0; for (const col of c.sheet) {
-    T(x, 0, col.t, 23.4); col.q.forEach((l, i) => T(x, 26 + i * 18, l, GNS, 0.75)); el('path', {d: `M${x} ${78}H${x + col.w}`, stroke: S.ink, 'stroke-width': 1.2}, g); let y = 104;
-    for (const id of col.m) { const m = MEAS.find(q => q.id === id); if (!m) continue; const q = el('g', {transform: `translate(${x} ${y})`}, g), b = formBlock(m, q); let yy = b[1] + 4;
-      if (m.scope) { for (const l of wrapText(m.scope, NM, FCAP, col.w).lines) { const e = el('text', {x: 0, y: yy + 8, 'fill-opacity': 0.6, style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, q); e.textContent = l; yy += 15; } }
-      const h = el('rect', {x: x - 4, y: y - 4, width: col.w + 8, height: yy + 8, class: 'lifestop'}, hg); h.dataset.lact = 'cmeas:' + id; y += yy + 40; }
-    x += col.w + 90; }
-  const b2 = lay.getBBox(), r = stage.getBoundingClientRect(), k1 = Math.min((r.width - 80) / b2.width, (r.height - 170) / b2.height);
-  g.appendChild(hg); RING = {c, on: false, V0: {...view}, V1: {k: k1, tx: r.width / 2 - (b2.x + b2.width / 2) * k1, ty: (r.height + 90) / 2 - (b2.y + b2.height / 2) * k1}};
+function ringSheet(c, lay) {        // 물리적 환경: 잰 도식을 세대에서 도시까지
+  const g = el('g', {}, lay), hg = el('g', {}, g), r = stage.getBoundingClientRect(), small = r.width < 720;
+  const T = (x, y, t, fs, o) => { const e = el('text', {x, y, 'fill-opacity': o || null, style: `font-family:${NM};font-size:${fs}px;fill:${S.ink}`}, g); e.textContent = t; };
+  const groups = c.sheet.map(col => ({t: col.t, ms: (col.m ? col.m.map(id => MEAS.find(q => q.id === id)) : MEAS.filter(m => m.cluster === col.cluster || (KOD && m.cluster === KOD.misc[col.cluster]))).filter(m => m && m.kind !== 'mark')})).filter(q => q.ms.length);
+  const blocks = groups.map(q => q.ms.map(m => { const e = el('g', {}, g), b = formBlock(m, e); let hh = b[1] + 4; if (m.scope) for (const l of wrapText(m.scope, NM, FCAP, Math.max(b[0], 230)).lines) { const t = el('text', {x: 0, y: hh + 8, 'fill-opacity': 0.6, style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, e); t.textContent = l; hh += 15; } return {m, e, w: Math.max(b[0], m.scope ? 230 : 0), h: hh}; }));
+  const wmax = Math.max(...blocks.flat().map(q => q.w)), k0 = small ? (r.width - 36) / (wmax + 8) : 0.66, WC = small ? wmax + 8 : Math.max(wmax, (r.width - 70) / k0), GX = 54, GY = 46;
+  let y = 0;
+  groups.forEach((q, gi) => {
+    T(0, y + 20, q.t, 23.4); el('path', {d: `M0 ${y + 32}H${WC.toFixed(0)}`, stroke: S.ink, 'stroke-width': 1.2}, g); y += 62;
+    let x = 0, rh = 0;
+    for (const f of blocks[gi]) {
+      if (x > 0 && x + f.w > WC) { x = 0; y += rh + GY; rh = 0; }
+      f.e.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+      const h = el('rect', {x: (x - 6).toFixed(1), y: (y - 6).toFixed(1), width: (f.w + 12).toFixed(1), height: (f.h + 12).toFixed(1), class: 'lifestop'}, hg); h.dataset.lact = 'cmeas:' + f.m.id;
+      x += f.w + GX; rh = Math.max(rh, f.h);
+    }
+    y += rh + 78;
+  });
+  g.appendChild(hg); const b2 = lay.getBBox(), top = small ? 96 : 104, ka = Math.min((r.width - 40) / b2.width, (r.height - top - 30) / b2.height);
+  RING = {c, on: false, V0: {...view}, V1: {k: k0, tx: (small ? 18 : 34) - b2.x * k0, ty: top - b2.y * k0}, all: {k: ka, tx: r.width / 2 - (b2.x + b2.width / 2) * ka, ty: top + (r.height - top - 30) / 2 - (b2.y + b2.height / 2) * ka}};
 }
 function ringBuild(c) {
   if (!L.ring || !L.ring.isConnected) L.ring = el('g', {id: 'L-ring'}, world);
@@ -1879,13 +1918,12 @@ function koText(s) {
 }
 function koWalk(root) {
   if (!KOD || !root) return; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L0 = []; while (w.nextNode()) L0.push(w.currentNode);
-  for (const n of L0) { if (n.parentElement && n.parentElement.closest('style,#bLang,.nt')) continue; const t = koText(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t;
+  for (const n of L0) { if (n.parentElement && n.parentElement.closest('style,#bLang,.nt,#bar,#toast')) continue; const t = koText(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t;
     const q = n.nodeValue.trim().replace(/^[ivx]+\s+/, ''), rd = q.length > 18 && !n.parentElement.closest('svg') && S && S.reds.find(r => r._text && r._text.replace(/^[ivx]+\s+/, '') === q); if (rd && !n.parentElement.dataset.gl) { n.parentElement.dataset.gl = 1; const g = document.createElement('div'); g.className = 'k'; g.textContent = KOD.gloss[rd.roman || rd.key]; n.parentElement.appendChild(g); } }
 }
 function koWatch() {
   koText.p = KOD.pat.map(([a, b]) => [new RegExp(a, 'g'), b]); document.documentElement.lang = 'ko';
-  for (const id of ['bar', 'pBody', 'toast', 'print', 'cover']) { const e = $(id); koWalk(e); new MutationObserver(() => koWalk(e)).observe(e, {childList: true, subtree: true, characterData: true}); }
-  document.querySelectorAll('#bar [title],#zoom [title]').forEach(e => { e.title = KOD.ui[e.title] || e.title; });
+  for (const id of ['pBody', 'print', 'cover']) { const e = $(id); koWalk(e); new MutationObserver(() => koWalk(e)).observe(e, {childList: true, subtree: true, characterData: true}); }
 }
 $('bLang').textContent = LANG === 'ko' ? 'English' : '한국어';
 $('bEn').classList.toggle('on', LANG !== 'ko'); $('bKr').classList.toggle('on', LANG === 'ko');
@@ -1928,7 +1966,7 @@ Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {
   for (const pc of S.pieces) { pc.style0 = pc.style; if (LEDGER.verdicts && LEDGER.verdicts[pc.num]) pc.style = LEDGER.verdicts[pc.num]; }
   for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y];
   load(); if (KOD) koWatch();
-  const go = () => { build(); status(); setNote(NOTE, true); buildSketch(); koWalk(world); placeGates(); placeSketch(); placeKeys(); fit(); const h = location.hash.slice(1); if (CIRCS.some(c => c.id === h)) setTimeout(() => ringToggle(h), 600); else if (h === 'life') setTimeout(lifeToggle, 600); tabSync(); document.querySelectorAll('#cover .hand').forEach(e => { e.style.fontFamily = memoFont().fam; }); };
+  const go = () => { build(); status(); setNote(NOTE, true); buildSketch(); koWalk(world); placeGates(); placeSketch(); placeKeys(); fit(); const h = location.hash.slice(1); if (CIRCS.some(c => c.id === h)) setTimeout(() => ringToggle(h), 600); else if (h === 'life') setTimeout(lifeToggle, 600); else if (!h) setTimeout(showApt, 350); tabSync(); document.querySelectorAll('#cover .hand').forEach(e => { e.style.fontFamily = memoFont().fam; }); };
   if (document.fonts && document.fonts.load) Promise.all(['NimbusMonoLive', 'HandA', 'HandB', 'HandC', 'Noto Sans KR'].map(f => document.fonts.load(`20px "${f}"`))).then(go, go); else go();
 });
 window.addEventListener('resize', () => { if (S) fit(); });

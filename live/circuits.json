@@ -300,7 +300,8 @@
      "Living is not among the steps.",
      "No step is about living there. A Life meets these steps at two places: the standard plan and the 30-year rule."
     ]
-   ]
+   ],
+   "hidden": true
   },
   {
    "id": "deposit",
@@ -761,6 +762,40 @@
       "M32",
       "M33"
      ]
+    }
+   ]
+  },
+  {
+   "id": "env",
+   "button": "Environment",
+   "hint": "The measured forms, from the unit to the city",
+   "title": [
+    "Environment"
+   ],
+   "sheet": [
+    {
+     "t": "UNIT",
+     "cluster": "UNIT"
+    },
+    {
+     "t": "BUILDING",
+     "cluster": "BUILDING"
+    },
+    {
+     "t": "GROUND · ACCESS",
+     "cluster": "GROUND · ACCESS"
+    },
+    {
+     "t": "URBAN FABRIC",
+     "cluster": "URBAN FABRIC"
+    },
+    {
+     "t": "BEFORE · AFTER",
+     "cluster": "BEFORE · AFTER"
+    },
+    {
+     "t": "HANNAM 3",
+     "cluster": "A PLACE"
     }
    ]
   }

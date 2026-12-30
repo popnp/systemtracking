@@ -44,10 +44,11 @@
    "by": "HOUSING ACT, ART. 2",
    "replaces": "PLAN84",
    "m": [
+    "M45",
     "M05",
     "M08"
    ],
-   "text": "Up to 85 sq m is the Housing Act's national housing size. Above it, 10% VAT is added to the price of the building and the deposit needed to apply rises. Of plans under 85 sq m, 85.0% of those drawn since 2001 sit at exactly 59–60 or 84–85.",
+   "text": "Up to 85 sq m is the Housing Act’s national housing size. Of plans under 85 sq m, 85.0% of those drawn since 2001 sit at exactly 59–60 or 84–85.",
    "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2)",
    "url": "https://koreascience.kr/article/JAKO201414753675382.pdf",
    "f": 0.62,

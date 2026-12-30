@@ -412,6 +412,20 @@
    "n": "공동주택 1,671세대",
    "note": "",
    "scope": "한 구역, 2020년 8월~2023년"
+  },
+  "M45": {
+   "title": "85㎡에서 끊기는 것",
+   "text": "85㎡까지: 새집 건물분 부가가치세 없음, 취득 때 농어촌특별세 없음, 주택도시기금 대출, 민영주택 생애최초 특별공급, 가장 낮은 청약 예치금. 모두 같은 선에서 끝난다.",
+   "n": "",
+   "note": "넓이는 축척대로, 40~150㎡",
+   "scope": ""
+  },
+  "M46": {
+   "title": "세는 해 · 동짓날",
+   "text": "세는 해는 동짓날의 해다. 9~15시 사이 연속 2시간, 또는 8~16시 사이 합계 4시간. 시행령은 모든 세대가 그 2시간을 받으면 마주 보는 동이 기준보다 가까이 서도 되게 하고, 법원은 둘 다 못 미치는 집을 참을 한도를 넘은 것으로 본다.",
+   "n": "",
+   "note": "시간의 길이는 축척대로 · 하루 중의 자리는 아님",
+   "scope": ""
   }
  },
  "ledger": [
@@ -645,7 +659,7 @@
   "C03": {
    "name": "국민주택규모",
    "by": "주택법 제2조",
-   "text": "85㎡ 이하가 주택법의 국민주택규모다. 이보다 크면 건물값에 부가가치세 10%가 붙고 청약 예치금이 오른다. 2001년 이후 그린 85㎡ 이하 평면의 85.0%가 정확히 59~60 또는 84~85에 있다."
+   "text": "85㎡ 이하가 주택법의 국민주택규모다. 2001년 이후 그린 85㎡ 이하 평면의 85.0%가 정확히 59~60 또는 84~85에 있다."
   },
   "C04": {
    "name": "발코니가 방이 된다",
@@ -865,7 +879,20 @@
   "START": "시작",
   "UNDER SURVEY": "조사 중",
   "RULE ONLY": "규칙만",
-  "TO CHECK": "확인 필요"
+  "TO CHECK": "확인 필요",
+  "NO VAT ON THE BUILDING": "건물분 부가가치세 없음",
+  "NO RURAL TAX AT PURCHASE": "취득 때 농어촌특별세 없음",
+  "HOUSING FUND LOAN (DIDIMDOL)": "주택도시기금 대출(디딤돌)",
+  "FIRST-HOME SPECIAL SUPPLY, PRIVATE": "민영주택 생애최초 특별공급",
+  "DEPOSIT TO APPLY, SEOUL · KRW M": "청약 예치금, 서울 · 백만 원",
+  "2 HOURS IN A ROW, BETWEEN 9 AND 15": "9~15시 사이 연속 2시간",
+  "OR 4 HOURS IN ALL, BETWEEN 8 AND 16": "또는 8~16시 사이 합계 4시간",
+  "HANNAM 3": "한남3구역",
+  "Didimdol loan, conditions": "디딤돌대출 조건",
+  "First-home special supply, 10 Jul 2020": "생애최초 특별공급, 2020.7.10",
+  "History of the 2-hour clause": "2시간 조항의 연혁",
+  "The court standard, as cited in a 2014 study": "법원 기준, 2014년 연구에 인용된 것",
+  "Rules on Housing Supply": "주택공급에 관한 규칙"
  },
  "src": {
   "Annual reports": "연간 보고서",
@@ -1012,7 +1039,12 @@
   "Art. 119, text (MOLIT)": "시행령 제119조 조문(국토교통부)",
   "Building Act art. 61 · Enforcement Decree art. 86, as set out by the Ministry of Government Legislation": "건축법 제61조 · 시행령 제86조(법제처 찾기 쉬운 생활법령)",
   "Enforcement Decree art. 86, as set out by the Ministry of Government Legislation": "시행령 제86조(법제처 찾기 쉬운 생활법령)",
-  "History of the balcony provision, 2006 review": "발코니 규정의 변천, 2006년 정리"
+  "History of the balcony provision, 2006 review": "발코니 규정의 변천, 2006년 정리",
+  "Restriction of Special Taxation Act, art. 106": "조세특례제한법 제106조",
+  "Act on Special Rural Development Tax, art. 4": "농어촌특별세법 제4조",
+  "Rules on Housing Supply, table 2": "주택공급에 관한 규칙 별표 2",
+  "Enforcement Decree of the Building Act, art. 86": "건축법 시행령 제86조",
+  "Supreme Court 2003Da64602": "대법원 2003다64602"
  },
  "place": {
   "button": "A Place",
@@ -1287,7 +1319,6 @@
   "A Life — current font": "A Life — 지금 글꼴",
   "A Place — the ring": "A Place — 원",
   "v35 original PDFs": "35판 원본 PDF(영문)",
-  "Map": "지도",
   "Legend": "범례",
   "Data": "데이터",
   "Only the life sentences stay, and move onto the life circle": "생애 문장만 남아 원으로 옮겨 간다",
@@ -1408,7 +1439,6 @@
   "A QUESTION": "질문",
   "Questions": "질문",
   "M19 SPACING BETWEEN BLOCKS": "M19 동 사이 거리",
-  "Reset": "원위치",
   "Back in place": "제자리로 돌렸습니다",
   "Wrong password": "비밀번호가 다릅니다"
  },

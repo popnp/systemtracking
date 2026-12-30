@@ -2163,6 +2163,145 @@
    "status": 1,
    "off": true,
    "cluster": "A PLACE"
+  },
+  {
+   "id": "M45",
+   "host": "PLAN84",
+   "nums": [
+    "N–1"
+   ],
+   "title": "WHAT ENDS AT 85 M²",
+   "kind": "cut",
+   "status": 1,
+   "off": true,
+   "cluster": "UNIT",
+   "g": {
+    "x0": 40,
+    "x1": 150,
+    "kx": 3,
+    "at": 85,
+    "ticks": [
+     60,
+     85,
+     102,
+     135
+    ],
+    "rows": [
+     {
+      "t": "NO VAT ON THE BUILDING",
+      "to": 85
+     },
+     {
+      "t": "NO RURAL TAX AT PURCHASE",
+      "to": 85
+     },
+     {
+      "t": "HOUSING FUND LOAN (DIDIMDOL)",
+      "to": 85
+     },
+     {
+      "t": "FIRST-HOME SPECIAL SUPPLY, PRIVATE",
+      "to": 85
+     },
+     {
+      "t": "DEPOSIT TO APPLY, SEOUL · KRW M",
+      "segs": [
+       [
+        40,
+        85,
+        "3"
+       ],
+       [
+        85,
+        102,
+        "6"
+       ],
+       [
+        102,
+        135,
+        "10"
+       ],
+       [
+        135,
+        150,
+        "15"
+       ]
+      ]
+     }
+    ]
+   },
+   "text": "Up to 85 sq m: no VAT on the building of a new home, no rural special tax at purchase, loans from the housing fund, the first-home special supply of private housing, and the lowest deposit to apply. All of them end at the same line.",
+   "n": "",
+   "src": "Restriction of Special Taxation Act, art. 106 · Act on Special Rural Development Tax, art. 4 · Rules on Housing Supply, table 2",
+   "url": "https://www.law.go.kr/법령/조세특례제한법/제106조",
+   "more": [
+    [
+     "Act on Special Rural Development Tax, art. 4",
+     "https://www.law.go.kr/법령/농어촌특별세법/제4조"
+    ],
+    [
+     "Rules on Housing Supply",
+     "https://www.law.go.kr/법령/주택공급에관한규칙"
+    ],
+    [
+     "Didimdol loan, conditions",
+     "https://kebhana.com/cont/mall/mall08/mall0802/mall080203/1420296_115198.jsp"
+    ],
+    [
+     "First-home special supply, 10 Jul 2020",
+     "https://www.ajunews.com/view/20200710111930603"
+    ]
+   ],
+   "note": "AREA TO SCALE, 40–150 M²"
+  },
+  {
+   "id": "M46",
+   "host": "SUN",
+   "nums": [
+    "10–c"
+   ],
+   "title": "SUN THAT IS COUNTED · THE SHORTEST DAY",
+   "kind": "hours",
+   "status": 1,
+   "off": true,
+   "cluster": "BUILDING",
+   "g": {
+    "h0": 8,
+    "h1": 16,
+    "kx": 34,
+    "rows": [
+     {
+      "t": "2 HOURS IN A ROW, BETWEEN 9 AND 15",
+      "a": 9,
+      "b": 15,
+      "n": 1,
+      "u": 2
+     },
+     {
+      "t": "OR 4 HOURS IN ALL, BETWEEN 8 AND 16",
+      "a": 8,
+      "b": 16,
+      "n": 4,
+      "u": 1,
+      "gap": 3
+     }
+    ]
+   },
+   "text": "The sun that is counted is that of the winter solstice: 2 hours in a row between 9 and 15, or 4 hours in all between 8 and 16. The decree lets facing blocks stand closer than its rule if every home keeps the 2 hours; courts take a home left below both to have lost more than it must bear.",
+   "n": "",
+   "src": "Enforcement Decree of the Building Act, art. 86 · Supreme Court 2003Da64602",
+   "url": "https://www.easylaw.go.kr/CSP/csp3/solomon/getSolomonDetail.do?slmnTrialSeq=1222",
+   "more": [
+    [
+     "History of the 2-hour clause",
+     "https://www.midascad.com/cad_archive/arhcitectrule-57"
+    ],
+    [
+     "The court standard, as cited in a 2014 study",
+     "https://koreascience.kr/article/JAKO201476451074063.pdf"
+    ]
+   ],
+   "note": "LENGTH OF TIME TO SCALE · PLACE IN THE DAY NOT"
   }
  ]
 }
