@@ -74,47 +74,6 @@
    ]
   },
   {
-   "id": "D03",
-   "nums": [
-    "L–1"
-   ],
-   "text": "Non-financial assets as a share of household assets: Korea 64.5% (2024), United Kingdom 51.6%, Japan 36.4% (2023), United States 32%.",
-   "ko": "가계 자산 중 부동산 등 비금융자산의 비중: 한국 64.5%(2024), 영국 51.6%, 일본 36.4%(2023), 미국 32%.",
-   "bars": [
-    [
-     "Korea",
-     "한국",
-     64.5,
-     "64.5%",
-     1
-    ],
-    [
-     "United Kingdom",
-     "영국",
-     51.6,
-     "51.6%",
-     0
-    ],
-    [
-     "Japan",
-     "일본",
-     36.4,
-     "36.4%",
-     0
-    ],
-    [
-     "United States",
-     "미국",
-     32,
-     "32%",
-     0
-    ]
-   ],
-   "src": "Federation of Korean Industries, report by Song Heon-jae, Dec 2025 · SBS Biz",
-   "sko": "한국경제인협회 보고서(송헌재, 2025.12) · SBS Biz",
-   "url": "https://biz.sbs.co.kr/amp/article/20000276960"
-  },
-  {
    "id": "D04",
    "nums": [
     "05–1",
@@ -1168,6 +1127,243 @@
      "The sale register has no orientation",
      "실거래 자료에는 향이 없다",
      "https://wikidocs.net/blog/@sinnake_town/29911/"
+    ]
+   ]
+  },
+  {
+   "id": "D31",
+   "nums": [
+    "05–1"
+   ],
+   "text": "Household debt is 186.5% of disposable income (2023, provisional), the sixth highest of 32 OECD countries.",
+   "ko": "가계부채는 가처분소득의 186.5%다(2023년 잠정). OECD 32개국 가운데 여섯째로 높다.",
+   "bars": [
+    [
+     "Korea",
+     "한국",
+     186.5,
+     "186.5%",
+     1
+    ],
+    [
+     "United Kingdom",
+     "영국",
+     137.1,
+     "137.1%",
+     0
+    ],
+    [
+     "Japan",
+     "일본",
+     124.7,
+     "124.7%",
+     0
+    ],
+    [
+     "France",
+     "프랑스",
+     121.4,
+     "121.4%",
+     0
+    ],
+    [
+     "United States",
+     "미국",
+     103.4,
+     "103.4%",
+     0
+    ],
+    [
+     "Germany",
+     "독일",
+     89.0,
+     "89.0%",
+     0
+    ],
+    [
+     "Italy",
+     "이탈리아",
+     82.0,
+     "82.0%",
+     0
+    ]
+   ],
+   "cap": "household debt, % of net disposable income",
+   "capko": "순처분가능소득 대비 가계부채",
+   "src": "OECD, household debt, in SBS Biz",
+   "sko": "OECD 가계부채 통계, SBS Biz",
+   "url": "https://biz.sbs.co.kr/amp/article/20000240393"
+  },
+  {
+   "id": "D32",
+   "nums": [
+    "05–1"
+   ],
+   "text": "Loans tied to real estate come to KRW 2,681.6 trillion, 105.2% of GDP (end of 2024). KRW 1,309.5 trillion of it is households’. A Bank of Korea director put real-estate loans at 69.6% of the banks’ won loans.",
+   "ko": "부동산 관련 대출은 2,681.6조 원, GDP의 105.2%다(2024년 말). 그중 가계의 부동산 대출이 1,309.5조 원. 한국은행 국장은 은행 원화대출의 69.6%가 부동산 관련 대출이라고 했다.",
+   "bars": [
+    [
+     "Loans tied to real estate",
+     "부동산 관련 대출",
+     105.2,
+     "105.2%",
+     1
+    ],
+    [
+     "Guarantees",
+     "부동산 관련 보증",
+     41.7,
+     "41.7%",
+     0
+    ],
+    [
+     "Financial products",
+     "금융투자상품",
+     14.7,
+     "14.7%",
+     0
+    ]
+   ],
+   "cap": "real-estate finance exposure, % of GDP",
+   "capko": "부동산금융 익스포저, GDP 대비",
+   "src": "Bank of Korea, Financial Stability Situation, 26 Mar 2025, in Financial News",
+   "sko": "한국은행 「금융안정 상황」 2025.3.26, 파이낸셜뉴스",
+   "url": "https://www.fnnews.com/news/202503262352179554",
+   "more": [
+    [
+     "Dealsite: 69.6% of won loans",
+     "딜사이트: 원화대출의 69.6%",
+     "https://dealsite.co.kr/articles/139372"
+    ]
+   ]
+  },
+  {
+   "id": "D03",
+   "nums": [
+    "L–1",
+    "05–1"
+   ],
+   "text": "Non-financial assets as a share of household assets: Korea 64.5% (2024), United Kingdom 51.6%, Japan 36.4% (2023), United States 32%.",
+   "ko": "가계 자산 중 부동산 등 비금융자산의 비중: 한국 64.5%(2024), 영국 51.6%, 일본 36.4%(2023), 미국 32%.",
+   "bars": [
+    [
+     "Korea",
+     "한국",
+     64.5,
+     "64.5%",
+     1
+    ],
+    [
+     "United Kingdom",
+     "영국",
+     51.6,
+     "51.6%",
+     0
+    ],
+    [
+     "Japan",
+     "일본",
+     36.4,
+     "36.4%",
+     0
+    ],
+    [
+     "United States",
+     "미국",
+     32,
+     "32%",
+     0
+    ]
+   ],
+   "src": "Federation of Korean Industries, report by Song Heon-jae, Dec 2025 · SBS Biz",
+   "sko": "한국경제인협회 보고서(송헌재, 2025.12) · SBS Biz",
+   "url": "https://biz.sbs.co.kr/amp/article/20000276960"
+  },
+  {
+   "id": "D33",
+   "nums": [],
+   "text": "Residential built-up area per inhabitant: about 40 sq m in Korea, the least in the OECD; about 460 sq m in Finland.",
+   "ko": "주민 한 사람당 주거용 시가화 면적: 한국 약 40㎡로 OECD에서 가장 작고, 핀란드는 약 460㎡.",
+   "bars": [
+    [
+     "Korea",
+     "한국",
+     40,
+     "40 m²",
+     1
+    ],
+    [
+     "Finland",
+     "핀란드",
+     460,
+     "460 m²",
+     0
+    ]
+   ],
+   "barsko": [
+    "40㎡",
+    "460㎡"
+   ],
+   "cap": "residential built-up area per inhabitant",
+   "capko": "1인당 주거용 시가화 면적",
+   "src": "OECD Regions and Cities at a Glance 2022",
+   "sko": "OECD Regions and Cities at a Glance 2022",
+   "url": "https://oecd.org/en/publications/oecd-regions-and-cities-at-a-glance-2022_14108660-en/full-report/component-17.html"
+  },
+  {
+   "id": "D34",
+   "nums": [],
+   "text": "Seoul’s fourteen ‘apartment districts’ cover 11.2 sq km: 208 estates, 149,684 homes. The city names as their limit the break with the surrounding area that self-contained estates bring. In 2019 it described one estate as ‘one giant block (superblock)’, to be cut into smaller ones.",
+   "ko": "서울의 아파트지구 14곳은 11.2㎢, 208개 단지, 149,684세대다. 서울시는 그 한계로 ‘자족적 주거단지 조성에 따른 주변 지역과의 단절’을 든다. 2019년에는 하나의 단지를 ‘하나의 거대 블록(슈퍼블록)’이라 적고 이를 중소 블록으로 나누겠다고 했다.",
+   "src": "Seoul Metropolitan Government, 2022 · 2019",
+   "sko": "서울특별시 2022 · 2019",
+   "url": "https://mediahub.seoul.go.kr/archives/2006387",
+   "more": [
+    [
+     "Seoul, 12 Mar 2019: superblock",
+     "서울시 2019.3.12: 슈퍼블록",
+     "https://mediahub.seoul.go.kr/archives/1215283"
+    ]
+   ]
+  },
+  {
+   "id": "D35",
+   "nums": [
+    "B–16"
+   ],
+   "text": "Housing built under the Housing Act needs at least one parking space per home (0.7 for 60 sq m or less). In Japan the minimums leave out small buildings and begin above 1,500–2,000 sq m of floor area. Instead a car cannot be registered without proof of an off-street space (1962), and overnight parking on the street is banned.",
+   "ko": "주택법으로 짓는 집은 세대당 주차 1대 이상이 필요하다(60㎡ 이하는 0.7대). 일본의 부설주차장 의무는 작은 건물을 빼고 바닥면적 1,500~2,000㎡를 넘어야 시작된다. 대신 차고증명 없이는 차를 등록할 수 없고(1962), 밤샘 노상주차가 금지돼 있다.",
+   "src": "Housing Construction Standards art. 27 · Parking Reform Atlas",
+   "sko": "주택건설기준 등에 관한 규정 제27조 · Parking Reform Atlas",
+   "url": "https://www.parkingreformatlas.org/parking-reform-cases-1/japan’s-low-harm-parking-minimums",
+   "more": [
+    [
+     "Japan’s proof-of-parking rule",
+     "일본의 차고증명",
+     "https://parkingreformatlas.org/parking-reform-cases-1/japan's-proof-of-parking-rule-(shako-shomeisho)"
+    ],
+    [
+     "Art. 27, as quoted in the record of M09",
+     "제27조, M09의 기록",
+     "https://v.daum.net/v/20250410121011428?f=p"
+    ]
+   ]
+  },
+  {
+   "id": "D36",
+   "nums": [
+    "B–16"
+   ],
+   "text": "The piloti is the low-rise answer to the same rule. When parking requirements were tightened in September 2002, small multi-unit buildings gave their ground floor to parking and stood on columns. A ground floor used wholly as piloti parking is not counted as a storey.",
+   "ko": "필로티는 같은 규칙에 대한 저층 주택의 답이다. 2002년 9월 주차장 설치 기준이 강화되자 작은 다세대 · 원룸 건물은 1층을 주차장으로 내주고 기둥 위에 섰다. 1층 전부를 필로티 주차장으로 쓰면 그 층은 층수에서 빠진다.",
+   "src": "Enforcement Decree of the Parking Lot Act 2002, in a 2024 study · Enforcement Decree of the Building Act, table 1",
+   "sko": "주차장법 시행령 2002, 2024년 연구 · 건축법 시행령 별표 1",
+   "url": "https://koreascience.kr/article/JAKO202422643202733.pdf",
+   "more": [
+    [
+     "Storeys: Ministry of Government Legislation",
+     "층수 제외: 법제처 해석",
+     "https://opinion.lawmaking.go.kr/nl4li/lsItptEmp/424201?mode=all"
     ]
    ]
   }

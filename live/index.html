@@ -866,6 +866,8 @@ function doAct(a) {
   else if (kind === 'cstop') showRingStop(v);
   else if (kind === 'cq') showRingQ(+v);
   else if (kind === 'cmeas') showMeasure(v);
+  else if (kind === 'cdata') showData(v);
+  else if (kind === 'csec') showSec(+v);
   else if (kind === 'cread') showRingRead();
   else if (kind === 'bstep') showBandStep(+v);
 }
@@ -1683,26 +1685,39 @@ function showSupport(key) {      // 저자의 문장 하나와, 그 문장을 �
 function showRingRead() {
   const c = RING.c; ringSel(null); openPanel(`<h3>${c.band ? 'What this picture shows' : 'What this ring shows'}</h3><div class="k">Draft readings from the records, one place. Written by Claude, not the author's words</div>` + c.readings.map(([t, x], i) => `${HR}${i + 1}</div><div class="en"><b style="font-weight:600">${esc(t)}</b></div><div class="k" style="margin-top:4px">${esc(x)}</div>`).join(''));
 }
-function ringSheet(c, lay) {        // 물리적 환경: 잰 도식을 세대에서 도시까지
+function dataBlock(d, g) {      // 원자료 한 건: 문장, 막대, 출처
+  const r = dataRec(d), W = 400; let y = 0; const T = (x, yy, t, fs, o, an) => { const e = el('text', {x, y: yy, 'text-anchor': an || null, 'fill-opacity': o || null, style: `font-family:${NM};font-size:${fs}px;fill:${S.ink}`}, g); e.textContent = t; };
+  for (const l of wrapText(r.text, NM, 14, W).lines) { T(0, y + 13, l, 14); y += 18; } y += 6;
+  const bs = r.bars || [], mx = Math.max(1e-9, ...bs.map(q => q[2]));
+  bs.forEach((q, i) => { T(0, y + 11, KOD ? q[1] : q[0], 12); el('rect', {x: 190, y: y + 2, width: Math.max(1.5, q[2] / mx * 150).toFixed(1), height: 10, fill: q[4] ? S.ink : '#fff', stroke: S.ink, 'stroke-width': 0.9}, g); T(W, y + 11, (KOD && r.barsko && r.barsko[i]) || q[3], 12, null, 'end'); y += 19; });
+  const cap = KOD ? (r.capko || r.cap) : r.cap; if (cap && bs.length) { T(0, y + 12, cap, 11, 0.6); y += 16; }
+  for (const l of wrapText(r.src || '', NM, 11, W).lines) { T(0, y + 12, l, 11, 0.6); y += 14; }
+  return [W, y + 4];
+}
+function showData(id) { const d = DATA.find(x => x.id === id); if (d) openPanel(evItem(dataRec(d))); }
+function showSec(i) { if (!RING || !RING.secY) return; view = {k: RING.V1.k, tx: RING.V1.tx, ty: RING.top - RING.secY[i] * RING.V1.k}; applyView(); }
+function ringSheet(c, lay) {        // 물리적 환경: 말 하나, 그 말을 받치는 자료, 그 아래 잰 도식
   const g = el('g', {}, lay), hg = el('g', {}, g), r = stage.getBoundingClientRect(), small = r.width < 720;
-  const T = (x, y, t, fs, o) => { const e = el('text', {x, y, 'fill-opacity': o || null, style: `font-family:${NM};font-size:${fs}px;fill:${S.ink}`}, g); e.textContent = t; };
-  const groups = c.sheet.map(col => ({t: col.t, ms: (col.m ? col.m.map(id => MEAS.find(q => q.id === id)) : MEAS.filter(m => m.cluster === col.cluster || (KOD && m.cluster === KOD.misc[col.cluster]))).filter(m => m && m.kind !== 'mark')})).filter(q => q.ms.length);
-  const blocks = groups.map(q => q.ms.map(m => { const e = el('g', {}, g), b = formBlock(m, e); let hh = b[1] + 4; if (m.scope) for (const l of wrapText(m.scope, NM, FCAP, Math.max(b[0], 230)).lines) { const t = el('text', {x: 0, y: hh + 8, 'fill-opacity': 0.6, style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, e); t.textContent = l; hh += 15; } return {m, e, w: Math.max(b[0], m.scope ? 230 : 0), h: hh}; }));
+  const T = (x, y, t, fs, o) => { const e = el('text', {x, y, 'fill-opacity': o || null, style: `font-family:${NM};font-size:${fs}px;fill:${S.ink}`}, g); e.textContent = t; return e; };
+  const hit = (x, y, w, h, act) => { const q = el('rect', {x: x.toFixed(1), y: y.toFixed(1), width: w.toFixed(1), height: h.toFixed(1), class: 'lifestop'}, hg); q.dataset.lact = act; };
+  const groups = c.sheet.map(col => ({t: col.t, ds: (col.d || []).map(id => DATA.find(q => q.id === id)).filter(Boolean), ms: (col.m ? col.m.map(id => MEAS.find(q => q.id === id)) : MEAS.filter(m => m.cluster === col.cluster || (KOD && m.cluster === KOD.misc[col.cluster]))).filter(m => m && m.kind !== 'mark')})).filter(q => q.ms.length || q.ds.length);
+  const blocks = groups.map(q => [...q.ds.map(d => { const e = el('g', {}, g), b = dataBlock(d, e); return {act: 'cdata:' + d.id, e, w: b[0], h: b[1]}; }), ...q.ms.map(m => { const e = el('g', {}, g), b = formBlock(m, e); let hh = b[1] + 4; if (m.scope) for (const l of wrapText(m.scope, NM, FCAP, Math.max(b[0], 230)).lines) { const t = el('text', {x: 0, y: hh + 8, 'fill-opacity': 0.6, style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, e); t.textContent = l; hh += 15; } return {act: 'cmeas:' + m.id, e, w: Math.max(b[0], m.scope ? 230 : 0), h: hh}; })]);
   const wmax = Math.max(...blocks.flat().map(q => q.w)), k0 = small ? (r.width - 36) / (wmax + 8) : 0.66, WC = small ? wmax + 8 : Math.max(wmax, (r.width - 70) / k0), GX = 54, GY = 46;
-  let y = 0;
+  let y = 0, ix = 0; const secY = [];
+  groups.forEach((q, i) => { const e = T(ix, y + 30, q.t, 32), w = e.getComputedTextLength(); if (!small && ix > 0 && ix + w > WC) { ix = 0; y += 50; e.setAttribute('x', 0); e.setAttribute('y', y + 30); } hit(ix - 6, y, w + 12, 40, 'csec:' + i); if (small) y += 46; else ix += w + 46; });
+  y += small ? 40 : 96;
   groups.forEach((q, gi) => {
-    T(0, y + 20, q.t, 23.4); el('path', {d: `M0 ${y + 32}H${WC.toFixed(0)}`, stroke: S.ink, 'stroke-width': 1.2}, g); y += 62;
+    secY.push(y - 8); T(0, y + 30, q.t, 32); el('path', {d: `M0 ${y + 44}H${WC.toFixed(0)}`, stroke: S.ink, 'stroke-width': 1.2}, g); y += 78;
     let x = 0, rh = 0;
     for (const f of blocks[gi]) {
       if (x > 0 && x + f.w > WC) { x = 0; y += rh + GY; rh = 0; }
-      f.e.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
-      const h = el('rect', {x: (x - 6).toFixed(1), y: (y - 6).toFixed(1), width: (f.w + 12).toFixed(1), height: (f.h + 12).toFixed(1), class: 'lifestop'}, hg); h.dataset.lact = 'cmeas:' + f.m.id;
+      f.e.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); hit(x - 6, y - 6, f.w + 12, f.h + 12, f.act);
       x += f.w + GX; rh = Math.max(rh, f.h);
     }
-    y += rh + 78;
+    y += rh + 90;
   });
   g.appendChild(hg); const b2 = lay.getBBox(), top = small ? 96 : 104, ka = Math.min((r.width - 40) / b2.width, (r.height - top - 30) / b2.height);
-  RING = {c, on: false, V0: {...view}, V1: {k: k0, tx: (small ? 18 : 34) - b2.x * k0, ty: top - b2.y * k0}, all: {k: ka, tx: r.width / 2 - (b2.x + b2.width / 2) * ka, ty: top + (r.height - top - 30) / 2 - (b2.y + b2.height / 2) * ka}};
+  RING = {c, on: false, secY, top, V0: {...view}, V1: {k: k0, tx: (small ? 18 : 34) - b2.x * k0, ty: top - b2.y * k0}, all: {k: ka, tx: r.width / 2 - (b2.x + b2.width / 2) * ka, ty: top + (r.height - top - 30) / 2 - (b2.y + b2.height / 2) * ka}};
 }
 function ringBuild(c) {
   if (!L.ring || !L.ring.isConnected) L.ring = el('g', {id: 'L-ring'}, world);

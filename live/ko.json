@@ -892,7 +892,13 @@
   "First-home special supply, 10 Jul 2020": "생애최초 특별공급, 2020.7.10",
   "History of the 2-hour clause": "2시간 조항의 연혁",
   "The court standard, as cited in a 2014 study": "법원 기준, 2014년 연구에 인용된 것",
-  "Rules on Housing Supply": "주택공급에 관한 규칙"
+  "Rules on Housing Supply": "주택공급에 관한 규칙",
+  "ESTATE": "단지",
+  "CLOSED ESTATE": "닫힌 단지",
+  "SLAB · SOUTH": "판상형 · 남향",
+  "PARKING · PILOTI": "주차 · 필로티",
+  "VERANDA": "베란다",
+  "FLOOR AREA RATIO · HEIGHT": "용적률 · 층수"
  },
  "src": {
   "Annual reports": "연간 보고서",
