@@ -1703,11 +1703,12 @@ function dataBlock(d, g) {      // 원자료 한 건: 문장, 막대, 출처
 function showData(id) { const d = DATA.find(x => x.id === id); if (d) openPanel(evItem(dataRec(d))); }
 function showSec(i) { if (!RING || !RING.secY) return; view = {k: RING.V1.k, tx: RING.V1.tx, ty: RING.top - RING.secY[i] * RING.V1.k}; applyView(); }
 function ringSheet(c, lay) {        // 물리적 환경: 말 하나, 그 말을 받치는 자료, 그 아래 잰 도식
-  const g = el('g', {}, lay), hg = el('g', {}, g), r = stage.getBoundingClientRect(), small = r.width < 720;
+  const g0 = el('g', {}, lay), g = el('g', {}, g0), gm = el('g', {}, g0), hg = el('g', {}, g0), r = stage.getBoundingClientRect(), small = r.width < 720, movers = [];
+  const wi = world.getCTM().inverse(), fromOf = id => { const q = document.querySelector('#L-sketch g[data-act="meas:' + id + '"]'); if (!q || !q.getCTM()) return null; const mt = wi.multiply(q.getCTM()); return [mt.e, mt.f]; };
   const T = (x, y, t, fs, o) => { const e = el('text', {x, y, 'fill-opacity': o || null, style: `font-family:${NM};font-size:${fs}px;fill:${S.ink}`}, g); e.textContent = t; return e; };
   const hit = (x, y, w, h, act) => { const q = el('rect', {x: x.toFixed(1), y: y.toFixed(1), width: w.toFixed(1), height: h.toFixed(1), class: 'lifestop'}, hg); q.dataset.lact = act; };
   const groups = c.sheet.map(col => ({t: col.t, ds: (col.d || []).map(id => DATA.find(q => q.id === id)).filter(Boolean), ms: (col.m ? col.m.map(id => MEAS.find(q => q.id === id)) : MEAS.filter(m => m.cluster === col.cluster || (KOD && m.cluster === KOD.misc[col.cluster]))).filter(m => m && m.kind !== 'mark')})).filter(q => q.ms.length || q.ds.length);
-  const blocks = groups.map(q => [...q.ds.map(d => { const e = el('g', {}, g), b = dataBlock(d, e); return {act: 'cdata:' + d.id, e, w: b[0], h: b[1]}; }), ...q.ms.map(m => { const e = el('g', {}, g), b = formBlock(m, e); let hh = b[1] + 4; if (m.scope) for (const l of wrapText(m.scope, NM, FCAP, Math.max(b[0], 230)).lines) { const t = el('text', {x: 0, y: hh + 8, 'fill-opacity': 0.6, style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, e); t.textContent = l; hh += 15; } return {act: 'cmeas:' + m.id, e, w: Math.max(b[0], m.scope ? 230 : 0), h: hh}; })]);
+  const blocks = groups.map(q => [...q.ds.map(d => { const e = el('g', {}, g), b = dataBlock(d, e); return {act: 'cdata:' + d.id, e, w: b[0], h: b[1]}; }), ...q.ms.map(m => { const from = fromOf(m.id), e = el('g', {}, gm), b = formBlock(m, e); let hh = b[1] + 4; if (m.scope) for (const l of wrapText(m.scope, NM, FCAP, Math.max(b[0], 230)).lines) { const t = el('text', {x: 0, y: hh + 8, 'fill-opacity': 0.6, style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, e); t.textContent = l; hh += 15; } return {act: 'cmeas:' + m.id, e, from, mv: 1, w: Math.max(b[0], m.scope ? 230 : 0), h: hh}; })]);
   const wmax = Math.max(...blocks.flat().map(q => q.w)), k0 = small ? (r.width - 36) / (wmax + 8) : 0.66, WC = small ? wmax + 8 : Math.max(wmax, (r.width - 70) / k0), GX = 54, GY = 46;
   let y = 0, ix = 0; const secY = [];
   groups.forEach((q, i) => { const e = T(ix, y + 30, q.t, 32), w = e.getComputedTextLength(); if (!small && ix > 0 && ix + w > WC) { ix = 0; y += 50; e.setAttribute('x', 0); e.setAttribute('y', y + 30); } hit(ix - 6, y, w + 12, 40, 'csec:' + i); if (small) y += 46; else ix += w + 46; });
@@ -1717,13 +1718,13 @@ function ringSheet(c, lay) {        // 물리적 환경: 말 하나, 그 말을 
     let x = 0, rh = 0;
     for (const f of blocks[gi]) {
       if (x > 0 && x + f.w > WC) { x = 0; y += rh + GY; rh = 0; }
-      f.e.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); hit(x - 6, y - 6, f.w + 12, f.h + 12, f.act);
+      f.e.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); hit(x - 6, y - 6, f.w + 12, f.h + 12, f.act); if (f.mv) movers.push({e: f.e, from: f.from, to: [x, y]});
       x += f.w + GX; rh = Math.max(rh, f.h);
     }
     y += rh + 90;
   });
-  g.appendChild(hg); const b2 = lay.getBBox(), top = small ? 96 : 104, ka = Math.min((r.width - 40) / b2.width, (r.height - top - 30) / b2.height);
-  RING = {c, on: false, secY, top, V0: {...view}, V1: {k: k0, tx: (small ? 18 : 34) - b2.x * k0, ty: top - b2.y * k0}, all: {k: ka, tx: r.width / 2 - (b2.x + b2.width / 2) * ka, ty: top + (r.height - top - 30) / 2 - (b2.y + b2.height / 2) * ka}};
+  const b2 = lay.getBBox(), top = small ? 96 : 104, ka = Math.min((r.width - 40) / b2.width, (r.height - top - 30) / b2.height);
+  RING = {c, on: false, secY, top, movers, gf: g, V0: {...view}, V1: {k: k0, tx: (small ? 18 : 34) - b2.x * k0, ty: top - b2.y * k0}, all: {k: ka, tx: r.width / 2 - (b2.x + b2.width / 2) * ka, ty: top + (r.height - top - 30) / 2 - (b2.y + b2.height / 2) * ka}};
 }
 function ringBuild(c) {
   if (!L.ring || !L.ring.isConnected) L.ring = el('g', {id: 'L-ring'}, world);
@@ -1782,7 +1783,7 @@ const ringLayers = () => Object.entries(L).filter(([n, e]) => n !== 'ring' && n 
 function ringApply(t) {
   const e = ease(t), R = RING; if (!R) return;
   for (const q of ringLayers()) { q.style.opacity = 1 - e; q.style.display = t >= 1 ? 'none' : (q === L.sketch && !SKON ? 'none' : ''); }
-  L.ring.style.opacity = e;
+  if (R.movers) { L.ring.style.opacity = 1; R.gf.style.opacity = e; for (const q of R.movers) { const pt = q.from ? lerp2(q.from, q.to, e) : q.to; q.e.setAttribute('transform', `translate(${pt[0].toFixed(1)} ${pt[1].toFixed(1)})`); q.e.style.opacity = q.from ? 1 : e; } } else L.ring.style.opacity = e;
   const r = stage.getBoundingClientRect(), A = R.V0, B = R.V1, c0 = [(r.width / 2 - A.tx) / A.k, (r.height / 2 - A.ty) / A.k], c1 = [(r.width / 2 - B.tx) / B.k, (r.height / 2 - B.ty) / B.k];
   const k = A.k * Math.pow(B.k / A.k, e), cc = lerp2(c0, c1, e); view = {k, tx: r.width / 2 - cc[0] * k, ty: r.height / 2 - cc[1] * k}; applyView();
 }
