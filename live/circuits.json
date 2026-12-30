@@ -5,17 +5,22 @@
    "id": "place",
    "button": "A Place",
    "place": true,
-   "draft": "2026-12-30 — 이름과 정거장 문장은 임시",
-   "hint": "One place followed through renewal: what enters the ring, what turns, what leaves",
+   "draft": "2026-12-30 (2) — 칸은 사건으로, 칸 사이는 그 다음으로 미는 코드로",
+   "hint": "One place followed through renewal, and the code that pushes it from each step to the next",
    "title": [
     "A Place",
     "for the Apartment"
    ],
    "sub": [
-    "HANNAM 3, SEOUL · 386,364 M²",
+    "HANNAM 3, SEOUL",
+    "",
+    "*The hill enters once.",
+    "*After that, an estate is",
+    "*rebuilt as an estate.",
+    "",
     "TAP FOR WHAT THIS RING SHOWS"
    ],
-   "R": 520,
+   "R": 640,
    "rings": [
     {
      "name": "one place, Hannam 3"
@@ -25,301 +30,437 @@
    "stops": [
     {
      "id": "LOWRISE",
+     "ev": [
+      "A hill of houses"
+     ],
+     "say": [
+      "3,244 parcels, each with",
+      "its own owner and its own age."
+     ],
+     "text": "Houses built one at a time, on parcels owned one at a time. This step is taken once: after it the parcels do not come back.",
      "at": [
       0,
-      -960
+      -1130
      ],
      "lp": [
       -26,
-      -985
+      -1150
      ],
      "dir": [
       -1,
       0.5
      ],
-     "say": [
-      "3,244 parcels on a hill,",
-      "58 m from low to high."
-     ],
-     "form": "M44",
-     "text": "Houses built one at a time, on parcels owned one at a time. This step is taken once: after it the parcels do not come back."
-    },
-    {
-     "id": "R",
-     "ang": -90,
-     "lp": [
-      34,
-      -690
-     ],
-     "dir": [
-      1,
-      0.5
-     ],
-     "say": [
-      "Named in 2003,",
-      "ground broken in 2026."
-     ],
-     "form": "M41",
-     "fdx": 330,
-     "fdy": -190,
-     "text": "For twenty-three years the place was a plan and a neighbourhood at once. In that time the land passed to people who live elsewhere."
-    },
-    {
-     "id": "ASSEMBLY",
-     "ang": -45,
-     "dir": [
-      1,
-      0.5
-     ],
-     "lp": [
-      520,
-      -450
-     ],
-     "say": [
-      "Parcels become 13 plots."
-     ],
-     "form": "M40",
-     "text": "Thousands of separate decisions become one."
-    },
-    {
-     "id": "CONTRIB",
-     "ang": 0,
-     "lp": [
-      625,
-      56
-     ],
-     "dir": [
-      1,
-      0.5
-     ],
-     "say": [
-      "Old streets are closed.",
-      "Roads, parks, a school",
-      "are given."
-     ],
-     "form": "M42",
-     "text": "The street area falls from 18.0% to 13.4% of the zone. What was a street for passing becomes a road, a park or the inside of an estate."
-    },
-    {
-     "id": "FAR",
-     "ang": 45,
-     "dir": [
-      1,
-      0.5
-     ],
-     "lp": [
-      395,
-      420
-     ],
-     "say": [
-      "234.05%. 123 blocks,",
-      "up to 21 floors."
-     ],
-     "fig": [
-      "33% OF THE GROUND BUILT ON"
-     ],
-     "text": "Floor area is decided by ratio. The 2017 plan also held the buildings below 90 m above sea level, for the view of Namsan and the river."
-    },
-    {
-     "id": "S",
-     "ang": 90,
-     "say": [
-      "5,970 homes, where",
-      "8,373 households lived."
-     ],
-     "fig": [
-      "4,950 FOR SALE · 1,020 PUBLIC RENTAL"
-     ],
-     "text": "154 homes a hectare are planned where 217 households a hectare lived (worked out here). Higher buildings, fewer homes: one household per home, where one house held several."
-    },
-    {
-     "id": "PLAN84",
-     "ang": 135,
-     "dir": [
-      -1,
-      0.5
-     ],
-     "lp": [
-      -395,
-      420
-     ],
-     "say": [
-      "Sixteen sizes.",
-      "Two hold 48% of the homes."
-     ],
-     "form": "M43",
-     "text": "59 and 84 sq m."
-    },
-    {
-     "id": "K",
-     "ang": 180,
-     "dir": [
-      -1,
-      0
-     ],
-     "say": [
-      "All of it is one age:",
-      "completion Dec 2030."
-     ],
-     "text": "Houses of many ages are replaced by homes finished at one time. They will also grow old at one time."
-    },
-    {
-     "id": "AGEING",
-     "ang": 225,
-     "dir": [
-      -1,
-      0
-     ],
-     "say": [
-      "From 2060 it may",
-      "be rebuilt."
-     ],
-     "fig": [
-      "2030 + 30 YEARS"
-     ],
-     "text": "If the plan is kept and the rule stays, the estate reaches the age at which it may be rebuilt in December 2060. Worked out here.",
-     "lp": [
-      -400,
-      -445
+     "more": [
+      "M44"
      ]
     },
     {
-     "id": "RELOC",
-     "at": [
-      -470,
-      -800
+     "id": "R",
+     "ev": [
+      "1  A line is drawn"
      ],
-     "end": true,
+     "say": [
+      "around the hill in 2003.",
+      "Ground was broken in 2026."
+     ],
+     "text": "For twenty-three years the place was a plan and a neighbourhood at once. In that time the land passed to people who live elsewhere.",
+     "lp": [
+      30,
+      -790
+     ],
+     "dir": [
+      1,
+      0.5
+     ],
+     "more": [
+      "M41"
+     ],
+     "ang": -90
+    },
+    {
+     "id": "ASSEMBLY",
+     "ev": [
+      "2  Parcels are merged"
+     ],
+     "say": [
+      "3,244 become 13."
+     ],
+     "text": "Thousands of separate decisions become one.",
+     "lp": [
+      640,
+      -560
+     ],
+     "dir": [
+      1,
+      0.5
+     ],
+     "form": "M40",
+     "ang": -38.57142857142857
+    },
+    {
+     "id": "CONTRIB",
+     "ev": [
+      "3  Streets are exchanged"
+     ],
+     "say": [
+      "The old ones are closed,",
+      "wider roads and parks laid."
+     ],
+     "text": "The street area falls from 18.0% to 13.4% of the zone. What was a street for passing becomes a road, a park or the inside of an estate.",
+     "lp": [
+      690,
+      225
+     ],
+     "dir": [
+      1,
+      0.5
+     ],
+     "form": "M42",
+     "ang": 12.857142857142861
+    },
+    {
+     "id": "S",
+     "ev": [
+      "4  Homes are stacked"
+     ],
+     "say": [
+      "5,970 homes, where 8,373",
+      "households lived."
+     ],
+     "text": "154 homes a hectare are planned where 217 households a hectare lived (worked out here). Higher buildings, fewer homes: one household per home, where one house held several. Floor area is decided by ratio. The 2017 plan also held the buildings below 90 m above sea level, for the view of Namsan and the river.",
+     "lp": [
+      300,
+      625
+     ],
+     "dir": [
+      1,
+      0.5
+     ],
+     "fig": [
+      "123 BLOCKS, UP TO 21 FLOORS"
+     ],
+     "ang": 64.28571428571428
+    },
+    {
+     "id": "PLAN84",
+     "ev": [
+      "5  Sizes are fixed"
+     ],
+     "say": [
+      "Two sizes hold 48%."
+     ],
+     "text": "59 and 84 sq m.",
+     "lp": [
+      -300,
+      625
+     ],
      "dir": [
       -1,
       0.5
      ],
-     "lp": [
-      -492,
-      -832
+     "form": "M43",
+     "ang": 115.71428571428572
+    },
+    {
+     "id": "K",
+     "ev": [
+      "6  Everything is one age"
      ],
      "say": [
-      "8,373 households leave.",
-      "Where most went is not recorded."
+      "All finished in Dec 2030."
      ],
-     "form": "M31",
-     "text": "6,555 of the households were tenants. 1,020 public rental homes are planned."
+     "text": "Houses of many ages are replaced by homes finished at one time. They will also grow old at one time.",
+     "dir": [
+      -1,
+      0
+     ],
+     "ang": 167.14285714285717
+    },
+    {
+     "id": "AGEING",
+     "ev": [
+      "7  It is old all at once"
+     ],
+     "say": [
+      "From 2060 it may be",
+      "rebuilt, whole."
+     ],
+     "text": "If the plan is kept and the rule stays, the estate reaches the age at which it may be rebuilt in December 2060. Worked out here.",
+     "fig": [
+      "2030 + 30 YEARS"
+     ],
+     "lp": [
+      -515,
+      -440
+     ],
+     "dir": [
+      -1,
+      0
+     ],
+     "ang": 218.57142857142856
+    },
+    {
+     "id": "RELOC",
+     "ev": [
+      "8,373 households leave"
+     ],
+     "say": [
+      "Where most went",
+      "is not recorded."
+     ],
+     "text": "6,555 of the households were tenants. 1,020 public rental homes are planned.",
+     "at": [
+      -560,
+      -900
+     ],
+     "lp": [
+      -582,
+      -932
+     ],
+     "dir": [
+      -1,
+      0.5
+     ],
+     "end": true,
+     "form": "M31"
     },
     {
      "id": "RULES",
-     "at": [
-      930,
-      -40
+     "ev": [
+      "The passage may close"
      ],
-     "end": true,
+     "say": [
+      "It is open in the plan.",
+      "Elsewhere it was fenced after."
+     ],
+     "text": "The plan of Hannam 3 has public passages. Whether they stay open cannot be known yet; at other estates they were fenced after completion.",
+     "fig": [
+      "NOT YET BUILT HERE · CASES IN G–2"
+     ],
+     "at": [
+      1330,
+      -70
+     ],
+     "lp": [
+      1352,
+      -70
+     ],
      "dir": [
       1,
       0
      ],
-     "say": [
-      "The passage is in the plan.",
-      "Elsewhere it was closed after."
-     ],
-     "fig": [
-      "NOT YET BUILT HERE · CASES IN G–2"
-     ],
-     "text": "The plan of Hannam 3 has public passages. Whether they stay open cannot be known yet; at other estates they were fenced after completion."
+     "end": true
     }
    ],
    "arcs": [
     {
      "ring": 0,
-     "line": true,
-     "g0": 20,
-     "g1": 20,
      "a": "LOWRISE",
      "b": "R",
      "num": "04–1",
      "text": "The only way in. It is taken once.",
+     "line": true,
+     "g0": 20,
+     "g1": 20,
+     "side": 1,
      "recs": [
       {
-       "text": "Parcels, registers and owners were traced from 2002 to 2022: 12,616 owners, 9,459 changes of ownership.",
-       "src": "Newstapa 2026",
-       "url": "https://newstapa.org/article/Q16iO"
+       "text": "The ageing requirement is lowered from two thirds to 60 percent to widen the areas where a project is possible.",
+       "src": "Seoul ordinance, Mar 2024",
+       "url": "https://files-scs.pstatic.net/2024/03/21/CT24wmm321/20240315_%EC%84%9C%EC%9A%B8%EC%8B%9C%EB%8F%84%EC%8B%9C%EC%A0%95%EB%B9%84%EC%A1%B0%EB%A1%80%EC%A0%9C%EA%B0%9C%EC%A0%95%EB%AC%B8.pdf"
       }
-     ]
+     ],
+     "hold": {
+      "sign": "limit",
+      "value": "2/3 OLD",
+      "name": [
+       "= THE WHOLE HILL IS OLD"
+      ],
+      "other": [
+       "FEWER → NO PROJECT"
+      ],
+      "by": "LAW",
+      "text": "When two thirds of the buildings in an area count as old, the whole area counts as old, the last third included. Seoul lowered the figure to 60% in March 2024. The rule is quoted as it stood in 2021; under which figure Hannam 3 itself was drawn in is to be checked.",
+      "src": "Seoul city, 2021 · Seoul ordinance, Mar 2024",
+      "url": "https://mediahub.seoul.go.kr/archives/2001762"
+     }
     },
     {
      "ring": 0,
      "a": "R",
      "b": "ASSEMBLY",
      "num": "U–1",
-     "text": "The project turns many parcels into one site."
+     "text": "Thousands of owners become one body that can act on all of the land.",
+     "recs": [
+      {
+       "text": "Cash settlement: 90 days to agree, then 60 days to file for expropriation or sue for sale (art. 73).",
+       "src": "Lawtalk, legal guide",
+       "url": "https://www.lawtalk.co.kr/posts/167028"
+      }
+     ],
+     "hold": {
+      "sign": "limit",
+      "value": "3/4 AGREE",
+      "name": [
+       "= EVERYONE AGREES"
+      ],
+      "other": [
+       "REFUSE → PAID IN CASH,",
+       "THEN EXPROPRIATION"
+      ],
+      "by": "LAW",
+      "text": "A redevelopment association needs the consent of three quarters of the owners, holding half of the land. The project then covers the land of the others too. An owner who does not apply for a new home is offered cash within 90 days of approval; without agreement the association asks for expropriation within 60 days more.",
+      "src": "Urban Renewal Act art. 35, as quoted by the Supreme Court",
+      "url": "https://www.scourt.go.kr/sjudge/1599704459905_112059.pdf"
+     }
     },
     {
      "ring": 0,
      "a": "ASSEMBLY",
      "b": "CONTRIB",
      "num": "I–1",
-     "text": "The site is divided again, by plan."
+     "text": "The site is divided again, by plan.",
+     "hold": {
+      "sign": "limit",
+      "value": "OLD STREET",
+      "name": [
+       "= AREA TO EXCHANGE"
+      ],
+      "other": [
+       "NEW ROADS → THE CITY",
+       "OLD STREETS → THE PROJECT"
+      ],
+      "by": "LAW",
+      "text": "New roads and parks built by the project pass to the city without payment. Public streets that lose their use pass to the project without payment, up to the cost of the new ones. A street is counted here by its area and cost; what happened on it has no place in the exchange.",
+      "src": "Urban Renewal Act art. 97(2), as quoted by Jipyong 2026",
+      "url": "https://jipyong.com/kr/board/news_view.php?nownum=116&seq=15896"
+     }
     },
     {
      "ring": 0,
      "a": "CONTRIB",
-     "b": "FAR",
-     "num": "G–1",
-     "text": "Land given is paid back in floor area."
-    },
-    {
-     "ring": 0,
-     "a": "FAR",
      "b": "S",
-     "num": "U–3 · 03–3",
+     "num": "G–1 · U–3 · 03–3",
+     "text": "Land given is paid back in floor area, and the ratio decides how much is built.",
      "map": [
-      "03–3",
-      "R",
-      "S"
+      "G–1",
+      "CONTRIB",
+      "FAR"
      ],
-     "hold": "C06",
-     "text": "The ratio decides what is built. On the map this step passes through RENEWAL again."
+     "hold": {
+      "sign": "limit",
+      "value": "≤ 300%",
+      "name": [
+       "= WHAT THE LAND CAN BE"
+      ],
+      "other": [
+       "HERE → 234%"
+      ],
+      "by": "LAW",
+      "text": "The legal ceiling for class 3 general residential land. Seoul's own ordinance sets 250%, below the law; renewal plans climb back towards 300%. The plan of Hannam 3 stands at 234.05%, with buildings held below 90 m above sea level (2017 plan).",
+      "src": "Hankyung · National Land Planning Act decree art. 85",
+      "url": "https://landvalueup.hankyung.com/?p=8790"
+     }
     },
     {
      "ring": 0,
      "a": "S",
      "b": "PLAN84",
      "num": "N–1",
-     "hold": "C03",
-     "text": "Supply gathers at the sizes that law and subscription set."
+     "text": "Supply gathers at the sizes that law and subscription set.",
+     "hold": {
+      "sign": "limit",
+      "value": "≤ 85 M²",
+      "name": [
+       "= A NATIONAL HOME"
+      ],
+      "other": [
+       "LARGER → ANOTHER ACCOUNT,",
+       "ANOTHER TAX"
+      ],
+      "by": "LAW",
+      "text": "The legal size that decides subscription accounts and tax treatment. Of plans under 85 sq m, 85.0% of those drawn since 2001 sit at exactly 59–60 or 84–85.",
+      "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2)",
+      "url": "https://koreascience.kr/article/JAKO201414753675382.pdf"
+     }
     },
     {
      "ring": 0,
      "a": "PLAN84",
      "b": "K",
      "num": "16–1",
-     "text": "The units become the stock."
+     "text": "The units are handed over and become the stock.",
+     "hold": {
+      "sign": "who",
+      "value": "OWNING",
+      "name": [
+       "= ONE NEW HOME"
+      ],
+      "other": [
+       "LIVING THERE AS A TENANT",
+       "→ NO SHARE"
+      ],
+      "by": "LAW",
+      "text": "One household that owns one or more homes or plots in the zone is given one new home, with exceptions. How long anyone lived there is not part of the rule. Tenants, 78% of the households here, have no share; 1,020 public rental homes are planned apart from it.",
+      "src": "Urban Renewal Act art. 76(1)6 · Ministry of Government Legislation 23-0472",
+      "url": "https://www.nepla.ai/wiki/%EA%B5%AD%ED%86%A0%EC%99%80-%EA%B1%B4%EC%84%A4-%EB%B6%80%EB%8F%99%EC%82%B0/%EC%9E%AC%EA%B0%9C%EB%B0%9C-%EC%9E%AC%EA%B1%B4%EC%B6%95/-%EB%B2%95%EC%A0%9C%EC%B2%98-%EC%9C%A0%EA%B6%8C%ED%95%B4%EC%84%9D-%EB%8F%84%EC%8B%9C-%EB%B0%8F-%EC%A3%BC%EA%B1%B0%ED%99%98%EA%B2%BD%EC%A0%95%EB%B9%84%EB%B2%95-%EC%A0%9C76%EC%A1%B0%EC%A0%9C1%ED%95%AD%EC%A0%9C7%ED%98%B8%EC%97%90-%EB%94%B0%EB%A5%B8-%EC%A3%BC%ED%83%9D%EA%B3%B5%EA%B8%89-%EB%B0%A9%EB%B2%95-%EB%8F%84%EC%8B%9C-%EB%B0%8F-%EC%A3%BC%EA%B1%B0%ED%99%98%EA%B2%BD%EC%A0%95%EB%B9%84%EB%B2%95-%EC%A0%9C76%EC%A1%B0%EC%A0%9C1%ED%95%AD%EC%A0%9C7%ED%98%B8-%EB%93%B1-%EA%B4%80%EB%A0%A8-j3wnk0rw8y6k"
+     }
     },
     {
      "ring": 0,
      "a": "K",
      "b": "AGEING",
      "num": "03–1",
-     "text": "The estate ages as one."
+     "text": "No rule pushes here. Only years are counted, and all of it is the same age.",
+     "note": [
+      "NO RULE PUSHES HERE.",
+      "ONLY YEARS PASS"
+     ]
     },
     {
      "ring": 0,
      "a": "AGEING",
      "b": "R",
      "num": "03–2",
-     "hold": "C05",
-     "text": "The ring closes here: the next renewal starts from an estate, not from the hill."
+     "text": "The ring closes: the next renewal starts from an estate, not from the hill.",
+     "hold": {
+      "sign": "limit",
+      "value": "30 YEARS",
+      "name": [
+       "= WORN OUT"
+      ],
+      "other": [
+       "YOUNGER → NOT YET"
+      ],
+      "by": "LAW",
+      "text": "Since June 2025 an estate more than 30 years old can begin reconstruction without passing the safety diagnosis first; it has to be finished before the project is approved. The consent needed for rebuilding an estate was lowered from 75% to 70% in May 2025. Wear is read from a count of years, not from the building.",
+      "src": "Law Times 2025 · Urban Renewal Act art. 12 · Law Times",
+      "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=205426"
+     }
     },
     {
      "ring": 0,
+     "a": "R",
+     "b": "RELOC",
+     "num": "E–1",
+     "text": "Those who lived there leave the ring.",
      "line": true,
      "open": true,
      "g0": 20,
      "g1": 0,
-     "a": "R",
-     "b": "RELOC",
-     "num": "E–1",
-     "tf": 0.5,
-     "text": "Those who lived there leave the ring.",
+     "tf": 0.52,
+     "side": 1,
      "recs": [
+      {
+       "text": "85% of the 8,579 households due to move left within the voluntary period; the association announced eviction suits for the rest.",
+       "src": "Housing Watch 2024",
+       "url": "https://www.housingwatch.co.kr/news/article.html?no=24203"
+      },
+      {
+       "text": "The last household left on 3 July 2025, delayed by the wait for court rulings. About 15% of the members lived in the zone.",
+       "src": "Hankyung 2025",
+       "url": "https://www.hankyung.com/article/202508016277i"
+      },
       {
        "text": "8,373 households, 6,555 of them tenants (78.3%).",
        "src": "CCEJ via Asia Time 2026",
@@ -329,60 +470,106 @@
        "text": "No record was found that follows them to where they went.",
        "src": "Searched 30 Dec 2026"
       }
-     ]
+     ],
+     "hold": {
+      "sign": "who",
+      "value": "DAY OF APPROVAL",
+      "name": [
+       "= NO RIGHT TO LIVE THERE"
+      ],
+      "other": [
+       "STAY → EVICTION SUIT"
+      ],
+      "by": "LAW",
+      "text": "From the day the disposal plan is announced, owners, leaseholders and tenants may no longer use the old land or building. The exception is a person whose legal compensation is not complete. At Hannam 3 the plan was approved in June 2023; moving began on 30 October 2023; 85% of 8,579 households had left within six months and the association then turned to eviction suits; the last left on 3 July 2025.",
+      "src": "Urban Renewal Act art. 81(1)",
+      "url": "https://www.lawtalk.co.kr/posts/32808"
+     }
     },
     {
      "ring": 0,
+     "a": "CONTRIB",
+     "b": "RULES",
+     "num": "G–2",
+     "text": "What is given to the city can be taken back inside.",
      "line": true,
      "open": true,
      "g0": 20,
      "g1": 0,
-     "a": "CONTRIB",
-     "b": "RULES",
-     "num": "G–2",
-     "text": "What is given to the city can be taken back inside."
+     "tf": 0.5,
+     "side": -1,
+     "recs": [
+      {
+       "text": "A revised planning guideline defines the public passage as always open to the public, for plans drafted from 29 December 2026.",
+       "src": "The Fact, 29 Dec 2026",
+       "url": "https://news.tf.co.kr/read/ogmeta/2406210.htm"
+      }
+     ],
+     "hold": {
+      "sign": "change",
+      "value": "OPEN PASSAGE",
+      "name": [
+       "= MORE FLOOR AREA"
+      ],
+      "other": [
+       "CLOSED LATER →",
+       "NO DIRECT SANCTION"
+      ],
+      "by": "WEAK RULE",
+      "text": "A passage open to all is counted as extra floor area when the plan is approved. If the estate later closes it, the floor area stays: in 2023 no rule let a city take the bonus back or fine the closing again and again. Since 29 December 2026 a national guideline says such passages stay open after completion, for plans begun after that day.",
+      "src": "Seoul Shinmun 2023",
+      "url": "https://m.seoul.co.kr/news/2023/11/21/20231121006006"
+     }
     }
    ],
    "hands": [
     [
-     405,
-     190,
+     455,
+     105,
      "c16",
-     230,
+     240,
      "end",
      false
     ],
     [
-     740,
-     -128,
+     1010,
+     -150,
      "c17",
      300,
      "middle",
      false
     ],
     [
-     -330,
-     -215,
+     -370,
+     -300,
      "xii",
      250,
      "start",
      true
     ],
     [
-     -330,
-     230,
+     -470,
+     75,
      "ix",
-     250,
+     230,
      "start",
      true
     ]
    ],
    "key": [
+    "AT EACH GATE A CODE: WHAT IS READ = AS WHAT. BELOW IT, WHAT HAPPENS OTHERWISE",
     "ONE LINE ENTERS, ONCE · THE RING TURNS · TWO LINES LEAVE",
-    "DRAWINGS · MEASURED AT HANNAM 3  /  HANDWRITING · FROM THE MAP, AS IT IS",
-    "NUMBERS ON THE LINES · THE SAME LINES ON THE MAP"
+    "DRAWINGS · MEASURED AT HANNAM 3  /  HANDWRITING · FROM THE MAP, AS IT IS"
    ],
    "readings": [
+    [
+     "Every code here reads a part as the whole.",
+     "Two thirds old is read as all old, three quarters agreeing as everyone agreeing, a count of years as wear. The part that does not fit, the last third, the last quarter, the tenant, does not stop the project; it is paid, moved or left out."
+    ],
+    [
+     "The rules that close are harder than the rule that opens.",
+     "Refuse the project and the end is expropriation; stay after approval and the end is an eviction suit. Close the public passage and the floor area given for it stays."
+    ],
     [
      "The first step is not repeated.",
      "3,244 parcels become 13 plots. When the ring comes round in 2060 it starts from 13, so the hill and its parcels are used up in one turn. A Life begins again with another life; a place does not begin again."
