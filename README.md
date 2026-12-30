@@ -99,3 +99,5 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
 - 2026-12-30 (2) A Deposit 버튼을 내림: 층위가 다르다는 판단(A Life = 결과, 보증금 고리 = 기제). 자료와 지도에 더한 항 · 선 · 관문은 그대로. circuits.json의 `hidden` 고리는 버튼 없이 남고 주소 끝에 `#deposit`을 붙이면 열린다. 같은 틀로 건물 쪽 초안 `#plot`(A Plot, 가제): 땅 고리(RENEWAL → LAND ASSEMBLY → ROADS · PARKS → FLOOR AREA RATIO)와 건물 고리(RENEWAL → SUPPLY → 84 SQ M → STOCK → 30-YEAR RULE)가 RENEWAL에서 만난다. 원 안쪽 = 관문(codes.json에서 빌림), 정거장 = 도식(measures.json).
 
 - 2026-12-30 (3) 전 | 후: 도식 M30–M39(`off` = 지도에는 그리지 않고 항을 누르면 나온다). 한 장으로 모은 초안은 주소 끝에 `#change`(도시 · 평면 · 사람 세 기둥). 구역 숫자는 `live/zones.json`.
+
+- 2026-12-30 (4) A Place: A Life의 짝(버튼). 한남3구역 한 곳을 지도의 선으로 따라간다. 들어오는 선 하나(한 번), 도는 원 8칸, 나가는 선 둘. 도식 M31 · M40–M44, 손글씨는 지도의 저자 문장 그대로. 가운데 제목을 누르면 읽기 초안 7개. `#plot`은 이것으로 대체.

@@ -2,6 +2,418 @@
  "about": "지도에서 꺼낸 고리. 항 = 지도의 항, 호 = 지도의 선(번호 그대로), 호마다 hold = 그 걸음을 붙드는 법 · 문서(원 안쪽), cut = 규칙이 바뀐 날(원 바깥쪽). 손글씨 문장은 쓰지 않는다(읽기는 저자의 것). recs = 그 걸음의 기록. hidden = 버튼 없이 둔 중간 단계(주소 끝에 #id를 붙이면 열린다). hold · cut에 codes.json의 관문 id를 적으면 그 관문을 빌려 쓴다. form = 그 정거장에 세울 도식(measures.json의 id).",
  "circuits": [
   {
+   "id": "place",
+   "button": "A Place",
+   "place": true,
+   "draft": "2026-12-30 — 이름과 정거장 문장은 임시",
+   "hint": "One place followed through renewal: what enters the ring, what turns, what leaves",
+   "title": [
+    "A Place",
+    "for the Apartment"
+   ],
+   "sub": [
+    "HANNAM 3, SEOUL · 386,364 M²",
+    "TAP FOR WHAT THIS RING SHOWS"
+   ],
+   "R": 520,
+   "rings": [
+    {
+     "name": "one place, Hannam 3"
+    }
+   ],
+   "start": "LOWRISE",
+   "stops": [
+    {
+     "id": "LOWRISE",
+     "at": [
+      0,
+      -960
+     ],
+     "lp": [
+      -26,
+      -985
+     ],
+     "dir": [
+      -1,
+      0.5
+     ],
+     "say": [
+      "3,244 parcels on a hill,",
+      "58 m from low to high."
+     ],
+     "form": "M44",
+     "text": "Houses built one at a time, on parcels owned one at a time. This step is taken once: after it the parcels do not come back."
+    },
+    {
+     "id": "R",
+     "ang": -90,
+     "lp": [
+      34,
+      -690
+     ],
+     "dir": [
+      1,
+      0.5
+     ],
+     "say": [
+      "Named in 2003,",
+      "ground broken in 2026."
+     ],
+     "form": "M41",
+     "fdx": 330,
+     "fdy": -190,
+     "text": "For twenty-three years the place was a plan and a neighbourhood at once. In that time the land passed to people who live elsewhere."
+    },
+    {
+     "id": "ASSEMBLY",
+     "ang": -45,
+     "dir": [
+      1,
+      0.5
+     ],
+     "lp": [
+      520,
+      -450
+     ],
+     "say": [
+      "Parcels become 13 plots."
+     ],
+     "form": "M40",
+     "text": "Thousands of separate decisions become one."
+    },
+    {
+     "id": "CONTRIB",
+     "ang": 0,
+     "lp": [
+      625,
+      56
+     ],
+     "dir": [
+      1,
+      0.5
+     ],
+     "say": [
+      "Old streets are closed.",
+      "Roads, parks, a school",
+      "are given."
+     ],
+     "form": "M42",
+     "text": "The street area falls from 18.0% to 13.4% of the zone. What was a street for passing becomes a road, a park or the inside of an estate."
+    },
+    {
+     "id": "FAR",
+     "ang": 45,
+     "dir": [
+      1,
+      0.5
+     ],
+     "lp": [
+      395,
+      420
+     ],
+     "say": [
+      "234.05%. 123 blocks,",
+      "up to 21 floors."
+     ],
+     "fig": [
+      "33% OF THE GROUND BUILT ON"
+     ],
+     "text": "Floor area is decided by ratio. The 2017 plan also held the buildings below 90 m above sea level, for the view of Namsan and the river."
+    },
+    {
+     "id": "S",
+     "ang": 90,
+     "say": [
+      "5,970 homes, where",
+      "8,373 households lived."
+     ],
+     "fig": [
+      "4,950 FOR SALE · 1,020 PUBLIC RENTAL"
+     ],
+     "text": "154 homes a hectare are planned where 217 households a hectare lived (worked out here). Higher buildings, fewer homes: one household per home, where one house held several."
+    },
+    {
+     "id": "PLAN84",
+     "ang": 135,
+     "dir": [
+      -1,
+      0.5
+     ],
+     "lp": [
+      -395,
+      420
+     ],
+     "say": [
+      "Sixteen sizes.",
+      "Two hold 48% of the homes."
+     ],
+     "form": "M43",
+     "text": "59 and 84 sq m."
+    },
+    {
+     "id": "K",
+     "ang": 180,
+     "dir": [
+      -1,
+      0
+     ],
+     "say": [
+      "All of it is one age:",
+      "completion Dec 2030."
+     ],
+     "text": "Houses of many ages are replaced by homes finished at one time. They will also grow old at one time."
+    },
+    {
+     "id": "AGEING",
+     "ang": 225,
+     "dir": [
+      -1,
+      0
+     ],
+     "say": [
+      "From 2060 it may",
+      "be rebuilt."
+     ],
+     "fig": [
+      "2030 + 30 YEARS"
+     ],
+     "text": "If the plan is kept and the rule stays, the estate reaches the age at which it may be rebuilt in December 2060. Worked out here.",
+     "lp": [
+      -400,
+      -445
+     ]
+    },
+    {
+     "id": "RELOC",
+     "at": [
+      -470,
+      -800
+     ],
+     "end": true,
+     "dir": [
+      -1,
+      0.5
+     ],
+     "lp": [
+      -492,
+      -832
+     ],
+     "say": [
+      "8,373 households leave.",
+      "Where most went is not recorded."
+     ],
+     "form": "M31",
+     "text": "6,555 of the households were tenants. 1,020 public rental homes are planned."
+    },
+    {
+     "id": "RULES",
+     "at": [
+      930,
+      -40
+     ],
+     "end": true,
+     "dir": [
+      1,
+      0
+     ],
+     "say": [
+      "The passage is in the plan.",
+      "Elsewhere it was closed after."
+     ],
+     "fig": [
+      "NOT YET BUILT HERE · CASES IN G–2"
+     ],
+     "text": "The plan of Hannam 3 has public passages. Whether they stay open cannot be known yet; at other estates they were fenced after completion."
+    }
+   ],
+   "arcs": [
+    {
+     "ring": 0,
+     "line": true,
+     "g0": 20,
+     "g1": 20,
+     "a": "LOWRISE",
+     "b": "R",
+     "num": "04–1",
+     "text": "The only way in. It is taken once.",
+     "recs": [
+      {
+       "text": "Parcels, registers and owners were traced from 2002 to 2022: 12,616 owners, 9,459 changes of ownership.",
+       "src": "Newstapa 2026",
+       "url": "https://newstapa.org/article/Q16iO"
+      }
+     ]
+    },
+    {
+     "ring": 0,
+     "a": "R",
+     "b": "ASSEMBLY",
+     "num": "U–1",
+     "text": "The project turns many parcels into one site."
+    },
+    {
+     "ring": 0,
+     "a": "ASSEMBLY",
+     "b": "CONTRIB",
+     "num": "I–1",
+     "text": "The site is divided again, by plan."
+    },
+    {
+     "ring": 0,
+     "a": "CONTRIB",
+     "b": "FAR",
+     "num": "G–1",
+     "text": "Land given is paid back in floor area."
+    },
+    {
+     "ring": 0,
+     "a": "FAR",
+     "b": "S",
+     "num": "U–3 · 03–3",
+     "map": [
+      "03–3",
+      "R",
+      "S"
+     ],
+     "hold": "C06",
+     "text": "The ratio decides what is built. On the map this step passes through RENEWAL again."
+    },
+    {
+     "ring": 0,
+     "a": "S",
+     "b": "PLAN84",
+     "num": "N–1",
+     "hold": "C03",
+     "text": "Supply gathers at the sizes that law and subscription set."
+    },
+    {
+     "ring": 0,
+     "a": "PLAN84",
+     "b": "K",
+     "num": "16–1",
+     "text": "The units become the stock."
+    },
+    {
+     "ring": 0,
+     "a": "K",
+     "b": "AGEING",
+     "num": "03–1",
+     "text": "The estate ages as one."
+    },
+    {
+     "ring": 0,
+     "a": "AGEING",
+     "b": "R",
+     "num": "03–2",
+     "hold": "C05",
+     "text": "The ring closes here: the next renewal starts from an estate, not from the hill."
+    },
+    {
+     "ring": 0,
+     "line": true,
+     "open": true,
+     "g0": 20,
+     "g1": 0,
+     "a": "R",
+     "b": "RELOC",
+     "num": "E–1",
+     "tf": 0.5,
+     "text": "Those who lived there leave the ring.",
+     "recs": [
+      {
+       "text": "8,373 households, 6,555 of them tenants (78.3%).",
+       "src": "CCEJ via Asia Time 2026",
+       "url": "https://www.asiatime.co.kr/article/20261208500200"
+      },
+      {
+       "text": "No record was found that follows them to where they went.",
+       "src": "Searched 30 Dec 2026"
+      }
+     ]
+    },
+    {
+     "ring": 0,
+     "line": true,
+     "open": true,
+     "g0": 20,
+     "g1": 0,
+     "a": "CONTRIB",
+     "b": "RULES",
+     "num": "G–2",
+     "text": "What is given to the city can be taken back inside."
+    }
+   ],
+   "hands": [
+    [
+     405,
+     190,
+     "c16",
+     230,
+     "end",
+     false
+    ],
+    [
+     740,
+     -128,
+     "c17",
+     300,
+     "middle",
+     false
+    ],
+    [
+     -330,
+     -215,
+     "xii",
+     250,
+     "start",
+     true
+    ],
+    [
+     -330,
+     230,
+     "ix",
+     250,
+     "start",
+     true
+    ]
+   ],
+   "key": [
+    "ONE LINE ENTERS, ONCE · THE RING TURNS · TWO LINES LEAVE",
+    "DRAWINGS · MEASURED AT HANNAM 3  /  HANDWRITING · FROM THE MAP, AS IT IS",
+    "NUMBERS ON THE LINES · THE SAME LINES ON THE MAP"
+   ],
+   "readings": [
+    [
+     "The first step is not repeated.",
+     "3,244 parcels become 13 plots. When the ring comes round in 2060 it starts from 13, so the hill and its parcels are used up in one turn. A Life begins again with another life; a place does not begin again."
+    ],
+    [
+     "It empties twice.",
+     "First the owners who lived there: 54% of the land in 2002, 16% in 2022, while the houses still stood. Then the tenants: 6,555 households, from 2023."
+    ],
+    [
+     "The home least fit to live in cost the most per square metre.",
+     "Half-basement homes KRW 43.84m, homes above ground 34.86m. 9.5% of their owners had an address there. What was bought was the right to the next home. Smaller homes cost more per square metre in general, so part of the gap is size."
+    ],
+    [
+     "Higher buildings, fewer homes.",
+     "8,373 households lived in low houses, several to a house; 5,970 homes are planned in up to 21 floors. Whether each home is larger than what a household had before cannot be said: the sizes of the cleared homes are not published."
+    ],
+    [
+     "The street gets smaller while the city gets more.",
+     "Street area falls from 69,586 to 51,849 sq m; parks and a school are new. The city receives things with a name and an area. What was not listed, the shops on the street, has no number before, so its loss cannot be counted."
+    ],
+    [
+     "Many ages become one age.",
+     "Houses that aged one by one are replaced by homes completed together. The 30-year rule can then work on the whole place at once: one age is what lets the ring turn."
+    ],
+    [
+     "Living is not on the ring.",
+     "DWELLING · USE is on none of these lines. A Life touches the ring at two stops: the standard plan and the 30-year rule."
+    ]
+   ]
+  },
+  {
    "id": "deposit",
    "button": "A Deposit",
    "hint": "One deposit followed through the terms it passes. Inside the ring: the law or document that makes each step hold. Outside: the day a rule changed",
@@ -409,181 +821,6 @@
     }
    ],
    "hidden": true
-  },
-  {
-   "id": "plot",
-   "button": "A Plot",
-   "hidden": true,
-   "draft": "2026-12-30 초안 — 이름 · 시작점 · 도식 고르기 모두 미정",
-   "hint": "One plot followed through renewal: the land loop and the building loop meet at the renewal project",
-   "title": [
-    "A Plot",
-    "for the Apartment"
-   ],
-   "rings": [
-    {
-     "c": [
-      0,
-      0
-     ],
-     "R": 400,
-     "name": "the building loop"
-    },
-    {
-     "c": [
-      -630,
-      0
-     ],
-     "R": 230,
-     "name": "the land loop"
-    }
-   ],
-   "start": "ASSEMBLY",
-   "stops": [
-    {
-     "id": "R",
-     "ring": 0,
-     "ang": 180,
-     "lp": [
-      -372,
-      16,
-      "start",
-      1
-     ],
-     "form": "M14",
-     "text": "The junction: a renewal project takes land in and gives homes out."
-    },
-    {
-     "id": "S",
-     "ring": 0,
-     "ang": 252,
-     "text": "The homes are produced and sold."
-    },
-    {
-     "id": "PLAN84",
-     "ring": 0,
-     "ang": 324,
-     "form": "M05",
-     "text": "The size set in law becomes the size that is drawn."
-    },
-    {
-     "id": "K",
-     "ring": 0,
-     "ang": 36,
-     "text": "Once built, a home is one of the stock."
-    },
-    {
-     "id": "AGEING",
-     "ring": 0,
-     "ang": 108,
-     "form": "M03",
-     "text": "The stock is counted in years, and in the floor area still unused."
-    },
-    {
-     "id": "ASSEMBLY",
-     "ring": 1,
-     "ang": 90,
-     "form": "M25",
-     "text": "Many plots become one."
-    },
-    {
-     "id": "CONTRIB",
-     "ring": 1,
-     "ang": 180,
-     "form": "M17",
-     "text": "Part of the land is given to public use."
-    },
-    {
-     "id": "FAR",
-     "ring": 1,
-     "ang": 270,
-     "form": "M01",
-     "text": "What may be built on what is left."
-    }
-   ],
-   "arcs": [
-    {
-     "ring": 1,
-     "a": "R",
-     "b": "ASSEMBLY",
-     "num": "U–1",
-     "text": "A project begins by putting land together."
-    },
-    {
-     "ring": 1,
-     "a": "ASSEMBLY",
-     "b": "CONTRIB",
-     "num": "I–1",
-     "text": "The assembled land is divided again: roads, parks, schools, passages."
-    },
-    {
-     "ring": 1,
-     "a": "CONTRIB",
-     "b": "FAR",
-     "num": "G–1",
-     "hold": "C07",
-     "text": "Land given is paid back in floor area."
-    },
-    {
-     "ring": 1,
-     "a": "FAR",
-     "b": "R",
-     "num": "U–3",
-     "hold": "C06",
-     "text": "The ratio decides whether the project goes on."
-    },
-    {
-     "ring": 0,
-     "a": "R",
-     "b": "S",
-     "num": "03–3",
-     "text": "The project supplies new homes."
-    },
-    {
-     "ring": 0,
-     "a": "S",
-     "b": "PLAN84",
-     "num": "N–1",
-     "hold": "C03",
-     "text": "Supply is drawn to the national housing size."
-    },
-    {
-     "ring": 0,
-     "a": "PLAN84",
-     "b": "K",
-     "num": "16–1",
-     "text": "The standard unit fills the stock."
-    },
-    {
-     "ring": 0,
-     "a": "K",
-     "b": "AGEING",
-     "num": "03–1",
-     "text": "The stock ages."
-    },
-    {
-     "ring": 0,
-     "a": "AGEING",
-     "b": "R",
-     "num": "03–2",
-     "hold": "C05",
-     "text": "At thirty years the estate may be rebuilt.",
-     "gf": {
-      "hold": 0.3
-     }
-    }
-   ],
-   "questions": [
-    {
-     "id": "?1",
-     "t": "Does the way a home is lived in change when it is torn down?"
-    }
-   ],
-   "key": [
-    "INSIDE THE RING · THE FIGURE A STEP HAS TO MEET",
-    "OUTSIDE · WHAT THE STEP LEAVES BUILT, AS MEASURED",
-    "LINE · AS ON THE MAP: SOLID, A RECORD SUPPORTS IT · DASHED, PART OF IT"
-   ]
   },
   {
    "id": "change",

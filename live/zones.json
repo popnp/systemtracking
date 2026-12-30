@@ -164,7 +164,19 @@
    "notice": "언론(경실련 정보공개)",
    "households_before": 8373,
    "tenants_before": 6555,
-   "homes_after": 5970
+   "homes_after": 5970,
+   "area": 386364.5,
+   "parcels": 3244,
+   "plots": 13,
+   "blocks": 8,
+   "streets_closed_m2": 69585.77,
+   "roads_new_m2": 51849.3,
+   "parks_m2": 27263.6,
+   "school_m2": 10755.4,
+   "shops_after": 464,
+   "shops_before": null,
+   "rental": 1020,
+   "missing": "철거 전 가게 수 · 철거된 집의 면적 분포 · 세입자가 옮겨간 곳 · 단지 출입구 수: 고시문·언론·기록물에서 찾지 못함"
   },
   {
    "id": "gileum5",

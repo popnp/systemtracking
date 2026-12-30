@@ -1852,6 +1852,313 @@
    ],
    "off": true,
    "cluster": "BEFORE · AFTER"
+  },
+  {
+   "id": "M40",
+   "host": "ASSEMBLY",
+   "nums": [
+    "U–1"
+   ],
+   "title": "HANNAM 3 · PARCELS AND HOUSING PLOTS",
+   "kind": "merge",
+   "g": {
+    "n": 3244,
+    "m": 13,
+    "a": "3,244 PARCELS",
+    "b": "13 PLOTS"
+   },
+   "scope": "ONE ZONE",
+   "text": "The zone of 386,364.5 sq m held 3,244 parcels with an address in the register. The new plan has 8 blocks and 13 plots for housing. Roads, parks and the school are laid between them, so not all of the land goes into the 13.",
+   "n": "One zone",
+   "src": "Newstapa 2026 · Financial News 2026",
+   "url": "https://newstapa.org/article/HBDz0",
+   "more": [
+    [
+     "8 blocks, 13 plots",
+     "https://www.fnnews.com/news/202611251722223888"
+    ]
+   ],
+   "note": "1 SMALL SQUARE = 1 PARCEL, EQUAL SIZE ASSUMED",
+   "status": 1,
+   "off": true,
+   "cluster": "A PLACE"
+  },
+  {
+   "id": "M41",
+   "host": "R",
+   "nums": [
+    "U–1",
+    "E–1"
+   ],
+   "title": "HANNAM 3 · WHO OWNS THE LAND, %",
+   "kind": "rows",
+   "g": {
+    "k": 3,
+    "kw": 340,
+    "cats": [
+     "OWNERS LIVING THERE",
+     "LIVING ELSEWHERE",
+     "PUBLIC · OTHER"
+    ],
+    "cp": [
+     0,
+     3,
+     4
+    ],
+    "items": [
+     {
+      "t": "2002",
+      "v": [
+       54,
+       28.7,
+       17.3
+      ],
+      "p": [
+       0,
+       3,
+       4
+      ]
+     },
+     {
+      "t": "2022",
+      "v": [
+       16,
+       70,
+       14
+      ],
+      "p": [
+       0,
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "scope": "ONE ZONE",
+   "text": "Land held by owners with an address in the zone went from about 54% (2002) to 32% (2007) and 16% (2022); land held by owners living elsewhere from 28.7% to 54% and 70%. Counted as owners, those living there went from 2,189 to 738. The remainder is worked out here.",
+   "n": "3,244 parcels, 5,021 registers; address on the register, not proof of residence",
+   "src": "Newstapa 2026",
+   "url": "https://newstapa.org/article/HBDz0",
+   "more": [
+    [
+     "Method and owner counts",
+     "https://newstapa.org/article/Q16iO"
+    ]
+   ],
+   "status": 1,
+   "off": true,
+   "cluster": "A PLACE"
+  },
+  {
+   "id": "M42",
+   "host": "CONTRIB",
+   "nums": [
+    "I–1"
+   ],
+   "title": "HANNAM 3 · STREETS CLOSED, LAND GIVEN",
+   "kind": "rows",
+   "g": {
+    "k": 0.0043,
+    "items": [
+     {
+      "t": "OLD STREETS CLOSED",
+      "v": [
+       69586
+      ],
+      "p": [
+       0
+      ],
+      "l": [
+       "69,586 M²"
+      ]
+     },
+     {
+      "t": "NEW ROADS",
+      "v": [
+       51849
+      ],
+      "p": [
+       1
+      ],
+      "l": [
+       "51,849"
+      ]
+     },
+     {
+      "t": "PARKS",
+      "v": [
+       27264
+      ],
+      "p": [
+       2
+      ],
+      "l": [
+       "27,264"
+      ]
+     },
+     {
+      "t": "SCHOOL",
+      "v": [
+       10755
+      ],
+      "p": [
+       3
+      ],
+      "l": [
+       "10,755"
+      ]
+     }
+    ]
+   },
+   "scope": "ONE ZONE, PLAN OF 2023",
+   "text": "The plan closes 69,585.77 sq m of public street, 18.0% of the zone, and lays 16 roads of 51,849.3 sq m, 13.4%. It gives seven parks of 27,263.6 sq m, a primary school of 10,755.4, and a welfare centre and public offices.",
+   "n": "One zone; the plan has since been revised",
+   "src": "Yongsan-gu Notice, Management and Disposal Plan, Jun 2023",
+   "url": "https://files-scs.pstatic.net/2023/08/15/AT3b4XK9of/%ED%95%9C%EB%82%A83%EA%B5%AC%EC%97%AD_%EA%B4%80%EB%A6%AC%EC%B2%98%EB%B6%84%EC%9D%B8%EA%B0%80_20230623.pdf",
+   "status": 1,
+   "off": true,
+   "cluster": "A PLACE"
+  },
+  {
+   "id": "M43",
+   "host": "PLAN84",
+   "nums": [
+    "N–1"
+   ],
+   "title": "HANNAM 3 · HOMES BY SIZE, M²",
+   "kind": "hist",
+   "g": {
+    "x0": 30,
+    "x1": 236,
+    "kx": 1.7,
+    "items": [
+     [
+      39,
+      450
+     ],
+     [
+      46,
+      444
+     ],
+     [
+      51,
+      125
+     ],
+     [
+      54,
+      131
+     ],
+     [
+      57,
+      297
+     ],
+     [
+      59,
+      1480
+     ],
+     [
+      74,
+      121
+     ],
+     [
+      84,
+      1389
+     ],
+     [
+      95,
+      70
+     ],
+     [
+      101,
+      99
+     ],
+     [
+      118,
+      833
+     ],
+     [
+      132,
+      274
+     ],
+     [
+      141,
+      15
+     ],
+     [
+      151,
+      221
+     ],
+     [
+      180,
+      9
+     ],
+     [
+      230,
+      12
+     ]
+    ],
+    "lab": [
+     39,
+     59,
+     84,
+     118,
+     151,
+     230
+    ],
+    "top": [
+     59,
+     84,
+     118
+    ]
+   },
+   "scope": "ONE ZONE, PLAN OF 2026",
+   "text": "5,970 homes in sixteen sizes. Two sizes, 59 and 84 sq m, hold 2,869 of them (48.1%). 2,927 homes are 59 sq m or smaller, 1,533 are 95 or larger. The sizes of the homes that were cleared are not published.",
+   "n": "5,970 homes",
+   "src": "Weekly Korea Housing Economy, Sep 2026",
+   "url": "https://www.arunews.com/news/articleView.html?idxno=67301",
+   "status": 1,
+   "off": true,
+   "cluster": "A PLACE"
+  },
+  {
+   "id": "M44",
+   "host": "LOWRISE",
+   "nums": [
+    "04–1"
+   ],
+   "title": "HANNAM 3 · PRICE PAID PER M², KRW M",
+   "kind": "rows",
+   "g": {
+    "k": 6.5,
+    "items": [
+     {
+      "t": "HALF BELOW GROUND",
+      "v": [
+       43.84
+      ],
+      "p": [
+       0
+      ]
+     },
+     {
+      "t": "ABOVE GROUND",
+      "v": [
+       34.86
+      ],
+      "p": [
+       3
+      ]
+     }
+    ]
+   },
+   "scope": "ONE ZONE, AUG 2020–2023",
+   "text": "Homes half below ground sold for KRW 43.84m per sq m, homes above ground for 34.86m. In July 2022, 9.5% of the owners of half-basement homes had an address in the zone. They changed hands 2.6 times in twenty years, homes above ground 2.1 times. A member receives one new home whichever floor the old one is on. Half-basement homes are smaller, which raises the price per sq m.",
+   "n": "1,671 homes in shared buildings",
+   "src": "Newstapa 2026",
+   "url": "https://newstapa.org/article/8brmn",
+   "status": 1,
+   "off": true,
+   "cluster": "A PLACE"
   }
  ]
 }

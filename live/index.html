@@ -816,6 +816,7 @@ function doAct(a) {
   else if (kind === 'cstop') showRingStop(v);
   else if (kind === 'cq') showRingQ(+v);
   else if (kind === 'cmeas') showMeasure(v);
+  else if (kind === 'cread') showRingRead();
 }
 function nodeName(k) { const n = S.nodes[k]; return n ? n.en : k; }
 function openPanel(html) { $('pBody').innerHTML = html; $('panel').style.display = 'block'; }
@@ -956,6 +957,7 @@ $('bHelp').onclick = () => openPanel(`<h3>How to read · how to use</h3>
   · The drawings are measured forms: the result of the conditions, each standing at its own term. A term and its drawing move together; every drawing stands beside its term and moves with it. On the map it shows only the first and last values; tap it for the full series. Tap a drawing to see what it measures, what was assumed to draw it, and the source.<br>
   · ◌ marks a number still under survey.<br>
   · What turns: only the circuits that solid lines close by themselves, and the questions, stay; the rest fades.<br>
+  · A Place: the pair of A Life. One place, Hannam 3 in Seoul, followed through renewal. A line enters the ring once; two lines leave it and do not come back. The drawings are measured there. Handwriting is taken from the map as it is. Tap the title for what the ring shows.<br>
   · A Life: only the life sentences, their lines and terms stay; then the sentences leave their lines and settle on the life circle. Press again (or Esc) to go back.<br>
   · Tap a number for that relation's record and source, a term for its list of relations. Tap empty space to clear.<br>
   · Moved positions are saved in this browser. To take them to another device: ‘Save layout’ → ‘Open layout’.<br>
@@ -1095,6 +1097,12 @@ function drawMeasure(m, g, small) {
   } else if (K === 'spacing') {
     const Hb = G.h || 96, wb = 24, gap = Hb * G.ratio; for (const x of [30, 30 + wb + gap]) { bx(x, 0, wb, Hb, false, 1.2); for (let y = 6; y < Hb; y += 6) ln(x, y, x + wb, y, 1.2); }
     ln(8, Hb, 60 + 2 * wb + gap, Hb, 1.4); ln(18, 0, 18, Hb); tx(12, Hb / 2, 'H', 'end'); ln(30 + wb, Hb + 9, 30 + wb + gap, Hb + 9, 1.8); tx(30 + wb + gap / 2, Hb + 25, G.ratio + ' H', 'middle'); W = 60 + 2 * wb + gap; H = Hb + 28;
+  } else if (K === 'merge') {      // 필지 → 획지: 칸 하나 = 하나, 땅 넓이는 같다
+    const sd = 150, c = Math.ceil(Math.sqrt(G.n)), u = sd / c; let d = ''; for (let i = 0; i < G.n; i++) { const x = (i % c) * u, y = Math.floor(i / c) * u; d += `M${x.toFixed(2)} ${y.toFixed(2)}h${(u * 0.62).toFixed(2)}v${(u * 0.62).toFixed(2)}h${(-u * 0.62).toFixed(2)}z`; } el('path', {d, fill: ink}, g);
+    const x0 = sd + 44, cc = 4, rr = Math.ceil(G.m / cc), w = sd / cc, h = sd / rr; ln(sd + 10, sd / 2, sd + 34, sd / 2, 1.2); P(`M${sd + 27} ${sd / 2 - 5}L${sd + 34} ${sd / 2}L${sd + 27} ${sd / 2 + 5}`); for (let i = 0; i < G.m; i++) { const last = i >= cc * (rr - 1), nl = G.m - cc * (rr - 1), ww = last ? sd / nl : w; bx(x0 + (last ? (i - cc * (rr - 1)) * ww : (i % cc) * w) + 1.5, Math.floor(i / cc) * h + 1.5, ww - 3, h - 3, true, 0); }
+    tx(0, sd + 16, G.a); tx(x0, sd + 16, G.b); W = x0 + sd; H = sd + 20;
+  } else if (K === 'hist') {
+    const h = 110, x0 = v => (v - G.x0) * G.kx, mx = Math.max(...G.items.map(i => i[1])); ln(0, h, x0(G.x1), h, 1.2); for (const [v, n] of G.items) bx(x0(v) - 3, h - n / mx * h * 0.86, 6, Math.max(1, n / mx * h * 0.86), true, 0); for (const v of G.lab) tx(x0(v), h + 15, String(v), 'middle'); for (const [v, n] of G.items) if (G.top.includes(v)) tx(x0(v), h - n / mx * h * 0.86 - 4, fmt(n), 'middle'); W = x0(G.x1); H = h + 20;
   } else if (K === 'rows') {
     const bh = 24; let y = 0; W = 0; const seg = (x, y, w, h, q) => { bx(x, y, w, h, q === 0, 0.9); if (q === 4) for (let b = 3; b < h - 0.5; b += 3) ln(x, y + b, x + w, y + b, 0.7); if (q === 1 || q === 2) for (let a = q === 1 ? 2.5 : 5; a < w - 0.5; a += q === 1 ? 2.5 : 5) ln(x + a, y, x + a, y + h, 0.8); };
     let kx = 0; (G.cats || []).forEach((c, q) => { const cw = 18 + c.length * UFS * 0.6 + 14; if (kx && kx + cw > (G.kw || 380)) { kx = 0; y += 18; } seg(kx, y, 12, 12, G.cp ? G.cp[q] : q); tx(kx + 17, y + 11, c); kx += cw; W = Math.max(W, kx - 14); }); if (G.cats) y += 26;
@@ -1487,6 +1495,38 @@ function ringGate(g, hg, p, tn, n, G, side, num, act) {      // side −1: 원 �
   const s = [n[0] * side, n[1] * side], d = GH + 11;
   ringLabel(g, hg, [p[0] + s[0] * d, p[1] + s[1] * d], s, [{t: G.value, fs: GVS, b: 1}, ...G.name.map(t => ({t, fs: GNS})), {t: G.by + ' · ' + num, fs: GBS, o: 0.7}], act);
 }
+function ringPlace(c, lay) {        // 한 장소: 한 번 들어오는 길 · 도는 원 · 나가는 길. 손글씨는 지도에 있는 저자의 문장 그대로
+  const g = el('g', {}, lay), ga = el('g', {}, g), gs = el('g', {}, g), hg = el('g', {}, g), R = c.R, stop = Object.fromEntries(c.stops.map(q => [q.id, q])), mf = memoFont();
+  const P = q => q.at || [R * Math.cos(rad(q.ang)), R * Math.sin(rad(q.ang))];
+  const head = (ag, e, d) => el('path', {d: arrowD(e, d), fill: 'none', stroke: S.ink, 'stroke-width': LW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, ag);
+  const hand = (x, y, key, w, an, life) => { const rd = S.reds.find(r => (r.roman || r.key) === key); if (!rd) return; const t0 = rd._text.replace(/^[ivx]+\s+/, ''), W = wrapText(t0, mf.fam, mf.size, w), gg = el('g', {'text-anchor': an, style: `font-family:${mf.fam};font-size:${mf.size.toFixed(2)}px;fill:${mf.col}`}, gs); W.lines.forEach((l, i) => { const t = el('text', {x, y: (y + i * W.lh).toFixed(1)}, gg); t.textContent = l; }); if (life) { const t = el('text', {x, y: (y + W.lines.length * W.lh - 2).toFixed(1), 'fill-opacity': 0.7, style: `font-family:${NM};font-size:${GBS}px`}, gg); t.textContent = 'A LIFE · ' + key; } };
+  c.arcs.forEach((a, j) => {
+    const mp = a.map || [a.num, a.a, a.b], st = a._st = ringStyle(...mp), ag = a._g = el('g', {}, ga), A = stop[a.a], B = stop[a.b]; let pts = [], mid, tn, n;
+    if (a.line) { const p = P(A), q = P(B), l = Math.hypot(q[0] - p[0], q[1] - p[1]), u = [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; pts = [[p[0] + u[0] * (a.g0 || 16), p[1] + u[1] * (a.g0 || 16)], [q[0] - u[0] * (a.g1 || 18), q[1] - u[1] * (a.g1 || 18)]]; tn = u; n = [u[1], -u[0]]; mid = lerp2(pts[0], pts[1], a.tf || 0.5); }
+    else { const a0 = A.ang; let a1 = B.ang; while (a1 <= a0) a1 += 360; const g0 = 14 / R * 180 / Math.PI; for (let t = a0 + g0; t < a1 - g0; t++) pts.push([R * Math.cos(rad(t)), R * Math.sin(rad(t))]); const te = a1 - g0; pts.push([R * Math.cos(rad(te)), R * Math.sin(rad(te))]); const m = rad(a0 + (a1 - a0) * (a.tf || 0.5)); mid = [R * Math.cos(m), R * Math.sin(m)]; tn = [-Math.sin(m), Math.cos(m)]; n = [Math.cos(m), Math.sin(m)]; }
+    el('path', {d: dstr(pts), fill: 'none', stroke: S.ink, 'stroke-width': LW, 'stroke-dasharray': st.style === 2 ? DASH : null}, ag); const e = pts[pts.length - 1], q = pts[pts.length - 2], dl = Math.hypot(e[0] - q[0], e[1] - q[1]);
+    if (a.open) el('path', {d: `M${e[0] - tn[1] * 13} ${e[1] + tn[0] * 13}L${e[0] + tn[1] * 13} ${e[1] - tn[0] * 13}`, stroke: S.ink, 'stroke-width': 3.4}, ag); else head(ag, e, [(e[0] - q[0]) / dl, (e[1] - q[1]) / dl]);
+    const h = el('path', {d: dstr(pts), class: 'lifehit', style: 'stroke-width:34px'}, hg); h.dataset.lact = 'cstep:' + j;
+    if (typeof a.hold === 'string') { const k = CODES.find(x => x.id === a.hold); a.hold = k ? {sign: k.sign, value: k.value, name: [k.name], by: k.by, text: k.text, src: k.src, url: k.url} : null; }
+    if (a.hold) ringGate(ag, hg, mid, tn, n, a.hold, -1, a.num, 'cstep:' + j); else { const sg = a.line ? 1 : -1; ringLabel(ag, hg, [mid[0] + sg * n[0] * 14, mid[1] + sg * n[1] * 14], [sg * n[0], sg * n[1]], [{t: a.num, fs: 16.12}], 'cstep:' + j); }
+  });
+  for (const q of c.stops) {
+    const p = P(q), n = q.at ? [0, 0] : [Math.cos(rad(q.ang)), Math.sin(rad(q.ang))], sg = q._g = el('g', {}, gs);
+    if (c.start === q.id) { el('path', {d: `M${p[0] - 15} ${p[1]}H${p[0] + 15}`, stroke: S.ink, 'stroke-width': 4.3}, sg); const t = el('text', {x: p[0] + 24, y: p[1] + 6, style: `font-family:${NM};font-size:18.7px;fill:${S.ink}`}, sg); t.textContent = 'START'; }
+    else if (!q.end) el('circle', {cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 4.2, fill: S.ink}, sg);
+    const name = S.nodes[q.id] ? S.nodes[q.id].label.map(l => l.t) : [q.id], rows = [...name.map(t => ({t, fs: 23.4})), ...q.say.map(t => ({t, fs: 17})), ...(q.fig || []).map(t => ({t, fs: FCAP, o: 0.75}))];
+    const lb = ringLabel(sg, hg, q.lp || [p[0] + n[0] * 22, p[1] + n[1] * 22], q.dir || n, rows, 'cstop:' + q.id), B = lb._box, fm = q.form && MEAS.find(m => m.id === q.form);
+    if (fm) { const fg = el('g', {}, sg), b = formBlock(fm, fg), up = q.up, x = B[4] === 'end' ? B[2] - b[0] : B[4] === 'start' ? B[0] : (B[0] + B[2] - b[0]) / 2, y = up ? B[1] - b[1] - 14 : B[3] + 14; fg.setAttribute('transform', `translate(${(x + (q.fdx || 0)).toFixed(1)} ${(y + (q.fdy || 0)).toFixed(1)})`); const h = el('rect', {x: x + (q.fdx || 0), y: y + (q.fdy || 0), width: b[0], height: b[1], class: 'lifestop'}, hg); h.dataset.lact = 'cmeas:' + fm.id; }
+  }
+  for (const h of c.hands) hand(...h);
+  const cb = ringLabel(gs, hg, [0, 0], [0, 0], [...c.title.map(t => ({t, fs: 23.4})), ...c.sub.map(t => ({t, fs: FCAP, o: 0.75}))], 'cread:0');
+  const bb = g.getBBox(), kx = bb.x + 4; let ky = bb.y + bb.height + 40; for (const t of c.key) { const e = el('text', {x: kx, y: ky, 'fill-opacity': 0.75, style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, gs); e.textContent = t; ky += 18; }
+  const b2 = lay.getBBox(), r = stage.getBoundingClientRect(), k1 = Math.min((r.width - 80) / b2.width, (r.height - 170) / b2.height);
+  RING = {c, on: false, V0: {...view}, V1: {k: k1, tx: r.width / 2 - (b2.x + b2.width / 2) * k1, ty: (r.height + 90) / 2 - (b2.y + b2.height / 2) * k1}};
+}
+function showRingRead() {
+  const c = RING.c; ringSel(null); openPanel(`<h3>What this ring shows</h3><div class="k">Draft readings from the records, one place · not the author's words</div>` + c.readings.map(([t, x], i) => `${HR}${i + 1}</div><div class="en"><b style="font-weight:600">${esc(t)}</b></div><div class="k" style="margin-top:4px">${esc(x)}</div>`).join(''));
+}
 function ringSheet(c, lay) {        // 무엇이 무엇으로 바뀌는가: 기둥마다 도식을 쌓는다
   const g = el('g', {}, lay), hg = el('g', {}, g), T = (x, y, t, fs, o) => { const e = el('text', {x, y, 'fill-opacity': o || null, style: `font-family:${NM};font-size:${fs}px;fill:${S.ink}`}, g); e.textContent = t; };
   let x = 0; for (const col of c.sheet) {
@@ -1502,6 +1542,7 @@ function ringBuild(c) {
   if (!L.ring || !L.ring.isConnected) L.ring = el('g', {id: 'L-ring'}, world);
   const lay = L.ring; lay.innerHTML = ''; lay.style.display = ''; lay.style.opacity = 0;
   if (c.sheet) { ringSheet(c, lay); return; }
+  if (c.place) { ringPlace(c, lay); return; }
   const g = el('g', {}, lay), ga = el('g', {}, g), gs = el('g', {}, g), hg = el('g', {}, g);
   const P = (ri, a) => { const r = c.rings[ri]; return [r.c[0] + r.R * Math.cos(rad(a)), r.c[1] + r.R * Math.sin(rad(a))]; };
   const stop = Object.fromEntries(c.stops.map(s => [s.id, s]));
@@ -1596,7 +1637,7 @@ function showRingStep(j) {
   const c = RING.c, a = c.arcs[j]; ringSel(j);
   openPanel(`<h3>${esc(skName(a.a))} → ${esc(skName(a.b))}</h3><div class="k">${esc(a.num)} · ${STYLE_KO[a._st.style]} · ${esc(c.rings[a.ring].name)}</div>
     <div class="en" style="margin-top:8px">${esc(a.text || '')}</div>` +
-    (a.hold ? ringGateHTML(a.hold, 'What makes it hold') : `${HR}What makes it hold</div><div class="k" style="margin-top:4px">No law or document found yet for this step.</div>`) +
+    (a.hold ? ringGateHTML(a.hold, 'What makes it hold') : (c.place ? '' : `${HR}What makes it hold</div><div class="k" style="margin-top:4px">No law or document found yet for this step.</div>`)) +
     (a.cut ? ringGateHTML(a.cut, 'Where the rule changed') : '') +
     ((a.recs || []).length ? `${HR}Records · ${a.recs.length}</div>` + ringRecs(a.recs) : '') + `${HR}The same line on the map</div>` + ringMapLink(a));
 }
