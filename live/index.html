@@ -1194,7 +1194,7 @@ function drawMeasure(m, g, small) {
   } else if (K === 'stack') {
     const u = G.u, p = u * 1.3, rm = Math.ceil(Math.max(...G.items.map(i => i.n)) / G.cols) * p + 16; let x = 0;
     for (const i of G.items) { for (let k = 0; k < i.n; k++) bx(x + (k % G.cols) * p, rm - (Math.floor(k / G.cols) + 1) * p, u, u, k >= 100, k >= 100 ? 0 : 0.6);
-      ln(x - 3, rm + 2, x + G.cols * p, rm + 2, 1.2); tx(x + G.cols * p / 2, rm - Math.ceil(i.n / G.cols) * p - 4, String(i.n), 'middle'); tx(x + G.cols * p / 2, rm + 16, i.t, 'middle', {fs: 11}); x += Math.max(G.cols * p, i.t.length * 6.8) + 20; }
+      ln(x - 3, rm + 2, x + G.cols * p, rm + 2, 1.2); tx(x + G.cols * p / 2, rm - Math.ceil(i.n / G.cols) * p - 4, G.unit ? i.n + ' ' + G.unit : String(i.n), 'middle'); tx(x + G.cols * p / 2, rm + 16, i.t, 'middle', {fs: 11}); x += Math.max(G.cols * p, i.t.length * 6.8) + 20; }
     W = x - 20; H = rm + 20;
   } else if (K === 'sizes') {
     let x = 0; const HH = 88; for (const i of G.items) { const p = i.s + 3.5, r = Math.floor(HH / p); for (let k = 0; k < i.n; k++) bx(x + Math.floor(k / r) * p, HH - (k % r + 1) * p, i.s, i.s, true, 0); tx(x, HH + 14, i.l); tx(x, HH + 29, i.t, null, {fs: 11}); x += Math.max(Math.ceil(i.n / r) * p, i.t.length * 6.8) + 20; } W = x - 20; H = HH + 33;
@@ -1988,7 +1988,7 @@ Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {
              fetch('circuits.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {circuits: []}).catch(() => ({circuits: []})),
              LANG === 'ko' ? fetch('ko.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null) : null,
              fetch('data.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {data: []}).catch(() => ({data: []}))]).then(([j, lg, gm, sk, ms, cs, cr, ko, dt]) => {
-  DATA = (dt && dt.data) || []; for (const [k, t] of Object.entries((gm && gm.note_text) || {})) if (j.notes[k]) j.notes[k].text = t;
+  DATA = (dt && dt.data) || []; if (LANG === 'ko') for (const [k, w] of Object.entries((gm && gm.node_words) || {})) if (j.nodes[k] && w.ko) j.nodes[k].ko = w.ko; for (const [k, t] of Object.entries((gm && gm.note_text) || {})) if (j.notes[k]) j.notes[k].text = t;
   for (const [k, t] of Object.entries((gm && gm.note_src) || {})) if (j.notes[k]) j.notes[k].src = t;
   if (ms && ms.measures) ms.measures = ms.measures.filter(m => m.status !== 3);
   if (ko) { KOD = ko; koData(j, lg, gm, sk, ms, cs, cr); }
