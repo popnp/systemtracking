@@ -1,0 +1,413 @@
+{
+ "about": "지도에서 꺼낸 고리. 항 = 지도의 항, 호 = 지도의 선(번호 그대로), 호마다 hold = 그 걸음을 붙드는 법 · 문서(원 안쪽), cut = 규칙이 바뀐 날(원 바깥쪽). 손글씨 문장은 쓰지 않는다(읽기는 저자의 것). recs = 그 걸음의 기록.",
+ "circuits": [
+  {
+   "id": "deposit",
+   "button": "A Deposit",
+   "hint": "One deposit followed through the terms it passes. Inside the ring: the law or document that makes each step hold. Outside: the day a rule changed",
+   "title": [
+    "A Deposit",
+    "for the Apartment"
+   ],
+   "rings": [
+    {
+     "c": [
+      0,
+      0
+     ],
+     "R": 400,
+     "name": "the purchase ring"
+    },
+    {
+     "c": [
+      -630,
+      0
+     ],
+     "R": 230,
+     "name": "the guarantee ring"
+    }
+   ],
+   "start": "SK_JLOAN",
+   "stops": [
+    {
+     "id": "LJ",
+     "ring": 0,
+     "ang": 180,
+     "lp": [
+      -372,
+      16,
+      "start",
+      1
+     ],
+     "fig": [
+      "KRW 1,058 TN HELD",
+      "IN DEPOSITS · 2022"
+     ],
+     "text": "The junction of the two rings. A deposit arrives here from a loan and from a home that is leased again; it leaves towards a sale or towards a default.",
+     "recs": [
+      {
+       "text": "Owners hold an estimated KRW 1,058tn in jeonse deposits nationwide (end-2022).",
+       "src": "KERI · Yonhap 2023 (note of J–3)"
+      },
+      {
+       "text": "Monthly rent passed half of new capital-area apartment leases: 31.5% (Jan 2020) to 50.1% (Sep 2026).",
+       "src": "Bank of Korea Financial Stability Report, Dec 2026 · Newsis",
+       "url": "https://www.newsis.com/view/NISX20261223_0003920270"
+      },
+      {
+       "text": "Leaves the ring, not yet a line on the map: jeonse prices and sale prices move in a circle. A change in sale prices reaches jeonse prices in 1–3 months, a change in jeonse prices reaches sale prices in 3–9 months (1986–2025, model estimates).",
+       "src": "KRIHS 2026 · Hankyung",
+       "url": "https://www.hankyung.com/article/2026051969561"
+      }
+     ]
+    },
+    {
+     "id": "JDA",
+     "ring": 0,
+     "ang": 252,
+     "fig": [
+      "40.7% OF SEOUL PURCHASES",
+      "JAN–MAY 2025"
+     ],
+     "text": "The home is sold with the tenant in it. The buyer pays the price less the deposit and owes the deposit from then on.",
+     "recs": [
+      {
+       "text": "Of 30,401 funding plans filed for Seoul home purchases in Jan–May 2025, 12,379 (40.7%) took over a lease deposit.",
+       "src": "MOLIT funding plans · Blockmedia 2025",
+       "url": "https://www.blockmedia.co.kr/archives/942386"
+      }
+     ]
+    },
+    {
+     "id": "P",
+     "ring": 0,
+     "ang": 324,
+     "text": "On the funding plan the deposit stands beside bank loans, as money the buyer did not have to bring."
+    },
+    {
+     "id": "A",
+     "ring": 0,
+     "ang": 36,
+     "text": "The purchase closes. The price was paid by the buyer, the bank and the tenant."
+    },
+    {
+     "id": "O",
+     "ring": 0,
+     "ang": 108,
+     "text": "The buyer is the owner and the landlord. When the lease ends the owner owes the deposit, and may lease the home again."
+    },
+    {
+     "id": "UNRET",
+     "ring": 1,
+     "ang": 90,
+     "fig": [
+      "28% WOULD NEED CASH,",
+      "A LOAN OR A SALE"
+     ],
+     "text": "The lease ends and the deposit does not come back.",
+     "recs": [
+      {
+       "text": "Of homes bought with a deposit taken over, 28% would need cash, a loan or a sale to return it. Jeonse fraud: 40,278 victim decisions by Jul 2026 (all housing types).",
+       "src": "KRIHS · Kyunghyang Shinmun 2023 · MOLIT (note of J–2)"
+      }
+     ]
+    },
+    {
+     "id": "SK_GUAR",
+     "ring": 1,
+     "ang": 180,
+     "fig": [
+      "HUG · HF · SGI"
+     ],
+     "text": "Three guarantors stand at both ends: they guarantee the tenant's loan to the bank, and the landlord's deposit to the tenant."
+    },
+    {
+     "id": "SK_JLOAN",
+     "ring": 1,
+     "ang": 270,
+     "fig": [
+      "KRW 109.4 TN",
+      "GUARANTEED · 2025"
+     ],
+     "text": "Where the deposit begins as money: a bank loan to the tenant.",
+     "recs": [
+      {
+       "text": "The three guarantors backed KRW 109.3995tn of jeonse loans in 2025; 13.9395tn (12.7%) went to borrowers who own a home.",
+       "src": "HF · HUG · SGI, via Rep. Kim Sang-hoon · Money Today 2026",
+       "url": "https://www.mt.co.kr/finance/2026/04/12/2026040916180227398"
+      }
+     ]
+    }
+   ],
+   "arcs": [
+    {
+     "ring": 1,
+     "a": "SK_GUAR",
+     "b": "SK_JLOAN",
+     "num": "B–29",
+     "text": "A bank lends against a guarantee certificate, not against the tenant.",
+     "hold": {
+      "sign": "limit",
+      "value": "80%",
+      "name": [
+       "OF THE LOAN",
+       "GUARANTEED"
+      ],
+      "by": "GUARANTORS' RULE",
+      "text": "If the tenant cannot repay, HF, HUG or SGI pays the bank up to 80% of principal and interest. Without the guarantee a bank does not make the loan. The ratio was 100% at HUG and SGI until early 2025, then 90%, then 80%.",
+      "src": "Herald Business 2026 · SBS Biz 2025",
+      "url": "https://v.daum.net/v/XeCZ3KTsGI"
+     },
+     "recs": [
+      {
+       "text": "The three guarantors backed KRW 109.3995tn of jeonse loans in 2025.",
+       "src": "Money Today 2026",
+       "url": "https://www.mt.co.kr/finance/2026/04/12/2026040916180227398"
+      },
+      {
+       "text": "HUG and SGI guaranteed 100% of a jeonse loan; in the first quarter of 2025 the ratio was cut to HF's 90%.",
+       "src": "SBS Biz 2025",
+       "url": "https://biz.sbs.co.kr/amp/article/20000216834"
+      }
+     ]
+    },
+    {
+     "ring": 1,
+     "a": "SK_JLOAN",
+     "b": "LJ",
+     "num": "B–30",
+     "text": "The loan is paid to the landlord as the deposit.",
+     "hold": {
+      "f": 0.62,
+      "sign": "who",
+      "value": "OUTSIDE DSR",
+      "name": [
+       "A JEONSE LOAN",
+       "IS NOT COUNTED"
+      ],
+      "by": "LENDING RULE",
+      "text": "The 40% repayment-to-income ceiling that gates a mortgage did not apply to jeonse loans: the loan is repaid in one sum when the lease ends, with the deposit itself.",
+      "src": "Financial Services Commission · korea.kr 2025",
+      "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148951581"
+     },
+     "cut": {
+      "f": 0.25,
+      "sign": "change",
+      "value": "29 OCT 2025",
+      "name": [
+       "OWNERS' INTEREST",
+       "NOW COUNTED"
+      ],
+      "by": "LENDING RULE",
+      "text": "From 29 October 2025 the interest on a jeonse loan is counted in DSR when the borrower owns one home and rents in the capital area or a regulated area. Before: 'DSR not applied'. Non-owners are still outside.",
+      "src": "Financial Services Commission · korea.kr 2025",
+      "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148951581"
+     },
+     "recs": [
+      {
+       "text": "The average deposit is KRW 220m, 380m for a capital-area apartment; a household at the sixth net-worth decile (KRW 280m) can hardly pay it without a loan.",
+       "src": "KRIHS policy brief · SBS Biz 2024",
+       "url": "https://biz.sbs.co.kr/amp/article/20000208997"
+      }
+     ]
+    },
+    {
+     "ring": 0,
+     "a": "LJ",
+     "b": "JDA",
+     "num": "J–1",
+     "text": "The home changes hands; the deposit stays in it.",
+     "hold": {
+      "f": 0.55,
+      "sign": "who",
+      "value": "MOVE-IN + ADDRESS",
+      "name": [
+       "THE BUYER BECOMES",
+       "THE LANDLORD"
+      ],
+      "by": "LAW",
+      "text": "A tenant who has moved in and registered the address holds the lease against anyone from the next day (art. 3(1)). Whoever then buys the home is deemed to have taken over the landlord's position (art. 3(4)): the deposit debt passes to the buyer and the seller is released. No contract between buyer and tenant is needed.",
+      "src": "Housing Lease Protection Act art. 3 · Supreme Court 2025da211354 (4 Dec 2025)",
+      "url": "https://www.law.go.kr/precInfoP.do?precSeq=623247"
+     }
+    },
+    {
+     "ring": 0,
+     "a": "JDA",
+     "b": "P",
+     "num": "J–1",
+     "text": "The deposit taken over is entered as part of the money for the purchase.",
+     "hold": {
+      "sign": "who",
+      "value": "ITEM 9",
+      "name": [
+       "FUNDING PLAN:",
+       "DEPOSIT = BORROWING"
+      ],
+      "by": "REPORTING RULE",
+      "text": "The funding plan filed with the sale report lists own funds (items 2–7) and borrowings (8–12). Item 9 is the lease deposit of the home being bought, newly leased or taken over from the seller; item 16, the deposits and loans taken over in place of payment. The two columns must add up to the price.",
+      "src": "Enforcement Rule of the Act on Report on Real Estate Transactions, form 1-3 (rev. Feb 2026)",
+      "url": "https://kbthink.com/content/dam/tam-dcp-cms/kbcontent/realestate/home-funding-plan/home-funding-plan-document.pdf"
+     },
+     "cut": {
+      "sign": "change",
+      "value": "27 JUN 2025",
+      "name": [
+       "NO JEONSE LOAN",
+       "ON THE DAY OF SALE"
+      ],
+      "by": "LENDING RULE",
+      "text": "From 28 June 2025 a jeonse loan conditional on the transfer of ownership is not made in the capital area and regulated areas: a tenant's loan can no longer pay the buyer's balance on the same day. It stops only same-day deals; a lease signed first and a sale after still pass.",
+      "src": "Financial Services Commission 2025 · Bizwatch 2025",
+      "url": "https://news.bizwatch.co.kr/article/real_estate/2025/07/03/0043"
+     },
+     "recs": [
+      {
+       "text": "Of 30,401 funding plans for Seoul home purchases in Jan–May 2025, 12,379 (40.7%) took over a lease deposit.",
+       "src": "MOLIT funding plans · Blockmedia 2025",
+       "url": "https://www.blockmedia.co.kr/archives/942386"
+      },
+      {
+       "text": "For Seoul apartments the share went from 37.9% (Oct 2025) to 6.1% (Aug 2026). Quoted from MOLIT without its method · to check.",
+       "src": "Dailian 2026",
+       "url": "https://m.dailian.co.kr/news/view/1708230/"
+      }
+     ]
+    },
+    {
+     "ring": 0,
+     "a": "P",
+     "b": "A",
+     "num": "05–4",
+     "text": "The purchase passes the loan gate with the deposit unseen.",
+     "hold": {
+      "sign": "limit",
+      "value": "≤ 40%",
+      "name": [
+       "DSR COUNTS LOANS,",
+       "NOT THE DEPOSIT"
+      ],
+      "by": "LENDING RULE",
+      "text": "DSR sets yearly repayments against yearly income. A deposit taken over has no repayment schedule, so the ceiling does not read it, though the buyer owes it in full. KRIHS proposes to count it in three stages: owners' jeonse loans (in force), non-owners' loans, and last the tenant's deposit as the landlord's debt.",
+      "src": "KRIHS 2026 · Hankyung",
+      "url": "https://www.hankyung.com/article/2026051969561"
+     }
+    },
+    {
+     "ring": 0,
+     "a": "A",
+     "b": "O",
+     "num": "02–4",
+     "text": "The buyer becomes the owner. On the map this line is dashed for another claim (what parents pass on, loop 02).",
+     "cut": {
+      "sign": "limit",
+      "value": "≤ 6 MONTHS",
+      "name": [
+       "MOVE IN YOURSELF",
+       "27 JUN 2025"
+      ],
+      "by": "LENDING RULE",
+      "text": "From 28 June 2025 whoever buys a home in the capital area or a regulated area with a mortgage must move in within six months, or the loan is called in and no housing loan is made for three years. The buyer has to live there.",
+      "src": "Financial Services Commission 2025 · R114",
+      "url": "https://r114.com/trends/wiki/policy/35f4a6fa-284b-8000-ae0c-e5554d7206e4"
+     }
+    },
+    {
+     "ring": 0,
+     "a": "O",
+     "b": "LJ",
+     "num": "J–3",
+     "text": "The owner leases the home again and receives a new deposit.",
+     "hold": {
+      "f": 0.45,
+      "sign": "limit",
+      "value": "≥ 3 HOMES",
+      "name": [
+       "TAX ON DEPOSITS",
+       "BEGINS"
+      ],
+      "by": "LAW",
+      "text": "A deposit is counted as income only from the third home: owners of three or more homes with deposits above KRW 300m in total pay tax on 60% of the excess at a deemed rate (3.1%). Below that a deposit is money held without interest and without tax.",
+      "src": "Income Tax Act art. 25 · National Tax Service",
+      "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7681"
+     },
+     "cut": {
+      "f": 0.2,
+      "sign": "change",
+      "value": "1 JAN 2026",
+      "name": [
+       "TWO HIGH-PRICED",
+       "HOMES TAXED TOO"
+      ],
+      "by": "LAW",
+      "text": "From the 2026 tax year the owner of two homes each above KRW 1.2bn in official value, with deposits above 1.2bn in total, pays tax on the deposits as well.",
+      "src": "Income Tax Act art. 25 · R114 2026",
+      "url": "https://r114.com/trends/wiki/tax/3884a6fa-284b-801a-9a9b-ec8e56094797"
+     }
+    },
+    {
+     "ring": 1,
+     "a": "LJ",
+     "b": "UNRET",
+     "num": "J–2",
+     "text": "The lease ends and the landlord cannot or does not return the deposit."
+    },
+    {
+     "ring": 1,
+     "a": "UNRET",
+     "b": "SK_GUAR",
+     "num": "B–31",
+     "text": "The guarantor pays the tenant and claims the money from the landlord.",
+     "hold": {
+      "sign": "limit",
+      "value": "≤ 90%",
+      "name": [
+       "OF THE HOME'S PRICE:",
+       "DEPOSIT + PRIOR DEBT"
+      ],
+      "by": "GUARANTORS' RULE",
+      "text": "A deposit can be guaranteed when it, with any debt ranked before it, stays within 90% of the home's price. Where no market price is quoted the price is taken as 140% of the official price, which makes 126%.",
+      "src": "HUG · Kyunghyang Shinmun 2024",
+      "url": "https://www.khan.co.kr/article/202406131226001"
+     },
+     "cut": {
+      "sign": "change",
+      "value": "MAY 2023",
+      "name": [
+       "100% → 90%"
+      ],
+      "by": "GUARANTORS' RULE",
+      "text": "Until May 2023 a deposit equal to the whole price could be guaranteed, and the price could be taken as 150% of the official price. The low threshold was blamed for jeonse fraud.",
+      "src": "Kyunghyang Shinmun 2024",
+      "url": "https://www.khan.co.kr/article/202406131226001"
+     },
+     "recs": [
+      {
+       "text": "HUG paid tenants KRW 3.9948tn in landlords' place in 2024 and 1.7935tn in 2025 (−55.1%).",
+       "src": "HUG · Segye Ilbo 2026",
+       "url": "https://www.segye.com/newsView/20260117503110"
+      }
+     ]
+    }
+   ],
+   "chords": [
+    {
+     "id": "?6",
+     "a": "LJ",
+     "b": "P"
+    }
+   ],
+   "questions": [
+    {
+     "id": "?6",
+     "t": "Does a returned deposit become the tenant's own purchase funds?"
+    },
+    {
+     "id": "?7",
+     "t": "Is a deposit paid back out of the next tenant's deposit?",
+     "text": "No record was found that counts it. The nearest: 28% of homes bought with a deposit would need cash, a loan or a sale to return it (J–2), which leaves the rest to a new deposit — an estimate, not a count."
+    }
+   ]
+  }
+ ]
+}

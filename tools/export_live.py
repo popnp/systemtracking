@@ -20,6 +20,7 @@ async def main():
         print(await pg.evaluate(SHEET,F)); await pdf('A01_live_map.pdf')
         await pg.evaluate("setTurn(true);$('panel').style.display='none'"); await pg.evaluate(SHEET,F); await pdf('A01_live_what_turns.pdf'); await pg.evaluate("setTurn(false)")
         await pg.evaluate("printLife()"); await pdf('A01_live_life.pdf')
+        await pg.evaluate("printRing('deposit')"); await pdf('A01_live_deposit.pdf')   # 꺼낸 고리: A Deposit
         await pg.evaluate("printLegend()"); await pdf('A01_live_legend.pdf')
         await pg.evaluate("printData()"); await pdf('_data_all.pdf')
         # 인디자인에는 한 장씩 넣으므로 쪽마다 파일 하나: A01_live_data_1.pdf, _2.pdf …

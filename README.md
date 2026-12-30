@@ -93,3 +93,5 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
 - 2026-12-24 What turns: 실선만으로 닫히는 순환 6개(항 16/71). 있는 기록에서 읽은 새 선 B–20…B–28(제안, 셈에 넣지 않음)과 질문 ?1…?5는 이 보기에서만 보인다(`live/sketch.json`의 loop).
 
 - 2026-12-24 빨강을 없애고 B 선 27개를 관계로 셈: 134개(실선 79 · 점선 51 · 자료 없음 4). What turns는 굵기 없이 흐리기로만. 항 81개 중 17개가 실선 순환 7개에 든다.
+
+- 2026-12-30 A Deposit: 지도에서 꺼낸 고리(`live/circuits.json`). 전세 보증금 하나가 지나는 항 8 · 선 9를 원 둘로(구입 고리 LEASE · JEONSE → DEPOSIT ASSUMPTION → PURCHASE FUNDS → ACQUISITION → OWNERSHIP, 보증 고리 PUBLIC GUARANTEE → JEONSE LOANS → LEASE · JEONSE → UNRETURNED DEPOSITS). 항과 선은 지도의 것 그대로(번호 · 판정), 원 안쪽 = 그 걸음을 붙드는 법 · 문서, 원 바깥쪽 = 규칙이 바뀐 날. 손글씨는 쓰지 않는다. 지도에는 항 둘(JEONSE LOANS · PUBLIC GUARANTEE), 선 B–29…B–31, 질문 ?6, 관문 C12 · C13(J–1)을 더함: 관계 137개(실선 82 · 점선 51 · 자료 없음 4), 실선 순환 8개(항 21/83). 버튼은 circuits.json에 고리를 더하면 저절로 생긴다. PDF는 `printRing('deposit')` → `A01_live_deposit.pdf`(`tools/export_live.py`).

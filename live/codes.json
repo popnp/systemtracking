@@ -185,6 +185,32 @@
    "text": "The trade treats 180% as the line above which rebuilding does not pay. It is not a law. The first five new towns average 188%.",
    "src": "New Daily 2023 · Bizwatch 2023",
    "url": "https://biz.newdaily.co.kr/site/data/html/2023/11/02/2023110200356.amp.html"
+  },
+  {
+   "id": "C12",
+   "num": "J–1",
+   "n1": "LJ",
+   "n2": "JDA",
+   "sign": "who",
+   "value": "MOVE-IN + ADDRESS",
+   "name": "BUYER = LANDLORD",
+   "by": "LAW",
+   "text": "A tenant who has moved in and registered the address holds the lease against anyone from the next day. Whoever then buys the home is deemed to have taken over the landlord's position: the deposit debt passes to the buyer and the seller is released. The deposit follows the home, not the person.",
+   "src": "Housing Lease Protection Act art. 3(1), 3(4) · Supreme Court 2025da211354 (4 Dec 2025)",
+   "url": "https://www.law.go.kr/precInfoP.do?precSeq=623247"
+  },
+  {
+   "id": "C13",
+   "num": "J–1",
+   "n1": "JDA",
+   "n2": "P",
+   "sign": "who",
+   "value": "ITEM 9",
+   "name": "FUNDING PLAN",
+   "by": "REPORTING RULE",
+   "text": "With the sale report a buyer files a funding plan (homes of KRW 600m or more, and every home in a regulated area). Item 9, under 'borrowings', is the lease deposit of the home being bought, newly leased or taken over from the seller. Item 16 is the amount of deposits and loans taken over in place of payment. A false entry is fined.",
+   "src": "Enforcement Rule of the Act on Report on Real Estate Transactions, form 1-3 (rev. Feb 2026)",
+   "url": "https://kbthink.com/content/dam/tam-dcp-cms/kbcontent/realestate/home-funding-plan/home-funding-plan-document.pdf"
   }
  ],
  "nudge": {

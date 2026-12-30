@@ -602,7 +602,7 @@ stage.addEventListener('pointerdown', ev => {
   const act = tg.closest ? tg.closest('[data-act]') : null;
   const skg = tg.closest ? tg.closest('[data-sk]') : null, rg = tg.closest ? tg.closest('[data-act^="red:"]') : null;
   const pan = a => ({type: 'pan', act: a, sx: ev.clientX, sy: ev.clientY, tx: view.tx, ty: view.ty, moved: false});
-  if (LIFE_ON || lifeRaf) { const la = tg.closest ? tg.closest('[data-lact]') : null; drag = pan(la && LIFE_T > 0.99 ? la.dataset.lact : null); drag.life = true; stage.classList.add('panning'); }
+  if (LIFE_ON || lifeRaf || RING) { const la = tg.closest ? tg.closest('[data-lact]') : null; drag = pan(la && (RING ? RING_T > 0.99 : LIFE_T > 0.99) ? la.dataset.lact : null); drag.life = true; stage.classList.add('panning'); }
   else if (skg) {
     const id = skg.dataset.sk;
     skStore(); drag = {type: 'sk', id, start: w, p0: skPos(id).slice(), moved: false, sx: ev.clientX, sy: ev.clientY};
@@ -657,7 +657,7 @@ function endPtr(ev) {
   drag = null; kick();
 }
 stage.addEventListener('pointerup', endPtr); stage.addEventListener('pointercancel', endPtr);
-document.addEventListener('keydown', ev => { if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') { ev.preventDefault(); doUndo(); } if (ev.key === 'Escape') { if (LIFE_ON) lifeToggle(); else clearSel(); } });
+document.addEventListener('keydown', ev => { if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') { ev.preventDefault(); doUndo(); } if (ev.key === 'Escape') { if (LIFE_ON) lifeToggle(); else if (RING) ringClose(); else clearSel(); } });
 
 // ---------------- 저장
 function moved() { const o = {}; for (const [k, n] of Object.entries(S.nodes)) { const q = home(k); if (Math.hypot(q[0] - n.x, q[1] - n.y) > 0.05) o[k] = [+q[0].toFixed(2), +q[1].toFixed(2)]; } return o; }
@@ -683,7 +683,7 @@ $('fOpen').onchange = ev => {
 
 // ---------------- 내보내기 (35판과 같은 축척)
 function cleanSVG() {
-  if (LIFE_ON || LIFE) lifeJump();
+  if (RING) ringJump(); if (LIFE_ON || LIFE) lifeJump();
   clearSel(true);
   const hits = L.hits, hd = hits.style.display; hits.style.display = 'none';
   const bb = world.getBBox(); hits.style.display = hd;
@@ -795,6 +795,7 @@ function printData() {
 $('bPdf').onclick = ev => { ev.stopPropagation(); const m = $('pdfMenu'); m.style.display = m.style.display === 'none' ? 'block' : 'none'; };
 $('pdfMenu').addEventListener('click', ev => {
   const a = ev.target.closest('[data-pdf]'); if (!a) return; ev.preventDefault(); $('pdfMenu').style.display = 'none';
+  if (a.dataset.pdf.startsWith('ring:')) { printRing(a.dataset.pdf.slice(5)); return; }
   ({map: printMap, legend: printLegend, data: printData, life: printLife})[a.dataset.pdf]();
 });
 document.addEventListener('click', ev => { if (!ev.target.closest('#pdfMenu') && ev.target.id !== 'bPdf') $('pdfMenu').style.display = 'none'; });
@@ -811,6 +812,9 @@ function doAct(a) {
   else if (kind === 'skl') showSketchLine(v);
   else if (kind === 'meas') showMeasure(v);
   else if (kind === 'lstop') showLifeStop(v);
+  else if (kind === 'cstep') showRingStep(+v);
+  else if (kind === 'cstop') showRingStop(v);
+  else if (kind === 'cq') showRingQ(+v);
 }
 function nodeName(k) { const n = S.nodes[k]; return n ? n.en : k; }
 function openPanel(html) { $('pBody').innerHTML = html; $('panel').style.display = 'block'; }
@@ -888,7 +892,7 @@ function solidCircuits() {
   return {cyc: cyc.sort((a, b) => b.length - a.length), nodes, edge, any, ends: ids.filter(k => !outs.has(k))};
 }
 function setTurn(on) {        // 굵기는 그대로. 닫히는 순환과 질문만 남기고 나머지를 흐린다
-  if (on && (LIFE_ON || LIFE)) lifeJump(); clearSel(); TURN = on; $('bTurn').classList.toggle('on', on);
+  if (on && RING) ringJump(); if (on && (LIFE_ON || LIFE)) lifeJump(); clearSel(); TURN = on; $('bTurn').classList.toggle('on', on);
   const T = on ? solidCircuits() : null, lo = 0.12, op = (els, v) => { for (const e of els) if (e) e.style.opacity = on && v < 1 ? v : ''; }, k2 = (a, b) => a + '|' + b;
   let keep = new Set(), kn = new Set(), Qs = [];
   if (on) {
@@ -918,7 +922,7 @@ function setTurn(on) {        // 굵기는 그대로. 닫히는 순환과 질문
     `${hr}Where a line arrives and none leaves · ${T.ends.length}</div><div class="en">${T.ends.map(nm).join(' · ')}</div>`);
 }
 $('bTurn').onclick = () => setTurn(!TURN);
-$('bWeak').onclick = () => { if (TURN) setTurn(false);
+$('bWeak').onclick = () => { if (RING) ringJump(); if (TURN) setTurn(false);
   const weak = new Set(), nb = new Set(), groups = {};
   S.pieces.forEach((pc, i) => {
     if (!pc.num && GRAM.ring_as_frame) return;
@@ -951,6 +955,7 @@ $('bHelp').onclick = () => openPanel(`<h3>How to read · how to use</h3>
   · The drawings are measured forms: the result of the conditions, each standing at its own term. A term and its drawing move together; every drawing stands beside its term and moves with it. On the map it shows only the first and last values; tap it for the full series. Tap a drawing to see what it measures, what was assumed to draw it, and the source.<br>
   · ◌ marks a number still under survey.<br>
   · What turns: only the circuits that solid lines close by themselves, and the questions, stay; the rest fades.<br>
+  · A Deposit: one circuit taken out of the map and drawn as a ring. Its terms and lines are the map's own. Inside the ring stands the law or document that makes each step hold; outside, the day a rule changed. Tap an arrow or a term for the records. Press again (or Esc) to go back.<br>
   · A Life: only the life sentences, their lines and terms stay; then the sentences leave their lines and settle on the life circle. Press again (or Esc) to go back.<br>
   · Tap a number for that relation's record and source, a term for its list of relations. Tap empty space to clear.<br>
   · Moved positions are saved in this browser. To take them to another device: ‘Save layout’ → ‘Open layout’.<br>
@@ -1213,13 +1218,13 @@ function updateSketch() {
   for (const [id, it] of Object.entries(SK_EL)) { if (id.startsWith('_')) continue; const p = skPos(id); if (p) it.g.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`); }
   for (const l of SK_EL._lines) {
     const A = skPos(l.a), B = skPos(l.b); if (!A || !B) continue;
-    const uv = arcUV(A, B, 0.12), Dx = B[0] - A[0], Dy = B[1] - A[1]; let P = trimPts(uv.map(([u, v]) => [A[0] + u * Dx - v * Dy, A[1] + u * Dy + v * Dx]), l.a, l.b);
+    const uv = arcUV(A, B, l.bulge != null ? l.bulge : 0.12), Dx = B[0] - A[0], Dy = B[1] - A[1]; let P = trimPts(uv.map(([u, v]) => [A[0] + u * Dx - v * Dy, A[1] + u * Dy + v * Dx]), l.a, l.b);
     if (P.length < 2) { l.p.setAttribute('d', ''); if (l.h) l.h.setAttribute('d', ''); l.tag.style.display = 'none'; continue; }
     l.tag.style.display = '';
     if (l.style === 3) P = cut(P, 72);
     l.p.setAttribute('d', dstr(P)); l._P = P; const e = P[P.length - 1], q = P[Math.max(0, P.length - 2)], dl = Math.hypot(e[0] - q[0], e[1] - q[1]) || 1;
     if (l.h) l.h.setAttribute('d', arrowD(e, [(e[0] - q[0]) / dl, (e[1] - q[1]) / dl]));
-    const mi = Math.floor(P.length / 2), m = P[mi], m2 = P[Math.max(0, mi - 1)], tl = Math.hypot(m[0] - m2[0], m[1] - m2[1]) || 1, nx = -(m[1] - m2[1]) / tl, ny = (m[0] - m2[0]) / tl;
+    const mi = Math.min(P.length - 1, Math.floor(P.length * (l.tt != null ? l.tt : 0.5))), m = P[mi], m2 = P[Math.max(0, mi - 1)], tl = Math.hypot(m[0] - m2[0], m[1] - m2[1]) || 1, nx = -(m[1] - m2[1]) / tl, ny = (m[0] - m2[0]) / tl;
     l.tag.setAttribute('transform', `translate(${(m[0] + nx * 13).toFixed(1)} ${(m[1] + ny * 13).toFixed(1)})`);
   }
   for (const m of MEAS) { const it = SK_EL[m.id]; if (!it || !it.lead) continue; const A = skPos(m.host), B = skPos(m.id); if (!A || !B) continue; const ha = skHalf(m.host), hb = skHalf(m.id);
@@ -1265,7 +1270,7 @@ function showSketchLine(id) {
   highlight(new Set(), new Set([l.a, l.b].filter(k => S.nodes[k])));
   const back = pathBack(l);
   openPanel(`<h3 style="color:${S.red}">${esc(id)}</h3><div class="en">${esc(skName(l.a))} → ${esc(skName(l.b))}</div>
-    <div class="k" style="margin:2px 0 8px">${l.style === 4 ? 'A question. No record yet' : STYLE_KO[l.style]}</div><div class="en">${esc(l.t || '')}</div>${l.src ? `<div class="k" style="margin-top:6px">${esc(l.src)}</div>` : ''}` +
+    <div class="k" style="margin:2px 0 8px">${l.style === 4 ? 'A question. No record yet' : STYLE_KO[l.style]}</div><div class="en">${esc(l.t || '')}</div>${l.src ? `<div class="k" style="margin-top:6px">${esc(l.src)}${l.url ? ` <a class="ext" href="${esc(l.url)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : ''}</div>` : ''}` +
     (back ? `<div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">The loop it closes</div><div class="en">${back.map(k => esc(skName(k))).join(' → ')} ↺</div>` : '') +
     ((l.from || []).length ? `<div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">Read from</div>` + l.from.map(relLink).join('') : '') +
     (ms.length ? `<div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">Measured forms · ${ms.length}</div>` + ms.map(measCard).join('') : ''));
@@ -1408,7 +1413,7 @@ function lifeRun(on) {
   lifeRaf = requestAnimationFrame(step);
 }
 async function lifeToggle() {
-  if (TURN) setTurn(false);
+  if (RING) ringJump(); if (TURN) setTurn(false);
   if (!LIFE_ON) {
     if (lifeRaf || LIFE) { LIFE_ON = true; LIFE.V1 = LIFE.V1; } else { physStop(); clearSel(); $('panel').style.display = 'none'; await lifePrep(); LIFE_ON = true; }
     L.hits.style.pointerEvents = 'none';
@@ -1454,6 +1459,157 @@ function showLifeStop(r) {
   $('pBody').querySelectorAll('.rel').forEach(d => d.onclick = () => showLifeStep(+d.dataset.j));
 }
 
+// ---------------- 꺼낸 고리 (A Deposit …): 지도의 한 순환을 원으로. 항 = 지도의 항, 호 = 지도의 선(번호 · 판정 그대로)
+// 원 안쪽 = 그 걸음을 붙드는 법 · 문서, 원 바깥쪽 = 규칙이 바뀐 날. 손글씨는 쓰지 않는다(읽기는 저자의 것)
+let CIRCS = [], RING = null, RING_T = 0, ringRaf = 0;
+const rad = d => d * Math.PI / 180, HR = '<div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">';
+function ringStyle(num, a, b) {      // 지도의 그 선과 그 판정
+  if (num.startsWith('B–') || num.startsWith('?')) { const l = SK.lines.find(x => x.id === num); return l ? {style: l.style, skl: num} : {style: 3}; }
+  const pi = S.pieces.findIndex(p => p.num === num && p.n1 === a && p.n2 === b); return pi < 0 ? {style: 3} : {style: S.pieces[pi].style, pi};
+}
+function ringLabel(g, hg, q, s, rows, act) {     // q에서 s 쪽으로 자라는 글 덩어리
+  const an = s[0] > 0.35 ? 'start' : s[0] < -0.35 ? 'end' : 'middle', H = rows.reduce((a, r) => a + r.fs * 1.18, 0), gg = el('g', {'text-anchor': an}, g);
+  let y = s[1] > 0.35 ? q[1] : s[1] < -0.35 ? q[1] - H : q[1] - H / 2, w = 0; const y0 = y;
+  for (const r of rows) { y += r.fs * 1.18; const t = el('text', {x: q[0].toFixed(1), y: (y - r.fs * 0.3).toFixed(1), 'fill-opacity': r.o || null, stroke: r.b ? S.ink : null, 'stroke-width': r.b ? 0.7 : null, style: `font-family:${NM};font-size:${r.fs}px;fill:${S.ink}`}, gg); t.textContent = r.t; _cv.font = `${r.fs}px ${NM}`; w = Math.max(w, _cv.measureText(r.t).width); }
+  const x0 = an === 'start' ? q[0] : an === 'end' ? q[0] - w : q[0] - w / 2;
+  if (act && hg) { const h = el('rect', {x: (x0 - 6).toFixed(1), y: (y0 - 4).toFixed(1), width: (w + 12).toFixed(1), height: (H + 8).toFixed(1), class: 'lifestop'}, hg); h.dataset.lact = act; }
+  return gg;
+}
+function ringGate(g, hg, p, tn, n, G, side, num, act) {      // side −1: 원 안쪽(붙드는 것) · +1: 원 바깥쪽(바뀐 날)
+  const q = (a, b) => `${(p[0] + tn[0] * a + n[0] * b).toFixed(1)} ${(p[1] + tn[1] * a + n[1] * b).toFixed(1)}`, t = 6.5;
+  if (G.sign === 'who') el('path', {d: `M${q(-11, -11)}L${q(11, -11)}L${q(11, 11)}L${q(-11, 11)}Z`, fill: '#fff', stroke: S.ink, 'stroke-width': 1.5, 'stroke-dasharray': '2.4 2.6'}, g);
+  else { el('path', {d: `M${q(-t, -8)}L${q(t, -8)}L${q(t, 8)}L${q(-t, 8)}Z`, fill: '#fff', stroke: 'none'}, g); el('path', {d: `M${q(-t, -GH)}L${q(-t, GH)}M${q(t, -GH)}L${q(t, GH)}`, fill: 'none', stroke: S.ink, 'stroke-width': 3.4, 'stroke-dasharray': G.sign === 'change' ? '4 3.4' : null}, g); }
+  const s = [n[0] * side, n[1] * side], d = GH + 11;
+  ringLabel(g, hg, [p[0] + s[0] * d, p[1] + s[1] * d], s, [{t: G.value, fs: GVS, b: 1}, ...G.name.map(t => ({t, fs: GNS})), {t: G.by + ' · ' + num, fs: GBS, o: 0.7}], act);
+}
+function ringBuild(c) {
+  if (!L.ring || !L.ring.isConnected) L.ring = el('g', {id: 'L-ring'}, world);
+  const lay = L.ring; lay.innerHTML = ''; lay.style.display = ''; lay.style.opacity = 0;
+  const g = el('g', {}, lay), ga = el('g', {}, g), gs = el('g', {}, g), hg = el('g', {}, g);
+  const P = (ri, a) => { const r = c.rings[ri]; return [r.c[0] + r.R * Math.cos(rad(a)), r.c[1] + r.R * Math.sin(rad(a))]; };
+  const stop = Object.fromEntries(c.stops.map(s => [s.id, s]));
+  const angOn = (ri, id) => { const s = stop[id]; if (s.ring === ri) return s.ang; const r = c.rings[ri], p = P(s.ring, s.ang); return Math.atan2(p[1] - r.c[1], p[0] - r.c[0]) * 180 / Math.PI; };   // 두 원이 만나는 항
+  c.arcs.forEach((a, j) => {
+    const r = c.rings[a.ring], a0 = angOn(a.ring, a.a); let a1 = angOn(a.ring, a.b); while (a1 <= a0 + 1e-6) a1 += 360;
+    const st = a._st = ringStyle(a.num, a.a, a.b), ag = a._g = el('g', {}, ga), g0 = 13 / r.R * 180 / Math.PI, g1 = 15 / r.R * 180 / Math.PI, pts = [];
+    for (let t = a0 + g0; t < a1 - g1; t += 1) pts.push(P(a.ring, t)); pts.push(P(a.ring, a1 - g1));
+    el('path', {d: dstr(pts), fill: 'none', stroke: S.ink, 'stroke-width': LW, 'stroke-dasharray': st.style === 2 ? DASH : null}, ag);
+    const te = rad(a1 - g1); el('path', {d: arrowD(pts[pts.length - 1], [-Math.sin(te), Math.cos(te)]), fill: 'none', stroke: S.ink, 'stroke-width': LW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, ag);
+    const h = el('path', {d: dstr(pts), class: 'lifehit', style: 'stroke-width:34px'}, hg); h.dataset.lact = 'cstep:' + j;
+    const marks = [a.hold && [a.hold, -1], a.cut && [a.cut, 1]].filter(Boolean), am = (a0 + a1) / 2;
+    marks.forEach(([G, side], i) => { const t = G.f != null ? a0 + (a1 - a0) * G.f : marks.length === 2 ? am + (i ? 1 : -1) * (a1 - a0) * 0.15 : am, tr = rad(t); ringGate(ag, hg, P(a.ring, t), [-Math.sin(tr), Math.cos(tr)], [Math.cos(tr), Math.sin(tr)], G, side, a.num, 'cstep:' + j); });
+    if (!a.hold) { const tr = rad(a.tf != null ? a0 + (a1 - a0) * a.tf : marks.length ? am - (a1 - a0) * 0.15 : am), p = P(a.ring, tr * 180 / Math.PI), n = [-Math.cos(tr), -Math.sin(tr)]; ringLabel(ag, hg, [p[0] + n[0] * 14, p[1] + n[1] * 14], n, [{t: a.num, fs: 16.12}], 'cstep:' + j); }
+  });
+  for (const s of c.stops) {
+    const p = P(s.ring, s.ang), n = [Math.cos(rad(s.ang)), Math.sin(rad(s.ang))], sg = s._g = el('g', {}, gs);
+    if (c.start === s.id) {
+      el('path', {d: `M${(p[0] - n[0] * 15).toFixed(1)} ${(p[1] - n[1] * 15).toFixed(1)}L${(p[0] + n[0] * 15).toFixed(1)} ${(p[1] + n[1] * 15).toFixed(1)}`, stroke: S.ink, 'stroke-width': 4.3}, sg);
+      const x = p[0] - n[0] * 24, y = p[1] - n[1] * 24, t = el('text', {x: x.toFixed(1), y: y.toFixed(1), dy: '0.35em', transform: `rotate(${s.ang + 180} ${x.toFixed(1)} ${y.toFixed(1)})`, style: `font-family:${NM};font-size:18.7px;fill:${S.ink}`}, sg); t.textContent = 'START';
+    } else el('circle', {cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 4.2, fill: S.ink}, sg);
+    const name = S.nodes[s.id] ? S.nodes[s.id].label.map(l => l.t) : (SK.nodes.find(d => d.id === s.id) || {en: [s.id]}).en;
+    const rows = [...name.map(t => ({t, fs: 23.4})), ...(s.fig || []).map(t => ({t, fs: FCAP, o: 0.75}))], d = c.start === s.id ? 26 : 20;
+    if (s.lp) ringLabel(sg, hg, [s.lp[0], s.lp[1]], [s.lp[2] === 'start' ? 1 : s.lp[2] === 'end' ? -1 : 0, s.lp[3] || 0], rows, 'cstop:' + s.id);
+    else ringLabel(sg, hg, [p[0] + n[0] * d, p[1] + n[1] * d], n, rows, 'cstop:' + s.id);
+  }
+  (c.chords || []).forEach(ch => {       // 질문: 기록이 닿지 않은 걸음
+    const A = P(stop[ch.a].ring, stop[ch.a].ang), B = P(stop[ch.b].ring, stop[ch.b].ang), l = Math.hypot(B[0] - A[0], B[1] - A[1]), u = [(B[0] - A[0]) / l, (B[1] - A[1]) / l], a = [A[0] + u[0] * 18, A[1] + u[1] * 18], b = [B[0] - u[0] * 20, B[1] - u[1] * 20], qi = c.questions.findIndex(q => q.id === ch.id);
+    el('path', {d: dstr([a, b]), fill: 'none', stroke: S.ink, 'stroke-width': LW * 1.7, 'stroke-linecap': 'round', 'stroke-dasharray': '0.1 7.5'}, gs);
+    el('path', {d: arrowD(b, u), fill: 'none', stroke: S.ink, 'stroke-width': LW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, gs);
+    const f = ch.f || 0.5, m = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], t = el('text', {x: m[0].toFixed(1), y: (m[1] + 8).toFixed(1), 'text-anchor': 'middle', 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 7, style: `font-family:${NM};font-size:24px;fill:${S.ink}`}, gs); t.textContent = ch.id;
+    const h = el('path', {d: dstr([a, b]), class: 'lifehit', style: 'stroke-width:34px'}, hg); h.dataset.lact = 'cq:' + qi;
+  });
+  const solid = c.arcs.filter(a => a._st.style === 1).length;
+  ringLabel(gs, null, c.rings[0].c, [0, 0], [...c.title.map(t => ({t, fs: 23.4})), {t: `${c.stops.length} TERMS · ${c.arcs.length} LINES · ${solid} SOLID · ${c.arcs.length - solid} DASHED`, fs: FCAP, o: 0.75}]);
+  const bb = g.getBBox(), kx = bb.x + 4; let ky = bb.y + bb.height + 58;
+  for (const t of ['INSIDE THE RING · THE LAW OR DOCUMENT THAT MAKES THE STEP HOLD', 'OUTSIDE · THE DAY A RULE CHANGED', 'TWO BARS · A FIGURE TO MEET     DOTTED BOX · WHO MAY PASS     BROKEN BARS · THE DAY A RULE CHANGED', 'LINE · AS ON THE MAP: SOLID, A RECORD SUPPORTS IT · DASHED, PART OF IT']) { const e = el('text', {x: kx, y: ky, 'fill-opacity': 0.75, style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, gs); e.textContent = t; ky += 18; }
+  ky += 22;
+  (c.questions || []).forEach((q, i) => { const e = el('text', {x: kx, y: ky, style: `font-family:${NM};font-size:19px;fill:${S.ink}`}, gs); e.textContent = q.id + '  ' + q.t; const w = e.getComputedTextLength(), h = el('rect', {x: kx - 4, y: ky - 20, width: w + 8, height: 28, class: 'lifestop'}, hg); h.dataset.lact = 'cq:' + i; ky += 29; });
+  const b2 = lay.getBBox(), r = stage.getBoundingClientRect(), k1 = Math.min((r.width - 80) / b2.width, (r.height - 170) / b2.height);
+  RING = {c, on: false, V0: {...view}, V1: {k: k1, tx: r.width / 2 - (b2.x + b2.width / 2) * k1, ty: (r.height + 90) / 2 - (b2.y + b2.height / 2) * k1}};
+}
+const ringLayers = () => Object.entries(L).filter(([n, e]) => n !== 'ring' && n !== 'life' && e && e.isConnected).map(([, e]) => e);
+function ringApply(t) {
+  const e = ease(t), R = RING; if (!R) return;
+  for (const q of ringLayers()) { q.style.opacity = 1 - e; q.style.display = t >= 1 ? 'none' : (q === L.sketch && !SKON ? 'none' : ''); }
+  L.ring.style.opacity = e;
+  const r = stage.getBoundingClientRect(), A = R.V0, B = R.V1, c0 = [(r.width / 2 - A.tx) / A.k, (r.height / 2 - A.ty) / A.k], c1 = [(r.width / 2 - B.tx) / B.k, (r.height / 2 - B.ty) / B.k];
+  const k = A.k * Math.pow(B.k / A.k, e), cc = lerp2(c0, c1, e); view = {k, tx: r.width / 2 - cc[0] * k, ty: r.height / 2 - cc[1] * k}; applyView();
+}
+function ringCleanup() {
+  for (const q of ringLayers()) { q.style.opacity = ''; q.style.display = q === L.sketch && !SKON ? 'none' : ''; }
+  L.hits.style.pointerEvents = ''; if (L.ring) { L.ring.innerHTML = ''; L.ring.style.display = 'none'; }
+  if (RING) { const b = $('bC_' + RING.c.id); if (b) { b.textContent = RING.c.button; b.classList.remove('on'); } }
+  RING = null; RING_T = 0;
+}
+function ringRun(on) {
+  if (ringRaf) cancelAnimationFrame(ringRaf);
+  const from = RING_T, to = on ? 1 : 0, dur = Math.max(1, 1100 * Math.abs(to - from)), t0 = performance.now();
+  const step = now => { const u = Math.min(1, (now - t0) / dur); RING_T = from + (to - from) * u; ringApply(RING_T); if (u < 1) ringRaf = requestAnimationFrame(step); else { ringRaf = 0; if (!on) ringCleanup(); } };
+  ringRaf = requestAnimationFrame(step);
+}
+function ringJump() { if (ringRaf) cancelAnimationFrame(ringRaf); ringRaf = 0; if (RING) { view = {...RING.V0}; applyView(); ringCleanup(); } }
+function ringClose() { if (!RING) return; RING.on = false; ringSel(null); clearSel(); $('panel').style.display = 'none'; if (!ringRaf) RING.V1 = {...view}; const b = $('bC_' + RING.c.id); b.textContent = RING.c.button; b.classList.remove('on'); ringRun(false); }
+function ringToggle(id) {
+  const c = CIRCS.find(x => x.id === id); if (!c) return;
+  if (RING && RING.c === c && RING.on) { ringClose(); return; }
+  if (RING && RING.c === c) { RING.on = true; } else {
+    if (RING) ringJump(); if (TURN) setTurn(false); if (LIFE_ON || LIFE) lifeJump();
+    physStop(); clearSel(); $('panel').style.display = 'none'; ringBuild(c); RING.on = true;
+  }
+  L.hits.style.pointerEvents = 'none'; const b = $('bC_' + id); b.textContent = 'Back to map'; b.classList.add('on'); ringRun(true);
+}
+function ringSel(j) { if (!RING) return; RING.c.arcs.forEach((a, i) => { if (a._g) a._g.style.opacity = j == null || i === j ? '' : 0.28; }); }
+function ringRecs(rs) {
+  return (rs || []).map(r => `<div style="margin-top:8px"><div class="en">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(r.text)}</a>` : esc(r.text)}</div><div class="k" style="margin-top:3px">${esc(r.src)}${r.url ? ` <a class="ext" href="${esc(r.url)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : ''}</div></div>`).join('');
+}
+function ringGateHTML(G, head) {
+  return `${HR}${head}</div><div class="en" style="margin-top:4px"><b style="font-weight:600">${esc(G.value)}</b> · ${esc(G.name.join(' '))}</div><div class="k">${GSIGN[G.sign]} · ${esc(G.by.toLowerCase())}</div>
+    <div class="en" style="margin-top:6px">${esc(G.text)}</div><div class="k" style="margin-top:4px">${esc(G.src)} <a class="ext" href="${esc(G.url)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a></div>`;
+}
+function ringMapLink(a) {
+  const st = a._st; if (st.skl) return relLink(st.skl); if (st.pi == null) return ''; const pc = S.pieces[st.pi];
+  return `<div class="rel" data-pi="${st.pi}"><span class="en">${esc(pc.num)}</span> · <span class="en">${esc(nodeName(pc.n1))} → ${esc(nodeName(pc.n2))}</span><br><span class="k">${STYLE_KO[pc.style]}${newRec(pc.num) ? ' · new records ' + newRec(pc.num) : ''}</span></div>`;
+}
+function showRingStep(j) {
+  const c = RING.c, a = c.arcs[j]; ringSel(j);
+  openPanel(`<h3>${esc(skName(a.a))} → ${esc(skName(a.b))}</h3><div class="k">${esc(a.num)} · ${STYLE_KO[a._st.style]} · ${esc(c.rings[a.ring].name)}</div>
+    <div class="en" style="margin-top:8px">${esc(a.text || '')}</div>` +
+    (a.hold ? ringGateHTML(a.hold, 'What makes it hold') : `${HR}What makes it hold</div><div class="k" style="margin-top:4px">No law or document found yet for this step.</div>`) +
+    (a.cut ? ringGateHTML(a.cut, 'Where the rule changed') : '') +
+    ((a.recs || []).length ? `${HR}Records · ${a.recs.length}</div>` + ringRecs(a.recs) : '') + `${HR}The same line on the map</div>` + ringMapLink(a));
+}
+function showRingStop(id) {
+  const c = RING.c, s = c.stops.find(x => x.id === id), ins = c.arcs.map((a, j) => [a, j]).filter(([a]) => a.a === id || a.b === id); ringSel(null);
+  openPanel(`<h3>${esc(skName(id))}</h3><div class="k">a term of the map · ${[...new Set(ins.map(([a]) => c.rings[a.ring].name))].map(esc).join(' and ')}</div>
+    <div class="en" style="margin-top:8px">${esc(s.text || '')}</div>` + ((s.recs || []).length ? `${HR}Records · ${s.recs.length}</div>` + ringRecs(s.recs) : '') + `${HR}Steps in and out</div>` +
+    ins.map(([a, j]) => `<div class="rel" data-cstep="${j}"><span class="en">${esc(a.num)}</span> · <span class="en">${esc(skName(a.a))} → ${esc(skName(a.b))}</span>${a.hold ? `<br><span class="k">${esc(a.hold.value)} · ${esc(a.hold.name.join(' '))}</span>` : ''}</div>`).join('') +
+    (S.nodes[id] ? `${HR}On the map</div><div class="rel" data-cnode="${esc(id)}"><span class="k">all relations of this term →</span></div>` : ''));
+  $('pBody').querySelectorAll('[data-cstep]').forEach(d => d.onclick = () => showRingStep(+d.dataset.cstep));
+  $('pBody').querySelectorAll('[data-cnode]').forEach(d => d.onclick = () => showNode(d.dataset.cnode));
+}
+function showRingQ(i) {
+  const q = RING.c.questions[i]; if (!q) return; ringSel(null);
+  if (SK.lines.some(l => l.id === q.id)) { showSketchLine(q.id); return; }
+  openPanel(`<h3>${esc(q.id)}</h3><div class="k" style="margin:2px 0 8px">A question. No record yet</div><div class="en">${esc(q.t)}</div>${q.text ? `<div class="k" style="margin-top:6px">${esc(q.text)}</div>` : ''}`);
+}
+function printRing(id) {
+  const c = CIRCS.find(x => x.id === id); if (!c) return; if (!RING || RING.c !== c) { if (RING) ringJump(); ringBuild(c); L.ring.style.opacity = 1; }
+  const keep = L.ring.style.opacity; L.ring.style.opacity = 1; const bb = L.ring.getBBox(), pad = 70 / 0.3905, x0 = bb.x - pad, y0 = bb.y - pad, w = bb.width + 2 * pad, h = bb.height + 2 * pad;
+  const g = L.ring.cloneNode(true); g.removeAttribute('id'); g.removeAttribute('style'); g.querySelectorAll('.lifehit,.lifestop').forEach(e => e.remove()); L.ring.style.opacity = keep;
+  if (!RING.on && !ringRaf) { L.ring.innerHTML = ''; L.ring.style.display = 'none'; RING = null; }
+  const Wpt = w * PT, Hpt = h * PT;
+  $('pagesize').textContent = `@page{size:${Wpt.toFixed(1)}pt ${Hpt.toFixed(1)}pt;margin:0}`;
+  $('print').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" width="${Wpt.toFixed(2)}pt" height="${Hpt.toFixed(2)}pt">` + new XMLSerializer().serializeToString(g).replace(/ xmlns="http:\/\/www\.w3\.org\/2000\/svg"/, '') + '</svg>';
+  setTimeout(() => window.print(), 60);
+}
+function ringButtons() {
+  for (const c of CIRCS) {
+    if ($('bC_' + c.id)) continue;
+    const b = document.createElement('button'); b.id = 'bC_' + c.id; b.textContent = c.button; b.title = c.hint || ''; b.onclick = () => ringToggle(c.id); $('bLife').after(b);
+    const a = document.createElement('a'); a.href = '#'; a.dataset.pdf = 'ring:' + c.id; a.textContent = c.button + ' — the ring'; const m = $('pdfMenu'), lf = m.querySelector('[data-pdf="life"]'); lf.after(a); lf.after(document.createElement('br'));
+  }
+}
+
 // ---------------- 시작
 let LEDGER = {records: [], verdicts: {}};
 function newRec(num) { return (LEDGER.records || []).filter(r => r.num === num).length; }
@@ -1492,9 +1648,10 @@ Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {
              fetch('grammar.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({})),
              fetch('sketch.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null),
              fetch('measures.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {measures: []}).catch(() => ({measures: []})),
-             fetch('codes.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {codes: []}).catch(() => ({codes: []}))]).then(([j, lg, gm, sk, ms, cs]) => {
+             fetch('codes.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {codes: []}).catch(() => ({codes: []})),
+             fetch('circuits.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {circuits: []}).catch(() => ({circuits: []}))]).then(([j, lg, gm, sk, ms, cs, cr]) => {
   S = j; LEDGER = lg || {records: []}; GRAM = gm || {}; SK = sk; MEAS = (ms && ms.measures) || []; S.red = S.ink;   // 2026-12-24: 빨강을 없앴다. 구분은 선 모양(실선 · 점선 · 끊김 · 점)으로만
-  CODES = cs.codes || []; S.codes = S.codes.filter(c => !CODES.some(q => q.replaces === c.node));   // 관문이 된 코드는 상자를 없앤다
+  CODES = cs.codes || []; CIRCS = (cr && cr.circuits) || []; ringButtons(); S.codes = S.codes.filter(c => !CODES.some(q => q.replaces === c.node));   // 관문이 된 코드는 상자를 없앤다
   for (const [k, q] of Object.entries(cs.nudge || {})) if (S.nodes[k]) { S.nodes[k].x = q[0]; S.nodes[k].y = q[1]; }
   for (const lp of S.loops) if (cs.names && cs.names[lp.id]) lp.name_phi += cs.names[lp.id];
   for (const c of S.codes) { const q = (cs.slots || {})[c.node]; if (q) { c.dx += q[0]; c.dy += q[1]; } }

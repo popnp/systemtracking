@@ -78,6 +78,22 @@
     "PER HOME"
    ],
    "near": "S"
+  },
+  {
+   "id": "SK_JLOAN",
+   "en": [
+    "JEONSE",
+    "LOANS"
+   ],
+   "near": "LJ"
+  },
+  {
+   "id": "SK_GUAR",
+   "en": [
+    "PUBLIC",
+    "GUARANTEE"
+   ],
+   "near": "UNRET"
   }
  ],
  "lines": [
@@ -314,6 +330,45 @@
    "loop": true
   },
   {
+   "id": "B–29",
+   "a": "SK_GUAR",
+   "b": "SK_JLOAN",
+   "style": 1,
+   "loop": true,
+   "from": [],
+   "bulge": 0.03,
+   "t": "A bank lends a tenant the deposit against a guarantee from HF, HUG or SGI. If the tenant cannot repay, the guarantor pays the bank up to 80% of principal and interest. The three guaranteed KRW 109.4tn of jeonse loans in 2025.",
+   "src": "Money Today 2026 · Herald Business 2026",
+   "url": "https://www.mt.co.kr/finance/2026/04/12/2026040916180227398"
+  },
+  {
+   "id": "B–30",
+   "a": "SK_JLOAN",
+   "b": "LJ",
+   "style": 1,
+   "loop": true,
+   "from": [
+    "J–3"
+   ],
+   "tt": 0.2,
+   "t": "The loan becomes the deposit. The average deposit is KRW 220m, 380m for a capital-area apartment; a household at the sixth net-worth decile (KRW 280m) can hardly pay it without a loan.",
+   "src": "KRIHS policy brief · SBS Biz 2024",
+   "url": "https://biz.sbs.co.kr/amp/article/20000208997"
+  },
+  {
+   "id": "B–31",
+   "a": "UNRET",
+   "b": "SK_GUAR",
+   "style": 1,
+   "loop": true,
+   "from": [
+    "J–2"
+   ],
+   "t": "When a landlord does not return a deposit, the guarantor pays the tenant and claims it from the landlord. HUG paid KRW 3.99tn in 2024 and 1.79tn in 2025.",
+   "src": "HUG · Segye Ilbo 2026",
+   "url": "https://www.segye.com/newsView/20260117503110"
+  },
+  {
    "id": "?1",
    "a": "D",
    "b": "AGEING",
@@ -368,6 +423,19 @@
     "09–4"
    ],
    "loop": true
+  },
+  {
+   "id": "?6",
+   "a": "LJ",
+   "b": "P",
+   "style": 4,
+   "loop": true,
+   "from": [
+    "J–1"
+   ],
+   "t": "Does a returned deposit become the tenant's own purchase funds?",
+   "src": "Part of a record: the funding plan has a place for it (item 6, 'recovered lease deposits'). Of households whose previous home was on jeonse, 60.6% now own (Housing Survey 2024 raw data, one move only, a secondary analysis · to check).",
+   "url": "https://brunch.co.kr/@cookiekh/29"
   }
  ],
  "drawing_rule": "같은 축척, 흑백, 건축 도면 관례(형태 · 바닥, 배치, 평면, 입면 띠)로 두 단지를 똑같이 그린다. 화살표 · 색 · 개념도는 쓰지 않는다. 웹에서 가져온 사진은 넣지 않는다(작가가 찍은 명지 사진은 된다).",
@@ -624,6 +692,14 @@
   "M17": [
    1420,
    890
+  ],
+  "SK_JLOAN": [
+   -1125,
+   350
+  ],
+  "SK_GUAR": [
+   -1415,
+   110
   ]
  }
 }
