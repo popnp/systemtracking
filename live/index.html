@@ -39,6 +39,8 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden;color:#151515;
 button,label.btn{font:inherit;font-family:'Noto Sans KR',sans-serif;font-size:12px;background:#fff;color:#151515;border:1px solid #151515;padding:3px 8px;cursor:pointer;border-radius:0}
 @media (hover:hover){button:hover,label.btn:hover{background:#151515;color:#fff}}
 button.on{background:#151515;color:#fff}
+.seg{display:inline-flex}.seg button+button{border-left:0}
+button.ico{padding:3px 6px;display:inline-flex;align-items:center}
 #zoom{position:fixed;right:10px;bottom:10px;display:flex;flex-direction:column;gap:4px;z-index:3}
 #zoom button{width:32px;height:32px;padding:0;font-size:16px}
 #panel{position:fixed;top:10px;right:10px;width:360px;max-height:calc(100% - 70px);overflow:auto;background:#fff;border:1px solid #151515;
@@ -103,13 +105,14 @@ button.on{background:#151515;color:#fff}
   <div class="btns">
     <button id="bLife" title="Only the life sentences stay, and move onto the life circle">A Life</button>
     <button id="bMap">Map</button>
-    <button id="bLang" lang="ko">한국어</button>
-    <button id="bTools" title="Layout, SVG and PDF">Tools</button>
+    <span class="seg"><button id="bEn" class="nt">ENG</button><button id="bKr" class="nt">KR</button></span>
+    <button id="bResetAll" style="display:none">Reset</button>
+    <button id="bTools" class="ico" aria-label="Settings"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    <button id="bLang" hidden></button>
   </div>
   <div class="btns" id="tools" style="display:none">
-    <button id="bTurn" title="Only the circuits closed by solid lines, and the questions, stay; the rest fades">What turns</button>
     <button id="bUndo" title="Undo (Ctrl+Z)">Undo</button>
-    <button id="bReset" title="Back to the v35 layout (Undo brings the current one back)">Reset to v35</button>
+    <button id="bReset" hidden></button>
     <button id="bMemo" title="Place the sketch items again (items you moved by hand stay)">Re-place</button>
     <button id="bSave" title="Save the moved positions as a file">Save layout</button>
     <label class="btn" title="Open a saved layout file">Open layout<input id="fOpen" type="file" accept=".json,application/json" hidden></label>
@@ -570,7 +573,7 @@ function skPhysStart(id) {            // 도식 · 빨간 항을 끌면 이어�
   for (const j of first.keys()) if (!isRing(j)) for (const q of ADJ.get(j) || []) put(q, 0.05, 70, 9.5);
 }
 function skStore() { if (!SKHOLD) return; skHold(); SK_HAND[SKHOLD.id] = SK_OFF[SKHOLD.id].map(v => +v.toFixed(1)); storeHand(); SKHOLD = null; }
-function storeHand() { try { localStorage.setItem('aptmap-sketch4', JSON.stringify(SK_HAND)); } catch (e) {} }
+function storeHand() { try { localStorage.setItem('aptmap-sketch4', JSON.stringify(SK_HAND)); } catch (e) {} if (typeof resetSync === 'function') resetSync(); }
 function physStart(ks) {           // 끄는 항에서 두 걸음까지. 원 위 항(허브)을 지나서는 퍼지지 않는다
   SRC.clear(); for (const k of ks) { SRC.set(k, pos[k].slice()); PHYS.delete(k); RANIM.delete(k); }
   for (const p of PHYS.values()) p.src = null;
@@ -700,7 +703,7 @@ function save() { try { localStorage.setItem(STORE, JSON.stringify({version: VER
 function load() { try { const j = JSON.parse(localStorage.getItem(STORE) || 'null'); if (j && j.moved) for (const [k, q] of Object.entries(j.moved)) if (pos[k]) pos[k] = q; } catch (e) {} }
 function status() {
   const c = relCounts(), tot = c[1] + c[2] + c[3], m = Object.keys(moved()).length;
-  $('sub').textContent = `Started from v35 · ${tot} relations (solid ${c[1]} · dashed ${c[2]} · no data ${c[3]}) · ${(LEDGER.records || []).length} new records · ${MEAS.filter(x => x.kind !== 'mark').length} measured forms · ${m} nodes moved · saved in this browser`;
+  $('sub').textContent = `Started from v35 · ${tot} relations (solid ${c[1]} · dashed ${c[2]} · no data ${c[3]}) · ${(LEDGER.records || []).length} new records · ${MEAS.filter(x => x.kind !== 'mark').length} measured forms · ${m} nodes moved · saved in this browser`; resetSync();
 }
 function doUndo() { SKHOLD = null; physStop(); const s = undo.pop(); if (!s) { toast('Nothing to undo'); return; } const u = JSON.parse(s); pos = u.pos; SK_OFF = u.off; SK_HAND = u.hand; storeHand(); for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); const ch = setFB(); if (ch.length) refresh(ch); updateSketch(); save(); status(); }
 function download(name, text, type) { const b = new Blob([text], {type}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
@@ -709,6 +712,12 @@ $('bUndo').onclick = doUndo;
 $('bSnap').onclick = () => { snap = !snap; $('bSnap').classList.toggle('on', snap); toast(snap ? 'Ring nodes settle on the 36° grid' : 'Ring nodes: free angle'); };
 $('bFaint').onclick = () => setFaint(!faint);
 $('bReset').onclick = () => { if (!confirm('Go back to the v35 layout? (Undo brings the current one back.)')) return; physStop(); pushUndo(); for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y]; for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update(); updateSketch(); save(); status(); };
+function resetSync() { const b = $('bResetAll'); if (!b || !S) return; b.style.display = !LIFE_ON && !(RING && RING.on) && (Object.keys(moved()).length || Object.keys(SK_HAND || {}).length) ? '' : 'none'; }
+$('bResetAll').onclick = () => {
+  physStop(); pushUndo(); for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y]; SK_HAND = {}; try { localStorage.removeItem('aptmap-sketch4'); } catch (e) {}
+  for (const it of items) if (it.kind === 'piece') it.update(); for (const it of items) if (it.kind !== 'piece') it.update();
+  placeMemos(); placeGates(); placeSketch(); placeKeys(); updateSketch(); save(); status(); fit(); toast('Back in place');
+};
 $('bSave').onclick = () => download(`A01_live_layout_${stamp()}.json`, JSON.stringify({version: VERSION, moved: moved(), sketch: SK_HAND, at: new Date().toISOString()}, null, 1), 'application/json');
 $('fOpen').onchange = ev => {
   const f = ev.target.files[0]; if (!f) return; const r = new FileReader();
@@ -923,7 +932,7 @@ function solidCircuits() {
   return {cyc: cyc.sort((a, b) => b.length - a.length), nodes, edge, any, ends: ids.filter(k => !outs.has(k))};
 }
 function setTurn(on) {        // 굵기는 그대로. 닫히는 순환과 질문만 남기고 나머지를 흐린다
-  if (on && RING) ringJump(); if (on && (LIFE_ON || LIFE)) lifeJump(); clearSel(); TURN = on; $('bTurn').classList.toggle('on', on);
+  if (on && RING) ringJump(); if (on && (LIFE_ON || LIFE)) lifeJump(); clearSel(); TURN = on;
   const T = on ? solidCircuits() : null, lo = 0.12, op = (els, v) => { for (const e of els) if (e) e.style.opacity = on && v < 1 ? v : ''; }, k2 = (a, b) => a + '|' + b;
   let keep = new Set(), kn = new Set(), Qs = [];
   if (on) {
@@ -952,7 +961,6 @@ function setTurn(on) {        // 굵기는 그대로. 닫히는 순환과 질문
     `${hr}Questions</div>` + Qs.map(l => `<div class="rel" data-skl="${esc(l.id)}"><span class="en">${esc(l.id)}</span> · <span class="en">${esc(l.t)}</span></div>`).join('') +
     `${hr}Where a line arrives and none leaves · ${T.ends.length}</div><div class="en">${T.ends.map(nm).join(' · ')}</div>`);
 }
-$('bTurn').onclick = () => setTurn(!TURN);
 const weakOpen = () => { if (RING) ringJump(); if (TURN) setTurn(false);
   const weak = new Set(), nb = new Set(), groups = {};
   S.pieces.forEach((pc, i) => {
@@ -1501,7 +1509,7 @@ $('bLife').onclick = () => { if (!LIFE_ON) lifeToggle(); };
 function tabSync() {        // 단추 이름은 그대로. 지금 보는 것 하나만 검다
   const ring = RING && RING.on ? RING.c.id : null; $('bLife').classList.toggle('on', !!LIFE_ON && !ring);
   for (const c of CIRCS) { const b = $('bC_' + c.id); if (b) b.classList.toggle('on', ring === c.id); }
-  $('bMap').classList.toggle('on', !LIFE_ON && !ring);
+  $('bMap').classList.toggle('on', !LIFE_ON && !ring); resetSync();
 }
 $('bMap').onclick = () => { if (RING && RING.on) ringClose(); else if (LIFE_ON) lifeToggle(); tabSync(); };
 function lifeSel(j) {
@@ -1871,7 +1879,7 @@ function koText(s) {
 }
 function koWalk(root) {
   if (!KOD || !root) return; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L0 = []; while (w.nextNode()) L0.push(w.currentNode);
-  for (const n of L0) { if (n.parentElement && n.parentElement.closest('style,#bLang')) continue; const t = koText(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t;
+  for (const n of L0) { if (n.parentElement && n.parentElement.closest('style,#bLang,.nt')) continue; const t = koText(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t;
     const q = n.nodeValue.trim().replace(/^[ivx]+\s+/, ''), rd = q.length > 18 && !n.parentElement.closest('svg') && S && S.reds.find(r => r._text && r._text.replace(/^[ivx]+\s+/, '') === q); if (rd && !n.parentElement.dataset.gl) { n.parentElement.dataset.gl = 1; const g = document.createElement('div'); g.className = 'k'; g.textContent = KOD.gloss[rd.roman || rd.key]; n.parentElement.appendChild(g); } }
 }
 function koWatch() {
@@ -1880,10 +1888,20 @@ function koWatch() {
   document.querySelectorAll('#bar [title],#zoom [title]').forEach(e => { e.title = KOD.ui[e.title] || e.title; });
 }
 $('bLang').textContent = LANG === 'ko' ? 'English' : '한국어';
+$('bEn').classList.toggle('on', LANG !== 'ko'); $('bKr').classList.toggle('on', LANG === 'ko');
+$('bEn').onclick = () => { if (LANG === 'ko') $('bLang').onclick(); }; $('bKr').onclick = () => { if (LANG !== 'ko') $('bLang').onclick(); };
 $('bLang').onclick = () => { const u = new URL(location.href); u.searchParams.set('lang', LANG === 'ko' ? 'en' : 'ko'); u.hash = RING && RING.on ? RING.c.id : LIFE_ON ? 'life' : $('cover').style.display === 'block' ? '' : 'map'; location.href = u.href; };
 $('cvLang').textContent = $('bLang').textContent; $('cvLang').onclick = $('bLang').onclick;
-$('bTools').onclick = () => { const on = $('tools').style.display === 'none'; $('tools').style.display = on ? '' : 'none'; $('bTools').classList.toggle('on', on); try { localStorage.setItem('aptmap-tools', on ? '1' : ''); } catch (e) {} };
-try { if (localStorage.getItem('aptmap-tools')) $('bTools').onclick(); } catch (e) {}
+const TOOLKEY = '888b19a43b151683c87895f6211d9f8640f97bdc8ef32f03dbe057c8f5e56d32';
+async function toolsOK() {
+  try { if (sessionStorage.getItem('aptmap-unlock') === TOOLKEY) return true; } catch (e) {}
+  const p = prompt(KOD ? '비밀번호' : 'Password'); if (p == null) return false;
+  let h = ''; try { h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(p.trim())))].map(b => b.toString(16).padStart(2, '0')).join(''); } catch (e) {}
+  if (h !== TOOLKEY) { toast('Wrong password'); return false; }
+  try { sessionStorage.setItem('aptmap-unlock', TOOLKEY); } catch (e) {} return true;
+}
+$('bTools').onclick = async () => { const on = $('tools').style.display === 'none'; if (on && !(await toolsOK())) return; $('tools').style.display = on ? '' : 'none'; $('bTools').classList.toggle('on', on); };
+try { localStorage.removeItem('aptmap-tools'); } catch (e) {}
 function coverShow(on) { $('cover').style.display = on ? 'block' : 'none'; }
 $('cover').addEventListener('click', ev => { const b = ev.target.closest('[data-go]'); if (!b) return; const go = b.dataset.go; coverShow(false); history.replaceState(null, '', location.pathname + location.search + '#' + go); if (go === 'life') lifeToggle(); else if (go === 'place') ringToggle('place'); });
 const homeOpen = () => { if (RING) ringJump(); if (LIFE_ON || LIFE) lifeJump(); if (TURN) setTurn(false); $('panel').style.display = 'none'; history.replaceState(null, '', location.pathname + location.search); coverShow(true); };

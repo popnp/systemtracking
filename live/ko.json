@@ -1407,7 +1407,10 @@
   "TWO RECORDS SIDE BY SIDE": "두 기록을 나란히",
   "A QUESTION": "질문",
   "Questions": "질문",
-  "M19 SPACING BETWEEN BLOCKS": "M19 동 사이 거리"
+  "M19 SPACING BETWEEN BLOCKS": "M19 동 사이 거리",
+  "Reset": "원위치",
+  "Back in place": "제자리로 돌렸습니다",
+  "Wrong password": "비밀번호가 다릅니다"
  },
  "pat": [
   [

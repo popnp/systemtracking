@@ -588,6 +588,46 @@
      "https://biz.sbs.co.kr/amp/article/20000320340"
     ]
    ]
+  },
+  {
+   "id": "D17",
+   "nums": [
+    "N–1"
+   ],
+   "text": "National housing was created by the Housing Construction Promotion Act of 1972, and its size, 85 sq m or less, by the decree of the following year. Of the accounts of why 85, the one most often accepted is 5 pyeong a person times a household of five: 25 pyeong, turned into square metres. Plans are drawn at 84 to stay under the line. The average household is now 2.16 people.",
+   "ko": "국민주택은 1972년 주택건설촉진법에서 생겼고, 85㎡ 이하라는 규모는 이듬해 시행령으로 정해졌다. 왜 85인지는 설이 여럿인데, 1인당 5평에 5인 가구를 곱한 25평을 ㎡로 옮겼다는 설명이 가장 널리 받아들여진다. 평면은 이 선을 넘지 않으려고 84로 그린다. 지금 평균 가구원은 2.16명이다.",
+   "bars": [
+    [
+     "Household the size was set for",
+     "기준이 된 가구",
+     5,
+     "5",
+     0
+    ],
+    [
+     "Average household, 2025",
+     "2025년 평균 가구",
+     2.16,
+     "2.16",
+     1
+    ]
+   ],
+   "barsko": [
+    "5명",
+    "2.16명"
+   ],
+   "cap": "people per household; the size has stayed at 85 sq m",
+   "capko": "가구원 수. 규모는 그대로 85㎡",
+   "src": "Bizhankook, ‘Fifty years of the national housing size’ (1) · Population and Housing Census 2025",
+   "sko": "비즈한국 「국민주택규모 50년 ①」 · 2025년 인구주택총조사",
+   "url": "https://bizhankook.com/bk/article/24120",
+   "more": [
+    [
+     "Census 2025, households",
+     "2025년 인구주택총조사, 가구",
+     "https://news.jkn.co.kr/post/949393"
+    ]
+   ]
   }
  ]
 }
