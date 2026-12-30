@@ -102,14 +102,14 @@
    "a": "ASSEMBLY",
    "b": "SK_PARCELS",
    "style": 1,
-   "t": "Hundreds of separate buildings are cleared for one housing plot: 589 → 1 in Sangdo 15. Read in four Seoul notices; parcels themselves not counted."
+   "t": "Hundreds of separate buildings are cleared for one housing plot: 589 → 1 in Sangdo 15. Read in four Seoul notices."
   },
   {
    "id": "B–2",
    "a": "SK_PARCELS",
    "b": "SK_PERMEAB",
    "style": 2,
-   "t": "Narrow streets are struck out and fewer or wider ones laid. In four zones the total length falls in two and does not in two, so a loss of permeability is not shown as a general result."
+   "t": "Narrow streets are struck out and fewer or wider ones laid. In four zones the total length falls in two and does not in two."
   },
   {
    "id": "B–3",
@@ -137,28 +137,28 @@
    "a": "SK_TENURE",
    "b": "RULES",
    "style": 2,
-   "t": "Separation by tenure in the plan continues as rules of use. Reported cases; not measured."
+   "t": "Separation by tenure in the plan continues as rules of use. Reported cases."
   },
   {
    "id": "B–8",
    "a": "HPD",
    "b": "SK_BRIEF",
    "style": 2,
-   "t": "Demand differs by plan type, and one builder says it drew 20 plans from household types. How demand enters a product plan is not documented."
+   "t": "Demand differs by plan type, and one builder says it drew 20 plans from household types."
   },
   {
    "id": "B–9",
    "a": "SK_BRIEF",
    "b": "LAYOUT",
    "style": 2,
-   "t": "In one estate 85.5% of the 59 sq m units were drawn as four-bay slabs. The plan behind that decision has not been found."
+   "t": "In one estate 85.5% of the 59 sq m units were drawn as four-bay slabs."
   },
   {
    "id": "B–10",
    "a": "SK_PRELAND",
    "b": "NEWTOWN",
    "style": 2,
-   "t": "Part of the new town was farmland first kept out of it. The rest of the earlier land use is missing."
+   "t": "Part of the new town was farmland first kept out of it."
   },
   {
    "id": "B–11",
@@ -207,7 +207,7 @@
    "a": "SK_PARK",
    "b": "SK_GROUND",
    "style": 3,
-   "t": "Whether parking moved underground and changed the ground above: not measured here."
+   "t": ""
   },
   {
    "id": "B–18",
@@ -221,7 +221,7 @@
    "a": "SK_PARCELS",
    "b": "FEES",
    "style": 2,
-   "t": "The larger the estate, the lower the common fee per sq m. Secondary source, to check."
+   "t": "The larger the estate, the lower the common fee per sq m. (to check)"
   },
   {
    "id": "B–20",
@@ -276,7 +276,7 @@
    "a": "JOB",
    "b": "FUTINC",
    "style": 2,
-   "t": "The lender counts the income earned now as the income of the years to come. That the two match is assumed, not recorded.",
+   "t": "The lender counts the income earned now as the income of the years to come.",
    "from": [
     "05–6"
    ],
@@ -287,7 +287,7 @@
    "a": "UNRET",
    "b": "LOANS",
    "style": 2,
-   "t": "Of homes bought with a tenant's deposit, 28% would need cash, a loan or a sale to give it back. How many borrowed is not recorded.",
+   "t": "Of homes bought with a tenant's deposit, 28% would need cash, a loan or a sale to give it back.",
    "from": [
     "J–2"
    ],
@@ -298,7 +298,7 @@
    "a": "MOVELOAN",
    "b": "RELOC",
    "style": 2,
-   "t": "The loan is lent for the move. How many households move with it is not recorded.",
+   "t": "The loan is lent for the move.",
    "from": [
     "X–4",
     "E–1"
@@ -322,7 +322,7 @@
    "a": "UNSOLD",
    "b": "TAXRELIEF",
    "style": 2,
-   "t": "Local tax law also gives relief for unsold homes. Whether the relief sells them is not recorded.",
+   "t": "Local tax law also gives relief for unsold homes.",
    "from": [
     "07–6",
     "W–1"
@@ -373,7 +373,7 @@
    "a": "D",
    "b": "AGEING",
    "style": 4,
-   "t": "Does the way a home is lived in change when it is torn down? The rule counts only years (03–1).",
+   "t": "Does the way a home is lived in change when it is torn down? The law counts only years (03–1).",
    "from": [
     "03–1"
    ],
@@ -434,7 +434,7 @@
     "J–1"
    ],
    "t": "Does a returned deposit become the tenant's own purchase funds?",
-   "src": "Part of a record: the funding plan has a place for it (item 6, 'recovered lease deposits'). Of households whose previous home was on jeonse, 60.6% now own (Housing Survey 2024 raw data, one move only, a secondary analysis · to check).",
+   "src": "The funding plan has a place for it (item 6, 'recovered lease deposits'). Of households whose previous home was on jeonse, 60.6% now own (Housing Survey 2024 raw data, one move only, a secondary analysis; to check).",
    "url": "https://brunch.co.kr/@cookiekh/29"
   }
  ],

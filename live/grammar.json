@@ -57,23 +57,32 @@
  "note_urls": {
   "F–1": "https://www.segye.com/newsView/20251223516577",
   "F–2": "https://www.segye.com/newsView/20251223516577",
-  "L–1": "https://www.newsis.com/view/NISX20250929_0003347644"
+  "L–1": "https://www.newsis.com/view/NISX20250929_0003347644",
+  "F–3": "https://www.khan.co.kr/article/202508151712001",
+  "X–1": "https://www.newsis.com/view/NISX20221017_0002050570",
+  "07–5": "https://www.newsis.com/view/NISX20260702_0003693975",
+  "07–6": "https://www.law.go.kr/법령/지방세특례제한법"
  },
  "code_urls": {
   "C09": "https://www.hf.go.kr/ko/sub03/sub03_01_01_01.do"
  },
- "support_about": "저자의 문장마다 그 문장을 받치는 기록. 문장이 놓인 선이 아니라 내용으로 골랐다(2026-12-31, Claude가 고름 · 저자 확인 필요).",
+ "support_about": "저자의 문장마다 그 문장을 받치는 기록. 문장이 놓인 선이 아니라 내용으로 골랐다(2026-12-31, Claude가 고름 · 저자 확인 필요). 2026-12-31(3): data.json의 원자료 · 비교(D01~)를 맨 앞에 둔다. 기사 링크는 그 뒤에 그대로.",
  "support": {
   "i": [
+   "D10",
+   "D02",
    "02–3",
    "02–4"
   ],
   "ii": [
+   "D08",
    "01–1",
    "01–2",
    "01–4"
   ],
   "iii": [
+   "D06",
+   "D07",
    "01–3"
   ],
   "iv": [
@@ -82,24 +91,29 @@
    "05–5"
   ],
   "v": [
+   "D12",
    "J–1",
    "J–3"
   ],
   "vi": [
+   "D14",
    "C01",
    "Q–1"
   ],
   "vii": [
+   "D01",
    "F–2",
    "F–4",
    "F–1"
   ],
   "viii": [
+   "D11",
    "02–3",
    "J–1",
    "05–5"
   ],
   "ix": [
+   "D09",
    "N–1",
    "M08",
    "16–1"
@@ -109,11 +123,14 @@
    "17–2"
   ],
   "xi": [
+   "D04",
+   "D05",
    "05–6",
    "F–1",
    "05–1"
   ],
   "xii": [
+   "D15",
    "03–1",
    "04–3",
    "M44"
@@ -123,6 +140,7 @@
    "18–1"
   ],
   "xiv": [
+   "D13",
    {
     "text": "Home pension: a couple pledge their home, keep living in it for life and receive a payment every month. The state guarantees the payment.",
     "ko": "주택연금: 집을 담보로 맡기고 그 집에 평생 살면서 매달 연금을 받는다. 지급은 국가가 보증한다.",
@@ -141,6 +159,8 @@
    "L–1"
   ],
   "xv": [
+   "D02",
+   "D03",
    "02–5",
    "02–3",
    "02–2"
@@ -159,5 +179,40 @@
    "09–3",
    "G–4"
   ]
- }
+ },
+ "note_text": {
+  "01–4": "Gangnam-gu had the largest net inflow of primary pupils in the country, +2,575 (2024).",
+  "02–4": "Parents' net worth raised the assets of middle-class and wealthier young households only (labour panel 1999–2023).",
+  "03–4": "Where density blocked rebuilding, the rules raised the ceiling: Seoul accepts the existing floor area ratio of over-dense complexes (Sep 2024; 300% may rise to 375%), and the 2024 act on ageing planned cities allows 150% of the legal limit in 108 areas (2.15m homes).",
+  "04–2": "Redevelopments completed in the last three years added 27.4% to the housing count (Cheongnyangni 4: 927 → 1,425 homes); Haengdang 7 lost more than 600.",
+  "04–4": "Seoul applied one cut-off date for ownership rights (28 Jan 2022) even to areas not selected, because the expectation alone leads owners to split plots.",
+  "05–1": "Housing-related loans are 76.08% of KRW 1,022.9tn in household loans at deposit banks.",
+  "05–5": "Of buyers filing funding-source statements (homes over KRW 600m or in regulated areas, Jan–Aug 2024), 68.7% listed a loan from a financial institution; 44.1% in 2023.",
+  "07–2": "Acquisition tax in 15 provinces and cities fell 10.4% in H1 2026; Daejeon halted 8 projects worth KRW 525.9bn.",
+  "07–6": "Local tax law relieves acquisition tax for first-time buyers and for households having or raising children (also unsold homes, depopulating areas).",
+  "10–5": "Meeting the standards lets design costs up to 5% of construction cost be added to the sale price.",
+  "*": "South-facing preference. Subscription ratios, slab against tower: 144.63 : 31.74 (2018), 17.28 : 5.65 (2026). Survey: \"if the view is good, it need not face south\" 42.6%, \"it must face south\" 35.8% (2005, 704 respondents).",
+  "12–1": "New towns were planned with their own roads and rail; the renewal of the first new towns now comes with a three-stage regional transport plan.",
+  "12–2": "Apartments within 500 m rose about 6.5% when a rail extension passed its feasibility review (Suwon, Q1 2020); the rise came at the announcement, before the line opened. These are nearby apartment prices, not land prices.",
+  "13–2": "Buying depends on funds beyond income: of Seoul buyers using gifted or inherited funds, 50.0% were in their 30s (Q1 2026, 02–3), and loans are capped at 40% of income (DSR, 05–6). Between regions, Seoul prices rose 3.93% in the first half of 2026 against 0.16% outside the capital region.",
+  "14–1": "Moves for renewal push up rents nearby for a short time; Seoul delayed two approvals in 2015 to spread them. On average 27.7% of original residents resettle (E–2).",
+  "17–2": "In the same survey 64.1% name an apartment as the home they would own to live in. A 2026 report finds housing other than apartments avoided as something to own, because it is seen as temporary and hard to sell.",
+  "F–5": "Homes allotted to newlywed and birth households rise from about 70,000 to 120,000 a year.",
+  "L–2": "Relative poverty at 66 and over: 39.8% (2023), the highest in the OECD. Poverty is measured on income, not assets.",
+  "U–2": "Hannam 3 is set at 232.47%. The 2024 act on aged planned cities allows up to 150% of the legal limit on condition that several complexes are rebuilt as one block. Part of the site goes to public use: Haengdang 7 gave 31% of its zone to roads and parks; Dunchon donated 16,124.9 sq m as school land.",
+  "N–4": "Options are priced outside the capped sale price, so the cap does not reach them; an extension priced near KRW 100m on a KRW 500m home was reported in 2021.",
+  "W–1": "Unsold after completion: 31,307 homes (Feb 2026), the most since 2012; 86% outside the capital region.",
+  "11–1": "Parcels are assembled into one site (U–1), land is given for roads, parks, schools and passages (I–1), floor area is granted in return (G–1, I–2), and the floor area makes the next project feasible (U–3).",
+  "12–3": "",
+  "13–3": "",
+  "16–1": "Apartments rose from 47.7% (2000) to 65.8% (2025) of all homes; of apartments sold since 2000 only 18.1% were larger than 85 sq m.",
+  "E–3": "Of the owners who took cash settlement instead of a unit, 4 in 10 named the extra contribution as the reason; sellers of rights and tenants leave too.",
+  "10–c": "Other causes named for the continuous facade: a setback from the north boundary of half the height above 10 m and spacing between blocks of at least half their height (Enforcement Decree of the Building Act, art. 86, and local ordinance), density and cost. Tower blocks cost more to build than slabs."
+ },
+ "note_src": {
+  "E–3": "Kyunghyang Shinmun 2024",
+  "12–3": "",
+  "13–3": ""
+ },
+ "note_text_about": "35판 주석 글에서 '자료가 없다 / 아직 / 여기서 재지 않았다' 같은 문장과 지도 만드는 과정의 말을 뺀 것(2026-12-31). scene_v35.json은 그대로 둔다."
 }

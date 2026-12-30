@@ -135,12 +135,22 @@
      "title": "The sizes of homes are fixed",
      "big": "48%",
      "cap": "of the 5,970 homes are one of two sizes: 59 or 84 sq m. There are 16 sizes in all.",
-     "law": "Up to 85 sq m a home is “national housing”. The subscription account and the tax divide at this line.",
+     "law": "Up to 85 sq m a home is of “national housing size”. Above it, 10% VAT is added to the price of the building, and the deposit needed to apply doubles (Seoul: KRW 3m → 6m).",
      "detail": {
-      "law": {
-       "src": "Housing Act, art. 2",
-       "url": "https://www.law.go.kr/법령/주택법/제2조"
-      },
+      "law": [
+       {
+        "src": "Housing Act, art. 2",
+        "url": "https://www.law.go.kr/법령/주택법/제2조"
+       },
+       {
+        "src": "Restriction of Special Taxation Act, art. 106 (VAT)",
+        "url": "https://www.law.go.kr/법령/조세특례제한법/제106조"
+       },
+       {
+        "src": "Rules on Housing Supply, table 2 (deposit)",
+        "url": "https://www.law.go.kr/법령/주택공급에관한규칙"
+       }
+      ],
       "recs": [
        {
         "text": "Sixteen sizes from 39 to 230 sq m. 59 sq m: 1,480 homes; 84 sq m: 1,389. 2,927 homes are 59 sq m or smaller, 1,533 are 95 sq m or larger.",

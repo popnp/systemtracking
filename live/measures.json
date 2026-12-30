@@ -29,7 +29,7 @@
      }
     ]
    },
-   "text": "Front and depth of three typical 84 sq m units used in an energy study: two bays 9.3 × 11.7 m, three bays 12.2 × 11.0 m, four bays 14.6 × 9.6 m. The front grows by 57% while the legal area stays. At 1.5 m deep, the uncounted strip along the front alone would be 14.0, 18.3 and 21.9 sq m (calculated here). These are representative models, not a statistical sample. To check: average bays by year of approval, 2.0 (2000) to 3.4 (2020), given in a pasted text; the paper has not been found.",
+   "text": "Front and depth of three typical 84 sq m units used in an energy study: two bays 9.3 × 11.7 m, three bays 12.2 × 11.0 m, four bays 14.6 × 9.6 m. The front grows by 57% while the legal area stays. At 1.5 m deep, the uncounted strip along the front alone would be 14.0, 18.3 and 21.9 sq m (calculated here). These are representative models, not a statistical sample.",
    "n": "3 typical models",
    "src": "Kim C. 2019, KIEAE Journal",
    "url": "https://www.kieae.kr/_PR/view/?aidx=19463&bidx=2076",
@@ -111,13 +111,17 @@
     ],
     "mark": 6
    },
-   "text": "The rule: balcony area up to 1.5 m deep along the longest outer wall is not counted as floor area (1.2 m until 1988). From December 2005 it may be converted into rooms. Balcony area of the 84–85 sq m unit by period: 11.5, 14.14, 16.55, 19.83, 21.21, 25.77, 30.11 sq m.",
+   "text": "Enforcement Decree of the Building Act, art. 119: balcony area up to 1.5 m deep along the longest outer wall is not counted as floor area (1.2 m until 1988). From December 2005 it may be converted into rooms. Balcony area of the 84–85 sq m unit by period: 11.5, 14.14, 16.55, 19.83, 21.21, 25.77, 30.11 sq m.",
    "n": "391 plans, Gangnam, Seocho, Songpa",
-   "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2) · Building Act decree",
+   "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2) · Enforcement Decree of the Building Act, art. 119",
    "url": "https://koreascience.kr/article/JAKO201414753675382.pdf",
    "more": [
     [
-     "History of the balcony rule, 2006 review",
+     "Art. 119, text (MOLIT)",
+     "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=689"
+    ],
+    [
+     "History of the balcony provision, 2006 review",
      "https://koreascience.kr/article/JAKO200617639066742.pdf"
     ]
    ],
@@ -226,7 +230,7 @@
      }
     ]
    },
-   "text": "Cheolsan Xi Briere (Gwangmyeong, 2023): 336 of the 393 units of 59 sq m on general sale, in four of five types, were drawn as four-bay slab plans. In Cheongju (Apr 2026) the four-bay slab type of 84 sq m drew 17.28 to 1, the two-bay tower types 5.65 and 4.09 to 1. This shows what was drawn and what was wanted; a developer's internal product plan linking the two has still not been found.",
+   "text": "Cheolsan Xi Briere (Gwangmyeong, 2023): 336 of the 393 units of 59 sq m on general sale, in four of five types, were drawn as four-bay slab plans. In Cheongju (Apr 2026) the four-bay slab type of 84 sq m drew 17.28 to 1, the two-bay tower types 5.65 and 4.09 to 1.",
    "n": "1 estate",
    "src": "Kukmin Ilbo 2024 · Bridge Economy 2026",
    "url": "https://www.kmib.co.kr/article/view.asp?arcid=0924343691",
@@ -282,7 +286,7 @@
      }
     ]
    },
-   "text": "Seoul's 1999 plan for five low-density apartment districts set the ratio at 270%, with up to 15% more for small units and public land. Plans fixed in 2000: Jamsil 117% → 268%, Cheongdam · Dogok 85% → 270%. A further 21 records (67–120% → 269–283%) come from a pasted text whose source has not been found.",
+   "text": "Seoul's 1999 plan for five low-density apartment districts set the ratio at 270%, with up to 15% more for small units and public land. Plans fixed in 2000: Jamsil 117% → 268%, Cheongdam · Dogok 85% → 270%. A further 21 records (67–120% → 269–283%) come from a pasted text (to check).",
    "n": "Five districts, 43 estates",
    "src": "Seoul Shinmun 1999, 2000",
    "url": "https://www.seoul.co.kr/news/2000/09/09/20000909017005",
@@ -437,7 +441,7 @@
      }
     ]
    },
-   "text": "The same 1999 plan gave height only an aim of about 25 floors. Average floors of buildings holding 84–85 sq m plans in Gangnam, Seocho and Songpa: 12.9 (to 1980), 20.0 (1996–2000), 29.7 (2006 on). The range 5 → 21–36 floors for the five districts is from a pasted text, source not found.",
+   "text": "The same 1999 plan gave height only an aim of about 25 floors. Average floors of buildings holding 84–85 sq m plans in Gangnam, Seocho and Songpa: 12.9 (to 1980), 20.0 (1996–2000), 29.7 (2006 on).",
    "n": "405 plans of 84–85 sq m",
    "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2) · Seoul Shinmun 1999",
    "url": "https://koreascience.kr/article/JAKO201414753675382.pdf",
@@ -514,7 +518,7 @@
    "text": "Of 919 blocks in 74 Seoul and Gyeonggi complexes, 56.8% are slab type and 68.1% of those are straight. First-priority competition in one complex: 1,514.2 to 1 for the slab type, 1,063.47 to 1 for the tower type.",
    "n": "919 blocks, 74 complexes",
    "src": "Choi & Cho 2010 · Asia Economy 2021",
-   "url": "",
+   "url": "https://koreascience.kr/article/JAKO201030159717174.pdf",
    "note": "STRAIGHT SLAB 39 · BENT SLAB 18 · OTHER 43",
    "cluster": "BUILDING",
    "mini": {
@@ -540,18 +544,18 @@
    "g": {
     "ratio": 0.5
    },
-   "text": "Blocks facing each other stand at least half their height apart, and step back from the north boundary by half the height above 10 m. What was built against this rule has not been measured here.",
-   "n": "Rule only",
-   "src": "Building rules (ordinance)",
-   "url": "",
-   "note": "RULE ONLY · BUILT SPACING NOT MEASURED",
+   "text": "Building Act art. 61 and its Enforcement Decree art. 86: blocks of housing that face each other stand apart by at least half their height, the exact distance set by local ordinance. From the north boundary, the part of a building above 10 m steps back by at least half its height.",
+   "n": "",
+   "src": "Building Act art. 61 · Enforcement Decree art. 86, as set out by the Ministry of Government Legislation",
+   "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1409/1-2-2-6/parsed/content.view.html",
+   "note": "",
    "cluster": "BUILDING",
    "mini": {
     "g": {
      "ratio": 0.5,
      "h": 70
     },
-    "cap": "M19 SPACING RULE"
+    "cap": "M19 SPACING BETWEEN BLOCKS"
    }
   },
   {
@@ -612,7 +616,7 @@
      }
     ]
    },
-   "text": "Four Seoul redevelopment notices. Sangdo 15: 589 existing buildings on 141,286.8 sq m, one housing plot of 119,881.0. Jangan 1: 334 buildings on 67,951.8, one plot of 57,046.8. Changsin 23: 233 on 64,822.4, main plot 41,236.9. Sinwol 5-dong 72: 124 on 29,664.7, one plot of 24,127.9. The notices count buildings, not parcels: the number of merged parcels is still missing.",
+   "text": "Four Seoul redevelopment notices. Sangdo 15: 589 existing buildings on 141,286.8 sq m, one housing plot of 119,881.0. Jangan 1: 334 buildings on 67,951.8, one plot of 57,046.8. Changsin 23: 233 on 64,822.4, main plot 41,236.9. Sinwol 5-dong 72: 124 on 29,664.7, one plot of 24,127.9. The notices count buildings, not parcels.",
    "n": "4 zones",
    "src": "Seoul Notices 2024-623, 2025-178, 2026-334, 2026-527",
    "url": "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11590NTC202505190004/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A0%9C2025-178%ED%98%B8_%EA%B3%A0%EC%8B%9C.pdf",
@@ -899,7 +903,7 @@
     "t": "4.483 KM²",
     "t2": "FARMLAND 1.922 KM²"
    },
-   "text": "In 2003 the U-shaped main zone of 4.483 sq km was designated and the 1.922 sq km inside it was left out because it was prime farmland. In 2011 it was taken in, making 6.405 sq km. The share of paddy, field and housing in the main zone before the new town has not been found. That the area grew spring onions, and was salt pans before that, comes from an open wiki and is to be checked.",
+   "text": "In 2003 the U-shaped main zone of 4.483 sq km was designated and the 1.922 sq km inside it was left out because it was prime farmland. In 2011 it was taken in, making 6.405 sq km. That the area grew spring onions, and was salt pans before that, comes from an open wiki and is to be checked.",
    "n": "Myeongji, Busan",
    "src": "Seoul Shinmun 2011",
    "url": "https://go.seoul.co.kr/news/newsView.php?id=20111215016015",
@@ -1156,7 +1160,7 @@
      }
     ]
    },
-   "text": "Estates in the national management register average 1.06 spaces per home: 0.73 for the 1970s, 0.93 for the 1990s, 1.15 for the 2010s, 1.24 for the 2020s. The building standard asks for at least 1 per home (0.7 for 60 sq m or less). In Seoul 37.4% of 3,022 estates are below 1.0.",
+   "text": "Estates in the national management register average 1.06 spaces per home: 0.73 for the 1970s, 0.93 for the 1990s, 1.15 for the 2010s, 1.24 for the 2020s. The Housing Construction Standards (art. 27) ask for at least 1 per home (0.7 for 60 sq m or less). In Seoul 37.4% of 3,022 estates are below 1.0.",
    "n": "Estates registered in K-apt",
    "src": "K-apt via Real Estate Info 2025 · Housing Construction Standards art. 27",
    "url": "https://v.daum.net/v/20250410121011428?f=p",
@@ -1170,7 +1174,7 @@
      "https://koreascience.kr/article/JAKO201620861242828.pdf"
     ]
    ],
-   "note": "LINE = RULE: AT LEAST 1 PER HOME",
+   "note": "LINE = LEGAL MINIMUM: 1 PER HOME",
    "cluster": "GROUND · ACCESS"
   },
   {
@@ -1202,11 +1206,11 @@
      }
     ]
    },
-   "text": "Jamsil and Banpo low-density reconstructions together: homes 25,370 → 30,333 (×1.20), parking spaces 12,409 → 42,756 (×3.45), that is 49 → 141 spaces for every 100 homes. From a pasted text citing a Seoul report; the report has not been found.",
+   "text": "Jamsil and Banpo low-density reconstructions together: homes 25,370 → 30,333 (×1.20), parking spaces 12,409 → 42,756 (×3.45), that is 49 → 141 spaces for every 100 homes. From a pasted text citing a Seoul report (to check).",
    "n": "As pasted",
-   "src": "Pasted text (source to find)",
+   "src": "Pasted text, citing a Seoul report",
    "url": "",
-   "note": "TO CHECK · SOURCE NOT FOUND",
+   "note": "TO CHECK",
    "cluster": "GROUND · ACCESS"
   },
   {
@@ -1245,11 +1249,11 @@
      }
     ]
    },
-   "text": "Common management fee per sq m of floor area, April 2026: 1,686 won in estates of 150–299 homes, 1,437, 1,376, and 1,333 won in estates of 1,000 or more. Quoted from K-apt in a marketing text; the register itself has not been checked.",
+   "text": "Common management fee per sq m of floor area, April 2026: 1,686 won in estates of 150–299 homes, 1,437, 1,376, and 1,333 won in estates of 1,000 or more. Quoted from K-apt in a marketing text (to check).",
    "n": "K-apt, as quoted",
    "src": "K-apt as quoted in a sales column 2026",
    "url": "https://brunch.co.kr/@2002cta/4570",
-   "note": "TO CHECK · K-APT, QUOTED SECOND-HAND",
+   "note": "TO CHECK",
    "cluster": "GROUND · ACCESS"
   },
   {
@@ -1561,7 +1565,7 @@
     ]
    },
    "scope": "ONE ZONE, EUNPYEONG, SEOUL · HOMES BY TYPE, M²",
-   "text": "280 buildings holding 1,148 households become 1,536 homes in five types: 39 (278), 49 (307), 59 (561), 74 (315), 84 (75). Three in four are 59 or smaller. The sizes of the homes to be cleared are not in the notice.",
+   "text": "280 buildings holding 1,148 households become 1,536 homes in five types: 39 (278), 49 (307), 59 (561), 74 (315), 84 (75). Three in four are 59 or smaller.",
    "n": "One zone",
    "src": "Seoul Notice 2025-582",
    "url": "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11380TTC202511200007/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A0%9C2025-582%ED%98%B8_%EA%B3%A0%EC%8B%9C.pdf",
@@ -1664,7 +1668,7 @@
     ]
    },
    "scope": "TWO SEOUL PROJECTS · PLANS, NOT STREETS",
-   "text": "Projects cut the shops out of the plan: Yeouido Gongjak 14,000 → 5,200 sq m, Noryangjin 1 13,879 → 7,801, Noryangjin 4 none. At Noryangjin 1 the area for homes on sale rose by 25,294 sq m. At Olympic Park Foreon 303 of 477 shops were without a contract about a year after move-in. The number of street shops cleared before is still missing.",
+   "text": "Projects cut the shops out of the plan: Yeouido Gongjak 14,000 → 5,200 sq m, Noryangjin 1 13,879 → 7,801, Noryangjin 4 none. At Noryangjin 1 the area for homes on sale rose by 25,294 sq m. At Olympic Park Foreon 303 of 477 shops were without a contract about a year after move-in.",
    "n": "Cases",
    "src": "Seoul Economic Daily, Jan 2026",
    "url": "https://www.sedaily.com/article/14172332",
@@ -2112,7 +2116,7 @@
     ]
    },
    "scope": "ONE ZONE, PLAN OF 2026",
-   "text": "5,970 homes in sixteen sizes. Two sizes, 59 and 84 sq m, hold 2,869 of them (48.1%). 2,927 homes are 59 sq m or smaller, 1,533 are 95 or larger. The sizes of the homes that were cleared are not published.",
+   "text": "5,970 homes in sixteen sizes. Two sizes, 59 and 84 sq m, hold 2,869 of them (48.1%). 2,927 homes are 59 sq m or smaller, 1,533 are 95 or larger.",
    "n": "5,970 homes",
    "src": "Weekly Korea Housing Economy, Sep 2026",
    "url": "https://www.arunews.com/news/articleView.html?idxno=67301",

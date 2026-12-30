@@ -9,7 +9,7 @@
    "sign": "who",
    "value": "SCORE / 84",
    "name": "SUBSCRIPTION POINTS",
-   "by": "LAW",
+   "by": "RULES ON HOUSING SUPPLY, ANNEX 1",
    "replaces": "A",
    "text": "Homes sold by points go to the highest scores. Years without a home, up to 32; dependants, up to 35; years of the subscription account, up to 17; 84 in all.",
    "src": "Housing Supply Rules, annex 1 · calculator guide 2026",
@@ -25,7 +25,7 @@
    "sign": "limit",
    "value": "≤ 40%",
    "name": "DSR",
-   "by": "LENDING RULE",
+   "by": "FINANCIAL SERVICES COMMISSION REGULATION",
    "replaces": "LOANS",
    "text": "Banks may lend up to the point where yearly repayments reach 40% of yearly income (50% at other lenders). It applies to borrowers with more than 100 million won of loans in total.",
    "src": "Financial Services Commission 2026",
@@ -41,13 +41,13 @@
    "sign": "limit",
    "value": "≤ 85 M²",
    "name": "NATIONAL HOUSING SIZE",
-   "by": "LAW",
+   "by": "HOUSING ACT, ART. 2",
    "replaces": "PLAN84",
    "m": [
     "M05",
     "M08"
    ],
-   "text": "The legal size that decides subscription accounts and tax treatment. Of plans under 85 sq m, 85.0% of those drawn since 2001 sit at exactly 59–60 or 84–85.",
+   "text": "Up to 85 sq m is the Housing Act's national housing size. Above it, 10% VAT is added to the price of the building and the deposit needed to apply rises. Of plans under 85 sq m, 85.0% of those drawn since 2001 sit at exactly 59–60 or 84–85.",
    "src": "Park, Park & Chun 2014, J. Korean Housing Assoc. 25(2)",
    "url": "https://koreascience.kr/article/JAKO201414753675382.pdf",
    "f": 0.62,
@@ -61,13 +61,13 @@
    "sign": "change",
    "value": "2005",
    "name": "BALCONY BECOMES ROOM",
-   "by": "LAW CHANGED",
+   "by": "ENFORCEMENT DECREE OF THE BUILDING ACT, 2005",
    "m": [
     "M05",
     "M06"
    ],
-   "text": "From December 2005 a balcony may be converted into rooms. Up to 1.5 m of depth is not counted as floor area.",
-   "src": "Park, Park & Chun 2014 · Building Act decree",
+   "text": "From December 2005 a balcony may be converted into rooms. Up to 1.5 m of depth is not counted as floor area (Enforcement Decree of the Building Act, art. 119).",
+   "src": "Park, Park & Chun 2014 · Enforcement Decree of the Building Act, art. 119",
    "url": "https://koreascience.kr/article/JAKO201414753675382.pdf",
    "f": 0.42,
    "side": -1
@@ -80,7 +80,7 @@
    "sign": "limit",
    "value": "≥ 30 YEARS",
    "name": "AGE OF THE ESTATE",
-   "by": "LAW",
+   "by": "URBAN RENEWAL ACT, ART. 12",
    "m": [
     "M03",
     "M14"
@@ -97,7 +97,7 @@
    "sign": "limit",
    "value": "≤ 300%",
    "name": "RATIO, CLASS 3 LAND",
-   "by": "LAW",
+   "by": "NATIONAL LAND PLANNING ACT DECREE, ART. 85",
    "m": [
     "M01",
     "M03"
@@ -122,7 +122,7 @@
     "M16",
     "M17"
    ],
-   "text": "One case, Sinimun Station: 19.0% of the zone is given as roads and parks. The plan's base ratio is 218.8%, its upper ratio 276.7%. How much of the rise comes from the land alone has not been separated here.",
+   "text": "One case, Sinimun Station: 19.0% of the zone is given as roads and parks. The plan's base ratio is 218.8%, its upper ratio 276.7%.",
    "src": "Seoul renewal plan notice, Sinimun Station 2026",
    "url": "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11230TTC202610120006/%EC%8B%A0%EC%9D%B4%EB%AC%B8%EC%97%AD%EC%84%B8%EA%B6%8C%20%EC%A0%95%EB%B9%84%EA%B3%84%ED%9A%8D%20%EA%B2%BD%EB%AF%B8%ED%95%9C%20%EB%B3%80%EA%B2%BD%20%EA%B3%A0%EC%8B%9C%EB%AC%B8.pdf"
   },
@@ -134,7 +134,7 @@
    "sign": "limit",
    "value": "≤ ₩1.2 BN",
    "name": "ONE HOME, HELD 2 YEARS",
-   "by": "TAX LAW",
+   "by": "INCOME TAX ACT, ART. 89",
    "replaces": "RESALE",
    "text": "A household's only home, held for two years, is sold without capital gains tax up to 1.2 billion won. Homes bought in a designated area must also have been lived in for two years.",
    "src": "National Assembly bill notes · tax guide 2026",
@@ -150,7 +150,7 @@
    "sign": "who",
    "value": "55+",
    "name": "AGE",
-   "by": "PUBLIC FINANCE",
+   "by": "KOREA HOUSING FINANCE CORPORATION",
    "replaces": "HPEN",
    "text": "One of the couple is 55 or older and the home has an official price of 1.2 billion won or less. Age and price are then turned into a monthly payment.",
    "src": "Korea Housing Finance Corporation",
@@ -164,7 +164,7 @@
    "sign": "who",
    "value": "ADDRESS",
    "name": "SCHOOL ZONE",
-   "by": "PUBLIC RULE",
+   "by": "SEOUL OFFICE OF EDUCATION, SCHOOL ALLOCATION",
    "replaces": "SCHOOLING",
    "text": "In Seoul 40% of general high-school places are allocated by lottery within the school zone of residence. It follows the registered address, not the housing type.",
    "src": "Naeil Education 2025",
@@ -194,7 +194,7 @@
    "sign": "who",
    "value": "MOVE-IN + ADDRESS",
    "name": "BUYER = LANDLORD",
-   "by": "LAW",
+   "by": "HOUSING LEASE PROTECTION ACT, ART. 3",
    "text": "A tenant who has moved in and registered the address holds the lease against anyone from the next day. Whoever then buys the home is deemed to have taken over the landlord's position: the deposit debt passes to the buyer and the seller is released. The deposit follows the home, not the person.",
    "src": "Housing Lease Protection Act art. 3(1), 3(4) · Supreme Court 2025da211354 (4 Dec 2025)",
    "url": "https://www.law.go.kr/precInfoP.do?precSeq=623247"
@@ -207,7 +207,7 @@
    "sign": "who",
    "value": "ITEM 9",
    "name": "FUNDING PLAN",
-   "by": "REPORTING RULE",
+   "by": "ENFORCEMENT RULE, REAL ESTATE TRANSACTION REPORT ACT",
    "text": "With the sale report a buyer files a funding plan (homes of KRW 600m or more, and every home in a regulated area). Item 9, under 'borrowings', is the lease deposit of the home being bought, newly leased or taken over from the seller. Item 16 is the amount of deposits and loans taken over in place of payment. A false entry is fined.",
    "src": "Enforcement Rule of the Act on Report on Real Estate Transactions, form 1-3 (rev. Feb 2026)",
    "url": "https://kbthink.com/content/dam/tam-dcp-cms/kbcontent/realestate/home-funding-plan/home-funding-plan-document.pdf"

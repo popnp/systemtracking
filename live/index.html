@@ -30,14 +30,14 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden;color:#151515;
 .dim{opacity:.13}
 #bar{position:fixed;top:10px;left:10px;background:#fff;border:1px solid #151515;padding:8px 10px;font-size:12px;line-height:1.35;max-width:calc(100% - 42px);z-index:3}
 #bar b{font-weight:400;letter-spacing:.04em}
-#bar .sub{color:#555;font-family:'Noto Sans KR',sans-serif;font-size:11.5px}
+#bar .sub{display:none}
 #bar .btns{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
 #pdfMenu a{color:#151515}
 #panel a.ext{display:inline-block;padding:0 2px;color:#151515}
 #panel a.ext:hover{background:#151515;color:#fff}
 .rdmemo{cursor:move}
 button,label.btn{font:inherit;font-family:'Noto Sans KR',sans-serif;font-size:12px;background:#fff;color:#151515;border:1px solid #151515;padding:3px 8px;cursor:pointer;border-radius:0}
-button:hover,label.btn:hover{background:#151515;color:#fff}
+@media (hover:hover){button:hover,label.btn:hover{background:#151515;color:#fff}}
 button.on{background:#151515;color:#fff}
 #zoom{position:fixed;right:10px;bottom:10px;display:flex;flex-direction:column;gap:4px;z-index:3}
 #zoom button{width:32px;height:32px;padding:0;font-size:16px}
@@ -48,7 +48,7 @@ button.on{background:#151515;color:#fff}
 #cover .cvt{font-family:'NimbusMonoLive','Courier New',monospace;font-size:40px;letter-spacing:.02em}
 #cover .cvs{font-family:'NimbusMonoLive','Courier New','Noto Sans KR',monospace;font-size:12.5px;opacity:.7;margin:6px 0 34px}
 #cover button.go{display:flex;gap:16px;align-items:baseline;width:100%;text-align:left;border:0;border-top:1px solid #151515;border-radius:0;background:none;padding:20px 0 22px;cursor:pointer;color:#151515;height:auto}
-#cover button.go:hover{background:#f4f4f4}
+@media (hover:hover){#cover button.go:hover{background:#f4f4f4}}
 #cover .cn{font-family:'NimbusMonoLive','Courier New',monospace;font-size:14px;min-width:20px}
 #cover .ch{display:block;font-size:30px;line-height:1.15}
 #cover .ch.tw{font-family:'NimbusMonoLive','Courier New','Noto Sans KR',monospace;font-size:24px}
@@ -58,7 +58,23 @@ button.on{background:#151515;color:#fff}
 #panel h3{font-family:'NimbusMonoLive','Courier New','Noto Sans KR',monospace;font-weight:400;font-size:15px;margin:0 22px 6px 0;letter-spacing:.03em}
 #panel .k{color:#666;font-size:11.5px}
 #panel .rel{border-top:1px solid #ddd;padding:7px 0;cursor:pointer}
-#panel .rel:hover{background:#f4f4f4}
+@media (hover:hover){#panel .rel:hover{background:#f4f4f4}}
+#panel .ev{position:relative;margin-top:16px;padding-left:15px}
+#panel .ev:before{content:"";position:absolute;left:1px;top:8px;width:5px;height:5px;border-radius:50%;background:#151515}
+#panel .ev .k{margin-top:5px}
+#panel .cmp{margin:9px 0 3px}
+#panel .cmp .row{display:flex;align-items:center;gap:8px;font-size:11.5px;line-height:1.75}
+#panel .cmp .lb{flex:0 0 38%;color:#333}
+#panel .cmp .tr{flex:1 1 auto;height:9px}
+#panel .cmp .br{display:block;height:9px;min-width:1px;border:1px solid #151515;box-sizing:border-box}
+#panel .cmp .br.d{background:#151515}
+#panel .cmp .vl{flex:0 0 auto;font-family:'NimbusMonoLive','Courier New','Noto Sans KR',monospace;font-size:12px;min-width:52px;text-align:right}
+#panel .sub2{border-top:1px solid #151515;margin-top:16px;padding-top:2px}
+#panel .rel{position:relative;padding-right:20px}
+#panel .rel:after{content:"+";position:absolute;right:3px;top:6px;font-family:'NimbusMonoLive','Courier New',monospace;font-size:15px}
+#panel .rel.open:after{content:"\2212"}
+#panel .relx{padding:0 0 12px 10px;border-left:1px solid #151515;margin:0 0 8px 2px}
+#panel .relx .ev:first-child{margin-top:8px}
 #panel a{color:#151515}
 #panel .x{position:absolute;top:8px;right:10px;border:0;font-size:18px;padding:0 4px}
 #panel .x:hover{background:#fff;color:#151515}
@@ -67,6 +83,7 @@ button.on{background:#151515;color:#fff}
 @media (max-width:720px){
   #panel{top:auto;bottom:0;right:0;left:0;width:auto;max-height:46%;border-width:1px 0 0}
   #bar{font-size:11px}
+  #panel svg.form{max-height:120px!important}
   #bar .sub,#bar b+br{display:none}
 }
 @media print{
@@ -84,15 +101,13 @@ button.on{background:#151515;color:#fff}
   <b>APARTMENT SYSTEM — LIVE MAP · ONGOING</b><br>
   <span class="sub" id="sub">Started from v35</span>
   <div class="btns">
-    <button id="bHome" title="Start">Start</button>
     <button id="bLife" title="Only the life sentences stay, and move onto the life circle">A Life</button>
-    <button id="bHelp">How to read</button>
+    <button id="bMap">Map</button>
     <button id="bLang" lang="ko">한국어</button>
     <button id="bTools" title="Layout, SVG and PDF">Tools</button>
   </div>
   <div class="btns" id="tools" style="display:none">
     <button id="bTurn" title="Only the circuits closed by solid lines, and the questions, stay; the rest fades">What turns</button>
-    <button id="bWeak" title="Only dashed lines, no-data lines and lines with no record">Weak spots</button>
     <button id="bUndo" title="Undo (Ctrl+Z)">Undo</button>
     <button id="bReset" title="Back to the v35 layout (Undo brings the current one back)">Reset to v35</button>
     <button id="bMemo" title="Place the sketch items again (items you moved by hand stay)">Re-place</button>
@@ -102,10 +117,10 @@ button.on{background:#151515;color:#fff}
     <span style="position:relative;display:inline-block"><button id="bPdf" title="Export as PDF">PDF ▾</button>
       <div id="pdfMenu" style="display:none;position:absolute;left:0;top:26px;background:#fff;border:1px solid #151515;padding:6px;z-index:6;min-width:230px;font-family:'Noto Sans KR',sans-serif;font-size:12px;line-height:1.7">
         <div class="k" style="color:#666">Current state (print dialog → Save as PDF · no margins)</div>
-        <a href="#" data-pdf="map">Map — current layout</a><br>
-        <a href="#" data-pdf="legend">Legend — current verdicts</a><br>
-        <a href="#" data-pdf="data">Data — notes + new records</a><br>
-        <a href="#" data-pdf="life">A Life — current font</a>
+        <a href="#" data-pdf="map">Map</a><br>
+        <a href="#" data-pdf="legend">Legend</a><br>
+        <a href="#" data-pdf="data">Data</a><br>
+        <a href="#" data-pdf="life">A Life</a>
         <div class="k" style="color:#666;margin-top:6px">v35 original PDFs</div>
         <a href="../studies/A01_apartment_map_v35_en_map.pdf" target="_blank">Map</a> · <a href="../studies/A01_apartment_map_v35_en_legend.pdf" target="_blank">Legend</a> · <a href="../studies/A01_apartment_map_v35_en_data.pdf" target="_blank">Data</a> · <a href="../studies/A01_apartment_map_v35_en_life.pdf" target="_blank">A Life</a>
       </div></span>
@@ -474,11 +489,7 @@ const GSIGN = {limit: 'a figure to meet', who: 'who may pass', change: 'the day 
 function showGate(id) {
   const c = CODES.find(q => q.id === id); if (!c) return; const pc = S.pieces[c._pi], ms = MEAS.filter(m => (c.m || []).includes(m.id));
   highlight(new Set([c._pi]), new Set([pc.n1, pc.n2]));
-  openPanel(`<h3>${esc(c.value)}</h3><div class="k">${esc(c.name)} · ${esc(c.by)} · ${GSIGN[c.sign]}</div>
-    <div class="en" style="margin-top:8px"><a href="${esc(c.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(c.text)}</a></div>
-    <div class="k" style="margin-top:6px">${esc(c.src)} <a class="ext" href="${esc(c.url)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a></div>
-    <div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">On the line</div>${relLink(c.num)}` +
-    (ms.length ? `<div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">What it leaves in form</div>` + ms.map(measCard).join('') : ''));
+  openPanel(`<h3>${esc(c.value)}</h3><div class="en">${esc(c.name)}</div><div class="k">${esc(c.by)}</div>` + evItem({text: c.text, src: c.src, url: c.url}) + `<div class="sub2"></div>${relLink(c.num)}` + ms.map(measCard).join(''));
 }
 function placeVerb(tg, t, pc, C) {      // 보이는 구간 안, 같은 선의 번호 · 길 이름에서 먼 자리. 선이 짧으면 가로로 옆에
   const n = C.length - 1, v = pc._v || [0, n], others = S.tags.filter(o => o !== tg && o.piece === tg.piece && o.kind !== 'verb').map(o => o.tt * n);
@@ -755,7 +766,7 @@ function legendSVG() {
     [y => { let tl = ''; for (let i = 0; i < 4; i++) tl += `M${51 + i * 1.6} ${y + 0.3}V${y + 5.5}`; tl += `M50.2 ${y + 4.4}L57.4 ${y + 1.4}M59.6 ${y + 0.3}V${y + 5.5}`; return `<path d="${tl}" fill="none" stroke="${S.ink}" stroke-width="0.36" stroke-linecap="round"/>`; }, ['NUMBER OF RELATIONS AT A TERM, IN FIVES (THE FOUR LARGEST)']],
     [y => T(X0, y - 0.2, 'ABC', 6.58), ['A STEP OF ONE LOOP']],
     [y => T(X0, y + 0.8, '05–1', 4.82), ['LOOP AND LINE: THE NOTE WITH THAT NUMBER ON THE DATA PAGE']],
-    [y => T(X0, y - 0.3, '*', 6.58), ['TWO RECORDS SIDE BY SIDE, NO VERDICT']],
+    [y => T(X0, y - 0.3, '*', 6.58), ['TWO RECORDS SIDE BY SIDE']],
   ];
   if ((GRAM.add_pieces || []).length) rows.push([y => `<path d="M${X0} ${y + 2.4}H58.5C63 ${y + 2.4} 64 ${y - 0.4} ${X1} ${y - 0.4}M58.5 ${y + 2.4}C63 ${y + 2.4} 64 ${y + 5.2} 70.5 ${y + 5.2}M70.5 ${y + 3.1}V${y + 7.3}" fill="none" stroke="${S.ink}" stroke-width="${ln}"/>`, ['FORK: ONE GROUP DIVIDED; A SHARE ONLY WHERE ONE RECORD GIVES IT']]);
   if (false && GRAM.loop_tiers) rows.push([y => T(X0, y - 1.6, '02', 6.58 * 23.4 / 18.72) + T(X0 + 13, y + 0.6, '08', 6.58 * 17 / 18.72), ['LOOP NAME SIZE: HOW MANY OF THE TEN FRAME TERMS', '(RING AND RING 2) THE LOOP PASSES: 3+, 2, 1']]);
@@ -766,7 +777,7 @@ function legendSVG() {
              ['AN OBJECT OR IMAGE STILL TO BE INSERTED']]);
   if (CODES.length) rows.push([y => `<path d="M${X0} ${y + 1.34}h3.6M${X0 + 20.9} ${y + 1.34}h3.6" stroke="${S.ink}" stroke-width="${ln}"/><path d="M${X0 + 3.6} ${y - 2}v6.7M${X0 + 20.9} ${y - 2}v6.7" stroke="${S.ink}" stroke-width="0.95"/>` + T(X0 + 5.6, y - 0.9, '≤ 40', 5.4), ['A RULE ON A LINE: BARS = A FIGURE TO MEET, DOTTED BOX = WHO MAY PASS']]);
   if (SKON && SK) {
-rows.push([y => `<path d="M${X0} ${y + 1.34}H${X1}" stroke="${S.ink}" stroke-width="${ln * 1.7}" stroke-dasharray="0.03 2.1" stroke-linecap="round"/>`, ['A QUESTION: NO RECORD YET (SHOWN IN WHAT TURNS)']]);
+rows.push([y => `<path d="M${X0} ${y + 1.34}H${X1}" stroke="${S.ink}" stroke-width="${ln * 1.7}" stroke-dasharray="0.03 2.1" stroke-linecap="round"/>`, ['A QUESTION']]);
     rows.push([y => `<rect x="${X0}" y="${y - 1.6}" width="26" height="9.4" fill="none" stroke="${S.ink}" stroke-width="0.28"/><path d="M${X0 + 3} ${y + 3.1}H${X0 + 23}" stroke="${S.ink}" stroke-width="0.3"/><path d="M${X0 + 18} ${y - 0.4}V${y + 6.6}" stroke="${S.ink}" stroke-width="0.45"/><circle cx="${X0 + 7}" cy="${y + 3.1}" r="1.1" fill="#fff" stroke="${S.ink}" stroke-width="0.3"/><circle cx="${X0 + 16.6}" cy="${y + 3.1}" r="1.3" fill="${S.ink}"/>`, ['A MEASURED FORM: HEAVY LINE = RULE, BLACK = MEASURED']]);
   }
   if (false && VERBS) rows.push([y => T(X0, y + 0.4, 'SHAPES', 4.53), ['A VERB ON A LINE: THE KIND OF RELATION (LOOP 10, TRIAL)']]);
@@ -857,49 +868,42 @@ function highlight(keepPieces, keepNodes) {
   }
 }
 const EXT = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/><path d="M11 13l9-9"/><path d="M15 4h5v5"/></svg>`;
-const KIND = {support: 'supporting record', counter: 'record pointing the other way', context: 'context record'};
-function ledgerHTML(num) {
-  const rs = (LEDGER.records || []).filter(r => r.num === num);
-  if (!rs.length) return '';
-  return `<div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">New records · ${rs.length}</div>` + rs.map(recHTML).join('');
+function cmpHTML(q) {             // 비교: 같은 단위의 막대 몇 개. 검은 막대가 이 지도가 말하는 쪽
+  if (!q.bars) return ''; const mx = Math.max(...q.bars.map(b => b[2])) || 1;
+  return `<div class="cmp">` + q.bars.map((b, i) => `<div class="row"><span class="lb">${esc(KOD ? b[1] : b[0])}</span><span class="tr"><span class="br${b[4] ? ' d' : ''}" style="width:${(b[2] / mx * 100).toFixed(1)}%"></span></span><span class="vl">${esc(KOD && q.barsko ? q.barsko[i] : b[3])}</span></div>`).join('') +
+    (q.cap ? `<div class="k" style="margin-top:1px">${esc(KOD ? q.capko || q.cap : q.cap)}</div>` : '') + `</div>`;
 }
-function recHTML(r) {
-  return `<div style="margin-top:8px">
-    <div class="k">${esc(r.date)} · ${KIND[r.kind] || ''}</div>
-    <div class="en">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(r.text)}</a>` : esc(r.text)}</div>
-    <div class="k" style="margin-top:3px">${esc(r.src)}${r.url ? ` <a class="ext" href="${esc(r.url)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : ''}</div>
-    ${r.proposal || r.why ? `<div style="margin-top:3px">${r.proposal ? '<b style="font-weight:600">' + esc(r.proposal) + '</b> — ' : ''}${esc(r.why || '')}</div>` : ''}${r.m ? `<div class="rel" data-meas="${esc(r.m)}" style="margin-top:4px"><span class="k">→ measured form ${esc(r.m)}</span></div>` : ''}</div>`;
+function evItem(q) {              // {text, src, url, more, bars, m}
+  if (!q || !q.text) return ''; const A = (t, u) => `${esc(t)}${u ? ` <a class="ext" href="${esc(u)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : ''}`;
+  return `<div class="ev"><div class="en">${q.url ? `<a href="${esc(q.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(q.text)}</a>` : esc(q.text)}</div>${cmpHTML(q)}` +
+    (q.src ? `<div class="k">${A(q.src, q.url)}</div>` : '') + (q.more || []).map(a => `<div class="k" style="margin-top:1px">${A(a.length > 2 ? (KOD ? a[1] : a[0]) : a[0], a[a.length - 1])}</div>`).join('') +
+    (q.m ? `<div class="rel" data-meas="${esc(q.m)}" style="border:0;padding:3px 20px 0 0"><span class="k">${esc(q.m)}</span></div>` : '') + `</div>`;
 }
-function noteHTML(num) {
+const dataRec = d => ({text: KOD ? d.ko : d.text, src: KOD ? d.sko : d.src, url: d.url, more: d.more, bars: d.bars, barsko: d.barsko, cap: d.cap, capko: d.capko});
+function recHTML(r) { return evItem({text: r.text, src: r.src, url: r.url, m: r.m}); }
+function ledgerHTML(num) { return (LEDGER.records || []).filter(r => r.num === num).map(recHTML).join(''); }
+function noteHTML(num) {          // 원자료 먼저, 그다음 주석, 그다음 뒤에 찾은 기록
   const nt = S.notes[num];
-  const base = !nt ? `<div class="k">No record — nothing is attached to this line yet</div>` :
-    `<div class="en">${nt.url ? `<a href="${esc(nt.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(nt.text)}</a>` : esc(nt.text)}</div><div class="k" style="margin-top:6px">${esc(nt.src)}${nt.url ? ` <a class="ext" href="${esc(nt.url)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : ''}</div>`;
-  return base + ledgerHTML(num);
+  return DATA.filter(d => (d.nums || []).includes(num)).map(d => evItem(dataRec(d))).join('') + (nt ? evItem({text: nt.text, src: nt.src === 'no data' ? '' : nt.src, url: nt.url}) : '') + ledgerHTML(num);
 }
 function showPiece(pi, label) {
   const pc = S.pieces[pi], nt = S.notes[pc.num];
   highlight(new Set([pi]), new Set([pc.n1, pc.n2]));
   openPanel(`<h3>${esc(pc.num)}${nt ? ' · ' + esc(nt.loop) + ' ' + esc(nt.loopname) : ''}</h3>
-    <div class="en">${esc(nodeName(pc.n1))} → ${esc(pc.n2 === pc.n1 ? '(open end)' : nodeName(pc.n2))}</div>
-    <div class="k" style="margin:2px 0 8px">${STYLE_KO[pc.style]}${pc.note ? ' · in v35 this line did not start at a node — corrected' : ''}</div>${noteHTML(pc.num)}`);
+    <div class="en">${esc(nodeName(pc.n1))}${pc.n2 === pc.n1 ? '' : ' → ' + esc(nodeName(pc.n2))}</div>${noteHTML(pc.num)}`);
 }
 function showNode(k) {
   const n = S.nodes[k], rel = S.pieces.map((pc, i) => [pc, i]).filter(([pc]) => pc.num && (pc.n1 === k || pc.n2 === k));
   const nb = new Set([k]); rel.forEach(([pc]) => { nb.add(pc.n1); nb.add(pc.n2); });
   highlight(new Set(rel.map(([, i]) => i)), nb);
-  const codes = S.codes.filter(c => c.node === k).map(c => `<div style="color:#0050FF">${esc(c.t)}</div>`).join('');
-  const kind = {center: 'centre', ring1: 'first ring — a way of holding the apartment', ring2: 'second ring — an archetype many loops pass through', free: 'term'}[n.kind];
-  openPanel(`<h3>${esc(n.en)}</h3><div class="k">${esc((KOD ? n.en0 : n.ko) || '')} · ${kind} · ${rel.length} relations</div>${codes ? `<div style="margin:8px 0">${codes}</div>` : ''}` +
-    rel.map(([pc, i]) => `<div class="rel" data-pi="${i}"><span class="en">${esc(pc.num)}</span> · <span class="en">${esc(nodeName(pc.n1))} → ${esc(pc.n2 === pc.n1 ? '(open end)' : nodeName(pc.n2))}</span><br><span class="k">${STYLE_KO[pc.style]}</span></div>`).join(''));
-  $('pBody').querySelectorAll('.rel').forEach(d => d.onclick = () => showPiece(+d.dataset.pi));
-  const ms = MEAS.filter(m => m.host === k || (MINI[k] && MINI[k].m === m)); if (ms.length) $('pBody').insertAdjacentHTML('beforeend', `<div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">Measured forms · ${ms.length}</div>` + ms.map(measCard).join(''));
+  const codes = S.codes.filter(c => c.node === k).map(c => `<div class="en">${esc(c.t)}</div>`).join('');
+  openPanel(`<h3>${esc(n.en)}</h3>${codes ? `<div style="margin:8px 0">${codes}</div>` : ''}` + rel.map(([pc, i]) => relLink(pc.num, i)).join(''));
+  const ms = MEAS.filter(m => m.kind !== 'mark' && (m.host === k || (MINI[k] && MINI[k].m === m))); if (ms.length) $('pBody').insertAdjacentHTML('beforeend', `<div class="sub2"></div>` + ms.map(measCard).join(''));
 }
 function showLoop(lp) {
   const ps = new Set(S.pieces.map((pc, i) => [pc, i]).filter(([pc]) => pc.num.startsWith(lp.id + '–')).map(([, i]) => i));
   highlight(ps, new Set(lp.nodes));
-  openPanel(`<h3>${esc(lp.id)} ${esc(lp.name)}</h3><div class="k">Drag the loop name and its terms move together (terms on the rings stay)</div>` +
-    [...ps].map(i => { const pc = S.pieces[i]; return `<div class="rel" data-pi="${i}"><span class="en">${esc(pc.num)}</span> · <span class="en">${esc(nodeName(pc.n1))} → ${esc(nodeName(pc.n2))}</span><br><span class="k">${STYLE_KO[pc.style]}</span></div>`; }).join(''));
-  $('pBody').querySelectorAll('.rel').forEach(d => d.onclick = () => showPiece(+d.dataset.pi));
+  openPanel(`<h3>${esc(lp.id)} ${esc(lp.name)}</h3>` + [...ps].map(i => relLink(S.pieces[i].num, i)).join(''));
 }
 function showRed(rd) {
   const pc = S.pieces[rd.piece], lf = S.life.find(l => l.num === rd.roman);
@@ -941,15 +945,15 @@ function setTurn(on) {        // 굵기는 그대로. 닫히는 순환과 질문
   updateSketch();
   if (!on) { $('panel').style.display = 'none'; return; }
   const nm = k => esc(skName(k)), seen = T.nodes, hr = '<div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">';
-  openPanel(`<h3>What turns</h3><div class="k">Follow only the solid lines. A circuit is a path that comes back to where it began.</div>
+  openPanel(`<h3>What turns</h3>
     <div class="en" style="margin-top:10px">${T.cyc.length} circuits · ${T.nodes.size} of ${T.any.size} terms</div>` +
     T.cyc.map(c => `<div class="rel"><span class="en">${c.map(nm).join(' → ')} ↺</span></div>`).join('') +
     `${hr}Contact points outside every circuit</div><div class="en">${Object.keys(S.nodes).filter(k => S.nodes[k].kind === 'ring1' && !seen.has(k)).map(nm).join(' · ')}</div>` +
-    `${hr}Questions, where no record was found</div>` + Qs.map(l => `<div class="rel" data-skl="${esc(l.id)}"><span class="en">${esc(l.id)}</span> · <span class="en">${esc(l.t)}</span></div>`).join('') +
+    `${hr}Questions</div>` + Qs.map(l => `<div class="rel" data-skl="${esc(l.id)}"><span class="en">${esc(l.id)}</span> · <span class="en">${esc(l.t)}</span></div>`).join('') +
     `${hr}Where a line arrives and none leaves · ${T.ends.length}</div><div class="en">${T.ends.map(nm).join(' · ')}</div>`);
 }
 $('bTurn').onclick = () => setTurn(!TURN);
-$('bWeak').onclick = () => { if (RING) ringJump(); if (TURN) setTurn(false);
+const weakOpen = () => { if (RING) ringJump(); if (TURN) setTurn(false);
   const weak = new Set(), nb = new Set(), groups = {};
   S.pieces.forEach((pc, i) => {
     if (!pc.num && GRAM.ring_as_frame) return;
@@ -970,7 +974,7 @@ $('bWeak').onclick = () => { if (RING) ringJump(); if (TURN) setTurn(false);
         rows.map(([pc, i, noRec]) => `<div class="rel" data-pi="${i}"><span class="en">${esc(pc.num || '—')}</span> · <span class="en">${esc(nodeName(pc.n1))} → ${esc(pc.n2 === pc.n1 ? '(open end)' : nodeName(pc.n2))}</span><br><span class="k">${noRec && pc.style === 1 ? 'solid, but no record' : STYLE_KO[pc.style]}${newRec(pc.num) ? ' · new records ' + newRec(pc.num) : ''}</span></div>`).join(''); }).join(''));
   $('pBody').querySelectorAll('.rel').forEach(d => d.onclick = () => showPiece(+d.dataset.pi));
 };
-$('bHelp').onclick = () => openPanel(KOD ? KOD.help : `<h3>How to read · how to use</h3>
+const helpOpen = () => openPanel(KOD ? KOD.help : `<h3>How to read · how to use</h3>
   <p>This map is ongoing work: each loop is being backed with evidence, one record at a time. It starts from the v35 layout.</p>
   <p>· Drag a term (node) and its lines, numbers, notes and codes follow. Each line keeps its shape and stretches or turns.<br>
   · The neighbouring terms follow a little and stay where they come to rest. ‘Reset to v35’ brings back the original layout; ‘Undo’ steps back.<br>
@@ -1277,28 +1281,25 @@ function updateSketch() {
 }
 $('bSketch').onclick = () => { SKON = !SKON; $('bSketch').classList.toggle('on', SKON); L.sketch.style.display = SKON ? '' : 'none'; };
 const MSTAT = {1: 'Source read', 2: 'To check — number from a pasted text or a secondary source', 3: 'Under survey'};
-function relLink(num) {
-  if (num.startsWith('B–') || num.startsWith('?')) { const l = SK.lines.find(x => x.id === num); return l ? `<div class="rel" data-skl="${esc(num)}"><span class="en" style="color:${S.red}">${esc(num)}</span> · <span class="en">${esc(skName(l.a))} → ${esc(skName(l.b))}</span><br><span class="k">${STYLE_KO[l.style]}</span></div>` : ''; }
-  const i = S.pieces.findIndex(pc => pc.num === num); if (i < 0) return ''; const pc = S.pieces[i];
-  return `<div class="rel" data-pi="${i}"><span class="en">${esc(num)}</span> · <span class="en">${esc(nodeName(pc.n1))} → ${esc(nodeName(pc.n2))}</span><br><span class="k">${STYLE_KO[pc.style]}</span></div>`;
+function relLink(num, i) {      // 지도의 선 하나로 가는 줄: 번호와 두 항
+  if (num.startsWith('B–') || num.startsWith('?')) { const l = SK.lines.find(x => x.id === num); return l ? `<div class="rel" data-skl="${esc(num)}"><span class="en">${esc(num)}</span> · <span class="en">${esc(skName(l.a))} → ${esc(skName(l.b))}</span></div>` : ''; }
+  if (i == null) i = S.pieces.findIndex(pc => pc.num === num); if (i < 0) return ''; const pc = S.pieces[i];
+  return `<div class="rel" data-pi="${i}"><span class="en">${esc(num)}</span> · <span class="en">${esc(nodeName(pc.n1))}${pc.n2 === pc.n1 ? '' : ' → ' + esc(nodeName(pc.n2))}</span></div>`;
 }
 function measCard(m) {
-  return `<div class="rel" data-meas="${esc(m.id)}"><span class="en">${esc(m.id)}</span> · <span class="en">${esc(m.title)}</span><br><span class="k">${MSTAT[m.status]}</span></div>`;
+  return `<div class="rel" data-meas="${esc(m.id)}"><span class="en">${esc(m.id)}</span> · <span class="en">${esc(m.title)}</span></div>`;
 }
 function showLead(id) { if (drag && drag.moved) return; if (LEADON !== (id || null)) { LEADON = id || null; updateSketch(); } }
 function formSVG(m) {
   if (m.kind === 'mark') return ''; const g = el('g', {}, L.sketch), [w, h] = drawMeasure(m, g); g.remove();
-  return `<svg viewBox="-4 -8 ${(w + 8).toFixed(0)} ${(h + 14).toFixed(0)}" style="width:100%;max-height:260px;display:block;margin:10px 0 4px">${g.innerHTML}</svg><div class="k">${esc(m.note || '')}</div>`;
+  return `<svg viewBox="-4 -8 ${(w + 8).toFixed(0)} ${(h + 14).toFixed(0)}" class="form" style="width:100%;max-height:260px;display:block;margin:10px 0 4px">${g.innerHTML}</svg>${m.note ? `<div class="k">${esc(m.note)}</div>` : ''}`;
 }
 function showMeasure(id) {
   const m = MEAS.find(x => x.id === id); if (!m) return; showLead(id);
   const ps = new Set(), ns = new Set(S.nodes[m.host] ? [m.host] : []); for (const num of m.nums) S.pieces.forEach((pc, i) => { if (pc.num === num) { ps.add(i); ns.add(pc.n1); ns.add(pc.n2); } });
   highlight(ps, ns);
-  const L1 = (t, u) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(t)}</a> <a class="ext" href="${esc(u)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : esc(t);
-  openPanel(`<h3>${esc(m.title)}</h3><div class="k">${esc(m.id)} · measured form · ${MSTAT[m.status]}${m.n ? ' · ' + esc(m.n) : ''}</div>${formSVG(m)}
-    <div class="en" style="margin-top:8px">${m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(m.text)}</a>` : esc(m.text)}</div>
-    ${m.src ? `<div class="k" style="margin-top:6px">${L1(m.src, m.url)}</div>` : ''}${(m.more || []).map(([t, u]) => `<div class="k">${L1(t, u)}</div>`).join('')}
-    <div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">Attached to · ${esc(skName(m.host))}</div>` + m.nums.map(relLink).join(''));
+  openPanel(`<h3>${esc(m.title)}</h3>${/^\d/.test(m.n || '') ? `<div class="k">${esc(m.n)}</div>` : ''}${formSVG(m)}` +
+    evItem({text: m.text, src: m.src, url: m.url, more: m.more}) + `<div class="sub2"></div>` + m.nums.map(n => relLink(n)).join(''));
 }
 function pathBack(l) {      // 이 선이 닫는 가장 짧은 고리
   if (!S.nodes[l.a] || !S.nodes[l.b]) return null; const out = {}; for (const pc of S.pieces) if (pc.num && pc.n1 !== pc.n2 && pc.style < 3) (out[pc.n1] = out[pc.n1] || []).push(pc.n2);
@@ -1306,19 +1307,25 @@ function pathBack(l) {      // 이 선이 닫는 가장 짧은 고리
   const prev = {[l.b]: null}, Q = [l.b]; while (Q.length) { const k = Q.shift(); if (k === l.a) break; for (const n of out[k] || []) if (!(n in prev)) { prev[n] = k; Q.push(n); } }
   if (!(l.a in prev)) return null; const P = []; for (let k = l.a; k; k = prev[k]) P.unshift(k); return [l.a, ...P.slice(0, -1)];
 }
-function showSketchLine(id) {
-  const l = SK.lines.find(x => x.id === id); if (!l) return; const ms = MEAS.filter(m => m.nums.includes(id));
+function showSketchLine(id) {      // 선의 글, 그리고 그 선에 걸린 그림과 선의 근거를 바로
+  const l = SK.lines.find(x => x.id === id); if (!l) return; const ms = MEAS.filter(m => m.nums.includes(id)), fr = (l.from || []).filter(n => S.notes[n]);
   highlight(new Set(), new Set([l.a, l.b].filter(k => S.nodes[k])));
-  const back = pathBack(l);
-  openPanel(`<h3 style="color:${S.red}">${esc(id)}</h3><div class="en">${esc(skName(l.a))} → ${esc(skName(l.b))}</div>
-    <div class="k" style="margin:2px 0 8px">${l.style === 4 ? 'A question. No record yet' : STYLE_KO[l.style]}</div><div class="en">${esc(l.t || '')}</div>${l.src ? `<div class="k" style="margin-top:6px">${esc(l.src)}${l.url ? ` <a class="ext" href="${esc(l.url)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : ''}</div>` : ''}` +
-    (back ? `<div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">The loop it closes</div><div class="en">${back.map(k => esc(skName(k))).join(' → ')} ↺</div>` : '') +
-    ((l.from || []).length ? `<div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">Read from</div>` + l.from.map(relLink).join('') : '') +
-    (ms.length ? `<div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">Measured forms · ${ms.length}</div>` + ms.map(measCard).join('') : ''));
+  openPanel(`<h3>${esc(id)}</h3><div class="en">${esc(skName(l.a))} → ${esc(skName(l.b))}</div>${l.t ? `<div class="en" style="margin-top:8px">${esc(l.t)}</div>` : ''}` +
+    (l.src ? evItem({text: l.src, url: l.url}) : '') + ms.map(m => evItem({text: m.text, src: m.src, url: m.url, more: m.more, m: m.id})).join('') +
+    fr.map(n => { const q = S.notes[n]; return evItem({text: q.text, src: q.src, url: q.url}); }).join('') +
+    ((l.from || []).length ? `<div class="sub2"></div>` + l.from.map(n => relLink(n)).join('') : ''));
 }
-$('pBody').addEventListener('click', ev => {
-  const a = ev.target.closest('[data-meas]'), b = ev.target.closest('[data-skl]'), c = ev.target.closest('.rel[data-pi]');
-  if (a) { ev.preventDefault(); showMeasure(a.dataset.meas); } else if (b) showSketchLine(b.dataset.skl); else if (c && !c.onclick) showPiece(+c.dataset.pi);
+function relBody(r) {              // 줄 하나를 눌렀을 때 그 아래에 펼칠 것
+  if (r.dataset.pi != null) return noteHTML(S.pieces[+r.dataset.pi].num);
+  if (r.dataset.meas) { const m = MEAS.find(x => x.id === r.dataset.meas); return m ? formSVG(m) + (r.closest('.ev') ? '' : evItem({text: m.text, src: m.src, url: m.url, more: m.more})) : ''; }   // 근거 안에서 펼칠 때는 그림만: 글은 바로 위에 있다
+  if (r.dataset.skl) { const l = SK.lines.find(x => x.id === r.dataset.skl); if (!l) return ''; const ms = MEAS.filter(m => m.nums.includes(l.id)), fr = (l.from || []).filter(n => S.notes[n]);
+    return (l.t ? `<div class="en" style="margin-top:6px">${esc(l.t)}</div>` : '') + (l.src ? evItem({text: l.src, url: l.url}) : '') + ms.map(m => evItem({text: m.text, src: m.src, url: m.url, more: m.more})).join('') + fr.map(n => { const q = S.notes[n]; return evItem({text: q.text, src: q.src, url: q.url}); }).join(''); }
+  return '';
+}
+$('pBody').addEventListener('click', ev => {      // 창은 그대로 두고, 누른 줄 아래에 펼치고 다시 누르면 접는다
+  if (ev.target.closest('a')) return; const r = ev.target.closest('.rel'); if (!r || r.onclick) return;
+  const nx = r.nextElementSibling; if (nx && nx.classList.contains('relx')) { nx.remove(); r.classList.remove('open'); return; }
+  const h = relBody(r); if (!h) return; const d = document.createElement('div'); d.className = 'relx'; d.innerHTML = h; r.after(d); r.classList.add('open'); if (KOD) koWalk(d);
 });
 function setRead(m, quiet) {
   READ = READS.includes(m) ? m : 'hand1'; try { localStorage.setItem('aptmap-read', READ); } catch (e) {}
@@ -1417,8 +1424,10 @@ async function lifePrep() {
     const dot = el('circle', {r: 0, class: 'rdf', fill: S.red, 'pointer-events': 'none'}, lay);
     list.push({k, cg, dot, m0: NOTE === 'memo' && rd._off ? memoWorld(rd) : rd._anchor.slice(), m1: center(tgt[r]), s1: lfs / f.size, d0: rd._anchor.slice(), d1: dp, texts: tgt[r]});
   });
-  const r = stage.getBoundingClientRect(), k1 = Math.min((r.width - 120) / bb.width, (r.height - 170) / bb.height);
-  const V1 = {k: k1, tx: r.width / 2 - (bb.x + bb.width / 2) * k1, ty: (r.height + 50) / 2 - (bb.y + bb.height / 2) * k1};
+  const r = stage.getBoundingClientRect(), nar = r.width < 760;      // 좁은 화면에서는 문장과 원만 재서 폭에 꽉 채운다
+  const bm = nar ? (() => { faintC.forEach(c => { c.style.display = 'none'; }); const b = lay.getBBox(); faintC.forEach(c => { c.style.display = ''; }); return b; })() : bb;
+  const k1 = Math.min((r.width - (nar ? 16 : 120)) / bm.width, (r.height - 170) / bm.height);
+  const V1 = {k: k1, tx: r.width / 2 - (bm.x + bm.width / 2) * k1, ty: (r.height + 50) / 2 - (bm.y + bm.height / 2) * k1};
   LIFE = {lay, list, arcs, faintC, rest, tick, fadeA, fadeH, orig, stepPaths, sel: null, V0: {...view}, V1};
 }
 function lifeView(t) {          // 화면 가운데를 옮기며, 배율은 곱으로
@@ -1458,14 +1467,20 @@ async function lifeToggle() {
   if (!LIFE_ON) {
     if (lifeRaf || LIFE) { LIFE_ON = true; LIFE.V1 = LIFE.V1; } else { physStop(); clearSel(); $('panel').style.display = 'none'; await lifePrep(); LIFE_ON = true; }
     L.hits.style.pointerEvents = 'none';
-    lifeRun(true); $('bLife').textContent = 'Back to map'; $('bLife').classList.add('on'); toast('Tap a sentence for its records');
+    lifeRun(true); tabSync(); toast('Tap a sentence for its records');
   } else {
     LIFE_ON = false; lifeSel(null); clearSel(); $('panel').style.display = 'none'; if (LIFE && !lifeRaf) LIFE.V1 = {...view};   // 생애 원에서 옮겨 본 자리에서부터 돌아간다
-    lifeRun(false); $('bLife').textContent = 'A Life'; $('bLife').classList.remove('on');
+    lifeRun(false); tabSync();
   }
 }
-function lifeJump() { if (lifeRaf) cancelAnimationFrame(lifeRaf); lifeRaf = 0; if (LIFE) { LIFE_T = 0; lifeApply(0); lifeCleanup(); } LIFE_ON = false; LIFE_T = 0; $('bLife').textContent = 'A Life'; $('bLife').classList.remove('on'); }
-$('bLife').onclick = lifeToggle;
+function lifeJump() { if (lifeRaf) cancelAnimationFrame(lifeRaf); lifeRaf = 0; if (LIFE) { LIFE_T = 0; lifeApply(0); lifeCleanup(); } LIFE_ON = false; LIFE_T = 0; tabSync(); }
+$('bLife').onclick = () => { if (!LIFE_ON) lifeToggle(); };
+function tabSync() {        // 단추 이름은 그대로. 지금 보는 것 하나만 검다
+  const ring = RING && RING.on ? RING.c.id : null; $('bLife').classList.toggle('on', !!LIFE_ON && !ring);
+  for (const c of CIRCS) { const b = $('bC_' + c.id); if (b) b.classList.toggle('on', ring === c.id); }
+  $('bMap').classList.toggle('on', !LIFE_ON && !ring);
+}
+$('bMap').onclick = () => { if (RING && RING.on) ringClose(); else if (LIFE_ON) lifeToggle(); tabSync(); };
 function lifeSel(j) {
   if (!LIFE) return;
   LIFE.stepPaths.forEach((ps, i) => ps.forEach(p => p.setAttribute('stroke-width', i === j ? '1.1' : '0.45')));
@@ -1573,35 +1588,33 @@ function ringBand(c, lay) {        // 한 장소를 날짜 순의 띠로. 걸음
       const row = cards.slice(a, a + cols); py = y0 + 46 + Math.max(...row.map(q => q.h)) + 26; ph = 0; d += `M0 ${y0}H${X(row.length - 1) + IN}`;
       row.forEach((q, j) => { const i = a + j; mark(X(i) + 17, y0, q.s.n); T(g, X(i) + 46, y0 - 13, q.s.when, 22); q.cg.setAttribute('transform', `translate(${X(i)} ${y0 + 46})`);
         const sp = c.steps.findIndex((z, m) => z.span && m <= i && i < m + z.span), pp = q.s.paper || (sp >= 0 && j === 0 ? c.steps[sp].paper : null);      // 줄이 바뀌면 같은 서류를 한 번 더 적는다
-        if (pp) ph = Math.max(ph, box(X(i), py, X(sp >= 0 ? Math.min(sp + c.steps[sp].span - 1, a + cols - 1) : i) + IN - X(i), pp)); });
+        if (pp && c.papers) ph = Math.max(ph, box(X(i), py, X(sp >= 0 ? Math.min(sp + c.steps[sp].span - 1, a + cols - 1) : i) + IN - X(i), pp)); });
       row.forEach((q, j) => { const h = el('rect', {x: X(a + j) - 10, y: y0 - 44, width: W + 6, height: py + ph - y0 + 50, class: 'lifestop'}, hg); h.dataset.lact = 'bstep:' + (a + j); });
       if (a + cols < N) y0 = py + ph + 110;
     }
     tl.setAttribute('d', d); let yb = py + ph + 50;
     if (cols >= N) { const xa = X(N - 1) + 17, xb = X(1) + 17;
       el('path', {d: `M${xa} ${py + ph + 12}V${yb}H${xb}V${py + ph + 16}`, fill: 'none', stroke: S.ink, 'stroke-width': LW}, g); el('path', {d: arrowD([xb, py + ph + 12], [0, -1]), fill: 'none', stroke: S.ink, 'stroke-width': LW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, g);
-      T(g, (xa + xb) / 2, yb + 30, c.lab.again, 19).setAttribute('text-anchor', 'middle'); yb += 84; } else { T(g, 0, yb + 6, '↺ ' + c.lab.again, 21); yb += 52; }
-    T(g, 0, yb, c.lab.key, 17, 0.6);
+      T(g, (xa + xb) / 2, yb + 30, c.lab.again, 19).setAttribute('text-anchor', 'middle'); }
   } else {
     let Y = TL; const x0 = 46;
-    cards.forEach((q, i) => { mark(17, Y, q.s.n); T(g, x0, Y + 8, q.s.when, 22); q.cg.setAttribute('transform', `translate(${x0} ${Y + 30})`); const y0 = Y; Y += 30 + q.h + 14; if (q.s.paper) Y += box(x0, Y, IN, q.s.paper) + 6;
+    cards.forEach((q, i) => { mark(17, Y, q.s.n); T(g, x0, Y + 8, q.s.when, 22); q.cg.setAttribute('transform', `translate(${x0} ${Y + 30})`); const y0 = Y; Y += 30 + q.h + 14; if (q.s.paper && c.papers) Y += box(x0, Y, IN, q.s.paper) + 6;
       const h = el('rect', {x: 0, y: y0 - 24, width: x0 + W, height: Y - y0 + 26, class: 'lifestop'}, hg); h.dataset.lact = 'bstep:' + i; Y += 50; });
-    tl.setAttribute('d', `M17 ${TL}V${Y - 64}`); Y = para(g, 0, Y - 30, '↺ ' + c.lab.again, 19, null, x0 + IN); for (const t of c.lab.key.split(' / ')) Y = para(g, 0, Y, t, 17, 0.6, x0 + IN);
+    tl.setAttribute('d', `M17 ${TL}V${Y - 64}`);
   }
   const b2 = lay.getBBox(), kw = (r.width - (V ? 28 : 70)) / b2.width, kh = (r.height - 200) / b2.height, k1 = V ? kw : Math.min(kw, Math.max(kh, 0.62)), top = V || b2.height * k1 > r.height - 190;
   RING = {c, on: false, vert: V, V0: {...view}, V1: {k: k1, tx: V ? 14 - b2.x * k1 : r.width / 2 - (b2.x + b2.width / 2) * k1, ty: top ? $('bar').getBoundingClientRect().bottom + 22 - b2.y * k1 : (r.height + 120) / 2 - (b2.y + b2.height / 2) * k1}};
 }
-function showBandStep(i) {       // 걸음 하나: 숫자, 법, 빠지는 쪽, 그리고 그것을 받치는 기록과 링크만
-  const c = RING.c, s = c.steps[i], d = s.detail || {}, lab = c.lab;
-  const src = q => q && q.src ? `<div class="k" style="margin-top:4px">${esc(q.src)}${q.url ? ` <a class="ext" href="${esc(q.url)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : ''}</div>` : '';
+function showBandStep(i) {       // 걸음 하나: 숫자, 법, 빠지는 쪽, 받치는 기록
+  const c = RING.c, s = c.steps[i], d = s.detail || {}, lab = c.lab, one = (t, q) => { const L = [].concat(q || []); return evItem({text: t, src: L[0] && L[0].src, url: L[0] && L[0].url, more: L.slice(1).map(x => [x.src, x.url])}); };
   openPanel(`<h3>${esc(s.n)} · ${esc(s.title)}</h3><div class="k">${esc(s.when)}</div><div class="en" style="margin-top:8px"><b style="font-weight:600">${esc(s.big)}</b> ${esc(s.cap)}</div>` +
-    (s.law ? `${HR}${esc(lab.law)}</div><div class="en" style="margin-top:4px">${esc(s.law)}</div>` + src(d.law) : '') + (s.out ? `${HR}${esc(s.outLabel || lab.out)}</div><div class="en" style="margin-top:4px">${esc(s.out)}</div>` + src(d.out) : '') +
-    ((d.recs || []).length ? `${HR}${esc(lab.rec)}</div>` + ringRecs(d.recs) : ''));
+    (s.law ? `<div class="sub2"></div><div class="k" style="margin-top:8px">${esc(lab.law)}</div>` + one(s.law, d.law) : '') + (s.out ? `<div class="sub2"></div><div class="k" style="margin-top:8px">${esc(s.outLabel || lab.out)}</div>` + one(s.out, d.out) : '') +
+    ((d.recs || []).length ? `<div class="sub2"></div>` + ringRecs(d.recs) : ''));
 }
-function supRec(q) {             // 근거 하나: 글 · 출처 · 링크. 링크가 없는 것은 싣지 않는다
-  if (typeof q === 'string') { const n = S.notes[q], c = CODES.find(x => x.id === q), m = MEAS.find(x => x.id === q); q = n || c || m; if (!q) return ''; q = {text: q.text, src: q.src, url: q.url}; }
+function supRec(q) {             // 근거 하나. 링크가 없는 것은 싣지 않는다
+  if (typeof q === 'string') { const d = DATA.find(x => x.id === q); if (d) return evItem(dataRec(d)); const n = S.notes[q], c = CODES.find(x => x.id === q), m = MEAS.find(x => x.id === q); q = n || c || m; if (!q) return ''; q = {text: q.text, src: q.src, url: q.url}; }
   else q = {text: KOD && q.ko ? q.ko : q.text, src: KOD && q.sko ? q.sko : q.src, url: q.url};
-  return q.url ? ringRecs([q]) : '';
+  return q.url ? evItem(q) : '';
 }
 function showSupport(key) {      // 저자의 문장 하나와, 그 문장을 받치는 기록
   const rd = S.reds.find(r => (r.roman || r.key) === key); if (!rd) return;
@@ -1694,8 +1707,8 @@ function ringRun(on) {
   const step = now => { const u = Math.min(1, (now - t0) / dur); RING_T = from + (to - from) * u; ringApply(RING_T); if (u < 1) ringRaf = requestAnimationFrame(step); else { ringRaf = 0; if (!on) ringCleanup(); } };
   ringRaf = requestAnimationFrame(step);
 }
-function ringJump() { if (ringRaf) cancelAnimationFrame(ringRaf); ringRaf = 0; if (RING) { view = {...RING.V0}; applyView(); ringCleanup(); } }
-function ringClose() { if (!RING) return; RING.on = false; ringSel(null); clearSel(); $('panel').style.display = 'none'; if (!ringRaf) RING.V1 = {...view}; const b = $('bC_' + RING.c.id); if (b) { b.textContent = RING.c.button; b.classList.remove('on'); } ringRun(false); }
+function ringJump() { if (ringRaf) cancelAnimationFrame(ringRaf); ringRaf = 0; if (RING) { view = {...RING.V0}; applyView(); ringCleanup(); } if (typeof tabSync === 'function' && CIRCS.length) tabSync(); }
+function ringClose() { if (!RING) return; RING.on = false; ringSel(null); clearSel(); $('panel').style.display = 'none'; if (!ringRaf) RING.V1 = {...view}; ringRun(false); tabSync(); }
 function ringToggle(id) {
   const c = CIRCS.find(x => x.id === id); if (!c) return;
   if (RING && RING.c === c && RING.on) { ringClose(); return; }
@@ -1703,10 +1716,11 @@ function ringToggle(id) {
     if (RING) ringJump(); if (TURN) setTurn(false); if (LIFE_ON || LIFE) lifeJump();
     physStop(); clearSel(); $('panel').style.display = 'none'; ringBuild(c); RING.on = true;
   }
-  L.hits.style.pointerEvents = 'none'; const b = $('bC_' + id); if (b) { b.textContent = 'Back to map'; b.classList.add('on'); } else toast('Esc — back to the map'); ringRun(true);
+  L.hits.style.pointerEvents = 'none'; ringRun(true); tabSync();
 }
 function ringSel(j) { if (!RING || RING.c.sheet || RING.c.band) return; RING.c.arcs.forEach((a, i) => { if (a._g) a._g.style.opacity = j == null || i === j ? '' : 0.28; }); }
-function ringRecs(rs) {
+function ringRecs(rs) { return (rs || []).map(evItem).join(''); }
+function ringRecs0(rs) {
   return (rs || []).map(r => `<div style="margin-top:8px"><div class="en">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(r.text)}</a>` : esc(r.text)}</div><div class="k" style="margin-top:3px">${esc(r.src)}${r.url ? ` <a class="ext" href="${esc(r.url)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : ''}</div></div>`).join('');
 }
 function ringGateHTML(G, head) {
@@ -1753,13 +1767,13 @@ function printRing(id) {
 function ringButtons() {
   for (const c of CIRCS) {
     if (c.hidden || $('bC_' + c.id)) continue;
-    const b = document.createElement('button'); b.id = 'bC_' + c.id; b.textContent = c.button; b.title = c.hint || ''; b.onclick = () => ringToggle(c.id); $('bLife').after(b);
-    const a = document.createElement('a'); a.href = '#'; a.dataset.pdf = 'ring:' + c.id; a.textContent = c.button + (c.band ? ' — the band' : ' — the ring'); const m = $('pdfMenu'), lf = m.querySelector('[data-pdf="life"]'); lf.after(a); lf.after(document.createElement('br'));
+    const b = document.createElement('button'); b.id = 'bC_' + c.id; b.textContent = c.button; b.title = c.hint || ''; b.onclick = () => { if (!(RING && RING.c === c && RING.on)) ringToggle(c.id); }; $('bLife').after(b);
+    const a = document.createElement('a'); a.href = '#'; a.dataset.pdf = 'ring:' + c.id; a.textContent = c.button; const m = $('pdfMenu'), lf = m.querySelector('[data-pdf="life"]'); lf.after(a); lf.after(document.createElement('br'));
   }
 }
 
 // ---------------- 시작
-let LEDGER = {records: [], verdicts: {}};
+let LEDGER = {records: [], verdicts: {}}, DATA = [];
 function newRec(num) { return (LEDGER.records || []).filter(r => r.num === num).length; }
 let GRAM = {};
 function loopTier(lp) {               // 자료로 정한 단: 뼈대 항을 몇 개 지나는가
@@ -1849,14 +1863,18 @@ $('bTools').onclick = () => { const on = $('tools').style.display === 'none'; $(
 try { if (localStorage.getItem('aptmap-tools')) $('bTools').onclick(); } catch (e) {}
 function coverShow(on) { $('cover').style.display = on ? 'block' : 'none'; }
 $('cover').addEventListener('click', ev => { const b = ev.target.closest('[data-go]'); if (!b) return; const go = b.dataset.go; coverShow(false); history.replaceState(null, '', location.pathname + location.search + '#' + go); if (go === 'life') lifeToggle(); else if (go === 'place') ringToggle('place'); });
-$('bHome').onclick = () => { if (RING) ringJump(); if (LIFE_ON || LIFE) lifeJump(); if (TURN) setTurn(false); $('panel').style.display = 'none'; history.replaceState(null, '', location.pathname + location.search); coverShow(true); };
+const homeOpen = () => { if (RING) ringJump(); if (LIFE_ON || LIFE) lifeJump(); if (TURN) setTurn(false); $('panel').style.display = 'none'; history.replaceState(null, '', location.pathname + location.search); coverShow(true); };
 Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {records: []}).catch(() => ({records: []})),
              fetch('grammar.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({})),
              fetch('sketch.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null),
              fetch('measures.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {measures: []}).catch(() => ({measures: []})),
              fetch('codes.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {codes: []}).catch(() => ({codes: []})),
              fetch('circuits.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {circuits: []}).catch(() => ({circuits: []})),
-             LANG === 'ko' ? fetch('ko.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null) : null]).then(([j, lg, gm, sk, ms, cs, cr, ko]) => {
+             LANG === 'ko' ? fetch('ko.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null) : null,
+             fetch('data.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {data: []}).catch(() => ({data: []}))]).then(([j, lg, gm, sk, ms, cs, cr, ko, dt]) => {
+  DATA = (dt && dt.data) || []; for (const [k, t] of Object.entries((gm && gm.note_text) || {})) if (j.notes[k]) j.notes[k].text = t;
+  for (const [k, t] of Object.entries((gm && gm.note_src) || {})) if (j.notes[k]) j.notes[k].src = t;
+  if (ms && ms.measures) ms.measures = ms.measures.filter(m => m.status !== 3);
   if (ko) { KOD = ko; koData(j, lg, gm, sk, ms, cs, cr); }
   S = j; LEDGER = lg || {records: []}; GRAM = gm || {}; for (const [k, u] of Object.entries(GRAM.note_urls || {})) if (j.notes[k]) j.notes[k].url = u; SK = sk; MEAS = (ms && ms.measures) || []; S.red = S.ink;   // 2026-12-24: 빨강을 없앴다. 구분은 선 모양(실선 · 점선 · 끊김 · 점)으로만
   CODES = cs.codes || []; for (const c of CODES) if ((GRAM.code_urls || {})[c.id]) c.url = GRAM.code_urls[c.id]; CIRCS = (cr && cr.circuits) || []; ringButtons(); S.codes = S.codes.filter(c => !CODES.some(q => q.replaces === c.node));   // 관문이 된 코드는 상자를 없앤다
@@ -1869,7 +1887,7 @@ Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {
   for (const pc of S.pieces) { pc.style0 = pc.style; if (LEDGER.verdicts && LEDGER.verdicts[pc.num]) pc.style = LEDGER.verdicts[pc.num]; }
   for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y];
   load(); if (KOD) koWatch();
-  const go = () => { build(); status(); setNote(NOTE, true); buildSketch(); koWalk(world); placeGates(); placeSketch(); placeKeys(); fit(); const h = location.hash.slice(1); if (CIRCS.some(c => c.id === h)) setTimeout(() => ringToggle(h), 600); else if (h === 'life') setTimeout(lifeToggle, 600); else if (!h) coverShow(true); document.querySelectorAll('#cover .hand').forEach(e => { e.style.fontFamily = memoFont().fam; }); };
+  const go = () => { build(); status(); setNote(NOTE, true); buildSketch(); koWalk(world); placeGates(); placeSketch(); placeKeys(); fit(); const h = location.hash.slice(1); if (CIRCS.some(c => c.id === h)) setTimeout(() => ringToggle(h), 600); else if (h === 'life') setTimeout(lifeToggle, 600); tabSync(); document.querySelectorAll('#cover .hand').forEach(e => { e.style.fontFamily = memoFont().fam; }); };
   if (document.fonts && document.fonts.load) Promise.all(['NimbusMonoLive', 'HandA', 'HandB', 'HandC', 'Noto Sans KR'].map(f => document.fonts.load(`20px "${f}"`))).then(go, go); else go();
 });
 window.addEventListener('resize', () => { if (S) fit(); });
