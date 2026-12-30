@@ -79,7 +79,7 @@ button.ico{padding:3px 6px;display:inline-flex;align-items:center}
 #panel .relx{padding:0 0 12px 10px;margin:0 0 8px 2px}
 #panel .relx .ev:first-child{margin-top:8px}
 #panel a{color:#151515}
-#panel .x{position:absolute;top:8px;right:10px;border:0;font-size:18px;padding:0 4px}
+#panel .x{position:sticky;top:0;float:right;margin:-6px -4px 0 8px;border:0;font-size:18px;padding:2px 6px;background:#fff;z-index:2}
 #panel .x:hover{background:#fff;color:#151515}
 #toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#151515;color:#fff;padding:6px 12px;font-size:12px;font-family:'Noto Sans KR',sans-serif;display:none;z-index:5}
 #print{display:none}
@@ -697,7 +697,7 @@ function endPtr(ev) {
     else if (drag.type === 'loop') showLoop(drag.loop);
     else if (drag.act) doAct(drag.act);
     else if (drag.type === 'sk') {}
-    else if (!drag.life) { clearSel(); $('panel').style.display = 'none'; }
+    else if (!drag.life) { clearSel(); $('panel').style.display = 'none'; aptOut(); }
   }
   drag = null; kick();
 }
@@ -874,7 +874,7 @@ function doAct(a) {
 }
 function nodeName(k) { const n = S.nodes[k]; return n ? n.en : k; }
 function openPanel(html) { delete $('pBody').dataset.gate; $('pBody').innerHTML = html; $('panel').style.display = 'block'; }
-$('pX').onclick = () => { $('panel').style.display = 'none'; clearSel(); };
+$('pX').onclick = () => { $('panel').style.display = 'none'; clearSel(); aptOut(); };
 function clearSel(keepPanel) { selected = null; showLead(null); world.querySelectorAll('.dim').forEach(e => e.classList.remove('dim')); if (!keepPanel) {} }
 function highlight(keepPieces, keepNodes) {
   for (const it of items) {
@@ -1327,6 +1327,11 @@ function pctRow(id) {           // 숫자 하나와 그만큼 채운 원. 누르
   const q = Math.min(99.9, d.pct) / 100, an = q * 2 * Math.PI, x = 24 + 20 * Math.sin(an), y = 24 - 20 * Math.cos(an);
   return `<div class="rel pct" data-did="${esc(id)}"><svg viewBox="0 0 48 48" width="46" height="46" style="flex:none"><circle cx="24" cy="24" r="20" fill="#fff" stroke="#151515" stroke-width="1.2"/><path d="M24 24V4A20 20 0 ${q > 0.5 ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)}Z" fill="#151515"/></svg><span class="en">${esc(d.pctl || d.pct + '%')}</span></div>`;
 }
+let APTZ = false;
+function aptZoom() { const r = stage.getBoundingClientRect(), small = r.width < 720, n = pos.APT || [0, 26], k = Math.min(2.2, (Math.min(r.width, 760) - 60) / 330), cy = small ? (96 + r.height * 0.54) / 2 : r.height / 2; view = {k, tx: r.width / 2 - n[0] * k, ty: cy - n[1] * k}; applyView(); APTZ = true; }
+function viewTo(B, ms) { const A = {...view}, t0 = performance.now(), r = stage.getBoundingClientRect(), c0 = [(r.width / 2 - A.tx) / A.k, (r.height / 2 - A.ty) / A.k], c1 = [(r.width / 2 - B.tx) / B.k, (r.height / 2 - B.ty) / B.k]; const step = now => { const u = Math.min(1, (now - t0) / ms), e = ease(u), k = A.k * Math.pow(B.k / A.k, e), cc = lerp2(c0, c1, e); view = {k, tx: r.width / 2 - cc[0] * k, ty: r.height / 2 - cc[1] * k}; applyView(); if (u < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+function aptOut() { if (!APTZ) return; APTZ = false; const keep = {...view}; fit(); const B = {...view}; view = keep; applyView(); viewTo(B, 1200); }
+$('bar').addEventListener('pointerdown', () => { if (APTZ) { APTZ = false; fit(); } }, true);
 function showApt() {            // 가운데 제목: 숫자가 먼저, 누르면 내용
   clearSel(); openPanel(`<h3>${esc(S.nodes.APT.en)}</h3>` + (GRAM.apt || []).map(pctRow).join(''));
 }
@@ -1988,10 +1993,10 @@ Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {
   for (const pc of S.pieces) { pc.style0 = pc.style; if (LEDGER.verdicts && LEDGER.verdicts[pc.num]) pc.style = LEDGER.verdicts[pc.num]; }
   for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y];
   load(); if (KOD) koWatch();
-  const go = () => { build(); status(); setNote(NOTE, true); buildSketch(); koWalk(world); placeGates(); placeSketch(); placeKeys(); fit(); const h = location.hash.slice(1); if (CIRCS.some(c => c.id === h)) setTimeout(() => ringToggle(h), 600); else if (h === 'life') setTimeout(lifeToggle, 600); else if (!h) setTimeout(showApt, 350); tabSync(); document.querySelectorAll('#cover .hand').forEach(e => { e.style.fontFamily = memoFont().fam; }); };
+  const go = () => { build(); status(); setNote(NOTE, true); buildSketch(); koWalk(world); placeGates(); placeSketch(); placeKeys(); fit(); const h = location.hash.slice(1); if (CIRCS.some(c => c.id === h)) setTimeout(() => ringToggle(h), 600); else if (h === 'life') setTimeout(lifeToggle, 600); else if (!h) { aptZoom(); setTimeout(showApt, 350); } tabSync(); document.querySelectorAll('#cover .hand').forEach(e => { e.style.fontFamily = memoFont().fam; }); };
   if (document.fonts && document.fonts.load) Promise.all(['NimbusMonoLive', 'HandA', 'HandB', 'HandC', 'Noto Sans KR'].map(f => document.fonts.load(`20px "${f}"`))).then(go, go); else go();
 });
-window.addEventListener('resize', () => { if (S) fit(); });
+window.addEventListener('resize', () => { if (S) { if (APTZ) aptZoom(); else fit(); } });
 </script>
 </body>
 </html>
