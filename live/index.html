@@ -86,13 +86,13 @@ button.on{background:#151515;color:#fff}
   <div class="btns">
     <button id="bHome" title="Start">Start</button>
     <button id="bLife" title="Only the life sentences stay, and move onto the life circle">A Life</button>
-    <button id="bTurn" title="Only the circuits closed by solid lines, and the questions, stay; the rest fades">What turns</button>
-    <button id="bWeak" title="Only dashed lines, no-data lines and lines with no record">Weak spots</button>
     <button id="bHelp">How to read</button>
     <button id="bLang" lang="ko">한국어</button>
     <button id="bTools" title="Layout, SVG and PDF">Tools</button>
   </div>
   <div class="btns" id="tools" style="display:none">
+    <button id="bTurn" title="Only the circuits closed by solid lines, and the questions, stay; the rest fades">What turns</button>
+    <button id="bWeak" title="Only dashed lines, no-data lines and lines with no record">Weak spots</button>
     <button id="bUndo" title="Undo (Ctrl+Z)">Undo</button>
     <button id="bReset" title="Back to the v35 layout (Undo brings the current one back)">Reset to v35</button>
     <button id="bMemo" title="Place the sketch items again (items you moved by hand stay)">Re-place</button>
@@ -238,7 +238,7 @@ function build() {
   world.innerHTML = '';
   for (const n of ['fixed', 'faint', 'lines', 'circles', 'labels', 'extras', 'hits', 'tags', 'gates', 'reds', 'names', 'codes', 'sketch']) layer(n);
   STYLE_EL = el('style', {}, world); setRead(READ, true);
-  if (GRAM.ring_as_frame) el('circle', {cx: 0, cy: 0, r: S.RR, fill: 'none', stroke: S.ink, 'stroke-width': LW}, L.fixed);
+  if (GRAM.ring_as_frame && !GRAM.ring_arrows) el('circle', {cx: 0, cy: 0, r: S.RR, fill: 'none', stroke: S.ink, 'stroke-width': LW}, L.fixed);
   for (const f of S.fixed) el('circle', {cx: 0, cy: 0, r: f.r, fill: 'none', stroke: S.ink, 'stroke-opacity': f.faint ? 0.22 : null, 'stroke-width': f.faint ? FAINTW : LW, class: f.faint ? 'fc' : null}, L.fixed);
   // 고리 원 · 고리 이름
   for (const lp of S.loops) {
@@ -269,7 +269,7 @@ function build() {
   }
   // 선
   S.pieces.forEach((pc, pi) => {
-    if (GRAM.ring_as_frame && !pc.num) return;   // 첫째 원의 호: 관계가 아니라 틀 — 원 하나로
+    if (GRAM.ring_as_frame && !GRAM.ring_arrows && !pc.num) return;   // 첫째 원의 호: 관계가 아니라 틀 — 원 하나로
     const dash = pc.style === 2 ? DASH : null;
     const p = el('path', {fill: 'none', stroke: S.ink, 'stroke-width': LW, 'stroke-dasharray': dash}, L.lines);
     const ar = pc.arrow && pc.style !== 3 ? el('path', {fill: 'none', stroke: S.ink, 'stroke-width': LW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, L.lines) : null;
@@ -904,7 +904,7 @@ function showLoop(lp) {
 function showRed(rd) {
   const pc = S.pieces[rd.piece], lf = S.life.find(l => l.num === rd.roman);
   highlight(new Set([rd.piece]), new Set([pc.n1, pc.n2]));
-  openPanel(`<h3 style="color:${S.red}">${esc(rd._text)}</h3><div class="k">${lf ? esc(lf.stage) + ' · ' : ''}the author's reading · on line ${esc(pc.num)} ${esc(nodeName(pc.n1))} → ${esc(nodeName(pc.n2))}</div>`);
+  showSupport(rd.roman || rd.key);
 }
 // 도는 것: 실선만 따라가 제자리로 돌아오는 순환. 판정이 바뀌면 다시 계산된다
 let TURN = false;
@@ -1393,7 +1393,7 @@ async function lifePrep() {
   for (const e of [...g.querySelectorAll('path,circle,text')]) e.style.opacity = 0;
   const stepPaths = arcs.length === 48 ? LSTEPS.map((_, j) => arcs.slice(3 * j, 3 * j + 3)) : [];
   const hits = el('g', {}, g);
-  stepPaths.forEach((ps, j) => { const h = el('path', {d: ps[0].getAttribute('d'), class: 'lifehit'}, hits); h.dataset.lact = 'lstep:' + j; });
+  if (0) stepPaths.forEach((ps, j) => { const h = el('path', {d: ps[0].getAttribute('d'), class: 'lifehit'}, hits); h.dataset.lact = 'lstep:' + j; });
   for (const [r, ts] of Object.entries(tgt)) {
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const t of ts) { const b = t.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); }
     const h = el('rect', {x: x0 - 1.5, y: y0 - 1.5, width: x1 - x0 + 3, height: y1 - y0 + 3, class: 'lifestop'}, hits); h.dataset.lact = 'lstop:' + r;
@@ -1493,11 +1493,7 @@ function showLifeStop(r) {
   const rd = S.reds.find(x => x.roman === r), lf = S.life.find(l => l.num === r); if (!rd) return;
   const pc = S.pieces[rd.piece], ins = LSTEPS.map((st, j) => [st, j]).filter(([st]) => st[1] === r || st[0] === r);
   lifeSel(null);
-  openPanel(`<h3>${esc(rd._text)}</h3><div class="k">${esc(lf ? lf.stage : '')} · on the map: ${esc(pc.num || '(ring)')} ${esc(nodeName(pc.n1))} → ${esc(nodeName(pc.n2))}</div>` +
-    (pc.num ? noteHTML(pc.num) : `<div class="k" style="margin-top:8px">The line is an arc of the first ring — not counted as a relation.</div>`) +
-    `<div style="margin-top:12px;border-top:1px solid #151515;padding-top:8px" class="k">Steps in and out</div>` +
-    ins.map(([st, j]) => `<div class="rel" data-j="${j}"><span class="en">${esc(st[0])} → ${esc(st[1])}</span> · <span class="k">${(LEDGER.records || []).filter(x => x.life === stepKey(j)).length} step records · ${stepRelations(st[0], st[1]).length} map relations</span></div>`).join(''));
-  $('pBody').querySelectorAll('.rel').forEach(d => d.onclick = () => showLifeStep(+d.dataset.j));
+  showSupport(r);
 }
 
 // ---------------- 꺼낸 고리 (A Deposit …): 지도의 한 순환을 원으로. 항 = 지도의 항, 호 = 지도의 선(번호 · 판정 그대로)
@@ -1560,14 +1556,13 @@ function ringBand(c, lay) {        // 한 장소를 날짜 순의 띠로. 걸음
   const box = (x, y, w, t) => { const q = wrapText(c.lab.paper + ' · ' + t, NM, 17, w - 24), h = q.lines.length * 23 + 20; el('rect', {x, y, width: w, height: h, fill: 'none', stroke: S.ink, 'stroke-width': 1, 'stroke-dasharray': '5 4'}, g); q.lines.forEach((l, i) => T(g, x + 12, y + 27 + i * 23, l, 17, 0.75)); return h; };
   const mark = (x, y, n) => { el('circle', {cx: x, cy: y, r: 17, fill: '#fff', stroke: S.ink, 'stroke-width': LW}, g); T(g, x, y + 6.5, n, 19).setAttribute('text-anchor', 'middle'); };
   T(g, 0, 20, c.title.join(' '), 20, 0.7); let hy = para(g, 0, 34, c.head, V ? 28 : 40, null, V ? W + 20 : 4000); hy = para(g, 0, hy + 2, c.sub, 17, 0.6, V ? W + 20 : 4000);
-  const hh = el('rect', {x: -6, y: -6, width: V ? W + 50 : 1600, height: hy + 10, class: 'lifestop'}, hg); hh.dataset.lact = 'cread:0';
   const TL = hy + 64, tl = el('path', {fill: 'none', stroke: S.ink, 'stroke-width': LW}, g);
   const cards = c.steps.map(s => {
     const cg = el('g', {}, g); let y = para(cg, 0, 0, s.title, 30) + 8, fs = 60; _cv.font = `700 ${fs}px ${NM}`; const bw = _cv.measureText(s.big).width; if (bw > IN) fs *= IN / bw;
     T(cg, 0, y + fs * 0.86, s.big, fs, null, true); y = para(cg, 0, y + fs * 1.04, s.cap, 19, 0.75) + 12;
     el('path', {d: `M0 ${y.toFixed(1)}H${IN}`, stroke: S.ink, 'stroke-width': 1}, cg); y += 8;
-    T(cg, 0, y + 18, c.lab.law, 17, 0.6); y = para(cg, 0, y + 24, s.law, 21) + 10;
-    T(cg, 0, y + 18, s.outLabel || c.lab.out, 17, 0.6); y = para(cg, 0, y + 24, s.out, 21);
+    if (s.law) { T(cg, 0, y + 18, c.lab.law, 17, 0.6); y = para(cg, 0, y + 24, s.law, 21) + 10; }
+    if (s.out) { T(cg, 0, y + 18, s.outLabel || c.lab.out, 17, 0.6); y = para(cg, 0, y + 24, s.out, 21); }
     const rd = s.hand && S.reds.find(q => (q.roman || q.key) === s.hand);
     if (rd) { y = para(cg, 0, y + 18, rd._text.replace(/^[ivx]+\s+/, ''), HS, null, IN, mf.fam); if (KOD && KOD.gloss[s.hand]) y = para(cg, 0, y, KOD.gloss[s.hand], 16, 0.7); }
     return {cg, h: y, s};
@@ -1596,17 +1591,21 @@ function ringBand(c, lay) {        // 한 장소를 날짜 순의 띠로. 걸음
   const b2 = lay.getBBox(), kw = (r.width - (V ? 28 : 70)) / b2.width, kh = (r.height - 200) / b2.height, k1 = V ? kw : Math.min(kw, Math.max(kh, 0.62)), top = V || b2.height * k1 > r.height - 190;
   RING = {c, on: false, vert: V, V0: {...view}, V1: {k: k1, tx: V ? 14 - b2.x * k1 : r.width / 2 - (b2.x + b2.width / 2) * k1, ty: top ? $('bar').getBoundingClientRect().bottom + 22 - b2.y * k1 : (r.height + 120) / 2 - (b2.y + b2.height / 2) * k1}};
 }
-function showBandStep(i) {
+function showBandStep(i) {       // 걸음 하나: 숫자, 법, 빠지는 쪽, 그리고 그것을 받치는 기록과 링크만
   const c = RING.c, s = c.steps[i], d = s.detail || {}, lab = c.lab;
-  const more = q => q ? `<div class="en" style="margin-top:6px">${esc(q.text || '')}</div>` + (q.src ? `<div class="k" style="margin-top:4px">${esc(q.src)}${q.url ? ` <a class="ext" href="${esc(q.url)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : ''}</div>` : '') : '';
-  const sp = c.steps.find((z, j) => z.span && j <= i && i < j + z.span), paper = s.paper || (sp && sp.paper);
-  const ms = (d.meas || []).map(m => MEAS.find(x => x.id === m)).filter(Boolean), mp = (d.map || []).map(q => ringMapLink({_st: ringStyle(...q)})).join('');
-  openPanel(`<h3>${esc(s.n)} · ${esc(s.title)}</h3><div class="k">${esc(s.when)}</div>
-    <div class="en" style="margin-top:8px"><b style="font-weight:600">${esc(s.big)}</b> ${esc(s.cap)}</div>${d.text ? `<div class="en" style="margin-top:6px">${esc(d.text)}</div>` : ''}` +
-    `${HR}${esc(lab.law)}</div><div class="en" style="margin-top:4px">${esc(s.law)}</div>` + more(d.law) + `${HR}${esc(s.outLabel || lab.out)}</div><div class="en" style="margin-top:4px">${esc(s.out)}</div>` + more(d.out) +
-    ((d.recs || []).length ? `${HR}${esc(lab.rec)} · ${d.recs.length}</div>` + ringRecs(d.recs) : '') + (ms.length ? `${HR}${esc(lab.meas)}</div>` + ms.map(measCard).join('') : '') +
-    (paper ? `${HR}${esc(lab.paper)}</div><div class="en" style="margin-top:4px">${esc(paper)}</div><div class="k" style="margin-top:3px">${esc(lab.paperNote)}</div>` : '') + (mp ? `${HR}${esc(lab.map)}</div>` + mp : ''));
-  $('pBody').querySelectorAll('[data-meas]').forEach(q => q.onclick = () => showMeasure(q.dataset.meas));
+  const src = q => q && q.src ? `<div class="k" style="margin-top:4px">${esc(q.src)}${q.url ? ` <a class="ext" href="${esc(q.url)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : ''}</div>` : '';
+  openPanel(`<h3>${esc(s.n)} · ${esc(s.title)}</h3><div class="k">${esc(s.when)}</div><div class="en" style="margin-top:8px"><b style="font-weight:600">${esc(s.big)}</b> ${esc(s.cap)}</div>` +
+    (s.law ? `${HR}${esc(lab.law)}</div><div class="en" style="margin-top:4px">${esc(s.law)}</div>` + src(d.law) : '') + (s.out ? `${HR}${esc(s.outLabel || lab.out)}</div><div class="en" style="margin-top:4px">${esc(s.out)}</div>` + src(d.out) : '') +
+    ((d.recs || []).length ? `${HR}${esc(lab.rec)}</div>` + ringRecs(d.recs) : ''));
+}
+function supRec(q) {             // 근거 하나: 글 · 출처 · 링크. 링크가 없는 것은 싣지 않는다
+  if (typeof q === 'string') { const n = S.notes[q], c = CODES.find(x => x.id === q), m = MEAS.find(x => x.id === q); q = n || c || m; if (!q) return ''; q = {text: q.text, src: q.src, url: q.url}; }
+  else q = {text: KOD && q.ko ? q.ko : q.text, src: KOD && q.sko ? q.sko : q.src, url: q.url};
+  return q.url ? ringRecs([q]) : '';
+}
+function showSupport(key) {      // 저자의 문장 하나와, 그 문장을 받치는 기록
+  const rd = S.reds.find(r => (r.roman || r.key) === key); if (!rd) return;
+  openPanel(`<h3 style="font-family:${memoFont().fam};font-size:23px;line-height:1.3;letter-spacing:0">${esc(rd._text.replace(/^[ivx]+\s+/, ''))}</h3>` + ((GRAM.support || {})[key] || []).map(supRec).join(''));
 }
 function showRingRead() {
   const c = RING.c; ringSel(null); openPanel(`<h3>${c.band ? 'What this picture shows' : 'What this ring shows'}</h3><div class="k">Draft readings from the records, one place. Written by Claude, not the author's words</div>` + c.readings.map(([t, x], i) => `${HR}${i + 1}</div><div class="en"><b style="font-weight:600">${esc(t)}</b></div><div class="k" style="margin-top:4px">${esc(x)}</div>`).join(''));
@@ -1836,7 +1835,7 @@ function koText(s) {
 function koWalk(root) {
   if (!KOD || !root) return; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L0 = []; while (w.nextNode()) L0.push(w.currentNode);
   for (const n of L0) { if (n.parentElement && n.parentElement.closest('style,#bLang')) continue; const t = koText(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t;
-    const q = n.nodeValue.trim().replace(/^[ivx]+\s+/, ''), rd = q.length > 18 && !n.parentElement.closest('svg') && S && S.reds.find(r => r._text && r._text.replace(/^[ivx]+\s+/, '') === q); if (rd && !n.parentElement.dataset.gl) { n.parentElement.dataset.gl = 1; const g = document.createElement('div'); g.className = 'k'; g.textContent = '뜻풀이(Claude 옮김 · 한국어 원문 없음): ' + KOD.gloss[rd.roman || rd.key]; n.parentElement.appendChild(g); } }
+    const q = n.nodeValue.trim().replace(/^[ivx]+\s+/, ''), rd = q.length > 18 && !n.parentElement.closest('svg') && S && S.reds.find(r => r._text && r._text.replace(/^[ivx]+\s+/, '') === q); if (rd && !n.parentElement.dataset.gl) { n.parentElement.dataset.gl = 1; const g = document.createElement('div'); g.className = 'k'; g.textContent = KOD.gloss[rd.roman || rd.key]; n.parentElement.appendChild(g); } }
 }
 function koWatch() {
   koText.p = KOD.pat.map(([a, b]) => [new RegExp(a, 'g'), b]); document.documentElement.lang = 'ko';
@@ -1859,8 +1858,8 @@ Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {
              fetch('circuits.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {circuits: []}).catch(() => ({circuits: []})),
              LANG === 'ko' ? fetch('ko.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null) : null]).then(([j, lg, gm, sk, ms, cs, cr, ko]) => {
   if (ko) { KOD = ko; koData(j, lg, gm, sk, ms, cs, cr); }
-  S = j; LEDGER = lg || {records: []}; GRAM = gm || {}; SK = sk; MEAS = (ms && ms.measures) || []; S.red = S.ink;   // 2026-12-24: 빨강을 없앴다. 구분은 선 모양(실선 · 점선 · 끊김 · 점)으로만
-  CODES = cs.codes || []; CIRCS = (cr && cr.circuits) || []; ringButtons(); S.codes = S.codes.filter(c => !CODES.some(q => q.replaces === c.node));   // 관문이 된 코드는 상자를 없앤다
+  S = j; LEDGER = lg || {records: []}; GRAM = gm || {}; for (const [k, u] of Object.entries(GRAM.note_urls || {})) if (j.notes[k]) j.notes[k].url = u; SK = sk; MEAS = (ms && ms.measures) || []; S.red = S.ink;   // 2026-12-24: 빨강을 없앴다. 구분은 선 모양(실선 · 점선 · 끊김 · 점)으로만
+  CODES = cs.codes || []; for (const c of CODES) if ((GRAM.code_urls || {})[c.id]) c.url = GRAM.code_urls[c.id]; CIRCS = (cr && cr.circuits) || []; ringButtons(); S.codes = S.codes.filter(c => !CODES.some(q => q.replaces === c.node));   // 관문이 된 코드는 상자를 없앤다
   for (const [k, q] of Object.entries(cs.nudge || {})) if (S.nodes[k]) { S.nodes[k].x = q[0]; S.nodes[k].y = q[1]; }
   for (const lp of S.loops) if (cs.names && cs.names[lp.id]) lp.name_phi += cs.names[lp.id];
   for (const c of S.codes) { const q = (cs.slots || {})[c.node]; if (q) { c.dx += q[0]; c.dy += q[1]; } }

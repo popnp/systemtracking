@@ -52,5 +52,112 @@
    "2": 0.22,
    "3": 0.14
   }
+ },
+ "ring_arrows": true,
+ "note_urls": {
+  "F–1": "https://www.segye.com/newsView/20251223516577",
+  "F–2": "https://www.segye.com/newsView/20251223516577",
+  "L–1": "https://www.newsis.com/view/NISX20250929_0003347644"
+ },
+ "code_urls": {
+  "C09": "https://www.hf.go.kr/ko/sub03/sub03_01_01_01.do"
+ },
+ "support_about": "저자의 문장마다 그 문장을 받치는 기록. 문장이 놓인 선이 아니라 내용으로 골랐다(2026-12-31, Claude가 고름 · 저자 확인 필요).",
+ "support": {
+  "i": [
+   "02–3",
+   "02–4"
+  ],
+  "ii": [
+   "01–1",
+   "01–2",
+   "01–4"
+  ],
+  "iii": [
+   "01–3"
+  ],
+  "iv": [
+   "05–6",
+   "C02",
+   "05–5"
+  ],
+  "v": [
+   "J–1",
+   "J–3"
+  ],
+  "vi": [
+   "C01",
+   "Q–1"
+  ],
+  "vii": [
+   "F–2",
+   "F–4",
+   "F–1"
+  ],
+  "viii": [
+   "02–3",
+   "J–1",
+   "05–5"
+  ],
+  "ix": [
+   "N–1",
+   "M08",
+   "16–1"
+  ],
+  "x": [
+   "17–1",
+   "17–2"
+  ],
+  "xi": [
+   "05–6",
+   "F–1",
+   "05–1"
+  ],
+  "xii": [
+   "03–1",
+   "04–3",
+   "M44"
+  ],
+  "xiii": [
+   "18–2",
+   "18–1"
+  ],
+  "xiv": [
+   {
+    "text": "Home pension: a couple pledge their home, keep living in it for life and receive a payment every month. The state guarantees the payment.",
+    "ko": "주택연금: 집을 담보로 맡기고 그 집에 평생 살면서 매달 연금을 받는다. 지급은 국가가 보증한다.",
+    "src": "Korea Housing Finance Corporation",
+    "sko": "한국주택금융공사",
+    "url": "https://hf.go.kr/ko/sub03/sub03_01_01_05.do"
+   },
+   "C09",
+   {
+    "text": "The number of households in the home pension passed 150,000 in December 2025.",
+    "ko": "주택연금 가입 가구는 2025년 12월 15만을 넘었다.",
+    "src": "Korea Housing Finance Corporation, history",
+    "sko": "한국주택금융공사 연혁",
+    "url": "https://hf.go.kr/ko/sub05/sub05_01_04.do"
+   },
+   "L–1"
+  ],
+  "xv": [
+   "02–5",
+   "02–3",
+   "02–2"
+  ],
+  "c14": [
+   "02–3"
+  ],
+  "c16": [
+   "G–1",
+   "I–2"
+  ],
+  "c17": [
+   "G–2"
+  ],
+  "c18": [
+   "09–3",
+   "G–4"
+  ]
  }
 }
