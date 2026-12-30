@@ -251,38 +251,32 @@
     "U–2"
    ],
    "title": "FLOOR AREA RATIO BEFORE AND AFTER REBUILDING · JAMSIL, CHEONGDAM",
-   "kind": "sections",
+   "kind": "pairs",
    "status": 1,
    "g": {
-    "per": 20,
-    "h": 6,
-    "rules": [
+    "max": 300,
+    "unit": "%",
+    "pairs": [
+     {
+      "t": "JAMSIL",
+      "a": 117,
+      "b": 268
+     },
+     {
+      "t": "CHEONGDAM",
+      "a": 85,
+      "b": 270
+     }
+    ],
+    "lines": [
      {
       "v": 270,
-      "t": "CAP 270"
+      "t": "CAP 270%"
      },
      {
       "v": 285,
-      "t": "WITH BONUS 285",
+      "t": "WITH BONUS 285%",
       "dash": true
-     }
-    ],
-    "items": [
-     {
-      "v": 117,
-      "t": "JAMSIL"
-     },
-     {
-      "v": 268,
-      "t": "→ PLAN"
-     },
-     {
-      "v": 85,
-      "t": "CHEONGDAM"
-     },
-     {
-      "v": 270,
-      "t": "→ PLAN"
      }
     ]
    },
@@ -296,29 +290,36 @@
      "https://www.seoul.co.kr/news/1999/07/31/19990731024001"
     ]
    ],
-   "note": "1 FLOOR LINE = 20% OF THE SITE · SAME FOOTPRINT ASSUMED",
+   "note": "",
    "cluster": "BUILDING",
    "mini": {
     "g": {
-     "per": 20,
-     "h": 5,
-     "rules": [
+     "max": 300,
+     "unit": "%",
+     "pairs": [
       {
-       "v": 270,
-       "t": "270"
-      }
-     ],
-     "items": [
-      {
-       "v": 117,
-       "t": "JAMSIL"
+       "t": "JAMSIL",
+       "a": 117,
+       "b": 268
       },
       {
-       "v": 268,
-       "t": "→ PLAN"
+       "t": "CHEONGDAM",
+       "a": 85,
+       "b": 270
       }
      ],
-     "sw": 60
+     "lines": [
+      {
+       "v": 270,
+       "t": "CAP 270%"
+      },
+      {
+       "v": 285,
+       "t": "WITH BONUS 285%",
+       "dash": true
+      }
+     ],
+     "h": 60
     },
     "cap": "M01 RATIO, CAP 270%"
    }
@@ -330,7 +331,7 @@
     "03–4",
     "03–2"
    ],
-   "title": "FLOOR AREA RATIO OF SEOUL APARTMENTS BY DECADE",
+   "title": "FLOOR AREA RATIO OF SEOUL APARTMENTS BY DECADE, %",
    "kind": "sections",
    "status": 1,
    "g": {
@@ -1475,48 +1476,27 @@
     "16–1"
    ],
    "title": "HOME SIZES BEFORE AND AFTER · NEW TOWNS",
-   "kind": "rows",
+   "kind": "pairs",
    "status": 1,
    "g": {
-    "k": 3.4,
-    "kw": 400,
-    "cats": [
-     "≤ 60 M²",
-     "60–85 M²",
-     "> 85 M²"
-    ],
-    "items": [
+    "max": 70,
+    "unit": "%",
+    "pairs": [
      {
-      "t": "BEFORE",
-      "v": [
-       63.1,
-       20.8,
-       16.1
-      ],
-      "p": [
-       0,
-       1,
-       3
-      ]
+      "t": "≤ 60 M²",
+      "a": 63.1,
+      "b": 29.8
      },
      {
-      "t": "AFTER · PLANNED",
-      "v": [
-       29.8,
-       43.3,
-       26.9
-      ],
-      "p": [
-       0,
-       1,
-       3
-      ]
+      "t": "60–85 M²",
+      "a": 20.8,
+      "b": 43.3
+     },
+     {
+      "t": "> 85 M²",
+      "a": 16.1,
+      "b": 26.9
      }
-    ],
-    "cp": [
-     0,
-     1,
-     3
     ]
    },
    "scope": "SEOUL, 2007 · BEFORE: 4 DISTRICTS, AFTER: 8 OTHERS",

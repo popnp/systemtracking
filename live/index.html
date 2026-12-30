@@ -1168,6 +1168,14 @@ function drawMeasure(m, g, small) {
     for (const i of G.rows) { tx(0, y + 11, i.t); y += 17; bx(X(i.a), y, X(i.b) - X(i.a), 14, false, 0.9); let x = X(i.a); for (let n = 0; n < i.n; n++) { bx(x, y, G.kx * i.u - (i.gap || 0), 14, true, 0); x += G.kx * i.u; } y += 30; }
     ln(0, y, X(G.h1), y, 0.9); for (let h = G.h0; h <= G.h1; h++) { ln(X(h), y, X(h), y + 5, 0.9); tx(X(h), y + 18, String(h), 'middle', {fs: 11}); }
     W = X(G.h1); H = y + 22;
+  } else if (K === 'pairs') {     // 전 → 후: 짝마다 막대 둘, 그 사이 화살표, 숫자에 단위
+    const h = G.h || 110, sc = h / G.max, bw = 34, u = G.unit || ''; let x = 0;
+    for (const i of G.pairs) { const ha = i.a * sc, hb = i.b * sc, x2 = x + bw + 46; bx(x, h - ha, bw, ha, false, 1.1); bx(x2, h - hb, bw, hb, true, 0);
+      ln(x + bw + 8, h - 12, x2 - 9, h - 12, 1.2); P(`M${x2 - 16} ${h - 17}L${x2 - 9} ${h - 12}L${x2 - 16} ${h - 7}`, 1.2);
+      tx(x + bw / 2, h - ha - 5, i.a + u, 'middle'); tx(x2 + bw / 2, h - hb - 5, i.b + u, 'middle'); tx(x + bw + 23, h + 16, i.t, 'middle'); x += 2 * bw + 46 + 44; }
+    W = x - 44; ln(-4, h, W + 4, h, 1.2);
+    for (const l of G.lines || []) { ln(-4, h - l.v * sc, W + 4, h - l.v * sc, 1, l.dash); tx(W + 9, h - l.v * sc + (l.dash ? -3 : 12), l.t); } if (G.lines) W += 9 + Math.max(...G.lines.map(l => l.t.length)) * UFS * 0.6;
+    H = h + 22;
   } else if (K === 'rows') {
     const bh = 24; let y = 0; W = 0; const seg = (x, y, w, h, q) => { bx(x, y, w, h, q === 0, 0.9); if (q === 4) for (let b = 3; b < h - 0.5; b += 3) ln(x, y + b, x + w, y + b, 0.7); if (q === 1 || q === 2) for (let a = q === 1 ? 2.5 : 5; a < w - 0.5; a += q === 1 ? 2.5 : 5) ln(x + a, y, x + a, y + h, 0.8); };
     let kx = 0; (G.cats || []).forEach((c, q) => { _cv.font = `${UFS}px ${NM}`; const cw = 18 + _cv.measureText(c).width + 14; if (kx && kx + cw > (G.kw || 380)) { kx = 0; y += 18; } seg(kx, y, 12, 12, G.cp ? G.cp[q] : q); tx(kx + 17, y + 11, c); kx += cw; W = Math.max(W, kx - 14); }); if (G.cats) y += 26;
