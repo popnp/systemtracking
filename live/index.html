@@ -43,6 +43,17 @@ button.on{background:#151515;color:#fff}
 #zoom button{width:32px;height:32px;padding:0;font-size:16px}
 #panel{position:fixed;top:10px;right:10px;width:360px;max-height:calc(100% - 70px);overflow:auto;background:#fff;border:1px solid #151515;
   padding:14px 16px 16px;display:none;font-size:13px;line-height:1.5;z-index:4;font-family:'Noto Sans KR',sans-serif}
+#cover{position:fixed;inset:0;background:#fff;z-index:60;display:none;overflow:auto}
+#cover .cvin{max-width:660px;margin:0 auto;padding:11vh 26px 48px;color:#151515}
+#cover .cvt{font-family:'NimbusMonoLive','Courier New',monospace;font-size:40px;letter-spacing:.02em}
+#cover .cvs{font-family:'NimbusMonoLive','Courier New','Noto Sans KR',monospace;font-size:12.5px;opacity:.7;margin:6px 0 34px}
+#cover button.go{display:flex;gap:16px;align-items:baseline;width:100%;text-align:left;border:0;border-top:1px solid #151515;border-radius:0;background:none;padding:20px 0 22px;cursor:pointer;color:#151515;height:auto}
+#cover button.go:hover{background:#f4f4f4}
+#cover .cn{font-family:'NimbusMonoLive','Courier New',monospace;font-size:14px;min-width:20px}
+#cover .ch{display:block;font-size:30px;line-height:1.15}
+#cover .ch.tw{font-family:'NimbusMonoLive','Courier New','Noto Sans KR',monospace;font-size:24px}
+#cover .cd{display:block;font-family:'NimbusMonoLive','Courier New','Noto Sans KR',monospace;font-size:13px;opacity:.7;margin-top:7px;line-height:1.45}
+#cover #cvLang{margin-top:26px}
 #panel .en{font-family:'NimbusMonoLive','Courier New','Noto Sans KR',monospace;font-size:13.5px}
 #panel h3{font-family:'NimbusMonoLive','Courier New','Noto Sans KR',monospace;font-weight:400;font-size:15px;margin:0 22px 6px 0;letter-spacing:.03em}
 #panel .k{color:#666;font-size:11.5px}
@@ -56,6 +67,7 @@ button.on{background:#151515;color:#fff}
 @media (max-width:720px){
   #panel{top:auto;bottom:0;right:0;left:0;width:auto;max-height:46%;border-width:1px 0 0}
   #bar{font-size:11px}
+  #bar .sub,#bar b+br{display:none}
 }
 @media print{
   #stage,#bar,#panel,#zoom,#toast,#lifeView{display:none!important}
@@ -72,13 +84,15 @@ button.on{background:#151515;color:#fff}
   <b>APARTMENT SYSTEM — LIVE MAP · ONGOING</b><br>
   <span class="sub" id="sub">Started from v35</span>
   <div class="btns">
+    <button id="bHome" title="Start">Start</button>
     <button id="bLife" title="Only the life sentences stay, and move onto the life circle">A Life</button>
     <button id="bTurn" title="Only the circuits closed by solid lines, and the questions, stay; the rest fades">What turns</button>
     <button id="bWeak" title="Only dashed lines, no-data lines and lines with no record">Weak spots</button>
     <button id="bHelp">How to read</button>
     <button id="bLang" lang="ko">한국어</button>
+    <button id="bTools" title="Layout, SVG and PDF">Tools</button>
   </div>
-  <div class="btns">
+  <div class="btns" id="tools" style="display:none">
     <button id="bUndo" title="Undo (Ctrl+Z)">Undo</button>
     <button id="bReset" title="Back to the v35 layout (Undo brings the current one back)">Reset to v35</button>
     <button id="bMemo" title="Place the sketch items again (items you moved by hand stay)">Re-place</button>
@@ -103,6 +117,13 @@ button.on{background:#151515;color:#fff}
 </div>
 <div id="zoom"><button id="zIn">+</button><button id="zOut">−</button><button id="zFit" title="Fit all">◻</button></div>
 <div id="panel"><button class="x" id="pX">×</button><div id="pBody"></div></div>
+<div id="cover"><div class="cvin">
+  <div class="cvt">APARTMENT</div><div class="cvs">THROUGH RECORDS · FROM 1999 TO THE PRESENT · ONGOING</div>
+  <button class="go" data-go="life"><span class="cn">1</span><span><span class="ch hand">A life that fits the apartment.</span><span class="cd">A Life · one life in fifteen sentences</span></span></button>
+  <button class="go" data-go="place"><span class="cn">2</span><span><span class="ch hand">A city that fits the apartment.</span><span class="cd">A Place · one hill becomes one estate, in seven steps</span></span></button>
+  <button class="go" data-go="map"><span class="cn">3</span><span><span class="ch tw">The map</span><span class="cd">The index behind both: every relation with its record and source</span></span></button>
+  <button id="cvLang" lang="ko">한국어</button>
+</div></div>
 <div id="toast"></div>
 <div id="lifeView" style="display:none;position:fixed;inset:0;background:#fff;z-index:7">
   <div style="position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;align-items:center;font-size:12px;z-index:2">
@@ -733,22 +754,22 @@ function legendSVG() {
     [y => `<circle cx="54.79" cy="${y + 1.35}" r="3.8" fill="none" stroke="${S.ink}" stroke-width="${ln}"/>`, ['A POINT OF CONTACT, OR A TERM SHARED BY LOOPS']],
     [y => { let tl = ''; for (let i = 0; i < 4; i++) tl += `M${51 + i * 1.6} ${y + 0.3}V${y + 5.5}`; tl += `M50.2 ${y + 4.4}L57.4 ${y + 1.4}M59.6 ${y + 0.3}V${y + 5.5}`; return `<path d="${tl}" fill="none" stroke="${S.ink}" stroke-width="0.36" stroke-linecap="round"/>`; }, ['NUMBER OF RELATIONS AT A TERM, IN FIVES (THE FOUR LARGEST)']],
     [y => T(X0, y - 0.2, 'ABC', 6.58), ['A STEP OF ONE LOOP']],
-    [y => T(X0, y + 0.8, '05–1', 4.82), ['LOOP AND LINE; THE NOTE WITH THAT NUMBER', '(DATA PAGE; +N = FURTHER RECORDS IN THE LEDGER)']],
+    [y => T(X0, y + 0.8, '05–1', 4.82), ['LOOP AND LINE: THE NOTE WITH THAT NUMBER ON THE DATA PAGE']],
     [y => T(X0, y - 0.3, '*', 6.58), ['TWO RECORDS SIDE BY SIDE, NO VERDICT']],
   ];
   if ((GRAM.add_pieces || []).length) rows.push([y => `<path d="M${X0} ${y + 2.4}H58.5C63 ${y + 2.4} 64 ${y - 0.4} ${X1} ${y - 0.4}M58.5 ${y + 2.4}C63 ${y + 2.4} 64 ${y + 5.2} 70.5 ${y + 5.2}M70.5 ${y + 3.1}V${y + 7.3}" fill="none" stroke="${S.ink}" stroke-width="${ln}"/>`, ['FORK: ONE GROUP DIVIDED; A SHARE ONLY WHERE ONE RECORD GIVES IT']]);
-  if (GRAM.loop_tiers) rows.push([y => T(X0, y - 1.6, '02', 6.58 * 23.4 / 18.72) + T(X0 + 13, y + 0.6, '08', 6.58 * 17 / 18.72), ['LOOP NAME SIZE: HOW MANY OF THE TEN FRAME TERMS', '(RING AND RING 2) THE LOOP PASSES: 3+, 2, 1']]);
-  rows.push([y => T(X0, y - 0.2, 'RING', 6.58), ['THE FIVE WAYS THE APARTMENT IS HELD']]);
-  rows.push([y => T(X0, y - 0.3, 'RING 2', 6.58), ['THE FIVE TERMS SHARED BY LOOPS, ON A 36° GRID']]);
+  if (false && GRAM.loop_tiers) rows.push([y => T(X0, y - 1.6, '02', 6.58 * 23.4 / 18.72) + T(X0 + 13, y + 0.6, '08', 6.58 * 17 / 18.72), ['LOOP NAME SIZE: HOW MANY OF THE TEN FRAME TERMS', '(RING AND RING 2) THE LOOP PASSES: 3+, 2, 1']]);
+  rows.push([y => T(X0, y - 0.2, 'RING', 6.58), ['TWO RINGS: HOW THE APARTMENT IS HELD · TERMS SHARED BY LOOPS']]);
+  
   rows.push([y => HH ? T(X0, y - 0.8, 'reading', 6.58 * RK, RC, RF) : T(X0, y - 0.2, 'RED', 6.58, S.red), ["THE AUTHOR'S READING"]]);
   rows.push([y => GRAM.code_frame ? `<rect x="${X0 - 1.5}" y="${y - 1.3}" width="15" height="9" fill="none" stroke="${S.ink}" stroke-width="0.28"/>` + T(X0, y + 0.1, '코드', 5.6, S.ink, KO) : T(X0, y - 3.9, '코드', 6.58, '#0050FF', KO),
              ['AN OBJECT OR IMAGE STILL TO BE INSERTED']]);
-  if (CODES.length) rows.push([null, ['']], [y => `<path d="M${X0} ${y + 1.34}h3.6M${X0 + 20.9} ${y + 1.34}h3.6" stroke="${S.ink}" stroke-width="${ln}"/><path d="M${X0 + 3.6} ${y - 2}v6.7M${X0 + 20.9} ${y - 2}v6.7" stroke="${S.ink}" stroke-width="0.95"/>` + T(X0 + 5.6, y - 0.9, '≤ 40', 5.4), ['CODE: WHAT A RELATION HAS TO PASS. BARS = A FIGURE TO MEET;', 'DOTTED BOX = WHO MAY PASS; BROKEN BARS = A RULE CHANGED']]);
+  if (CODES.length) rows.push([y => `<path d="M${X0} ${y + 1.34}h3.6M${X0 + 20.9} ${y + 1.34}h3.6" stroke="${S.ink}" stroke-width="${ln}"/><path d="M${X0 + 3.6} ${y - 2}v6.7M${X0 + 20.9} ${y - 2}v6.7" stroke="${S.ink}" stroke-width="0.95"/>` + T(X0 + 5.6, y - 0.9, '≤ 40', 5.4), ['A RULE ON A LINE: BARS = A FIGURE TO MEET, DOTTED BOX = WHO MAY PASS']]);
   if (SKON && SK) {
 rows.push([y => `<path d="M${X0} ${y + 1.34}H${X1}" stroke="${S.ink}" stroke-width="${ln * 1.7}" stroke-dasharray="0.03 2.1" stroke-linecap="round"/>`, ['A QUESTION: NO RECORD YET (SHOWN IN WHAT TURNS)']]);
-    rows.push([y => `<rect x="${X0}" y="${y - 1.6}" width="26" height="9.4" fill="none" stroke="${S.ink}" stroke-width="0.28"/><path d="M${X0 + 3} ${y + 3.1}H${X0 + 23}" stroke="${S.ink}" stroke-width="0.3"/><path d="M${X0 + 18} ${y - 0.4}V${y + 6.6}" stroke="${S.ink}" stroke-width="0.45"/><circle cx="${X0 + 7}" cy="${y + 3.1}" r="1.1" fill="#fff" stroke="${S.ink}" stroke-width="0.3"/><circle cx="${X0 + 16.6}" cy="${y + 3.1}" r="1.3" fill="${S.ink}"/>`, ['MEASURED FORM: HEAVY LINE = RULE; BLACK = MEASURED;', 'DASHED = TO CHECK; SMALL CIRCLE = UNDER SURVEY']]);
+    rows.push([y => `<rect x="${X0}" y="${y - 1.6}" width="26" height="9.4" fill="none" stroke="${S.ink}" stroke-width="0.28"/><path d="M${X0 + 3} ${y + 3.1}H${X0 + 23}" stroke="${S.ink}" stroke-width="0.3"/><path d="M${X0 + 18} ${y - 0.4}V${y + 6.6}" stroke="${S.ink}" stroke-width="0.45"/><circle cx="${X0 + 7}" cy="${y + 3.1}" r="1.1" fill="#fff" stroke="${S.ink}" stroke-width="0.3"/><circle cx="${X0 + 16.6}" cy="${y + 3.1}" r="1.3" fill="${S.ink}"/>`, ['A MEASURED FORM: HEAVY LINE = RULE, BLACK = MEASURED']]);
   }
-  if (VERBS && Object.keys(GRAM.verbs || {}).length) rows.push([y => T(X0, y + 0.4, 'SHAPES', 4.53), ['A VERB ON A LINE: THE KIND OF RELATION (LOOP 10, TRIAL)']]);
+  if (false && VERBS) rows.push([y => T(X0, y + 0.4, 'SHAPES', 4.53), ['A VERB ON A LINE: THE KIND OF RELATION (LOOP 10, TRIAL)']]);
   let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 347 @H@" width="347pt" height="@H@pt" style="width:347pt;height:@h@pt">` + T(X0, 53.2, 'LEGEND', 6.58);
   let y = 63.6;
   for (const [icon, lines] of rows) { if (icon) o += icon(y); lines.forEach((t, i) => o += T(TX, y + i * SUB, t)); y += PITCH + (lines.length - 1) * SUB; }
@@ -820,6 +841,7 @@ function doAct(a) {
   else if (kind === 'cq') showRingQ(+v);
   else if (kind === 'cmeas') showMeasure(v);
   else if (kind === 'cread') showRingRead();
+  else if (kind === 'bstep') showBandStep(+v);
 }
 function nodeName(k) { const n = S.nodes[k]; return n ? n.en : k; }
 function openPanel(html) { $('pBody').innerHTML = html; $('panel').style.display = 'block'; }
@@ -960,7 +982,9 @@ $('bHelp').onclick = () => openPanel(KOD ? KOD.help : `<h3>How to read · how to
   · The drawings are measured forms: the result of the conditions, each standing at its own term. A term and its drawing move together; every drawing stands beside its term and moves with it. On the map it shows only the first and last values; tap it for the full series. Tap a drawing to see what it measures, what was assumed to draw it, and the source.<br>
   · ◌ marks a number still under survey.<br>
   · What turns: only the circuits that solid lines close by themselves, and the questions, stay; the rest fades.<br>
-  · A Place: the pair of A Life. One place, Hannam 3 in Seoul, followed through renewal in seven numbered events. Between two events stands the code that pushes one to the next: what is read as what, and what happens to whoever does not follow. A line enters the ring once; two lines leave it and do not come back. Tap a code for the law and its source, the title for what the ring shows.<br>
+  · Start: the first screen. Two pictures come first, A Life and A Place; the map is the index behind them.<br>
+  · A Place: one hill in Seoul, Hannam 3, becomes one estate, in seven dated steps. Each step keeps the same order: what is done, one number, the law, who drops out, and the paper that does it. Tap a step for the sources and the lines of the map; tap the sentence at the top for what the steps show.<br>
+  · Tools: layout, SVG and PDF.<br>
   · 한국어 / English: switches the whole map. Handwriting stays in the author's English; a gloss stands beside it.<br>
   · A Life: only the life sentences, their lines and terms stay; then the sentences leave their lines and settle on the life circle. Press again (or Esc) to go back.<br>
   · Tap a number for that relation's record and source, a term for its list of relations. Tap empty space to clear.<br>
@@ -1434,7 +1458,7 @@ async function lifeToggle() {
   if (!LIFE_ON) {
     if (lifeRaf || LIFE) { LIFE_ON = true; LIFE.V1 = LIFE.V1; } else { physStop(); clearSel(); $('panel').style.display = 'none'; await lifePrep(); LIFE_ON = true; }
     L.hits.style.pointerEvents = 'none';
-    lifeRun(true); $('bLife').textContent = 'Back to map'; $('bLife').classList.add('on');
+    lifeRun(true); $('bLife').textContent = 'Back to map'; $('bLife').classList.add('on'); toast('Tap a sentence for its records');
   } else {
     LIFE_ON = false; lifeSel(null); clearSel(); $('panel').style.display = 'none'; if (LIFE && !lifeRaf) LIFE.V1 = {...view};   // 생애 원에서 옮겨 본 자리에서부터 돌아간다
     lifeRun(false); $('bLife').textContent = 'A Life'; $('bLife').classList.remove('on');
@@ -1528,8 +1552,64 @@ function ringPlace(c, lay) {        // 한 장소: 한 번 들어오는 길 · �
   const b2 = lay.getBBox(), r = stage.getBoundingClientRect(), k1 = Math.min((r.width - 80) / b2.width, (r.height - 170) / b2.height);
   RING = {c, on: false, V0: {...view}, V1: {k: k1, tx: r.width / 2 - (b2.x + b2.width / 2) * k1, ty: (r.height + 90) / 2 - (b2.y + b2.height / 2) * k1}};
 }
+let BANDH = false;
+function ringBand(c, lay) {        // 한 장소를 날짜 순의 띠로. 걸음마다 같은 자리에: 한 일 · 숫자 하나 · 법 · 빠지는 쪽 · 서류. 좁은 화면에서는 위에서 아래로
+  const g = el('g', {}, lay), hg = el('g', {}, lay), mf = memoFont(), r = stage.getBoundingClientRect(), V = !BANDH && r.width < 760, W = 400, GAP = 46, IN = W - 26, HS = Math.max(mf.size, 25);
+  const T = (p, x, y, t, fs, o, b, fam) => { const e = el('text', {x: x.toFixed(1), y: y.toFixed(1), 'fill-opacity': o || null, style: `font-family:${fam || NM};font-size:${fs.toFixed(2)}px;fill:${S.ink}${b ? ';font-weight:700' : ''}`}, p); e.textContent = t; return e; };
+  const para = (p, x, y, t, fs, o, w, fam) => { const q = wrapText(t, fam || NM, fs, w || IN); q.lines.forEach((l, i) => T(p, x, y + fs + i * fs * 1.32, l, fs, o, false, fam)); return y + q.lines.length * fs * 1.32 + fs * 0.3; };
+  const box = (x, y, w, t) => { const q = wrapText(c.lab.paper + ' · ' + t, NM, 17, w - 24), h = q.lines.length * 23 + 20; el('rect', {x, y, width: w, height: h, fill: 'none', stroke: S.ink, 'stroke-width': 1, 'stroke-dasharray': '5 4'}, g); q.lines.forEach((l, i) => T(g, x + 12, y + 27 + i * 23, l, 17, 0.75)); return h; };
+  const mark = (x, y, n) => { el('circle', {cx: x, cy: y, r: 17, fill: '#fff', stroke: S.ink, 'stroke-width': LW}, g); T(g, x, y + 6.5, n, 19).setAttribute('text-anchor', 'middle'); };
+  T(g, 0, 20, c.title.join(' '), 20, 0.7); let hy = para(g, 0, 34, c.head, V ? 28 : 40, null, V ? W + 20 : 4000); hy = para(g, 0, hy + 2, c.sub, 17, 0.6, V ? W + 20 : 4000);
+  const hh = el('rect', {x: -6, y: -6, width: V ? W + 50 : 1600, height: hy + 10, class: 'lifestop'}, hg); hh.dataset.lact = 'cread:0';
+  const TL = hy + 64, tl = el('path', {fill: 'none', stroke: S.ink, 'stroke-width': LW}, g);
+  const cards = c.steps.map(s => {
+    const cg = el('g', {}, g); let y = para(cg, 0, 0, s.title, 30) + 8, fs = 60; _cv.font = `700 ${fs}px ${NM}`; const bw = _cv.measureText(s.big).width; if (bw > IN) fs *= IN / bw;
+    T(cg, 0, y + fs * 0.86, s.big, fs, null, true); y = para(cg, 0, y + fs * 1.04, s.cap, 19, 0.75) + 12;
+    el('path', {d: `M0 ${y.toFixed(1)}H${IN}`, stroke: S.ink, 'stroke-width': 1}, cg); y += 8;
+    T(cg, 0, y + 18, c.lab.law, 17, 0.6); y = para(cg, 0, y + 24, s.law, 21) + 10;
+    T(cg, 0, y + 18, s.outLabel || c.lab.out, 17, 0.6); y = para(cg, 0, y + 24, s.out, 21);
+    const rd = s.hand && S.reds.find(q => (q.roman || q.key) === s.hand);
+    if (rd) { y = para(cg, 0, y + 18, rd._text.replace(/^[ivx]+\s+/, ''), HS, null, IN, mf.fam); if (KOD && KOD.gloss[s.hand]) y = para(cg, 0, y, KOD.gloss[s.hand], 16, 0.7); }
+    return {cg, h: y, s};
+  }), N = cards.length;
+  if (!V) {        // 넓으면 한 줄, 보통 화면에서는 네 칸씩 두 줄
+    const cols = BANDH || r.width >= 2500 ? N : r.width >= 1150 ? 4 : 2, X = i => (i % cols) * (W + GAP); let y0 = TL, d = '', py = 0, ph = 0;
+    for (let a = 0; a < N; a += cols) {
+      const row = cards.slice(a, a + cols); py = y0 + 46 + Math.max(...row.map(q => q.h)) + 26; ph = 0; d += `M0 ${y0}H${X(row.length - 1) + IN}`;
+      row.forEach((q, j) => { const i = a + j; mark(X(i) + 17, y0, q.s.n); T(g, X(i) + 46, y0 - 13, q.s.when, 22); q.cg.setAttribute('transform', `translate(${X(i)} ${y0 + 46})`);
+        const sp = c.steps.findIndex((z, m) => z.span && m <= i && i < m + z.span), pp = q.s.paper || (sp >= 0 && j === 0 ? c.steps[sp].paper : null);      // 줄이 바뀌면 같은 서류를 한 번 더 적는다
+        if (pp) ph = Math.max(ph, box(X(i), py, X(sp >= 0 ? Math.min(sp + c.steps[sp].span - 1, a + cols - 1) : i) + IN - X(i), pp)); });
+      row.forEach((q, j) => { const h = el('rect', {x: X(a + j) - 10, y: y0 - 44, width: W + 6, height: py + ph - y0 + 50, class: 'lifestop'}, hg); h.dataset.lact = 'bstep:' + (a + j); });
+      if (a + cols < N) y0 = py + ph + 110;
+    }
+    tl.setAttribute('d', d); let yb = py + ph + 50;
+    if (cols >= N) { const xa = X(N - 1) + 17, xb = X(1) + 17;
+      el('path', {d: `M${xa} ${py + ph + 12}V${yb}H${xb}V${py + ph + 16}`, fill: 'none', stroke: S.ink, 'stroke-width': LW}, g); el('path', {d: arrowD([xb, py + ph + 12], [0, -1]), fill: 'none', stroke: S.ink, 'stroke-width': LW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, g);
+      T(g, (xa + xb) / 2, yb + 30, c.lab.again, 19).setAttribute('text-anchor', 'middle'); yb += 84; } else { T(g, 0, yb + 6, '↺ ' + c.lab.again, 21); yb += 52; }
+    T(g, 0, yb, c.lab.key, 17, 0.6);
+  } else {
+    let Y = TL; const x0 = 46;
+    cards.forEach((q, i) => { mark(17, Y, q.s.n); T(g, x0, Y + 8, q.s.when, 22); q.cg.setAttribute('transform', `translate(${x0} ${Y + 30})`); const y0 = Y; Y += 30 + q.h + 14; if (q.s.paper) Y += box(x0, Y, IN, q.s.paper) + 6;
+      const h = el('rect', {x: 0, y: y0 - 24, width: x0 + W, height: Y - y0 + 26, class: 'lifestop'}, hg); h.dataset.lact = 'bstep:' + i; Y += 50; });
+    tl.setAttribute('d', `M17 ${TL}V${Y - 64}`); Y = para(g, 0, Y - 30, '↺ ' + c.lab.again, 19, null, x0 + IN); for (const t of c.lab.key.split(' / ')) Y = para(g, 0, Y, t, 17, 0.6, x0 + IN);
+  }
+  const b2 = lay.getBBox(), kw = (r.width - (V ? 28 : 70)) / b2.width, kh = (r.height - 200) / b2.height, k1 = V ? kw : Math.min(kw, Math.max(kh, 0.62)), top = V || b2.height * k1 > r.height - 190;
+  RING = {c, on: false, vert: V, V0: {...view}, V1: {k: k1, tx: V ? 14 - b2.x * k1 : r.width / 2 - (b2.x + b2.width / 2) * k1, ty: top ? $('bar').getBoundingClientRect().bottom + 22 - b2.y * k1 : (r.height + 120) / 2 - (b2.y + b2.height / 2) * k1}};
+}
+function showBandStep(i) {
+  const c = RING.c, s = c.steps[i], d = s.detail || {}, lab = c.lab;
+  const more = q => q ? `<div class="en" style="margin-top:6px">${esc(q.text || '')}</div>` + (q.src ? `<div class="k" style="margin-top:4px">${esc(q.src)}${q.url ? ` <a class="ext" href="${esc(q.url)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : ''}</div>` : '') : '';
+  const sp = c.steps.find((z, j) => z.span && j <= i && i < j + z.span), paper = s.paper || (sp && sp.paper);
+  const ms = (d.meas || []).map(m => MEAS.find(x => x.id === m)).filter(Boolean), mp = (d.map || []).map(q => ringMapLink({_st: ringStyle(...q)})).join('');
+  openPanel(`<h3>${esc(s.n)} · ${esc(s.title)}</h3><div class="k">${esc(s.when)}</div>
+    <div class="en" style="margin-top:8px"><b style="font-weight:600">${esc(s.big)}</b> ${esc(s.cap)}</div>${d.text ? `<div class="en" style="margin-top:6px">${esc(d.text)}</div>` : ''}` +
+    `${HR}${esc(lab.law)}</div><div class="en" style="margin-top:4px">${esc(s.law)}</div>` + more(d.law) + `${HR}${esc(s.outLabel || lab.out)}</div><div class="en" style="margin-top:4px">${esc(s.out)}</div>` + more(d.out) +
+    ((d.recs || []).length ? `${HR}${esc(lab.rec)} · ${d.recs.length}</div>` + ringRecs(d.recs) : '') + (ms.length ? `${HR}${esc(lab.meas)}</div>` + ms.map(measCard).join('') : '') +
+    (paper ? `${HR}${esc(lab.paper)}</div><div class="en" style="margin-top:4px">${esc(paper)}</div><div class="k" style="margin-top:3px">${esc(lab.paperNote)}</div>` : '') + (mp ? `${HR}${esc(lab.map)}</div>` + mp : ''));
+  $('pBody').querySelectorAll('[data-meas]').forEach(q => q.onclick = () => showMeasure(q.dataset.meas));
+}
 function showRingRead() {
-  const c = RING.c; ringSel(null); openPanel(`<h3>What this ring shows</h3><div class="k">Draft readings from the records, one place. Written by Claude, not the author's words</div>` + c.readings.map(([t, x], i) => `${HR}${i + 1}</div><div class="en"><b style="font-weight:600">${esc(t)}</b></div><div class="k" style="margin-top:4px">${esc(x)}</div>`).join(''));
+  const c = RING.c; ringSel(null); openPanel(`<h3>${c.band ? 'What this picture shows' : 'What this ring shows'}</h3><div class="k">Draft readings from the records, one place. Written by Claude, not the author's words</div>` + c.readings.map(([t, x], i) => `${HR}${i + 1}</div><div class="en"><b style="font-weight:600">${esc(t)}</b></div><div class="k" style="margin-top:4px">${esc(x)}</div>`).join(''));
 }
 function ringSheet(c, lay) {        // 무엇이 무엇으로 바뀌는가: 기둥마다 도식을 쌓는다
   const g = el('g', {}, lay), hg = el('g', {}, g), T = (x, y, t, fs, o) => { const e = el('text', {x, y, 'fill-opacity': o || null, style: `font-family:${NM};font-size:${fs}px;fill:${S.ink}`}, g); e.textContent = t; };
@@ -1547,6 +1627,7 @@ function ringBuild(c) {
   const lay = L.ring; lay.innerHTML = ''; lay.style.display = ''; lay.style.opacity = 0;
   if (c.sheet) { ringSheet(c, lay); koWalk(lay); return; }
   if (c.place) { ringPlace(c, lay); koWalk(lay); return; }
+  if (c.band) { ringBand(c, lay); return; }
   const g = el('g', {}, lay), ga = el('g', {}, g), gs = el('g', {}, g), hg = el('g', {}, g);
   const P = (ri, a) => { const r = c.rings[ri]; return [r.c[0] + r.R * Math.cos(rad(a)), r.c[1] + r.R * Math.sin(rad(a))]; };
   const stop = Object.fromEntries(c.stops.map(s => [s.id, s]));
@@ -1625,7 +1706,7 @@ function ringToggle(id) {
   }
   L.hits.style.pointerEvents = 'none'; const b = $('bC_' + id); if (b) { b.textContent = 'Back to map'; b.classList.add('on'); } else toast('Esc — back to the map'); ringRun(true);
 }
-function ringSel(j) { if (!RING || RING.c.sheet) return; RING.c.arcs.forEach((a, i) => { if (a._g) a._g.style.opacity = j == null || i === j ? '' : 0.28; }); }
+function ringSel(j) { if (!RING || RING.c.sheet || RING.c.band) return; RING.c.arcs.forEach((a, i) => { if (a._g) a._g.style.opacity = j == null || i === j ? '' : 0.28; }); }
 function ringRecs(rs) {
   return (rs || []).map(r => `<div style="margin-top:8px"><div class="en">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(r.text)}</a>` : esc(r.text)}</div><div class="k" style="margin-top:3px">${esc(r.src)}${r.url ? ` <a class="ext" href="${esc(r.url)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : ''}</div></div>`).join('');
 }
@@ -1661,7 +1742,7 @@ function showRingQ(i) {
   openPanel(`<h3>${esc(q.id)}</h3><div class="k" style="margin:2px 0 8px">A question. No record yet</div><div class="en">${esc(q.t)}</div>${q.text ? `<div class="k" style="margin-top:6px">${esc(q.text)}</div>` : ''}`);
 }
 function printRing(id) {
-  const c = CIRCS.find(x => x.id === id); if (!c) return; if (!RING || RING.c !== c) { if (RING) ringJump(); ringBuild(c); L.ring.style.opacity = 1; }
+  const c = CIRCS.find(x => x.id === id); if (!c) return; if (c.band && RING && RING.c === c && RING.vert) ringJump(); BANDH = true; if (!RING || RING.c !== c) { if (RING) ringJump(); ringBuild(c); L.ring.style.opacity = 1; } BANDH = false;
   const keep = L.ring.style.opacity; L.ring.style.opacity = 1; const bb = L.ring.getBBox(), pad = 70 / 0.3905, x0 = bb.x - pad, y0 = bb.y - pad, w = bb.width + 2 * pad, h = bb.height + 2 * pad;
   const g = L.ring.cloneNode(true); g.removeAttribute('id'); g.removeAttribute('style'); g.querySelectorAll('.lifehit,.lifestop').forEach(e => e.remove()); L.ring.style.opacity = keep;
   if (!RING.on && !ringRaf) { L.ring.innerHTML = ''; L.ring.style.display = 'none'; RING = null; }
@@ -1674,7 +1755,7 @@ function ringButtons() {
   for (const c of CIRCS) {
     if (c.hidden || $('bC_' + c.id)) continue;
     const b = document.createElement('button'); b.id = 'bC_' + c.id; b.textContent = c.button; b.title = c.hint || ''; b.onclick = () => ringToggle(c.id); $('bLife').after(b);
-    const a = document.createElement('a'); a.href = '#'; a.dataset.pdf = 'ring:' + c.id; a.textContent = c.button + ' — the ring'; const m = $('pdfMenu'), lf = m.querySelector('[data-pdf="life"]'); lf.after(a); lf.after(document.createElement('br'));
+    const a = document.createElement('a'); a.href = '#'; a.dataset.pdf = 'ring:' + c.id; a.textContent = c.button + (c.band ? ' — the band' : ' — the ring'); const m = $('pdfMenu'), lf = m.querySelector('[data-pdf="life"]'); lf.after(a); lf.after(document.createElement('br'));
   }
 }
 
@@ -1746,7 +1827,7 @@ function koData(j, lg, gm, sk, ms, cs, cr) {
   if (sk) { for (const d of sk.nodes) if (K.sk_nodes[d.id]) d.en = K.sk_nodes[d.id]; for (const l of sk.lines) { if (K.sk_lines[l.id]) l.t = K.sk_lines[l.id]; if (l.src) l.src = K.sk_src[l.id] || koSrc(l.src); } }
   for (const m of (ms.measures || [])) { const q = K.measures[m.id]; if (q) for (const f of ['title', 'text', 'n', 'note', 'scope']) if (m[f]) m[f] = q[f] || m[f]; m.src = koSrc(m.src); m.g = koMisc(m.g); if (m.mini) m.mini = koMisc(m.mini); if (m.mini && m.mini.cap) m.mini.cap = K.ui[m.mini.cap] || m.mini.cap; m.cluster = K.misc[m.cluster] || m.cluster; for (const a of m.more || []) a[0] = koSrc(a[0]); }
   for (const c of (cs.codes || [])) { const q = K.codes[c.id]; if (q) { c.name = q.name; c.by = q.by; c.text = q.text; } c.value = K.values[c.value] || c.value; c.src = koSrc(c.src); }
-  const pl = (cr.circuits || []).find(c => c.place); if (pl) { const {stops, ...rest} = K.place; koMerge(pl, rest); for (const s of pl.stops) if (stops[s.id]) koMerge(s, stops[s.id]); }
+  const pl = (cr.circuits || []).find(c => c.band || c.place); if (pl) { const {stops, ...rest} = K.place; koMerge(pl, rest); for (const s of pl.stops || []) if (stops && stops[s.id]) koMerge(s, stops[s.id]); }
 }
 function koText(s) {
   const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), t = m[2]; if (!t || !/[A-Za-z]/.test(t)) return s;
@@ -1759,11 +1840,17 @@ function koWalk(root) {
 }
 function koWatch() {
   koText.p = KOD.pat.map(([a, b]) => [new RegExp(a, 'g'), b]); document.documentElement.lang = 'ko';
-  for (const id of ['bar', 'pBody', 'toast', 'print']) { const e = $(id); koWalk(e); new MutationObserver(() => koWalk(e)).observe(e, {childList: true, subtree: true, characterData: true}); }
+  for (const id of ['bar', 'pBody', 'toast', 'print', 'cover']) { const e = $(id); koWalk(e); new MutationObserver(() => koWalk(e)).observe(e, {childList: true, subtree: true, characterData: true}); }
   document.querySelectorAll('#bar [title],#zoom [title]').forEach(e => { e.title = KOD.ui[e.title] || e.title; });
 }
 $('bLang').textContent = LANG === 'ko' ? 'English' : '한국어';
-$('bLang').onclick = () => { const u = new URL(location.href); u.searchParams.set('lang', LANG === 'ko' ? 'en' : 'ko'); u.hash = RING && RING.on ? RING.c.id : LIFE_ON ? 'life' : ''; location.href = u.href; };
+$('bLang').onclick = () => { const u = new URL(location.href); u.searchParams.set('lang', LANG === 'ko' ? 'en' : 'ko'); u.hash = RING && RING.on ? RING.c.id : LIFE_ON ? 'life' : $('cover').style.display === 'block' ? '' : 'map'; location.href = u.href; };
+$('cvLang').textContent = $('bLang').textContent; $('cvLang').onclick = $('bLang').onclick;
+$('bTools').onclick = () => { const on = $('tools').style.display === 'none'; $('tools').style.display = on ? '' : 'none'; $('bTools').classList.toggle('on', on); try { localStorage.setItem('aptmap-tools', on ? '1' : ''); } catch (e) {} };
+try { if (localStorage.getItem('aptmap-tools')) $('bTools').onclick(); } catch (e) {}
+function coverShow(on) { $('cover').style.display = on ? 'block' : 'none'; }
+$('cover').addEventListener('click', ev => { const b = ev.target.closest('[data-go]'); if (!b) return; const go = b.dataset.go; coverShow(false); history.replaceState(null, '', location.pathname + location.search + '#' + go); if (go === 'life') lifeToggle(); else if (go === 'place') ringToggle('place'); });
+$('bHome').onclick = () => { if (RING) ringJump(); if (LIFE_ON || LIFE) lifeJump(); if (TURN) setTurn(false); $('panel').style.display = 'none'; history.replaceState(null, '', location.pathname + location.search); coverShow(true); };
 Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {records: []}).catch(() => ({records: []})),
              fetch('grammar.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({})),
              fetch('sketch.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null),
@@ -1783,7 +1870,7 @@ Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {
   for (const pc of S.pieces) { pc.style0 = pc.style; if (LEDGER.verdicts && LEDGER.verdicts[pc.num]) pc.style = LEDGER.verdicts[pc.num]; }
   for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y];
   load(); if (KOD) koWatch();
-  const go = () => { build(); status(); setNote(NOTE, true); buildSketch(); koWalk(world); placeGates(); placeSketch(); placeKeys(); fit(); const h = location.hash.slice(1); if (CIRCS.some(c => c.id === h)) setTimeout(() => ringToggle(h), 600); else if (h === 'life') setTimeout(lifeToggle, 600); };
+  const go = () => { build(); status(); setNote(NOTE, true); buildSketch(); koWalk(world); placeGates(); placeSketch(); placeKeys(); fit(); const h = location.hash.slice(1); if (CIRCS.some(c => c.id === h)) setTimeout(() => ringToggle(h), 600); else if (h === 'life') setTimeout(lifeToggle, 600); else if (!h) coverShow(true); document.querySelectorAll('#cover .hand').forEach(e => { e.style.fontFamily = memoFont().fam; }); };
   if (document.fonts && document.fonts.load) Promise.all(['NimbusMonoLive', 'HandA', 'HandB', 'HandC', 'Noto Sans KR'].map(f => document.fonts.load(`20px "${f}"`))).then(go, go); else go();
 });
 window.addEventListener('resize', () => { if (S) fit(); });
