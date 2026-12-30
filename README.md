@@ -95,3 +95,5 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
 - 2026-12-24 빨강을 없애고 B 선 27개를 관계로 셈: 134개(실선 79 · 점선 51 · 자료 없음 4). What turns는 굵기 없이 흐리기로만. 항 81개 중 17개가 실선 순환 7개에 든다.
 
 - 2026-12-30 A Deposit: 지도에서 꺼낸 고리(`live/circuits.json`). 전세 보증금 하나가 지나는 항 8 · 선 9를 원 둘로(구입 고리 LEASE · JEONSE → DEPOSIT ASSUMPTION → PURCHASE FUNDS → ACQUISITION → OWNERSHIP, 보증 고리 PUBLIC GUARANTEE → JEONSE LOANS → LEASE · JEONSE → UNRETURNED DEPOSITS). 항과 선은 지도의 것 그대로(번호 · 판정), 원 안쪽 = 그 걸음을 붙드는 법 · 문서, 원 바깥쪽 = 규칙이 바뀐 날. 손글씨는 쓰지 않는다. 지도에는 항 둘(JEONSE LOANS · PUBLIC GUARANTEE), 선 B–29…B–31, 질문 ?6, 관문 C12 · C13(J–1)을 더함: 관계 137개(실선 82 · 점선 51 · 자료 없음 4), 실선 순환 8개(항 21/83). 버튼은 circuits.json에 고리를 더하면 저절로 생긴다. PDF는 `printRing('deposit')` → `A01_live_deposit.pdf`(`tools/export_live.py`).
+
+- 2026-12-30 (2) A Deposit 버튼을 내림: 층위가 다르다는 판단(A Life = 결과, 보증금 고리 = 기제). 자료와 지도에 더한 항 · 선 · 관문은 그대로. circuits.json의 `hidden` 고리는 버튼 없이 남고 주소 끝에 `#deposit`을 붙이면 열린다. 같은 틀로 건물 쪽 초안 `#plot`(A Plot, 가제): 땅 고리(RENEWAL → LAND ASSEMBLY → ROADS · PARKS → FLOOR AREA RATIO)와 건물 고리(RENEWAL → SUPPLY → 84 SQ M → STOCK → 30-YEAR RULE)가 RENEWAL에서 만난다. 원 안쪽 = 관문(codes.json에서 빌림), 정거장 = 도식(measures.json).

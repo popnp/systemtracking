@@ -815,6 +815,7 @@ function doAct(a) {
   else if (kind === 'cstep') showRingStep(+v);
   else if (kind === 'cstop') showRingStop(v);
   else if (kind === 'cq') showRingQ(+v);
+  else if (kind === 'cmeas') showMeasure(v);
 }
 function nodeName(k) { const n = S.nodes[k]; return n ? n.en : k; }
 function openPanel(html) { $('pBody').innerHTML = html; $('panel').style.display = 'block'; }
@@ -955,7 +956,6 @@ $('bHelp').onclick = () => openPanel(`<h3>How to read · how to use</h3>
   · The drawings are measured forms: the result of the conditions, each standing at its own term. A term and its drawing move together; every drawing stands beside its term and moves with it. On the map it shows only the first and last values; tap it for the full series. Tap a drawing to see what it measures, what was assumed to draw it, and the source.<br>
   · ◌ marks a number still under survey.<br>
   · What turns: only the circuits that solid lines close by themselves, and the questions, stay; the rest fades.<br>
-  · A Deposit: one circuit taken out of the map and drawn as a ring. Its terms and lines are the map's own. Inside the ring stands the law or document that makes each step hold; outside, the day a rule changed. Tap an arrow or a term for the records. Press again (or Esc) to go back.<br>
   · A Life: only the life sentences, their lines and terms stay; then the sentences leave their lines and settle on the life circle. Press again (or Esc) to go back.<br>
   · Tap a number for that relation's record and source, a term for its list of relations. Tap empty space to clear.<br>
   · Moved positions are saved in this browser. To take them to another device: ‘Save layout’ → ‘Open layout’.<br>
@@ -1473,7 +1473,7 @@ function ringLabel(g, hg, q, s, rows, act) {     // q에서 s 쪽으로 자라�
   for (const r of rows) { y += r.fs * 1.18; const t = el('text', {x: q[0].toFixed(1), y: (y - r.fs * 0.3).toFixed(1), 'fill-opacity': r.o || null, stroke: r.b ? S.ink : null, 'stroke-width': r.b ? 0.7 : null, style: `font-family:${NM};font-size:${r.fs}px;fill:${S.ink}`}, gg); t.textContent = r.t; _cv.font = `${r.fs}px ${NM}`; w = Math.max(w, _cv.measureText(r.t).width); }
   const x0 = an === 'start' ? q[0] : an === 'end' ? q[0] - w : q[0] - w / 2;
   if (act && hg) { const h = el('rect', {x: (x0 - 6).toFixed(1), y: (y0 - 4).toFixed(1), width: (w + 12).toFixed(1), height: (H + 8).toFixed(1), class: 'lifestop'}, hg); h.dataset.lact = act; }
-  return gg;
+  gg._box = [x0, y0, x0 + w, y0 + H, an]; return gg;
 }
 function ringGate(g, hg, p, tn, n, G, side, num, act) {      // side −1: 원 안쪽(붙드는 것) · +1: 원 바깥쪽(바뀐 날)
   const q = (a, b) => `${(p[0] + tn[0] * a + n[0] * b).toFixed(1)} ${(p[1] + tn[1] * a + n[1] * b).toFixed(1)}`, t = 6.5;
@@ -1489,6 +1489,7 @@ function ringBuild(c) {
   const P = (ri, a) => { const r = c.rings[ri]; return [r.c[0] + r.R * Math.cos(rad(a)), r.c[1] + r.R * Math.sin(rad(a))]; };
   const stop = Object.fromEntries(c.stops.map(s => [s.id, s]));
   const angOn = (ri, id) => { const s = stop[id]; if (s.ring === ri) return s.ang; const r = c.rings[ri], p = P(s.ring, s.ang); return Math.atan2(p[1] - r.c[1], p[0] - r.c[0]) * 180 / Math.PI; };   // 두 원이 만나는 항
+  for (const a of c.arcs) for (const k of ['hold', 'cut']) if (typeof a[k] === 'string') { const q = CODES.find(x => x.id === a[k]); a[k] = q ? {sign: q.sign, value: q.value, name: [q.name], by: q.by, text: q.text, src: q.src, url: q.url, f: (a.gf || {})[k]} : null; }
   c.arcs.forEach((a, j) => {
     const r = c.rings[a.ring], a0 = angOn(a.ring, a.a); let a1 = angOn(a.ring, a.b); while (a1 <= a0 + 1e-6) a1 += 360;
     const st = a._st = ringStyle(a.num, a.a, a.b), ag = a._g = el('g', {}, ga), g0 = 13 / r.R * 180 / Math.PI, g1 = 15 / r.R * 180 / Math.PI, pts = [];
@@ -1508,8 +1509,12 @@ function ringBuild(c) {
     } else el('circle', {cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 4.2, fill: S.ink}, sg);
     const name = S.nodes[s.id] ? S.nodes[s.id].label.map(l => l.t) : (SK.nodes.find(d => d.id === s.id) || {en: [s.id]}).en;
     const rows = [...name.map(t => ({t, fs: 23.4})), ...(s.fig || []).map(t => ({t, fs: FCAP, o: 0.75}))], d = c.start === s.id ? 26 : 20;
-    if (s.lp) ringLabel(sg, hg, [s.lp[0], s.lp[1]], [s.lp[2] === 'start' ? 1 : s.lp[2] === 'end' ? -1 : 0, s.lp[3] || 0], rows, 'cstop:' + s.id);
-    else ringLabel(sg, hg, [p[0] + n[0] * d, p[1] + n[1] * d], n, rows, 'cstop:' + s.id);
+    const lb = s.lp ? ringLabel(sg, hg, [s.lp[0], s.lp[1]], [s.lp[2] === 'start' ? 1 : s.lp[2] === 'end' ? -1 : 0, s.lp[3] || 0], rows, 'cstop:' + s.id) : ringLabel(sg, hg, [p[0] + n[0] * d, p[1] + n[1] * d], n, rows, 'cstop:' + s.id);
+    const fm = s.form && MEAS.find(m => m.id === s.form);
+    if (fm) {      // 정거장의 도식: 글 바깥쪽에
+      const fg = el('g', {}, sg), b = formBlock(fm, fg, true), B = lb._box, up = !s.lp && n[1] < -0.35, x = s.fx != null ? s.fx : B[4] === 'start' ? B[0] : B[4] === 'end' ? B[2] - b[0] : (B[0] + B[2]) / 2 - b[0] / 2, y = s.fy != null ? s.fy : up ? B[1] - b[1] - 12 : B[3] + 14;
+      fg.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); const h = el('rect', {x: x.toFixed(1), y: y.toFixed(1), width: b[0].toFixed(1), height: b[1].toFixed(1), class: 'lifestop'}, hg); h.dataset.lact = 'cmeas:' + fm.id;
+    }
   }
   (c.chords || []).forEach(ch => {       // 질문: 기록이 닿지 않은 걸음
     const A = P(stop[ch.a].ring, stop[ch.a].ang), B = P(stop[ch.b].ring, stop[ch.b].ang), l = Math.hypot(B[0] - A[0], B[1] - A[1]), u = [(B[0] - A[0]) / l, (B[1] - A[1]) / l], a = [A[0] + u[0] * 18, A[1] + u[1] * 18], b = [B[0] - u[0] * 20, B[1] - u[1] * 20], qi = c.questions.findIndex(q => q.id === ch.id);
@@ -1521,7 +1526,7 @@ function ringBuild(c) {
   const solid = c.arcs.filter(a => a._st.style === 1).length;
   ringLabel(gs, null, c.rings[0].c, [0, 0], [...c.title.map(t => ({t, fs: 23.4})), {t: `${c.stops.length} TERMS · ${c.arcs.length} LINES · ${solid} SOLID · ${c.arcs.length - solid} DASHED`, fs: FCAP, o: 0.75}]);
   const bb = g.getBBox(), kx = bb.x + 4; let ky = bb.y + bb.height + 58;
-  for (const t of ['INSIDE THE RING · THE LAW OR DOCUMENT THAT MAKES THE STEP HOLD', 'OUTSIDE · THE DAY A RULE CHANGED', 'TWO BARS · A FIGURE TO MEET  /  DOTTED BOX · WHO MAY PASS  /  BROKEN BARS · THE DAY A RULE CHANGED', 'LINE · AS ON THE MAP: SOLID, A RECORD SUPPORTS IT · DASHED, PART OF IT']) { const e = el('text', {x: kx, y: ky, 'fill-opacity': 0.75, style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, gs); e.textContent = t; ky += 18; }
+  for (const t of c.key || ['INSIDE THE RING · THE LAW OR DOCUMENT THAT MAKES THE STEP HOLD', 'OUTSIDE · THE DAY A RULE CHANGED', 'TWO BARS · A FIGURE TO MEET  /  DOTTED BOX · WHO MAY PASS  /  BROKEN BARS · THE DAY A RULE CHANGED', 'LINE · AS ON THE MAP: SOLID, A RECORD SUPPORTS IT · DASHED, PART OF IT']) { const e = el('text', {x: kx, y: ky, 'fill-opacity': 0.75, style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, gs); e.textContent = t; ky += 18; }
   ky += 22;
   (c.questions || []).forEach((q, i) => { const e = el('text', {x: kx, y: ky, style: `font-family:${NM};font-size:19px;fill:${S.ink}`}, gs); e.textContent = q.id + '  ' + q.t; const w = e.getComputedTextLength(), h = el('rect', {x: kx - 4, y: ky - 20, width: w + 8, height: 28, class: 'lifestop'}, hg); h.dataset.lact = 'cq:' + i; ky += 29; });
   const b2 = lay.getBBox(), r = stage.getBoundingClientRect(), k1 = Math.min((r.width - 80) / b2.width, (r.height - 170) / b2.height);
@@ -1538,7 +1543,7 @@ function ringApply(t) {
 function ringCleanup() {
   for (const q of ringLayers()) { q.style.opacity = ''; q.style.display = q === L.sketch && !SKON ? 'none' : ''; }
   L.hits.style.pointerEvents = ''; if (L.ring) { L.ring.innerHTML = ''; L.ring.style.display = 'none'; }
-  if (RING) { const b = $('bC_' + RING.c.id); if (b) { b.textContent = RING.c.button; b.classList.remove('on'); } }
+  if (RING) { const b = $('bC_' + RING.c.id); if (b) { b.textContent = RING.c.button; b.classList.remove('on'); } if (RING.c.hidden && location.hash === '#' + RING.c.id) history.replaceState(null, '', location.pathname); }
   RING = null; RING_T = 0;
 }
 function ringRun(on) {
@@ -1548,7 +1553,7 @@ function ringRun(on) {
   ringRaf = requestAnimationFrame(step);
 }
 function ringJump() { if (ringRaf) cancelAnimationFrame(ringRaf); ringRaf = 0; if (RING) { view = {...RING.V0}; applyView(); ringCleanup(); } }
-function ringClose() { if (!RING) return; RING.on = false; ringSel(null); clearSel(); $('panel').style.display = 'none'; if (!ringRaf) RING.V1 = {...view}; const b = $('bC_' + RING.c.id); b.textContent = RING.c.button; b.classList.remove('on'); ringRun(false); }
+function ringClose() { if (!RING) return; RING.on = false; ringSel(null); clearSel(); $('panel').style.display = 'none'; if (!ringRaf) RING.V1 = {...view}; const b = $('bC_' + RING.c.id); if (b) { b.textContent = RING.c.button; b.classList.remove('on'); } ringRun(false); }
 function ringToggle(id) {
   const c = CIRCS.find(x => x.id === id); if (!c) return;
   if (RING && RING.c === c && RING.on) { ringClose(); return; }
@@ -1556,7 +1561,7 @@ function ringToggle(id) {
     if (RING) ringJump(); if (TURN) setTurn(false); if (LIFE_ON || LIFE) lifeJump();
     physStop(); clearSel(); $('panel').style.display = 'none'; ringBuild(c); RING.on = true;
   }
-  L.hits.style.pointerEvents = 'none'; const b = $('bC_' + id); b.textContent = 'Back to map'; b.classList.add('on'); ringRun(true);
+  L.hits.style.pointerEvents = 'none'; const b = $('bC_' + id); if (b) { b.textContent = 'Back to map'; b.classList.add('on'); } else toast('Esc — back to the map'); ringRun(true);
 }
 function ringSel(j) { if (!RING) return; RING.c.arcs.forEach((a, i) => { if (a._g) a._g.style.opacity = j == null || i === j ? '' : 0.28; }); }
 function ringRecs(rs) {
@@ -1604,7 +1609,7 @@ function printRing(id) {
 }
 function ringButtons() {
   for (const c of CIRCS) {
-    if ($('bC_' + c.id)) continue;
+    if (c.hidden || $('bC_' + c.id)) continue;
     const b = document.createElement('button'); b.id = 'bC_' + c.id; b.textContent = c.button; b.title = c.hint || ''; b.onclick = () => ringToggle(c.id); $('bLife').after(b);
     const a = document.createElement('a'); a.href = '#'; a.dataset.pdf = 'ring:' + c.id; a.textContent = c.button + ' — the ring'; const m = $('pdfMenu'), lf = m.querySelector('[data-pdf="life"]'); lf.after(a); lf.after(document.createElement('br'));
   }
@@ -1661,7 +1666,7 @@ Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {
   for (const pc of S.pieces) { pc.style0 = pc.style; if (LEDGER.verdicts && LEDGER.verdicts[pc.num]) pc.style = LEDGER.verdicts[pc.num]; }
   for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y];
   load();
-  const go = () => { build(); status(); setNote(NOTE, true); buildSketch(); placeGates(); placeSketch(); placeKeys(); fit(); };
+  const go = () => { build(); status(); setNote(NOTE, true); buildSketch(); placeGates(); placeSketch(); placeKeys(); fit(); const h = location.hash.slice(1); if (CIRCS.some(c => c.id === h)) setTimeout(() => ringToggle(h), 600); };
   if (document.fonts && document.fonts.load) Promise.all(['NimbusMonoLive', 'HandA', 'HandB', 'HandC', 'Noto Sans KR'].map(f => document.fonts.load(`20px "${f}"`))).then(go, go); else go();
 });
 window.addEventListener('resize', () => { if (S) fit(); });

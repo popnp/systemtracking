@@ -1,5 +1,5 @@
 {
- "about": "지도에서 꺼낸 고리. 항 = 지도의 항, 호 = 지도의 선(번호 그대로), 호마다 hold = 그 걸음을 붙드는 법 · 문서(원 안쪽), cut = 규칙이 바뀐 날(원 바깥쪽). 손글씨 문장은 쓰지 않는다(읽기는 저자의 것). recs = 그 걸음의 기록.",
+ "about": "지도에서 꺼낸 고리. 항 = 지도의 항, 호 = 지도의 선(번호 그대로), 호마다 hold = 그 걸음을 붙드는 법 · 문서(원 안쪽), cut = 규칙이 바뀐 날(원 바깥쪽). 손글씨 문장은 쓰지 않는다(읽기는 저자의 것). recs = 그 걸음의 기록. hidden = 버튼 없이 둔 중간 단계(주소 끝에 #id를 붙이면 열린다). hold · cut에 codes.json의 관문 id를 적으면 그 관문을 빌려 쓴다. form = 그 정거장에 세울 도식(measures.json의 id).",
  "circuits": [
   {
    "id": "deposit",
@@ -407,6 +407,182 @@
      "t": "Is a deposit paid back out of the next tenant's deposit?",
      "text": "No record was found that counts it. The nearest: 28% of homes bought with a deposit would need cash, a loan or a sale to return it (J–2), which leaves the rest to a new deposit — an estimate, not a count."
     }
+   ],
+   "hidden": true
+  },
+  {
+   "id": "plot",
+   "button": "A Plot",
+   "hidden": true,
+   "draft": "2026-12-30 초안 — 이름 · 시작점 · 도식 고르기 모두 미정",
+   "hint": "One plot followed through renewal: the land loop and the building loop meet at the renewal project",
+   "title": [
+    "A Plot",
+    "for the Apartment"
+   ],
+   "rings": [
+    {
+     "c": [
+      0,
+      0
+     ],
+     "R": 400,
+     "name": "the building loop"
+    },
+    {
+     "c": [
+      -630,
+      0
+     ],
+     "R": 230,
+     "name": "the land loop"
+    }
+   ],
+   "start": "ASSEMBLY",
+   "stops": [
+    {
+     "id": "R",
+     "ring": 0,
+     "ang": 180,
+     "lp": [
+      -372,
+      16,
+      "start",
+      1
+     ],
+     "form": "M14",
+     "text": "The junction: a renewal project takes land in and gives homes out."
+    },
+    {
+     "id": "S",
+     "ring": 0,
+     "ang": 252,
+     "text": "The homes are produced and sold."
+    },
+    {
+     "id": "PLAN84",
+     "ring": 0,
+     "ang": 324,
+     "form": "M05",
+     "text": "The size set in law becomes the size that is drawn."
+    },
+    {
+     "id": "K",
+     "ring": 0,
+     "ang": 36,
+     "text": "Once built, a home is one of the stock."
+    },
+    {
+     "id": "AGEING",
+     "ring": 0,
+     "ang": 108,
+     "form": "M03",
+     "text": "The stock is counted in years, and in the floor area still unused."
+    },
+    {
+     "id": "ASSEMBLY",
+     "ring": 1,
+     "ang": 90,
+     "form": "M25",
+     "text": "Many plots become one."
+    },
+    {
+     "id": "CONTRIB",
+     "ring": 1,
+     "ang": 180,
+     "form": "M17",
+     "text": "Part of the land is given to public use."
+    },
+    {
+     "id": "FAR",
+     "ring": 1,
+     "ang": 270,
+     "form": "M01",
+     "text": "What may be built on what is left."
+    }
+   ],
+   "arcs": [
+    {
+     "ring": 1,
+     "a": "R",
+     "b": "ASSEMBLY",
+     "num": "U–1",
+     "text": "A project begins by putting land together."
+    },
+    {
+     "ring": 1,
+     "a": "ASSEMBLY",
+     "b": "CONTRIB",
+     "num": "I–1",
+     "text": "The assembled land is divided again: roads, parks, schools, passages."
+    },
+    {
+     "ring": 1,
+     "a": "CONTRIB",
+     "b": "FAR",
+     "num": "G–1",
+     "hold": "C07",
+     "text": "Land given is paid back in floor area."
+    },
+    {
+     "ring": 1,
+     "a": "FAR",
+     "b": "R",
+     "num": "U–3",
+     "hold": "C06",
+     "text": "The ratio decides whether the project goes on."
+    },
+    {
+     "ring": 0,
+     "a": "R",
+     "b": "S",
+     "num": "03–3",
+     "text": "The project supplies new homes."
+    },
+    {
+     "ring": 0,
+     "a": "S",
+     "b": "PLAN84",
+     "num": "N–1",
+     "hold": "C03",
+     "text": "Supply is drawn to the national housing size."
+    },
+    {
+     "ring": 0,
+     "a": "PLAN84",
+     "b": "K",
+     "num": "16–1",
+     "text": "The standard unit fills the stock."
+    },
+    {
+     "ring": 0,
+     "a": "K",
+     "b": "AGEING",
+     "num": "03–1",
+     "text": "The stock ages."
+    },
+    {
+     "ring": 0,
+     "a": "AGEING",
+     "b": "R",
+     "num": "03–2",
+     "hold": "C05",
+     "text": "At thirty years the estate may be rebuilt.",
+     "gf": {
+      "hold": 0.3
+     }
+    }
+   ],
+   "questions": [
+    {
+     "id": "?1",
+     "t": "Does the way a home is lived in change when it is torn down?"
+    }
+   ],
+   "key": [
+    "INSIDE THE RING · THE FIGURE A STEP HAS TO MEET",
+    "OUTSIDE · WHAT THE STEP LEAVES BUILT, AS MEASURED",
+    "LINE · AS ON THE MAP: SOLID, A RECORD SUPPORTS IT · DASHED, PART OF IT"
    ]
   }
  ]
