@@ -330,7 +330,8 @@
      "뉴시스 2026.7.28",
      "https://www.newsis.com/view/NISX20260728_0003726109"
     ]
-   ]
+   ],
+   "pct": 65.8
   },
   {
    "id": "D10",
@@ -658,7 +659,8 @@
      "뉴시스 2019.8.29: 2018년 50.1%",
      "https://www.newsis.com/view/NISX20190829_0000754688"
     ]
-   ]
+   ],
+   "pct": 54.5
   },
   {
    "id": "D19",
@@ -706,7 +708,8 @@
    "capko": "유형별 주택 매매, 2025년 1~10월",
    "src": "Korea Real Estate Board, sales by type of home, in Etoday 14 Dec 2025",
    "sko": "한국부동산원 주택 유형별 매매 현황, 이투데이 2025.12.14",
-   "url": "https://www.etoday.co.kr/news/view/2535722"
+   "url": "https://www.etoday.co.kr/news/view/2535722",
+   "pct": 78.5
   },
   {
    "id": "D20",
@@ -745,7 +748,9 @@
    "capko": "지은 주택, 2025년 1~10월",
    "src": "Statistics Korea, Population and Housing Census 2025, briefing of 28 Jul 2026",
    "sko": "국가데이터처 「2025년 인구주택총조사」 브리핑 2026.7.28",
-   "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156772432"
+   "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156772432",
+   "pct": 89,
+   "pctl": "≈89%"
   },
   {
    "id": "D21",
@@ -798,7 +803,8 @@
      "유로스타트 Housing in Europe 2024",
      "https://ec.europa.eu/eurostat/web/interactive-publications/housing-2024"
     ]
-   ]
+   ],
+   "pct": 75.0
   },
   {
    "id": "D22",
@@ -1364,6 +1370,111 @@
      "Storeys: Ministry of Government Legislation",
      "층수 제외: 법제처 해석",
      "https://opinion.lawmaking.go.kr/nl4li/lsItptEmp/424201?mode=all"
+    ]
+   ]
+  },
+  {
+   "id": "D37",
+   "nums": [
+    "U–3"
+   ],
+   "text": "The ceiling is 300% of the site; in 1990 it was 400%. It is opened by exception: 500–700% within 250 m of a station platform in Seoul, 150% of the legal ceiling for blocks rebuilt together under the 2024 special act, and in Seoul since 2024 incentives multiplied by up to 2.0. Of 13 renewal plans passed in one year, 10 were given floor area for a passage or an open estate.",
+   "ko": "상한은 대지의 300%이고 1990년에는 400%였다. 이 상한은 예외로 열린다. 서울은 역 승강장 250m 안에서 500~700%, 2024년 특별법은 여러 단지를 함께 재건축하면 법정 상한의 150%, 서울시는 2024년부터 인센티브에 최대 2.0의 보정계수. 한 해에 통과한 정비계획 13곳 중 10곳이 공공보행통로나 열린 단지로 용적률을 받았다.",
+   "bars": [
+    [
+     "Ceiling in 1990",
+     "1990년 상한",
+     400,
+     "400%",
+     0
+    ],
+    [
+     "Ceiling now",
+     "지금 상한",
+     300,
+     "300%",
+     1
+    ],
+    [
+     "Special act: 150% of the ceiling",
+     "특별법: 상한의 150%",
+     450,
+     "450%",
+     0
+    ],
+    [
+     "Station areas, Seoul",
+     "서울 역세권",
+     700,
+     "500–700%",
+     0
+    ]
+   ],
+   "cap": "floor area ratio · 450 is worked out here",
+   "capko": "용적률 · 450은 여기서 계산한 값",
+   "src": "Records on lines 07–4 · U–2 · U–3 · G–1 of this map, and M03",
+   "sko": "이 지도의 선 07–4 · U–2 · U–3 · G–1과 M03의 기록",
+   "url": "https://news.seoul.go.kr/citybuild/archives/1673",
+   "more": [
+    [
+     "Special act 2024 (U–2)",
+     "2024년 특별법 (U–2)",
+     "https://view.asiae.co.kr/article/2024071216202508239"
+    ],
+    [
+     "Seoul 2024, incentive multiplier (U–3)",
+     "서울시 2024, 보정계수 (U–3)",
+     "https://www.seoul.go.kr/news/news_report.do?nttNo=452930"
+    ],
+    [
+     "Passages and open estates (G–1)",
+     "공공보행통로 · 열린 단지 (G–1)",
+     "https://biz.sbs.co.kr/amp/article/20000161351"
+    ]
+   ]
+  },
+  {
+   "id": "D38",
+   "nums": [
+    "06–4"
+   ],
+   "text": "In Seoul 91% of the apartments completed in 2025 (rental excluded) stand where homes already stood. Of 300 renewal projects under way, 170 rebuild apartment estates and 130 redevelop low-rise quarters. Rebuilding plans add 46.8% more homes; redevelopment plans add 6.0%.",
+   "ko": "2025년 서울에 준공한 아파트(임대 제외)의 91%는 이미 집이 있던 자리에 섰다. 진행 중인 정비사업 300곳 가운데 170곳은 아파트 단지를 다시 짓는 재건축, 130곳은 저층 주거지를 바꾸는 재개발이다. 계획 세대수는 재건축에서 46.8%, 재개발에서 6.0% 는다.",
+   "bars": [
+    [
+     "Apartment estate → apartments (rebuilding)",
+     "아파트 단지 → 아파트 (재건축)",
+     170,
+     "170",
+     1
+    ],
+    [
+     "Low-rise quarter → apartments (redevelopment)",
+     "저층 주거지 → 아파트 (재개발)",
+     130,
+     "130",
+     0
+    ]
+   ],
+   "barsko": [
+    "170곳",
+    "130곳"
+   ],
+   "cap": "renewal projects under way in Seoul, June 2025",
+   "capko": "서울에서 진행 중인 정비사업, 2025년 6월",
+   "src": "Real Estate R114 · Korea Housing Institute, in Financial News 10 Apr 2026",
+   "sko": "부동산R114 · 주택산업연구원, 파이낸셜뉴스 2026.4.10",
+   "url": "https://www.fnnews.com/news/202604100923512529",
+   "more": [
+    [
+     "R114: 91% from renewal",
+     "R114: 정비사업 91%",
+     "https://r114.com/trends/column/33c4a6fa-284b-80b1-84cf-dee2c63280ec"
+    ],
+    [
+     "Planned homes, +46.8% and +6.0%",
+     "계획 세대수 +46.8%, +6.0%",
+     "https://v.daum.net/v/20260725074150551"
     ]
    ]
   }
