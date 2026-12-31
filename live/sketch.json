@@ -94,6 +94,14 @@
     "GUARANTEE"
    ],
    "near": "UNRET"
+  },
+  {
+   "id": "SK_PUBLIC",
+   "en": [
+    "PLAYGROUNDS",
+    "53% IN ESTATES"
+   ],
+   "near": "RULES"
   }
  ],
  "lines": [
@@ -158,7 +166,7 @@
    "a": "SK_PRELAND",
    "b": "NEWTOWN",
    "style": 2,
-   "t": "Part of the new town was farmland first kept out of it."
+   "t": "New towns were laid on land where no one lived: paddy and field made up 69% of Bundang."
   },
   {
    "id": "B–11",
@@ -367,6 +375,27 @@
    "t": "When a landlord does not return a deposit, the guarantor pays the tenant and claims it from the landlord. HUG paid KRW 3.99tn in 2024 and 1.79tn in 2025.",
    "src": "HUG · Segye Ilbo 2026",
    "url": "https://www.segye.com/newsView/20260117503110"
+  },
+  {
+   "id": "B–32",
+   "a": "HPROB",
+   "b": "S",
+   "style": 2,
+   "t": "The state had to supply homes and spent little public money on them. The Housing Corporation paid its way by selling what it built."
+  },
+  {
+   "id": "B–33",
+   "a": "S",
+   "b": "SK_PUBLIC",
+   "style": 1,
+   "t": "Playgrounds, nurseries and seniors’ rooms are a duty of the estate, and are sold with the homes."
+  },
+  {
+   "id": "B–34",
+   "a": "SK_PUBLIC",
+   "b": "RULES",
+   "style": 2,
+   "t": "What the residents paid for is closed to the neighbours. Reported cases."
   },
   {
    "id": "?1",
@@ -696,6 +725,10 @@
   "SK_GUAR": [
    -1415,
    110
+  ],
+  "SK_PUBLIC": [
+   -640,
+   1130
   ]
  }
 }

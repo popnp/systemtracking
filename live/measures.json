@@ -977,34 +977,6 @@
    }
   },
   {
-   "id": "M24",
-   "host": "SK_PRELAND",
-   "nums": [
-    "B–10"
-   ],
-   "title": "MYEONGJI · FARMLAND FIRST KEPT OUT, THEN TAKEN IN",
-   "kind": "kept",
-   "status": 1,
-   "g": {
-    "all": 640.5,
-    "in": 192.2,
-    "t": "4.483 KM²",
-    "t2": "FARMLAND 1.922 KM²"
-   },
-   "text": "In 2003 the U-shaped main zone of 4.483 sq km was designated and the 1.922 sq km inside it was left out because it was prime farmland. In 2011 it was taken in, making 6.405 sq km.",
-   "n": "Myeongji, Busan",
-   "src": "Seoul Shinmun 2011",
-   "url": "https://go.seoul.co.kr/news/newsView.php?id=20111215016015",
-   "note": "AREAS TO SCALE · OUTLINE SIMPLIFIED",
-   "more": [
-    [
-     "Myeongji zone, development authority",
-     "https://www.bjfez.go.kr/kor/01408/01442/01576.web"
-    ]
-   ],
-   "cluster": "URBAN FABRIC"
-  },
-  {
    "id": "M17",
    "host": "CONTRIB",
    "nums": [
@@ -3144,7 +3116,8 @@
    "id": "M59",
    "host": "SK_PARCEL",
    "nums": [
-    "U–1"
+    "U–1",
+    "B–33"
    ],
    "title": "WHAT THE CITY LAYS, WHAT THE BUYER BUYS",
    "kind": "multi",
@@ -3212,6 +3185,34 @@
          "t": "3 / 100",
          "fill": 3,
          "l": ""
+        }
+       ]
+      }
+     },
+     {
+      "t": "PLAYGROUNDS, OF EVERY 100",
+      "kind": "grids",
+      "g": {
+       "cols": 10,
+       "u": 10,
+       "items": [
+        {
+         "t": "53",
+         "fill": 53,
+         "l": "ESTATES",
+         "n": 53
+        },
+        {
+         "t": "27",
+         "fill": 0,
+         "l": "NURSERY, SCHOOL",
+         "n": 27
+        },
+        {
+         "t": "14",
+         "fill": 0,
+         "l": "CITY PARKS",
+         "n": 14
         }
        ]
       }
@@ -4200,6 +4201,81 @@
     ]
    ],
    "note": "1 SQUARE = 1 ESTATE IN 100"
+  },
+  {
+   "id": "M81",
+   "host": "SK_PUBLIC",
+   "nums": [
+    "B–33"
+   ],
+   "title": "WHERE THE PLAYGROUNDS ARE, OF EVERY 100",
+   "kind": "grids",
+   "g": {
+    "cols": 10,
+    "u": 10,
+    "items": [
+     {
+      "t": "53",
+      "fill": 53,
+      "l": "ESTATES",
+      "n": 53
+     },
+     {
+      "t": "27",
+      "fill": 0,
+      "l": "NURSERY, SCHOOL",
+      "n": 27
+     },
+     {
+      "t": "14",
+      "fill": 0,
+      "l": "CITY PARKS",
+      "n": 14
+     }
+    ]
+   },
+   "status": 1,
+   "cluster": "ENV",
+   "scope": "",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": ""
+  },
+  {
+   "id": "M82",
+   "host": "S",
+   "nums": [
+    "B–32"
+   ],
+   "title": "HOMES BUILT BY THE HOUSING CORPORATION, APARTMENTS OF EVERY 100",
+   "kind": "grids",
+   "g": {
+    "cols": 10,
+    "u": 10,
+    "items": [
+     {
+      "t": "34.8",
+      "fill": 35,
+      "l": "1962–66"
+     },
+     {
+      "t": "97.8",
+      "fill": 98,
+      "l": "1972–81"
+     }
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "scope": "",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": ""
   }
  ]
 }

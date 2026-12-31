@@ -1645,11 +1645,13 @@
   },
   {
    "id": "D39",
-   "nums": [],
-   "text": "What stood there before, counted two ways. Where no one lived: 69% of Bundang’s land was paddy and field (Myeongji, 1.922 of 4.483 sq km), and over 90% of the Changneung and Daejang new towns was greenbelt. Where people lived: at Nangok, lot ‘San 101’, people cleared from the centre had made 2,600 households by 1972, and 3,322 apartments stand there now. Hannam 3 held 8,373 households on 3,244 parcels, and 5,970 homes will be built. Dunchon cleared 5,930 homes for 12,032.",
-   "ko": "전에 있던 것, 두 가지로 센다. 사람이 살지 않던 땅: 분당은 땅의 69%가 논밭이었고(명지는 4.483㎢ 중 1.922㎢), 창릉 · 대장 신도시는 90% 이상이 그린벨트였다. 사람이 살던 땅: 난곡(신림7동 산101)은 도심에서 철거된 사람들이 1972년까지 2,600여 가구를 이뤘고 지금은 아파트 3,322세대다. 한남3구역은 3,244필지에 8,373가구가 살았고 5,970세대를 짓는다. 둔촌은 5,930세대를 헐고 12,032세대를 지었다.",
-   "src": "Segye Ilbo 7 May 2019 · Seoul Shinmun 20 Aug 2004 · Hankook Ilbo 9 Feb 2010 · records M24, M31, M40 and X–5 of this map",
-   "sko": "세계일보 2019.5.7 · 서울신문 2004.8.20 · 한국일보 2010.2.9 · 이 지도의 M24, M31, M40, X–5 기록",
+   "nums": [
+    "B–10"
+   ],
+   "text": "What stood there before, counted two ways. Where no one lived: 69% of Bundang’s land was paddy and field, and over 90% of the Changneung and Daejang new towns was greenbelt. Where people lived: at Nangok, lot ‘San 101’, people cleared from the centre had made 2,600 households by 1972, and 3,322 apartments stand there now. Hannam 3 held 8,373 households on 3,244 parcels, and 5,970 homes will be built. Dunchon cleared 5,930 homes for 12,032.",
+   "ko": "전에 있던 것, 두 가지로 센다. 사람이 살지 않던 땅: 분당은 땅의 69%가 논밭이었고, 창릉 · 대장 신도시는 90% 이상이 그린벨트였다. 사람이 살던 땅: 난곡(신림7동 산101)은 도심에서 철거된 사람들이 1972년까지 2,600여 가구를 이뤘고 지금은 아파트 3,322세대다. 한남3구역은 3,244필지에 8,373가구가 살았고 5,970세대를 짓는다. 둔촌은 5,930세대를 헐고 12,032세대를 지었다.",
+   "src": "Segye Ilbo 7 May 2019 · Seoul Shinmun 20 Aug 2004 · Hankook Ilbo 9 Feb 2010 · records M31, M40 and X–5 of this map",
+   "sko": "세계일보 2019.5.7 · 서울신문 2004.8.20 · 한국일보 2010.2.9 · 이 지도의 M31, M40, X–5 기록",
    "url": "https://www.segye.com/newsView/20190507512010",
    "more": [
     [
@@ -1899,7 +1901,8 @@
   {
    "id": "D48",
    "nums": [
-    "U–1"
+    "U–1",
+    "B–33"
    ],
    "text": "Park In-seok’s account: roads, green, a nursery, a seniors’ room, things the public purse would lay, were put inside the estate and sold with it. Park Han-jin’s study traces the rule: compulsory from 1963 only in housing supplied by government, extended to every estate over a set size by the Act of 1972; as facilities changed category, the cost borne by residents in the sale price rose and estates turned closed.",
    "ko": "박인석의 설명: 도로 · 녹지 · 어린이집 · 노인정처럼 공공이 깔아야 할 것을 단지 안에 넣어 팔게 했다. 박한진의 연구는 그 규칙을 따라간다. 1963년에는 정부가 공급하는 집에만 의무였고, 1972년 법이 일정 규모가 넘는 모든 단지로 넓혔다. 시설의 분류가 바뀌며 입주자가 분양가로 내는 몫이 늘고 단지는 닫힌 꼴이 됐다.",
@@ -2484,7 +2487,8 @@
   {
    "id": "D66",
    "nums": [
-    "U–1"
+    "U–1",
+    "B–33"
    ],
    "fig": "M59",
    "text": "The Housing Act counts the wall and the roads inside among the estate’s own facilities. For estates over a set size, the municipality installs and pays for the roads and water lines that reach the estate.",
@@ -2499,6 +2503,65 @@
    "src": "Housing Act, arts. 2 and 28",
    "sko": "주택법 제2조 · 제28조",
    "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=147082"
+  },
+  {
+   "id": "D67",
+   "nums": [
+    "B–32"
+   ],
+   "fig": "M82",
+   "text": "In the 1960s the state took housing into its economic planning while keeping its own spending low. The Housing Corporation lived on the sale of what it built, and turned to apartments: 34.8% of its yearly output in 1962–66, 97.8% in 1972–81. The estate as a unit spread the cost of urban infrastructure over the households in it. Another study reads the making of an urban middle class in those years as a project to give the regime legitimacy.",
+   "ko": "1960년대 국가는 주택을 경제계획 안으로 가져오면서 자기 지출은 낮게 두었다. 주택공사는 지은 집을 팔아 꾸려 갔고, 아파트로 옮겨 갔다. 한 해 짓는 집 중 아파트가 1962~66년 34.8%, 1972~81년 97.8%. 단지라는 단위는 도시 기반시설의 비용을 그 안의 세대에 나누어 지웠다. 또 다른 연구는 이 시기 도시 중산층 만들기를 정권의 정당성을 위한 기획으로 읽는다.",
+   "src": "Sonn and Shin, Contextualizing Accumulation by Dispossession, pp. 12–13",
+   "sko": "손정원 · 신현방, 강남 고층 아파트 단지 연구(영문), 12~13쪽",
+   "url": "https://scispace.com/pdf/contextualizing-accumulation-by-dispossession-the-state-and-38r5vhj35c.pdf",
+   "more": [
+    [
+     "The Making of the Urban Middle Class in South Korea (abstract)",
+     "한국 도시 중산층의 형성 연구(영문 초록)",
+     "https://www.academia.edu/32399900/The_Making_of_the_Urban_Middle_Class_in_South_Korea_Discipline_Nation_Building_and_the_Creation_of_Ideal_National_Subjects"
+    ]
+   ]
+  },
+  {
+   "id": "D68",
+   "nums": [
+    "B–33"
+   ],
+   "fig": [
+    "M81",
+    "M59"
+   ],
+   "text": "Of 82,066 play facilities in the country (Ministry of the Interior and Safety, April 2024), 43,702 stand inside apartment estates, 21,868 in nurseries, kindergartens and schools, and 11,846 in city parks.",
+   "ko": "전국 어린이 놀이시설 82,066곳(행정안전부, 2024년 4월) 중 43,702곳이 아파트 단지 안에 있다. 어린이집 · 유치원 · 학교에 21,868곳, 도시공원에 11,846곳.",
+   "src": "Ministry of the Interior and Safety via Herald Business 26 Apr 2024",
+   "sko": "행정안전부 어린이놀이시설 안전관리시스템, 헤럴드경제 2024.4.26",
+   "url": "https://biz.heraldcorp.com/article/3381059",
+   "more": [
+    [
+     "Architecture and Urban Research Institute, 2021: 52% estates, 14% city parks",
+     "건축공간연구원, 2021년: 주택단지 52%, 도시공원 14%",
+     "https://auri.re.kr/publication/view.es?mid=a10313000000&publication_id=1938&nPage=1&publication_type=brief&sch_year=&sch_report=&sch_type=K&sch_text=%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%86%80%EC%9D%B4%EC%8B%9C%EC%84%A4"
+    ]
+   ]
+  },
+  {
+   "id": "D69",
+   "nums": [
+    "B–34"
+   ],
+   "text": "Most playgrounds stand on the private ground of estates, and some estates keep out children from outside. Park In-seok explains the wish for an estate by what is missing around it: in an ordinary neighbourhood the alleys are parked full and a playground is hard to find, and owning a home in an estate settles all of it.",
+   "ko": "놀이터의 절반 넘게가 단지라는 사유지에 있고, 바깥 아이를 막는 단지가 있다. 박인석은 단지를 원하는 까닭을 단지 밖에 없는 것에서 찾는다. 보통 동네는 골목마다 차가 서 있고 놀이터를 찾기 어려운데, 단지를 소유하면 이것이 다 해결된다.",
+   "src": "Hankook Ilbo 5 May 2022 · Kyunghyang Shinmun 27 Feb 2017",
+   "sko": "한국일보 2022.5.5 · 경향신문 2017.2.27",
+   "url": "https://m.hankookilbo.com/News/Read/A2022050315240002485",
+   "more": [
+    [
+     "Park In-seok, 2017",
+     "박인석, 2017",
+     "https://www.khan.co.kr/article/201702272055005"
+    ]
+   ]
   }
  ]
 }
