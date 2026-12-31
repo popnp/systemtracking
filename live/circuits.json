@@ -821,7 +821,6 @@
       "M11",
       "M16",
       "M12",
-      "M15",
       "M22",
       "M37"
      ],
@@ -871,7 +870,6 @@
       "M73",
       "M50",
       "M09",
-      "M10",
       "M38"
      ],
      "hand": [
@@ -960,58 +958,6 @@
     }
    ],
    "about": "2026-12-31: 발생부터. 전에 있던 것 → 단지 → 닫힌 단지 → 판상형 · 남향 → 주차 · 필로티 → 베란다 → 84 → 30년 뒤(용적률). 마지막은 처음으로 돌아간다: 아파트가 다시 아파트가 된다.",
-   "nest": {
-    "in": [
-     [
-      "FARMLAND",
-      "BUNDANG 69%"
-     ],
-     [
-      "GREENBELT",
-      "NEW TOWNS 90%"
-     ],
-     [
-      "HILLSIDE",
-      "NANGOK 2,600"
-     ],
-     [
-      "LOW-RISE",
-      "HANNAM 3,244"
-     ]
-    ],
-    "boxes": [
-     [
-      "ESTATE",
-      "3,195 IN SEOUL"
-     ],
-     [
-      "CLOSED ESTATE",
-      "95% WITH A BARRIER"
-     ],
-     [
-      "SLAB · SOUTH",
-      "2 HOURS OF SUN"
-     ],
-     [
-      "PARKING · PILOTI",
-      "1 CAR PER HOME"
-     ],
-     [
-      "VERANDA",
-      "NOT COUNTED, 30 M²"
-     ],
-     [
-      "84",
-      "90.6% UNDER 85"
-     ]
-    ],
-    "loop": [
-     "30 YEARS LATER",
-     "117% → 268%",
-     "APARTMENTS → APARTMENTS"
-    ],
-    "last": "30 YEARS LATER · FLOOR AREA RATIO"
-   },
    "paths": [
     {
      "lines": [
@@ -1104,7 +1050,521 @@
      "from": "claude",
      "adopted": "2026-12-31"
     }
-   ]
+   ],
+   "icon": 1,
+   "flow": {
+    "about": "연결선으로 이은 장(2026-12-31, Claude의 배치). c = 줄(0 규칙, 1 지어진 것, 2 값과 사람), r = 단. with = 그 도식에 딸린 도식(누르면 창에). edges: [원인, 결과, [en, ko], 1 실선 = 기록이 받침 / 2 점선 = 순서를 이은 것]. back = 마지막에서 처음으로.",
+    "cols": [
+     [
+      "RULE",
+      "규칙"
+     ],
+     [
+      "WHAT IS BUILT",
+      "지어진 것"
+     ],
+     [
+      "PRICE · PEOPLE",
+      "값과 사람"
+     ]
+    ],
+    "nodes": [
+     {
+      "id": "M48",
+      "c": 1,
+      "r": 1,
+      "with": [
+       "M57",
+       "M40",
+       "M24"
+      ]
+     },
+     {
+      "id": "M58",
+      "c": 2,
+      "r": 1,
+      "with": [
+       "M30",
+       "M31",
+       "M41",
+       "M32",
+       "M33",
+       "M44"
+      ]
+     },
+     {
+      "id": "M59",
+      "c": 0,
+      "r": 2
+     },
+     {
+      "id": "M49",
+      "c": 1,
+      "r": 2,
+      "with": [
+       "M25",
+       "M21",
+       "M42",
+       "M39",
+       "M61"
+      ],
+      "hand": "ESTATE"
+     },
+     {
+      "id": "M13",
+      "c": 2,
+      "r": 2,
+      "with": [
+       "M80",
+       "M56"
+      ]
+     },
+     {
+      "id": "M63",
+      "c": 0,
+      "r": 3,
+      "with": [
+       "M17",
+       "M22"
+      ],
+      "hand": "CLOSED ESTATE"
+     },
+     {
+      "id": "M11",
+      "c": 1,
+      "r": 3,
+      "with": [
+       "M12",
+       "M16",
+       "M37"
+      ]
+     },
+     {
+      "id": "M62",
+      "c": 2,
+      "r": 3
+     },
+     {
+      "id": "M47",
+      "c": 0,
+      "r": 4,
+      "with": [
+       "M77",
+       "M03"
+      ],
+      "hand": "30 YEARS LATER · FLOOR AREA RATIO"
+     },
+     {
+      "id": "M53",
+      "c": 1,
+      "r": 4,
+      "with": [
+       "M50"
+      ],
+      "hand": "PARKING · PILOTI"
+     },
+     {
+      "id": "M73",
+      "c": 2,
+      "r": 4
+     },
+     {
+      "id": "M54",
+      "c": 0,
+      "r": 5
+     },
+     {
+      "id": "M72",
+      "c": 1,
+      "r": 5,
+      "with": [
+       "M09",
+       "M38"
+      ]
+     },
+     {
+      "id": "M74",
+      "c": 2,
+      "r": 5
+     },
+     {
+      "id": "M45",
+      "c": 0,
+      "r": 6
+     },
+     {
+      "id": "M08",
+      "c": 1,
+      "r": 6,
+      "with": [
+       "M75",
+       "M43",
+       "M35",
+       "M34"
+      ],
+      "hand": "84"
+     },
+     {
+      "id": "M55",
+      "c": 0,
+      "r": 7
+     },
+     {
+      "id": "M07",
+      "c": 1,
+      "r": 7
+     },
+     {
+      "id": "M05",
+      "c": 2,
+      "r": 7,
+      "with": [
+       "M06"
+      ],
+      "hand": "VERANDA"
+     },
+     {
+      "id": "M65",
+      "c": 0,
+      "r": 8,
+      "with": [
+       "M46",
+       "M66",
+       "M19"
+      ]
+     },
+     {
+      "id": "M18",
+      "c": 1,
+      "r": 8,
+      "with": [
+       "M23",
+       "M70"
+      ]
+     },
+     {
+      "id": "M67",
+      "c": 2,
+      "r": 8,
+      "with": [
+       "M68",
+       "M69"
+      ],
+      "hand": "SLAB · SOUTH"
+     },
+     {
+      "id": "M71",
+      "c": 0,
+      "r": 9
+     },
+     {
+      "id": "M52",
+      "c": 1,
+      "r": 9
+     },
+     {
+      "id": "M51",
+      "c": 2,
+      "r": 9
+     },
+     {
+      "id": "M76",
+      "c": 0,
+      "r": 10,
+      "with": [
+       "M04"
+      ]
+     },
+     {
+      "id": "M79",
+      "c": 1,
+      "r": 10,
+      "with": [
+       "M14",
+       "M01",
+       "M02"
+      ]
+     },
+     {
+      "id": "M78",
+      "c": 2,
+      "r": 10
+     }
+    ],
+    "edges": [
+     [
+      "M48",
+      "M49",
+      [
+       "PARCELS ARE MERGED",
+       "필지를 합친다"
+      ],
+      1
+     ],
+     [
+      "M48",
+      "M58",
+      [
+       "FEWER HOMES, MORE GROUND EACH",
+       "집은 줄고 한 집의 땅은 는다"
+      ],
+      1
+     ],
+     [
+      "M59",
+      "M49",
+      [
+       "THE LARGER, THE MORE IT HOLDS",
+       "클수록 안에 더 갖는다"
+      ],
+      1
+     ],
+     [
+      "M49",
+      "M13",
+      [
+       "ONE PIECE, MANY HOMES",
+       "한 덩어리에 많은 집"
+      ],
+      2
+     ],
+     [
+      "M59",
+      "M11",
+      [
+       "THE WALL IS A FACILITY",
+       "담장도 시설이다"
+      ],
+      2
+     ],
+     [
+      "M49",
+      "M11",
+      [
+       "CLOSED WITH A BARRIER",
+       "차단기로 닫힌다"
+      ],
+      2
+     ],
+     [
+      "M13",
+      "M62",
+      [
+       "MORE HOMES, WIDER ROAD",
+       "집이 많을수록 넓은 길"
+      ],
+      1
+     ],
+     [
+      "M47",
+      "M63",
+      [
+       "MORE FLOOR AREA FOR RENTAL",
+       "임대를 넣으면 더 준다"
+      ],
+      1
+     ],
+     [
+      "M47",
+      "M53",
+      [
+       "SEEK WHAT IS NOT COUNTED",
+       "세지 않는 자리를 찾는다"
+      ],
+      2
+     ],
+     [
+      "M53",
+      "M73",
+      [
+       "GOES UNDERGROUND, COSTS MORE",
+       "지하로 가면 더 든다"
+      ],
+      1
+     ],
+     [
+      "M53",
+      "M72",
+      [
+       "LARGE SITE: DOWN",
+       "큰 대지: 땅 밑으로"
+      ],
+      1
+     ],
+     [
+      "M53",
+      "M74",
+      [
+       "SMALL PLOT: UNDER THE HOUSE",
+       "작은 필지: 집 밑으로"
+      ],
+      1
+     ],
+     [
+      "M54",
+      "M72",
+      [
+       "60% UNDERGROUND",
+       "지하에 60% 이상"
+      ],
+      1
+     ],
+     [
+      "M45",
+      "M08",
+      [
+       "DRAWN TO THE LINE",
+       "그 선에 맞춰 그린다"
+      ],
+      1
+     ],
+     [
+      "M08",
+      "M07",
+      [
+       "SAME 84, WIDER FRONT",
+       "같은 84, 넓은 앞면"
+      ],
+      1
+     ],
+     [
+      "M07",
+      "M05",
+      [
+       "LONGER FRONT, LONGER BALCONY",
+       "앞면만큼 길어지는 발코니"
+      ],
+      1
+     ],
+     [
+      "M07",
+      "M18",
+      [
+       "WIDE AND THIN: A SLAB",
+       "넓고 얇으면 판상형"
+      ],
+      2
+     ],
+     [
+      "M65",
+      "M18",
+      [
+       "SETBACK AND SPACING",
+       "물러나고 벌린다"
+      ],
+      1
+     ],
+     [
+      "M67",
+      "M18",
+      [
+       "ALL TURN SOUTH",
+       "모두 남쪽을 본다"
+      ],
+      1
+     ],
+     [
+      "M67",
+      "M51",
+      [
+       "ORIENTATION BECOMES A GRADE",
+       "향이 등급이 된다"
+      ],
+      1
+     ],
+     [
+      "M51",
+      "M52",
+      [
+       "ONE FLOOR, ANOTHER PRICE",
+       "한 층마다 다른 값"
+      ],
+      1
+     ],
+     [
+      "M52",
+      "M71",
+      [
+       "CROSSES 1.2 BN WON",
+       "12억 선을 넘는다"
+      ],
+      1
+     ],
+     [
+      "M76",
+      "M79",
+      [
+       "MAY BE TORN DOWN",
+       "헐 수 있게 된다"
+      ],
+      1
+     ],
+     [
+      "M78",
+      "M79",
+      [
+       "CEILING OPENED BY EXCEPTION",
+       "예외로 열리는 상한"
+      ],
+      1
+     ],
+     [
+      "M79",
+      "M48",
+      [
+       "APARTMENTS BECOME WHAT STOOD THERE",
+       "이제 아파트가 ‘전에 있던 것’이 된다"
+      ],
+      1
+     ],
+     [
+      "M49",
+      "M47",
+      [
+       "HELD BY A RATIO",
+       "비율로 묶인다"
+      ],
+      2
+     ],
+     [
+      "M55",
+      "M07",
+      [
+       "NOT COUNTED, SO WIDENED",
+       "세지 않으니 넓힌다"
+      ],
+      2
+     ],
+     [
+      "M53",
+      "M05",
+      [
+       "ANOTHER PLACE NOT COUNTED: THE BALCONY",
+       "세지 않는 자리 또 하나: 발코니"
+      ],
+      1
+     ],
+     [
+      "M18",
+      "M52",
+      [
+       "SAME ESTATE, SAME 84",
+       "같은 단지, 같은 84"
+      ],
+      2
+     ],
+     [
+      "M52",
+      "M79",
+      [
+       "30 YEARS LATER",
+       "30년 뒤"
+      ],
+      2
+     ]
+    ],
+    "back": "M79"
+   }
   }
  ]
 }

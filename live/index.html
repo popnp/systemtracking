@@ -88,6 +88,7 @@ html[lang] #panel .hw.kr{font-size:21px}
 #panel a{color:#151515}
 #panel .x{position:sticky;top:0;float:right;margin:-6px -4px 0 8px;border:0;font-size:18px;padding:2px 6px;background:#fff;z-index:2}
 #panel .x:hover{background:#fff;color:#151515}
+#panel .flw{border-top:1px solid #ddd;padding:8px 34px 8px 0;cursor:pointer;font-size:13px}#panel .flw:hover{background:#f4f4f4}
 #panel .srcl{padding:5px 34px 5px 0}#panel .srcl a{color:inherit;text-decoration:none}
 #walk{position:sticky;top:-14px;z-index:1;background:#fff;gap:10px;align-items:center;margin:-14px -16px 8px;padding:10px 16px 6px;font-family:'NimbusMonoLive','Courier New',monospace;font-size:12.5px}
 #walk button{padding:1px 11px 3px;font-size:17px;line-height:1.1}
@@ -118,8 +119,8 @@ html[lang] #panel .hw.kr{font-size:21px}
   <b>APARTMENT SYSTEM — LIVE MAP · ONGOING</b><br>
   <span class="sub" id="sub">Started from v35</span>
   <div class="btns">
-    <button id="bMap">Map</button>
-    <button id="bLife" title="Only the life sentences stay, and move onto the life circle">A Life</button>
+    <button id="bMap" class="ico" title="Map" aria-label="Map"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6.5" r="3"/><circle cx="18" cy="5.5" r="2.2"/><circle cx="16.5" cy="17.5" r="3.4"/><circle cx="5" cy="18" r="2"/><path d="M9 6.2l6.8-.5M8 8.8l6 6M17.8 7.7l-.6 6.4M7 18l6.1-.3M5.7 9.5L5.2 16"/></svg></button>
+    <button id="bLife" class="ico" title="A Life" aria-label="A Life"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.8"/><path d="M12 8v7M7 11.2h10M12 15l-3.6 6.5M12 15l3.6 6.5"/></svg></button>
     <span class="seg"><button id="bEn" class="nt">ENG</button><button id="bKr" class="nt">KR</button></span>
     <button id="bResetAll" class="ico" aria-label="Reset" title="Reset" style="display:none"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>
     <button id="bLock" class="ico" aria-label="Lock" title="Lock: nothing moves"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path id="bLockP" d="M7 11V7a5 5 0 0 1 9.9-1"/></svg></button>
@@ -1579,7 +1580,7 @@ function showMeasure(id) {
   const ps = new Set(), ns = new Set(S.nodes[m.host] ? [m.host] : []); for (const num of m.nums) S.pieces.forEach((pc, i) => { if (pc.num === num) { ps.add(i); ns.add(pc.n1); ns.add(pc.n2); } });
   highlight(ps, ns);
   openPanel(`<h3>${esc(m.title)}</h3>${/^\d/.test(m.n || '') ? `<div class="k">${esc(m.n)}</div>` : ''}${RING && RING.on ? '' : formSVG(m)}` +
-    mText(m) + `<div class="sub2"></div>` + m.nums.map(n => relLink(n)).join(''));
+    mText(m) + `<div class="sub2"></div>` + (RING && RING.on && RING.flow ? flowRows(m.id) : '') + m.nums.map(n => relLink(n)).join(''));
 }
 function pathBack(l) {      // 이 선이 닫는 가장 짧은 고리
   if (!S.nodes[l.a] || !S.nodes[l.b]) return null; const out = {}; for (const pc of S.pieces) if (pc.num && pc.n1 !== pc.n2 && pc.style < 3) (out[pc.n1] = out[pc.n1] || []).push(pc.n2);
@@ -1948,18 +1949,39 @@ function showData(id) {          // 펼친 장의 기록을 눌렀을 때: 글�
   openPanel((r.law ? A(r.law.ref, r.law.url) : '') + (r.url ? A(r.src, r.url) : '') + (r.more || []).map(a => A(a.length > 2 && KOD ? a[1] : a[0], a[a.length - 1])).join('') + (d.nums || []).map(n => relLink(n)).join(''));
 }
 const onSheet = () => !!(PSRC && PSRC[0] === 'showData');
-function showSec(i) { if (!RING || !RING.secY) return; view = {k: RING.V1.k, tx: RING.V1.tx, ty: RING.top - RING.secY[i] * RING.V1.k}; applyView(); }
-function ringNest(c, g, hg, hit, T, groups, W) {      // 전에 있던 땅이 위에서 들어오고, 안은 포개지고, 30년 뒤 다시 처음으로 돈다
-  const N = c.nest, tw = e => e.getComputedTextLength(), idx = t => groups.findIndex(q => q.t === t || (KOD && q.t === KOD.misc[t])), n = N.in.length, R = 26, mr = 56, bw = W - mr, ln = (d, w) => el('path', {d, fill: 'none', stroke: S.ink, 'stroke-width': w || 1.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, g), ar = (x, y, dx, dy) => ln(arrowD([x, y], [dx, dy]), 1.4);
-  const cw = bw / n, y0 = 62, top = 104; N.in.forEach(([t, s], i) => { const x = i * cw; T(x, 20, KOD ? KOD.misc[t] || t : t, 19); T(x, 40, KOD ? KOD.misc[s] || s : s, 14, 0.65); ln(`M${(x + 14).toFixed(1)} ${y0 - 10}V${top - 8}`); ar(x + 14, top - 6, 0, 1); hit(x - 4, 0, cw - 4, top - 10, 'csec:0'); });
-  let x = 0, y = top, w = bw; const m = N.boxes.length, hd = 42, ins = 13, H = m * hd + (m - 1) * ins + 26;
-  N.boxes.forEach(([t, s], i) => { const h = H - i * (hd + ins); el('rect', {x: x.toFixed(1), y: y.toFixed(1), width: w.toFixed(1), height: h.toFixed(1), fill: '#fff', stroke: S.ink, 'stroke-width': 1.2}, g); T(x + 11, y + 27, KOD ? KOD.misc[t] || t : t, 21); const e = T(x + w - 11, y + 26, KOD ? KOD.misc[s] || s : s, 14, 0.65); e.setAttribute('text-anchor', 'end'); hit(x, y, w, i === m - 1 ? h : hd, 'csec:' + idx(t)); x += ins; y += hd; w -= 2 * ins; });
-  const b = top + H, yl = b + 44, xr = bw + mr - 14, xm = bw * 0.5; ln(`M${xm} ${b + 6}V${yl - 20}`); ar(xm, yl - 18, 0, 1);
-  const a = T(0, yl + 4, KOD ? KOD.misc[N.loop[0]] || N.loop[0] : N.loop[0], 21), a2 = T(0, yl + 24, KOD ? KOD.misc[N.loop[1]] || N.loop[1] : N.loop[1], 14, 0.65); for (const q of [a, a2]) { q.setAttribute('x', xm.toFixed(1)); q.setAttribute('text-anchor', 'middle'); }
-  const lw = Math.max(tw(a), tw(a2)) / 2 + 14; ln(`M${(xm + lw).toFixed(1)} ${yl}H${xr - R}Q${xr} ${yl} ${xr} ${yl - R}V${top + 20 + R}Q${xr} ${top + 20} ${xr - R} ${top + 20}H${bw + 10}`); ar(bw + 8, top + 20, -1, 0);
-  const v = T(0, 0, KOD ? KOD.misc[N.loop[2]] || N.loop[2] : N.loop[2], 14, 0.65); v.setAttribute('text-anchor', 'middle'); v.setAttribute('transform', `translate(${xr + 13} ${(top + yl) / 2}) rotate(90)`); hit(xm - lw, yl - 18, 2 * lw, 48, 'csec:' + idx(N.last)); hit(xr - 16, top + 20, 40, yl - top - 20, 'csec:0');
-  return yl + 34;
+// 연결선으로 이은 장: 세 줄(규칙 · 지어진 것 · 값과 사람)에 도식을 놓고 원인에서 결과로 화살표. 실선 = 기록이 받치는 것, 점선 = 순서를 이은 것
+function ringFlow(c, lay) {
+  const F = c.flow, tr = v => KOD ? v[1] : v[0], g0 = el('g', {}, lay), ga = el('g', {}, g0), g = el('g', {}, g0), gm = el('g', {}, g0), gt = el('g', {}, g0), hg = el('g', {}, g0), r = stage.getBoundingClientRect(), small = r.width < 720, movers = [], B = {};
+  const wi = world.getCTM().inverse(), fromOf = id => { const q = document.querySelector('#L-sketch g[data-act="meas:' + id + '"]'); if (!q || !q.getCTM()) return null; const mt = wi.multiply(q.getCTM()); return [mt.e, mt.f]; };
+  const T = (p, x, y, t, fs, o) => { const e = el('text', {x: x.toFixed(1), y: y.toFixed(1), 'text-anchor': (o && o.a) || null, 'fill-opacity': (o && o.o) || null, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': o && o.s ? 7 : 0, style: `font-family:${(o && o.f) || NM};font-size:${fs}px;fill:${S.ink}`}, p); e.textContent = t; return e; };
+  const HF = KOD ? "'HandB','Nanum Pen Script',cursive" : memoFont().fam, HS = 28, CG = 200, RG = 150, hands = Object.fromEntries((c.sheet || []).map(q => [q.t, q.hand || []]));
+  const N = F.nodes.map(n => { const m = MEAS.find(q => q.id === n.id), from = fromOf(n.id), e = el('g', {}, gm), b = formBlock(m, e); let h = b[1] + 4; if (m.scope) for (const l of wrapText(m.scope, NM, FCAP, Math.max(b[0], 230)).lines) { T(e, 0, h + 8, l, FCAP, {o: 0.6}); h += 15; } if ((n.with || []).length) { T(e, 0, h + 12, '+ ' + n.with.length, 15); h += 18; }
+    const H = n.hand ? (hands[n.hand] || []).flatMap(hd => [...wrapText(KOD ? hd.ko : hd.en || hd.ko, HF, HS, 400).lines, null]) : [], hh = H.reduce((a, l) => a + (l ? HS * 1.14 : 8), H.length ? 12 : 0); return {n, m, e, from, w: Math.max(b[0], m.scope ? 230 : 0, H.length ? 380 : 0), h, H, hh}; });
+  const CW = [0, 1, 2].map(i => Math.max(...N.filter(q => q.n.c === i).map(q => q.w))), CX = [CW[0] / 2, CW[0] + CG + CW[1] / 2, CW[0] + CW[1] + 2 * CG + CW[2] / 2], WW = CX[2] + CW[2] / 2, rows = [...new Set(N.map(q => q.n.r))].sort((a, b) => a - b), secY = [];
+  F.cols.forEach((t, i) => { const e = T(g, CX[i], 0, tr(t), 30, {a: 'middle'}); el('path', {d: `M${CX[i] - CW[i] / 2} 16H${CX[i] + CW[i] / 2}`, stroke: S.ink, 'stroke-width': 1.2}, g); });
+  let y = 86; for (const k of rows) { const row = N.filter(q => q.n.r === k), rh = Math.max(...row.map(q => q.h + q.hh)); secY.push(y - 40); for (const q of row) { const x = CX[q.n.c] - q.w / 2; let yy = y; q.H.forEach(l => { if (l) { yy += HS * 1.14; T(g, x, yy - 6, l, HS, {f: HF}); } else yy += 8; }); q.e.setAttribute('transform', `translate(${x.toFixed(1)} ${(y + q.hh).toFixed(1)})`); B[q.n.id] = {x, y, w: q.w, h: q.h + q.hh, fy: y + q.hh, r: k, c: q.n.c}; movers.push({e: q.e, from: q.from, to: [x, y + q.hh]}); const z = el('rect', {x: (x - 8).toFixed(1), y: (y - 4).toFixed(1), width: (q.w + 16).toFixed(1), height: (q.h + q.hh + 10).toFixed(1), class: 'lifestop'}, hg); z.dataset.lact = 'cmeas:' + q.n.id; } y += rh + RG; }
+  const HT = y - RG;
+  for (const [a, b, v, st] of F.edges) {
+    const A = B[a], Z = B[b], ac = A.x + A.w / 2, zc = Z.x + Z.w / 2, ls = wrapText(tr(v), NM, 16, 168).lines, line = (d, e, u) => { el('path', {d, fill: 'none', stroke: S.ink, 'stroke-width': LW, 'stroke-dasharray': st === 2 ? DASH : null}, ga); el('path', {d: arrowD(e, u), fill: 'none', stroke: S.ink, 'stroke-width': LW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, ga); }, put = (x, y, an) => ls.forEach((l, i) => T(gt, x, y + i * 19, l, 16, {a: an, s: 1}));
+    if (st === 3 || a === F.back) { const X = WW + 70, y0 = A.y + A.h + 64, yt = -70; line(`M${ac} ${A.y + A.h + 16}V${y0 - 24}Q${ac} ${y0} ${ac + 24} ${y0}H${X - 24}Q${X} ${y0} ${X} ${y0 - 24}V${yt + 24}Q${X} ${yt} ${X - 24} ${yt}H${zc + 24}Q${zc} ${yt} ${zc} ${yt + 22}V-34`, [zc, -34], [0, 1]); put((X + zc) / 2, yt - 12 - (ls.length - 1) * 19, 'middle'); put((ac + X) / 2, y0 - 12 - (ls.length - 1) * 19, 'middle'); }
+    else if (A.r === Z.r) { const d = Math.sign(Z.x - A.x), x0 = d > 0 ? A.x + A.w + 14 : A.x - 14, x1 = d > 0 ? Z.x - 16 : Z.x + Z.w + 16, yy = Math.max(A.fy, Z.fy) + Math.min(A.h - (A.fy - A.y), Z.h - (Z.fy - Z.y)) * 0.45; line(`M${x0} ${yy}H${x1}`, [x1, yy], [d, 0]); put((x0 + x1) / 2, yy - 12 - (ls.length - 1) * 19, 'middle'); }
+    else if (Math.abs(A.r - Z.r) === 1 && A.c === Z.c) { const dn = Z.r > A.r, y0 = dn ? A.y + A.h + 16 : A.y - 14, y1 = dn ? Z.y - 18 : Z.y + Z.h + 20, x = Math.max(A.x, Z.x) + Math.min(A.w, Z.w) * 0.3; line(`M${x} ${y0}V${y1}`, [x, y1], [0, dn ? 1 : -1]); const top = Math.min(...Object.values(B).filter(q => q.r === Math.max(A.r, Z.r)).map(q => q.y)); put(x + 14, top - RG / 2 - (ls.length - 1) * 9.5 + 5, 'start'); }
+    else if (Math.abs(A.r - Z.r) === 1) { const y0 = A.y + A.h + 16, y1 = Z.y - 18, ym = Z.y - RG * 0.42, x0 = ac + (zc > ac ? 1 : -1) * A.w * 0.36, x1 = zc - (zc > ac ? 1 : -1) * Z.w * 0.36, d = Math.sign(x1 - x0), q = Math.min(22, y1 - ym); line(`M${x0} ${y0}V${ym - q}Q${x0} ${ym} ${x0 + d * q} ${ym}H${x1 - d * q}Q${x1} ${ym} ${x1} ${ym + q}V${y1}`, [x1, y1], [0, 1]); put((x0 + x1) / 2 - 48, ym - 10 - (ls.length - 1) * 19, 'middle'); }
+    else { const L1 = Z.c <= A.c, d = L1 ? -1 : 1, gx = L1 ? CX[Z.c] + CW[Z.c] / 2 + 40 : CX[Z.c] - CW[Z.c] / 2 - 56, y0 = A.y + A.h - 24, y1 = Z.fy + (L1 ? 26 : 10), x1 = L1 ? Z.x + Z.w + 16 : Z.x - 16; line(`M${L1 ? A.x - 14 : A.x + A.w + 14} ${y0}H${gx - d * 22}Q${gx} ${y0} ${gx} ${y0 + 22}V${y1 - 22}Q${gx} ${y1} ${gx + d * 22} ${y1}H${x1}`, [x1, y1], [d, 0]); put(gx + (L1 ? 12 : -12), (y0 + y1) / 2, L1 ? 'start' : 'end'); }
+  }
+  const top = small ? 96 : 104, b2 = {x: -20, y: -130, width: WW + 130, height: HT + 160}, k0 = small ? (r.width - 30) / Math.min(CW[1] + 20, 480) : Math.min(0.8, (r.width - 50) / b2.width), ka = Math.min((r.width - 30) / b2.width, (r.height - top - 20) / b2.height);
+  RING = {c, on: false, secY, top, movers, gf: g, flow: {B, order: F.nodes.map(q => q.id)}, V0: {...view}, V1: {k: k0, tx: small ? r.width / 2 - CX[1] * k0 : 25 - b2.x * k0, ty: top + 46 * k0 + (small ? 14 : 70)}, all: {k: ka, tx: r.width / 2 - (b2.x + b2.width / 2) * ka, ty: top - b2.y * ka}};
 }
+function flowGo(id) {      // 연결선을 따라 그 도식으로: 창을 열고 화면을 옮긴다
+  const q = RING && RING.flow && RING.flow.B[id]; if (!q) return; showMeasure(id); const r = stage.getBoundingClientRect(), mob = r.width < 720, pr = $('panel').getBoundingClientRect(), W = mob ? r.width : pr.left - r.left, k = Math.min(RING.V1.k, (W - 24) / q.w);
+  viewTo({k, tx: W / 2 - (q.x + q.w / 2) * k, ty: RING.top + 16 - q.y * k}, 450);
+}
+function flowRows(id) {     // 창 안의 앞과 뒤: 무엇에서 왔고 무엇이 되나
+  const F = RING.c.flow, n = F.nodes.find(q => q.id === id); if (!n) return ''; const t = i => MEAS.find(m => m.id === i).title, row = (i, v, to) => `<div class="flw" data-flow="${i}"><span class="nt">${to ? '→' : '←'}</span> <span class="nt">${esc(KOD ? v[1] : v[0])}</span><div class="en">${esc(t(i))}</div></div>`;
+  return F.edges.filter(e => e[1] === id).map(e => row(e[0], e[2], false)).join('') + F.edges.filter(e => e[0] === id).map(e => row(e[1], e[2], true)).join('') + (n.with || []).map(i => measCard(MEAS.find(m => m.id === i))).join('');
+}
+$('pBody').addEventListener('click', ev => { const q = ev.target.closest('.flw'); if (q) flowGo(q.dataset.flow); });
+function showSec(i) { if (!RING || !RING.secY) return; view = {k: RING.V1.k, tx: RING.V1.tx, ty: RING.top - RING.secY[i] * RING.V1.k}; applyView(); }
 function ringSheet(c, lay) {        // 물리적 환경: 말 하나, 그 말을 받치는 자료, 그 아래 잰 도식
   const g0 = el('g', {}, lay), g = el('g', {}, g0), gm = el('g', {}, g0), hg = el('g', {}, g0), r = stage.getBoundingClientRect(), small = r.width < 720, movers = [];
   const wi = world.getCTM().inverse(), fromOf = id => { const q = document.querySelector('#L-sketch g[data-act="meas:' + id + '"]'); if (!q || !q.getCTM()) return null; const mt = wi.multiply(q.getCTM()); return [mt.e, mt.f]; };
@@ -1971,7 +1993,7 @@ function ringSheet(c, lay) {        // 물리적 환경: 말 하나, 그 말을 
   const wmax = Math.max(...blocks.flat().map(q => q.w)), k0 = small ? (r.width - 36) / (wmax + 8) : 0.66, WC = small ? wmax + 8 : Math.max(wmax, (r.width - 70) / k0), GX = 54, GY = 46;
   let y = 0, ix = 0; const secY = [];
   if (c.hand && c.hand.length) { const LS = c.hand.flatMap(hd => [...wrapText(KOD ? hd.ko : hd.en || hd.ko, HF, HS, Math.min(small ? wmax : WC, 780)).lines, null]); let yy = -22 - LS.length * HS * 1.16; for (const l of LS) { if (l) { const e = el('text', {x: 0, y: yy.toFixed(1), style: `font-family:${HF};font-size:${HS}px;fill:${S.ink}`}, g); e.textContent = l; yy += HS * 1.16; } else yy += 10; } }
-  if (c.nest) y = ringNest(c, g, hg, hit, T, groups, small ? wmax : Math.min(WC, 760)); else groups.forEach((q, i) => { const e = T(ix, y + 30, q.t, 32), w = e.getComputedTextLength(); if (!small && ix > 0 && ix + w > WC) { ix = 0; y += 50; e.setAttribute('x', 0); e.setAttribute('y', y + 30); } hit(ix - 6, y, w + 12, 40, 'csec:' + i); if (small) y += 46; else ix += w + 46; });
+  groups.forEach((q, i) => { const e = T(ix, y + 30, q.t, 32), w = e.getComputedTextLength(); if (!small && ix > 0 && ix + w > WC) { ix = 0; y += 50; e.setAttribute('x', 0); e.setAttribute('y', y + 30); } hit(ix - 6, y, w + 12, 40, 'csec:' + i); if (small) y += 46; else ix += w + 46; });
   y += small ? 40 : 96;
   groups.forEach((q, gi) => {
     secY.push(y - 8); const he = T(0, y + 30, KOD ? KOD.misc[q.t] || q.t : q.t, 32), hw = he.getComputedTextLength(); if (hw > WC) he.style.fontSize = (32 * WC / hw).toFixed(1) + 'px'; el('path', {d: `M0 ${y + 44}H${WC.toFixed(0)}`, stroke: S.ink, 'stroke-width': 1.2}, g); y += 78;
@@ -1990,6 +2012,7 @@ function ringSheet(c, lay) {        // 물리적 환경: 말 하나, 그 말을 
 function ringBuild(c) {
   if (!L.ring || !L.ring.isConnected) L.ring = el('g', {id: 'L-ring'}, world);
   const lay = L.ring; lay.innerHTML = ''; lay.style.display = ''; lay.style.opacity = 0;
+  if (c.flow) { ringFlow(c, lay); koWalk(lay); return; }
   if (c.sheet) { ringSheet(c, lay); koWalk(lay); return; }
   if (c.place) { ringPlace(c, lay); koWalk(lay); return; }
   if (c.band) { ringBand(c, lay); return; }
@@ -2051,7 +2074,7 @@ function ringApply(t) {
 function ringCleanup() {
   for (const q of ringLayers()) { q.style.opacity = ''; q.style.display = q === L.sketch && !SKON ? 'none' : ''; }
   L.hits.style.pointerEvents = ''; if (L.ring) { L.ring.innerHTML = ''; L.ring.style.display = 'none'; }
-  if (RING) { const b = $('bC_' + RING.c.id); if (b) { b.textContent = RING.c.button; b.classList.remove('on'); } if (RING.c.hidden && location.hash === '#' + RING.c.id) history.replaceState(null, '', location.pathname); }
+  if (RING) { const b = $('bC_' + RING.c.id); if (b) { if (!RING.c.icon) b.textContent = RING.c.button; b.classList.remove('on'); } if (RING.c.hidden && location.hash === '#' + RING.c.id) history.replaceState(null, '', location.pathname); }
   if (RING && RING.c.id === 'env' && ENVST === 2) ENVST = 0;
   RING = null; RING_T = 0; if (typeof tabSync === 'function' && CIRCS.length) tabSync();   // 펼친 것에서 돌아온 뒤에도 지금 보는 단추가 검게
 }
@@ -2118,10 +2141,11 @@ function printRing(id) {
   $('print').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" width="${Wpt.toFixed(2)}pt" height="${Hpt.toFixed(2)}pt">` + new XMLSerializer().serializeToString(g).replace(/ xmlns="http:\/\/www\.w3\.org\/2000\/svg"/, '') + '</svg>';
   setTimeout(() => window.print(), 60);
 }
+const ENVICO = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21.5h18M6 21.5V3h12v18.5M10.3 21.5v-4h3.4v4M9.5 6.7h.01M14.5 6.7h.01M9.5 10.2h.01M14.5 10.2h.01M9.5 13.7h.01M14.5 13.7h.01"/></svg>`;
 function ringButtons() {
   for (const c of CIRCS) {
     if (c.hidden || $('bC_' + c.id)) continue;
-    const b = document.createElement('button'); b.id = 'bC_' + c.id; b.textContent = c.button; b.title = c.hint || ''; b.onclick = () => { if (SWITCHING) return; if (c.id === 'env') { if (!ENVST) envStep(1); } else if (!(RING && RING.c.id === c.id && RING.on)) ringToggle(c.id); }; $('bLife').after(b);
+    const b = document.createElement('button'); b.id = 'bC_' + c.id; if (c.icon) { b.className = 'ico'; b.innerHTML = ENVICO; b.title = c.button; b.setAttribute('aria-label', c.button); } else { b.textContent = c.button; b.title = c.hint || ''; } b.onclick = () => { if (SWITCHING) return; if (c.id === 'env') { if (!ENVST) envStep(1); } else if (!(RING && RING.c.id === c.id && RING.on)) ringToggle(c.id); }; $('bLife').after(b);
     const a = document.createElement('a'); a.href = '#'; a.dataset.pdf = 'ring:' + c.id; a.textContent = c.button; const m = $('pdfMenu'), lf = m.querySelector('[data-pdf="life"]'); lf.after(a); lf.after(document.createElement('br'));
   }
 }
@@ -2294,6 +2318,7 @@ function walkTo(st, k) {
 function walkCtx() {
   if ($('panel').style.display !== 'block' || !PSRC || !S) return null;
   if (PSRC[0] === 'showPiece') { const L0 = loopLines(PSRC[1]), k = L0.indexOf(PSRC[1]); return L0.length > 1 && k >= 0 ? {n: k + 1, N: L0.length, go: d => { const i = L0[(k + d + L0.length) % L0.length], pc = S.pieces[i]; showPiece(i); fitNodes([pc.n1, pc.n2]); }} : null; }
+  if (PSRC[0] === 'showMeasure' && RING && RING.on && RING.flow) { const O = RING.flow.order, k = O.indexOf(PSRC[1]); return k < 0 ? null : {n: k + 1, N: O.length, go: d => flowGo(O[(k + d + O.length) % O.length])}; }
   const st = walkStops(); if (!st.length) return null;
   let k = st.findIndex(q => (q.hw || q.rows[0]).classList.contains('cur')); if (k < 0) for (let i = st.length - 1; i >= 0 && k < 0; i--) if (st[i].rows.some(r => r.classList.contains('open'))) k = i;
   return {n: k + 1, N: st.length, go: d => walkTo(st, k < 0 ? (d > 0 ? 0 : st.length - 1) : Math.max(0, Math.min(st.length - 1, k + d)))};
