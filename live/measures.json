@@ -3151,6 +3151,1071 @@
     ]
    ],
    "long": true
+  },
+  {
+   "id": "M57",
+   "host": "SK_PARCEL",
+   "nums": [
+    "I–3"
+   ],
+   "title": "BUNDANG BEFORE THE NEW TOWN · 100 CELLS OF LAND",
+   "kind": "mosaic",
+   "g": {
+    "items": [
+     {
+      "t": "PADDY 36",
+      "n": 36,
+      "p": "paddy"
+     },
+     {
+      "t": "FIELD 33",
+      "n": 33,
+      "p": "field"
+     },
+     {
+      "t": "FOREST 23",
+      "n": 23,
+      "p": "forest"
+     },
+     {
+      "t": "OTHER 8",
+      "n": 8,
+      "p": ""
+     }
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": ""
+  },
+  {
+   "id": "M58",
+   "host": "SK_PARCEL",
+   "nums": [
+    "E–1"
+   ],
+   "title": "HANNAM 3 · THE GROUND BEHIND ONE HOME",
+   "kind": "sq",
+   "g": {
+    "k": 15,
+    "gap": 70,
+    "items": [
+     {
+      "a": 46,
+      "dots": 84,
+      "l": [
+       "BEFORE · 46 m²",
+       "8,373 HOUSEHOLDS"
+      ]
+     },
+     {
+      "a": 65,
+      "dots": 60,
+      "l": [
+       "AFTER · 65 m²",
+       "5,970 HOMES"
+      ]
+     }
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": "",
+   "scope": "SMALL SQUARE = 100 HOMES"
+  },
+  {
+   "id": "M59",
+   "host": "SK_PARCEL",
+   "nums": [
+    "U–1"
+   ],
+   "title": "WHAT AN ESTATE MUST HOLD INSIDE",
+   "kind": "sq",
+   "g": {
+    "k": 1.9,
+    "gap": 14,
+    "items": [
+     {
+      "a": 250,
+      "b": 1,
+      "l": [
+       "100 HOMES",
+       "250 m²"
+      ]
+     },
+     {
+      "a": 750,
+      "b": 1,
+      "l": [
+       "300 HOMES",
+       "750 m²"
+      ]
+     },
+     {
+      "a": 1250,
+      "b": 1,
+      "l": [
+       "500 HOMES",
+       "1,250 m²"
+      ]
+     },
+     {
+      "a": 2500,
+      "b": 1,
+      "l": [
+       "1,000 HOMES",
+       "2,500 m²"
+      ]
+     },
+     {
+      "a": 4500,
+      "b": 1,
+      "l": [
+       "2,000 HOMES",
+       "4,500 m²"
+      ]
+     }
+    ],
+    "foot": [
+     "FROM 300 HOMES: SENIORS’ ROOM, PLAYGROUND, NURSERY",
+     "FROM 500: + SPORTS, SMALL LIBRARY, AFTER-SCHOOL CARE"
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": ""
+  },
+  {
+   "id": "M60",
+   "host": "SK_PARCEL",
+   "nums": [],
+   "title": "SEOUL’S 14 APARTMENT DISTRICTS",
+   "kind": "within",
+   "g": {
+    "a": 11.2,
+    "b": 605.2,
+    "l": [
+     "SEOUL 605 km²",
+     "BLACK: 11.2 km²"
+    ],
+    "r": [
+     "208 ESTATES",
+     "149,684 HOMES"
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": ""
+  },
+  {
+   "id": "M61",
+   "host": "SK_PARCEL",
+   "nums": [],
+   "title": "ONE PERSON’S GROUND",
+   "kind": "sq",
+   "g": {
+    "k": 8,
+    "gap": 14,
+    "items": [
+     {
+      "a": 4.77,
+      "b": 1,
+      "l": [
+       "4.77",
+       "PARK, 2005"
+      ]
+     },
+     {
+      "a": 9,
+      "l": [
+       "9",
+       "WHO LINE"
+      ]
+     },
+     {
+      "a": 11.79,
+      "b": 1,
+      "l": [
+       "11.79",
+       "CITY’S 2023"
+      ]
+     },
+     {
+      "a": 40,
+      "b": 1,
+      "l": [
+       "40",
+       "KOREA"
+      ]
+     },
+     {
+      "a": 460,
+      "l": [
+       "460",
+       "FINLAND"
+      ]
+     }
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": "",
+   "scope": "m² PER PERSON: PARK AND URBAN FOREST, THEN RESIDENTIAL LAND"
+  },
+  {
+   "id": "M62",
+   "host": "SK_PARCEL",
+   "nums": [
+    "B–2"
+   ],
+   "title": "THE ROAD AN ESTATE NEEDS",
+   "kind": "roads",
+   "g": {
+    "items": [
+     {
+      "v": 6,
+      "t": "UNDER 300 HOMES"
+     },
+     {
+      "v": 8,
+      "t": "300–500"
+     },
+     {
+      "v": 12,
+      "t": "500–1,000"
+     },
+     {
+      "v": 15,
+      "t": "1,000–2,000"
+     },
+     {
+      "v": 20,
+      "t": "2,000 OR MORE"
+     }
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": "",
+   "scope": "ACCESS ROAD BY NUMBER OF HOMES, 1994"
+  },
+  {
+   "id": "M63",
+   "host": "SK_PARCEL",
+   "nums": [
+    "G–3"
+   ],
+   "title": "RENTAL HOUSING · OBLIGATION, THEN EXCHANGE",
+   "kind": "multi",
+   "g": {
+    "parts": [
+     {
+      "kind": "mass",
+      "g": {
+       "z": 0.36,
+       "sw": 110,
+       "items": [
+        {
+         "v": 250,
+         "l": "250%",
+         "t": [
+          "NO RENTAL"
+         ]
+        },
+        {
+         "v": 250,
+         "add": 50,
+         "solid": 1,
+         "l": "300%",
+         "t": [
+          "PUBLIC RENTAL"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "kind": "chron",
+      "g": {
+       "w": 392,
+       "yw": 62,
+       "rows": [
+        {
+         "y": "1989.8",
+         "k": "r",
+         "t": "REDEVELOPMENT: SEOUL REQUIRES RENTAL HOMES"
+        },
+        {
+         "y": "2005",
+         "k": "r",
+         "t": "RECONSTRUCTION: RENTAL REQUIRED. REDEVELOPMENT 17%"
+        },
+        {
+         "y": "2009.2",
+         "k": "x",
+         "t": "RECONSTRUCTION: THE DUTY IS REMOVED"
+        },
+        {
+         "y": "2020",
+         "k": "r",
+         "t": "REDEVELOPMENT 20%"
+        },
+        {
+         "y": "",
+         "k": "r",
+         "t": "NOW: 50 POINTS MORE FLOOR AREA FOR PUBLIC RENTAL"
+        },
+        {
+         "y": "",
+         "k": "b",
+         "t": "12 ESTATES IN GWACHEON GIVE THE 50 POINTS UP",
+         "to": 1
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": ""
+  },
+  {
+   "id": "M64",
+   "host": "SK_PARCEL",
+   "nums": [
+    "B–4"
+   ],
+   "title": "ESTATES THAT TOOK THEIR WALLS DOWN",
+   "kind": "dots",
+   "g": {
+    "n": 3351,
+    "fill": 123,
+    "cols": 76,
+    "u": 3.8,
+    "s": 1.3,
+    "l": [
+     "OPENED 2005–2010: 123 ESTATES, 31.8 km OF WALL",
+     "ALL OTHERS",
+     "2005: 2 · 2006: 5 · 2007: 31 · 2008: 21 · 2009–10: 64"
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": "",
+   "scope": "3,351 ESTATES IN SEOUL"
+  },
+  {
+   "id": "M65",
+   "host": "BALCONY",
+   "nums": [
+    "10–c"
+   ],
+   "title": "THE NORTH BOUNDARY CUTS THE BUILDING",
+   "kind": "north",
+   "g": {
+    "b": "BOUNDARY",
+    "h": "½ HEIGHT",
+    "n": "NORTH"
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": ""
+  },
+  {
+   "id": "M66",
+   "host": "BALCONY",
+   "nums": [
+    "10–c"
+   ],
+   "title": "HOW THE SUN ENTERED THE LAW",
+   "kind": "chron",
+   "g": {
+    "w": 392,
+    "yw": 62,
+    "rows": [
+     {
+      "y": "1971",
+      "k": "r",
+      "t": "HEIGHT IS LIMITED FOR SUNLIGHT FOR THE FIRST TIME: RESIDENTIAL ZONES, 8 M"
+     },
+     {
+      "y": "1976",
+      "k": "r",
+      "t": "‘RIGHT TO SUNLIGHT’ ENTERS THE BUILDING ACT"
+     },
+     {
+      "y": "1980",
+      "k": "r",
+      "t": "SETBACK FROM THE NORTH BOUNDARY, MUCH AS NOW"
+     },
+     {
+      "y": "1989.11",
+      "k": "r",
+      "t": "APARTMENTS: 2 UNBROKEN HOURS BETWEEN 9 AND 15 ON THE WINTER SOLSTICE"
+     },
+     {
+      "y": "1993",
+      "k": "r",
+      "t": "PASSED DOWN TO CITY ORDINANCES"
+     },
+     {
+      "y": "2001.9",
+      "k": "r",
+      "t": "BACK IN THE NATIONAL DECREE"
+     }
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": ""
+  },
+  {
+   "id": "M67",
+   "host": "BALCONY",
+   "nums": [
+    "10–2"
+   ],
+   "title": "WHAT THE MARKET RANKS, WHAT THE METER READS",
+   "kind": "compass",
+   "g": {
+    "mark": "mE",
+    "d": [
+     [
+      "north",
+      0,
+      -1
+     ],
+     [
+      "east",
+      1,
+      0
+     ],
+     [
+      "south",
+      0,
+      1
+     ],
+     [
+      "west",
+      -1,
+      0
+     ]
+    ],
+    "items": [
+     {
+      "t": "ORDER THE MARKET REPEATS",
+      "r": {
+       "S": 1,
+       "SE": 2,
+       "E": 3,
+       "SW": 4,
+       "W": 5,
+       "N": 6
+      }
+     },
+     {
+      "t": "LEAST HEATING USED FIRST",
+      "r": {
+       "S": 1,
+       "SW": 2,
+       "SE": 3,
+       "W": 4,
+       "E": 5
+      }
+     }
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": "",
+   "scope": "RIGHT: HAEUNDAE, BUSAN, HEAT METERS BY HOME"
+  },
+  {
+   "id": "M68",
+   "host": "BALCONY",
+   "nums": [
+    "10–2"
+   ],
+   "title": "MUST IT FACE SOUTH? · 704 BUYERS",
+   "kind": "mosaic",
+   "g": {
+    "items": [
+     {
+      "t": "MUST FACE SOUTH 35.8",
+      "n": 36,
+      "p": "solid"
+     },
+     {
+      "t": "NOT IF THE VIEW IS GOOD 42.6",
+      "n": 43,
+      "p": "line"
+     },
+     {
+      "t": "OTHER 21.6",
+      "n": 21,
+      "p": ""
+     }
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": ""
+  },
+  {
+   "id": "M69",
+   "host": "BALCONY",
+   "nums": [
+    "10–2"
+   ],
+   "title": "SHADOW ON THE SHORTEST DAY",
+   "kind": "shade",
+   "g": {
+    "items": [
+     {
+      "rot": 0,
+      "v": 51,
+      "t": "FACING SOUTH",
+      "l": "51% IN SHADOW"
+     },
+     {
+      "rot": -45,
+      "v": 39,
+      "t": "FACING SOUTH-EAST",
+      "l": "39% IN SHADOW"
+     }
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": "",
+   "scope": "COURTYARD LAYOUT, BUSAN, FLAT GROUND"
+  },
+  {
+   "id": "M70",
+   "host": "BALCONY",
+   "nums": [
+    "10–4"
+   ],
+   "title": "HOW MUCH OF THE WALL MAY BE BALCONY",
+   "kind": "facade",
+   "g": {
+    "items": [
+     {
+      "v": 0.7,
+      "t": "JUN 2008",
+      "l": "70% OF THE WALL"
+     },
+     {
+      "v": 1,
+      "t": "OCT 2010",
+      "l": "GOOD DESIGN: NO LIMIT"
+     }
+    ],
+    "f": "ELEVATION: 40 OF 100 CELLS MUST BE WALL"
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": ""
+  },
+  {
+   "id": "M71",
+   "host": "HOLDTAX",
+   "nums": [
+    "07–5"
+   ],
+   "title": "WHAT SWITCHES ON ALONG THE OFFICIAL PRICE",
+   "kind": "axis",
+   "g": {
+    "max": 17,
+    "ticks": [
+     9,
+     12,
+     14
+    ],
+    "tl": {
+     "9": "9",
+     "12": "12",
+     "14": "14"
+    },
+    "rows": [
+     {
+      "t": "COMPREHENSIVE TAX · SEVERAL HOMES",
+      "a": 9,
+      "b": 17
+     },
+     {
+      "t": "COMPREHENSIVE TAX · ONE HOME",
+      "a": 12,
+      "b": 17
+     },
+     {
+      "t": "ONE HOME, LIVED IN · PASSED 2 DEC 2026",
+      "a": 14,
+      "b": 17
+     },
+     {
+      "t": "HOUSING PENSION OPEN",
+      "a": 0,
+      "b": 12,
+      "o": 1
+     }
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": "",
+   "scope": "OFFICIAL PRICE, ₩100 MILLION"
+  },
+  {
+   "id": "M72",
+   "host": "SK_PARK",
+   "nums": [
+    "B–16",
+    "B–17"
+   ],
+   "title": "GREEN ON TOP, CARS BELOW",
+   "kind": "era",
+   "g": {
+    "items": [
+     {
+      "t": "BUILT IN THE 1980s",
+      "g": 19.9,
+      "up": 32,
+      "dn": 0,
+      "l": "GREEN 19.9% · 32 CARS"
+     },
+     {
+      "t": "BUILT IN THE 1990s",
+      "g": 21.1,
+      "up": 29,
+      "dn": 48,
+      "l": "GREEN 21.1% · 77 CARS"
+     },
+     {
+      "t": "BUILT SINCE 2000",
+      "g": 36.6,
+      "up": 0,
+      "dn": 131,
+      "l": "GREEN 36.6% · 131 CARS"
+     }
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": "",
+   "scope": "CARS PER 100 HOMES · RULE: 100 · 1990s SPLIT AS IN M50"
+  },
+  {
+   "id": "M73",
+   "host": "SK_PARK",
+   "nums": [
+    "B–16"
+   ],
+   "title": "THE ROOM ONE CAR TAKES",
+   "kind": "sq",
+   "g": {
+    "k": 13,
+    "gap": 22,
+    "items": [
+     {
+      "a": 31.1,
+      "car": 1,
+      "l": [
+       "31.1 m²",
+       "SOME CARS ABOVE"
+      ]
+     },
+     {
+      "a": 37.6,
+      "car": 1,
+      "l": [
+       "37.6 m²",
+       "ALL UNDERGROUND"
+      ]
+     },
+     {
+      "a": 84,
+      "l": [
+       "84 m²",
+       "ONE HOME"
+      ]
+     }
+    ],
+    "foot": [
+     "NO CARS ABOVE GROUND: GARAGE FRAME COSTS 13–20% MORE"
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": ""
+  },
+  {
+   "id": "M74",
+   "host": "SK_PARK",
+   "nums": [
+    "B–16"
+   ],
+   "title": "THE GROUND FLOOR OF A SMALL PLOT",
+   "kind": "piloti",
+   "g": {
+    "c": "STAIR CORE",
+    "p": "COLUMNS",
+    "k": "5 CARS",
+    "s": "STREET",
+    "o": "FLOOR ABOVE"
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": "",
+   "scope": "STALL 2.5 × 5 m. LAYOUT DRAWN HERE"
+  },
+  {
+   "id": "M75",
+   "host": "BALCONY",
+   "nums": [
+    "N–1"
+   ],
+   "title": "100 NEW HOMES",
+   "kind": "mosaic",
+   "g": {
+    "items": [
+     {
+      "t": "85 m² OR LESS 90.6",
+      "n": 91,
+      "p": "solid"
+     },
+     {
+      "t": "OVER 85 m² 9.4",
+      "n": 9,
+      "p": ""
+     }
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": "",
+   "scope": "1,328,743 HOMES OCCUPIED 2021–2025"
+  },
+  {
+   "id": "M76",
+   "host": "SK_PARCEL",
+   "nums": [
+    "03–4",
+    "03–2"
+   ],
+   "title": "ESTATES THAT TURN 30 IN 2027",
+   "kind": "dots",
+   "g": {
+    "n": 279,
+    "fill": 35,
+    "cols": 31,
+    "u": 9,
+    "s": 2.6,
+    "l": [
+     "ALREADY AT 300% OR MORE: 35 ESTATES, 14,469 HOMES",
+     "THE REST"
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": "",
+   "scope": "279 ESTATES, 54,470 HOMES, SEOUL"
+  },
+  {
+   "id": "M77",
+   "host": "SK_PARCEL",
+   "nums": [
+    "U–3"
+   ],
+   "title": "WHO LOWERED IT, WHO OBJECTED",
+   "kind": "chron",
+   "g": {
+    "w": 392,
+    "yw": 62,
+    "rows": [
+     {
+      "y": "2000.5",
+      "k": "r",
+      "t": "SEOUL PROPOSES 300% FOR CLASS 3"
+     },
+     {
+      "y": "",
+      "k": "b",
+      "t": "REBUILDING ASSOCIATIONS AND BUILDERS OBJECT",
+      "to": 1
+     },
+     {
+      "y": "2000.6",
+      "k": "r",
+      "t": "SEOUL GOES LOWER: 250%"
+     },
+     {
+      "y": "",
+      "k": "r",
+      "t": "DRAFT ORDINANCE: +50 POINTS FOR CLASSES 2 AND 3"
+     },
+     {
+      "y": "",
+      "k": "x",
+      "t": "SEOUL AND THE MINISTRY: ‘NOT DESIRABLE’",
+      "to": 1
+     },
+     {
+      "y": "2025.5",
+      "k": "r",
+      "t": "SMALL BUILDINGS: UP TO THE LEGAL CEILING FOR 3 YEARS"
+     }
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": ""
+  },
+  {
+   "id": "M78",
+   "host": "SK_PARCEL",
+   "nums": [
+    "U–3"
+   ],
+   "title": "ONE SITE, FIVE CEILINGS",
+   "kind": "mass",
+   "g": {
+    "z": 0.26,
+    "sw": 78,
+    "items": [
+     {
+      "v": 250,
+      "l": "250%",
+      "t": [
+       "SEOUL",
+       "CLASS 3"
+      ]
+     },
+     {
+      "v": 300,
+      "l": "300%",
+      "t": [
+       "NATIONAL",
+       "CEILING"
+      ]
+     },
+     {
+      "v": 400,
+      "dash": 1,
+      "l": "400%",
+      "t": [
+       "IN 1990",
+       ""
+      ]
+     },
+     {
+      "v": 300,
+      "add": 150,
+      "l": "450%",
+      "t": [
+       "SPECIAL",
+       "ACT 2024"
+      ]
+     },
+     {
+      "v": 500,
+      "add": 200,
+      "l": "500–700%",
+      "t": [
+       "NEAR A",
+       "STATION"
+      ]
+     }
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": ""
+  },
+  {
+   "id": "M79",
+   "host": "SK_PARCEL",
+   "nums": [
+    "06–4"
+   ],
+   "title": "WHAT IS TORN DOWN FOR IT",
+   "kind": "multi",
+   "g": {
+    "parts": [
+     {
+      "kind": "dots",
+      "g": {
+       "n": 300,
+       "fill": 170,
+       "cols": 30,
+       "u": 9.4,
+       "s": 2.6,
+       "l": [
+        "170: APARTMENTS → APARTMENTS",
+        "130: LOW-RISE → APARTMENTS"
+       ]
+      }
+     },
+     {
+      "kind": "rows",
+      "g": {
+       "k": 2.4,
+       "items": [
+        {
+         "t": "RECONSTRUCTION: 100 HOMES BECOME 146.8",
+         "v": [
+          100,
+          46.8
+         ],
+         "p": [
+          3,
+          0
+         ],
+         "l": [
+          "100",
+          "+46.8"
+         ]
+        },
+        {
+         "t": "REDEVELOPMENT: 100 BECOME 106",
+         "v": [
+          100,
+          6
+         ],
+         "p": [
+          3,
+          0
+         ],
+         "l": [
+          "100",
+          "+6"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "ENV",
+   "text": "",
+   "n": "",
+   "src": "",
+   "url": "",
+   "note": "",
+   "scope": "300 PROJECTS UNDER WAY, SEOUL"
   }
  ]
 }

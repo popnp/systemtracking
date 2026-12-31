@@ -1047,7 +1047,8 @@
     "q": "주거의 용도로만 쓰이는 면적(이하 “주거전용면적”이라 한다)이 1호(戶) 또는 1세대당 85제곱미터 이하인 주택",
     "ref": "주택법 제2조 제6호 (국민주택규모)",
     "url": "https://www.law.go.kr/법령/주택법/제2조"
-   }
+   },
+   "fig": "M75"
   },
   {
    "id": "D27",
@@ -1063,7 +1064,8 @@
     "q": "건축물의 각 부분을 정북(正北) 방향으로의 인접 대지경계선으로부터 … 띄어 건축하여야 한다",
     "ref": "건축법 시행령 제86조 제1항",
     "url": "https://www.law.go.kr/법령/건축법시행령/제86조"
-   }
+   },
+   "fig": "M65"
   },
   {
    "id": "D28",
@@ -1113,7 +1115,8 @@
     "q": "그 대지의 모든 세대가 동지(冬至)를 기준으로 9시에서 15시 사이에 2시간 이상을 계속하여 일조(日照)를 확보할 수 있는 거리 이상으로 할 수 있다",
     "ref": "건축법 시행령 제86조 제3항 제2호 단서",
     "url": "https://www.law.go.kr/법령/건축법시행령/제86조"
-   }
+   },
+   "fig": "M46"
   },
   {
    "id": "D29",
@@ -1144,7 +1147,8 @@
    ],
    "codes": [
     "C14"
-   ]
+   ],
+   "fig": "M51"
   },
   {
    "id": "D30",
@@ -1172,7 +1176,8 @@
      "실거래 자료에는 향이 없다",
      "https://wikidocs.net/blog/@sinnake_town/29911/"
     ]
-   ]
+   ],
+   "fig": "M67"
   },
   {
    "id": "D31",
@@ -1352,7 +1357,8 @@
    "capko": "1인당 주거용 시가화 면적",
    "src": "OECD Regions and Cities at a Glance 2022",
    "sko": "OECD Regions and Cities at a Glance 2022",
-   "url": "https://oecd.org/en/publications/oecd-regions-and-cities-at-a-glance-2022_14108660-en/full-report/component-17.html"
+   "url": "https://oecd.org/en/publications/oecd-regions-and-cities-at-a-glance-2022_14108660-en/full-report/component-17.html",
+   "fig": "M61"
   },
   {
    "id": "D34",
@@ -1368,7 +1374,8 @@
      "서울시 2019.3.12: 슈퍼블록",
      "https://mediahub.seoul.go.kr/archives/1215283"
     ]
-   ]
+   ],
+   "fig": "M60"
   },
   {
    "id": "D35",
@@ -1384,7 +1391,8 @@
     "q": "세대당 주차대수가 1대(세대당 전용면적이 60제곱미터 이하인 경우에는 0.7대)이상이 되도록",
     "ref": "주택건설기준 등에 관한 규정 제27조 제1항 제1호",
     "url": "https://www.law.go.kr/법령/주택건설기준등에관한규정/제27조"
-   }
+   },
+   "fig": "M72"
   },
   {
    "id": "D36",
@@ -1400,7 +1408,8 @@
     "q": "1층 전부를 필로티 구조로 하여 주차장으로 사용하는 경우에는 필로티 부분을 층수에서 제외하고",
     "ref": "건축법 시행령 별표 1 제2호",
     "url": "https://www.law.go.kr/법령/건축법시행령"
-   }
+   },
+   "fig": "M53"
   },
   {
    "id": "D41",
@@ -1471,7 +1480,8 @@
    ],
    "codes": [
     "C06"
-   ]
+   ],
+   "fig": "M47"
   },
   {
    "id": "D42",
@@ -1513,7 +1523,8 @@
    "url": "https://mobile.newsis.com/view/NISX20261224_0003923559",
    "codes": [
     "C05"
-   ]
+   ],
+   "fig": "M76"
   },
   {
    "id": "D37",
@@ -1578,7 +1589,8 @@
     "q": "관계 법률에 따른 용적률의 상한(이하 이 조에서 “법적상한용적률”이라 한다)까지 건축할 수 있다",
     "ref": "도시 및 주거환경정비법 제54조 제1항 (재건축사업 등의 용적률 완화)",
     "url": "https://www.law.go.kr/법령/도시및주거환경정비법/제54조"
-   }
+   },
+   "fig": "M78"
   },
   {
    "id": "D38",
@@ -1623,7 +1635,8 @@
      "계획 세대수 +46.8%, +6.0%",
      "https://v.daum.net/v/20260725074150551"
     ]
-   ]
+   ],
+   "fig": "M79"
   },
   {
    "id": "D39",
@@ -1644,7 +1657,8 @@
      "분당 이전: 논 36 · 밭 33 · 임야 23%",
      "https://www.hankookilbo.com/news/article/201002090069736019"
     ]
-   ]
+   ],
+   "fig": "M48"
   },
   {
    "id": "D40",
@@ -1689,7 +1703,8 @@
      "1.5m의 연혁: 1988, 2000, 2005",
      "https://koreascience.kr/article/JAKO200617639066742.pdf"
     ]
-   ]
+   ],
+   "fig": "M05"
   },
   {
    "id": "D43",
@@ -1700,7 +1715,8 @@
    "ko": "분당 신도시가 되기 전 그 땅은 논 36%, 밭 33%, 임야 23%, 기타 8%였다. 당시 건설부 장관의 회고다. 그전에는 그린벨트처럼 개발이 금지돼 있었다.",
    "src": "Park Seung, Hankook Ilbo 9 Feb 2010",
    "sko": "박승 회고, 한국일보 2010.2.9",
-   "url": "https://www.hankookilbo.com/news/article/201002090069736019"
+   "url": "https://www.hankookilbo.com/news/article/201002090069736019",
+   "fig": "M57"
   },
   {
    "id": "D44",
@@ -1721,7 +1737,8 @@
      "올림픽파크 포레온 46만㎡",
      "https://www.etoday.co.kr/news/view/2197482"
     ]
-   ]
+   ],
+   "fig": "M49"
   },
   {
    "id": "D45",
@@ -1757,7 +1774,8 @@
      "고건: 1998년 국민회의 후보로 당선",
      "https://www.seoul.co.kr/news/2003/01/22/20030122003001"
     ]
-   ]
+   ],
+   "fig": "M77"
   },
   {
    "id": "D46",
@@ -1806,7 +1824,8 @@
      "2006: 무엇이 문제인가",
      "https://koreascience.kr/article/JAKO200617639066742.pdf"
     ]
-   ]
+   ],
+   "fig": "M55"
   },
   {
    "id": "D47",
@@ -1852,19 +1871,25 @@
     ]
    ],
    "cap": "floor area ratio allowed in Seoul",
-   "capko": "서울에서 받는 용적률"
+   "capko": "서울에서 받는 용적률",
+   "fig": "M63"
   },
   {
    "id": "D48",
    "nums": [
     "U–1"
    ],
-   "text": "Why an estate. Park In-seok’s account: roads, green, a nursery, a seniors’ room, things the public purse would lay, were put inside the estate and sold with it; the buyer pays for them. The rule still reads that way. An estate of 100 homes or more must hold shared facilities in proportion to its homes, 2.5 sq m per home under 1,000: a seniors’ room, a playground, a nursery, sports rooms, a small library. The larger the estate, the more it holds.",
-   "ko": "왜 단지인가. 박인석의 설명은 이렇다. 도로 · 녹지 · 어린이집 · 노인정처럼 공공이 깔아야 할 것을 단지 안에 넣어 함께 팔게 했고, 그 값은 집을 사는 사람이 낸다. 지금 조문도 그렇게 읽힌다. 100세대가 넘는 단지는 세대수에 비례한 넓이의 주민공동시설을 안에 두어야 한다. 1,000세대 미만이면 세대당 2.5㎡다. 경로당, 놀이터, 어린이집, 운동시설, 작은도서관이 그것이다. 단지가 클수록 안에 갖는 것이 많아진다.",
+   "text": "Why an estate. Park In-seok’s account: roads, green, a nursery, a seniors’ room, things the public purse would lay, were put inside the estate and sold with it; the buyer pays for them. The rule still reads that way. An estate of 100 homes or more must hold shared facilities in proportion to its homes, 2.5 sq m per home under 1,000, and 500 sq m plus 2 per home from there: a seniors’ room, a playground, a nursery, sports rooms, a small library. The larger the estate, the more it holds.",
+   "ko": "왜 단지인가. 박인석의 설명은 이렇다. 도로 · 녹지 · 어린이집 · 노인정처럼 공공이 깔아야 할 것을 단지 안에 넣어 함께 팔게 했고, 그 값은 집을 사는 사람이 낸다. 지금 조문도 그렇게 읽힌다. 100세대가 넘는 단지는 세대수에 비례한 넓이의 주민공동시설을 안에 두어야 한다. 1,000세대 미만이면 세대당 2.5㎡, 그 이상이면 500㎡에 세대당 2㎡를 더한다. 경로당, 놀이터, 어린이집, 운동시설, 작은도서관이 그것이다. 단지가 클수록 안에 갖는 것이 많아진다.",
    "src": "Park In-seok, Kyunghyang Shinmun 26 Jul 2013 · Housing Construction Standards",
    "sko": "박인석, 경향신문 2013.7.26 · 주택건설기준 등에 관한 규정",
    "url": "https://www.khan.co.kr/article/201307262134175/amp",
    "more": [
+    [
+     "Art. 55-2 in full",
+     "제55조의2 전문",
+     "https://www.nepla.ai/wiki/주택과-임대차/주택-집합건물/-유권해석-주택건설기준-등에-관한-규정-제55조의2-주민공동시설-zxk9e6wejn7m"
+    ],
     [
      "Art. 55-2 in full",
      "제55조의2 전문",
@@ -1875,7 +1900,8 @@
     "q": "100세대 이상의 주택을 건설하는 주택단지에는 다음 각 호에 따라 산정한 면적 이상의 주민공동시설을 설치하여야 한다",
     "ref": "주택건설기준 등에 관한 규정 제55조의2 제1항",
     "url": "https://www.law.go.kr/법령/주택건설기준등에관한규정/제55조의2"
-   }
+   },
+   "fig": "M59"
   },
   {
    "id": "D49",
@@ -1898,7 +1924,8 @@
      "경향신문 2008.6.6",
      "https://www.khan.co.kr/article/200806060318055"
     ]
-   ]
+   ],
+   "fig": "M70"
   },
   {
    "id": "D51",
@@ -1973,7 +2000,8 @@
    "capko": "100세대당 주차 대수, 조사한 단지",
    "src": "Hong, Jung & Shim, J. Korean Inst. of Landscape Architecture 37(1), 2009",
    "sko": "홍성래 · 정대영 · 심상렬, 한국조경학회지 37(1), 2009",
-   "url": "https://koreascience.kr/article/JAKO200916762902353.pdf"
+   "url": "https://koreascience.kr/article/JAKO200916762902353.pdf",
+   "fig": "M72"
   },
   {
    "id": "D53",
@@ -1996,7 +2024,8 @@
      "아파트 필로티 관련 법규, 2000 · 2003",
      "https://koreascience.kr/article/JAKO201110264496254.pdf"
     ]
-   ]
+   ],
+   "fig": "M53"
   },
   {
    "id": "D54",
@@ -2039,7 +2068,8 @@
      "2014: 지상에 차 없는 단지",
      "https://newstomato.com/ReadNews.aspx?no=496881"
     ]
-   ]
+   ],
+   "fig": "M72"
   },
   {
    "id": "D55",
@@ -2069,7 +2099,8 @@
    "capko": "재건축 진단에서 주거환경의 비중",
    "src": "MOLIT administrative notice 17 Apr 2025, in Kyunghyang Shinmun",
    "sko": "국토교통부 행정예고 2025.4.17, 경향신문",
-   "url": "https://www.khan.co.kr/article/202504172049015"
+   "url": "https://www.khan.co.kr/article/202504172049015",
+   "fig": "M54"
   },
   {
    "id": "D56",
@@ -2105,6 +2136,10 @@
      "주동향별 그림자, 부산 2003",
      "https://koreascience.kr/article/JAKO200311922026176.page?lang=en"
     ]
+   ],
+   "fig": [
+    "M69",
+    "M67"
    ]
   },
   {
@@ -2134,7 +2169,8 @@
    "capko": "704가구, 수도권 · 부산 · 대구 · 대전",
    "src": "Real Estate 114, survey of 20–28 Jun 2005",
    "sko": "부동산114 설문, 2005.6.20~28",
-   "url": "https://www.newswire.co.kr/newsRead.php?no=64675"
+   "url": "https://www.newswire.co.kr/newsRead.php?no=64675",
+   "fig": "M68"
   },
   {
    "id": "D58",
@@ -2145,7 +2181,8 @@
    "ko": "해가 법에 들어온 순서. 1971년: 건축법 시행령이 처음으로 일조를 위해 높이를 묶는다. 주거지역, 8m. 1976년: 건축법에 ‘일조권’이라는 말이 들어온다. 1980년: 정북 쪽 경계에서 물러나는 규정이 지금과 비슷한 꼴이 된다. 1989년 11월: 공동주택에 동짓날 9~15시 사이 이어서 2시간. 1993년: 건축조례로 넘긴다. 2001년 9월: 시행령으로 돌아온다.",
    "src": "Lee Jae-in, Building Law in Pictures (2016), in midasCAD 26 Aug 2021",
    "sko": "이재인, 『그림으로 이해하는 건축법』(2016), 마이다스캐드 2021.8.26",
-   "url": "https://www.midascad.com/cad_archive/arhcitectrule-57"
+   "url": "https://www.midascad.com/cad_archive/arhcitectrule-57",
+   "fig": "M66"
   },
   {
    "id": "D59",
@@ -2185,8 +2222,19 @@
      "Why basement garages are rare in multi-family houses",
      "다가구 · 다세대에 지하주차장이 드문 이유",
      "https://v.daum.net/v/pifNA1gRvF"
+    ],
+    [
+     "Size of a parking stall",
+     "주차 칸의 크기",
+     "https://brunch.co.kr/@ratm820309n85i/511"
+    ],
+    [
+     "A usual plot: 15 × 17 m",
+     "보통의 필지: 15 × 17m",
+     "https://brunch.co.kr/@ratm820309n85i/359"
     ]
-   ]
+   ],
+   "fig": "M74"
   },
   {
    "id": "D60",
@@ -2215,7 +2263,8 @@
    "capko": "차 한 대당 주차장 면적",
    "src": "Kim & Bae (Kolon E&C), Architectural Structure 14(1), 2007",
    "sko": "김진 · 배병호(코오롱건설), 건축구조 14(1), 2007",
-   "url": "https://koreascience.kr/article/JAKO200762680435454.pdf"
+   "url": "https://koreascience.kr/article/JAKO200762680435454.pdf",
+   "fig": "M73"
   },
   {
    "id": "D61",
@@ -2249,7 +2298,8 @@
      "1인당 생활권 도시숲: 4.97㎡ 또는 11.79㎡",
      "https://mediahub.seoul.go.kr/archives/2007517"
     ]
-   ]
+   ],
+   "fig": "M61"
   },
   {
    "id": "D62",
@@ -2289,7 +2339,8 @@
      "2024.12: 5,988세대, 238.2%",
      "https://news.bizwatch.co.kr/article/real_estate/2024/12/24/0005"
     ]
-   ]
+   ],
+   "fig": "M58"
   },
   {
    "id": "D63",
@@ -2339,7 +2390,8 @@
    "capko": "진입도로의 폭",
    "src": "Seoul Shinmun 29 Sep 1994",
    "sko": "서울신문 1994.9.29",
-   "url": "https://www.seoul.co.kr/news/1994/09/29/19940929008001"
+   "url": "https://www.seoul.co.kr/news/1994/09/29/19940929008001",
+   "fig": "M62"
   },
   {
    "id": "D64",
@@ -2417,7 +2469,9 @@
      "67개 행정제도",
      "https://biz.sbs.co.kr/amp/article/20000163040"
     ]
-   ]
+   ],
+   "fig": "M71",
+   "fb": 1
   },
   {
    "id": "D65",
@@ -2467,7 +2521,8 @@
    "capko": "담장을 허문 아파트 단지, 연도별",
    "src": "Seoul Metropolitan Government, open green in apartment estates",
    "sko": "서울특별시 「아파트 열린녹지 조성현황 및 계획」",
-   "url": "https://news.seoul.go.kr/env/archives/527236"
+   "url": "https://news.seoul.go.kr/env/archives/527236",
+   "fig": "M64"
   }
  ]
 }

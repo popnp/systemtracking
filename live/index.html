@@ -993,6 +993,7 @@ function evItem(q) {              // {text, src, url, more, bars, m}
     (q.src ? `<div class="k">${A(q.src, q.url)}</div>` : '') + (q.more || []).map(a => `<div class="k" style="margin-top:1px">${A(a.length > 2 ? (KOD ? a[1] : a[0]) : a[0], a[a.length - 1])}</div>`).join('') +
     (q.m ? `<div class="rel" data-meas="${esc(q.m)}" style="border:0;padding:3px 20px 0 0"><span class="k">${esc(q.m)}</span></div>` : '') + `</div>`;
 }
+const mText = m => evItem({text: m.text, src: m.src, url: m.url, more: m.more}) + DATA.filter(d => [].concat(d.fig || []).includes(m.id)).map(d => evItem({...dataRec(d), bars: d.fb ? d.bars : null, cap: d.fb ? d.cap : null, capko: d.fb ? d.capko : null})).join('');   // 도식의 글: 그 도식이 그린 기록까지
 const dataRec = d => ({text: KOD ? d.ko : d.text, src: KOD ? d.sko : d.src, url: d.url, more: d.more, bars: d.bars, barsko: d.barsko, cap: d.cap, capko: d.capko, law: d.law});
 function recHTML(r) { return evItem({text: r.text, src: r.src, url: r.url, m: r.m}); }
 function ledgerHTML(num) { return (LEDGER.records || []).filter(r => r.num === num).map(recHTML).join(''); }
@@ -1006,10 +1007,10 @@ function lineForms(num, pc) {
 }
 function skForms(l) { const ms = MEAS.filter(m => m.kind !== 'mark' && m.nums.includes(l.id)); return ms.length ? ms : MEAS.filter(m => m.kind !== 'mark' && (m.host === l.a || m.host === l.b)); }
 function codeBox(c) { return `<div class="codebox"><div class="v${c.sign === 'who' ? ' who' : ''}">${esc(c.value)}</div><div class="en">${esc(c.name)}</div><div class="k">${esc(c.by)}</div></div>` + evItem({text: c.text, src: c.src, url: c.url}); }
-function formsHTML(ms) { return ms.slice(0, 2).map(m => `<div class="fig"><div class="en">${esc(m.id)} · ${esc(m.title)}</div>${formSVG(m)}${evItem({text: m.text, src: m.src, url: m.url, more: m.more})}</div>`).join('') + ms.slice(2).map(measCard).join(''); }
+function formsHTML(ms) { return ms.slice(0, 2).map(m => `<div class="fig"><div class="en">${esc(m.id)} · ${esc(m.title)}</div>${formSVG(m)}${mText(m)}</div>`).join('') + ms.slice(2).map(measCard).join(''); }
 function noteHTML(num, skip, pc) {
   const nt = S.notes[num];
-  return DATA.filter(d => (d.nums || []).includes(num) && !(onSheet() && PSRC[1] === d.id) && !(skip && (d.codes || []).includes(skip))).map(d => evItem(dataRec(d))).join('') + (nt && nt.text ? evItem({text: nt.text, src: nt.src === 'no data' ? '' : nt.src, url: nt.url}) : '') + ledgerHTML(num)
+  return DATA.filter(d => (d.nums || []).includes(num) && !d.fig && !(onSheet() && PSRC[1] === d.id) && !(skip && (d.codes || []).includes(skip))).map(d => evItem(dataRec(d))).join('') + (nt && nt.text ? evItem({text: nt.text, src: nt.src === 'no data' ? '' : nt.src, url: nt.url}) : '') + ledgerHTML(num)
     + (skip ? '' : lineCodes(num, pc).map(codeBox).join('') + formsHTML(lineForms(num, pc)));
 }
 function showPiece(pi, label) {
@@ -1343,6 +1344,47 @@ function drawMeasure(m, g, small) {
     W = x - 16; H = hm + (!gate && G.items.length >= 3 ? 34 : 19);
   } else if (K === 'stalls') {
     let y = 0; const w = 14, h = 22; for (const i of G.items) { tx(0, y + 15, i.t); for (let k = 0; k < Math.ceil(i.v); k++) { const f = Math.min(1, i.v - k); P(`M${56 + k * w} ${y + h}V${y}M${56 + (k + 1) * w} ${y + h}V${y}`, 0.9); bx(56 + k * w + 2.5, y + 2, (w - 5) * f, h - 5, true, 0); } tx(56 + 13 * w + 8, y + 15, fmt(i.v)); y += h + 5; } ln(56 + G.rule * w, -4, 56 + G.rule * w, y, 2.2); W = 56 + 13 * w + 42; H = y;
+  } else if (K === 'multi') {     // 도식 여럿을 위아래로
+    let y = 0; for (const p of G.parts) { if (p.t) { tx(0, y + 11, p.t); y += 20; } const e = el('g', {transform: `translate(0 ${y})`}, g), [w, h] = drawMeasure({kind: p.kind, g: p.g}, e); W = Math.max(W, w); y += h + (p.gap == null ? 18 : p.gap); } H = y - 18;
+  } else if (K === 'mosaic') {    // 100칸: 칸 하나 = 1%
+    const u = G.u || 17; let k = 0, ly = 0; const cell = (x, y, p) => { bx(x, y, u, u, p === 'solid', 0.5); if (p === 'paddy') P(`M${x + 3} ${y + u - 4}H${x + u - 3}M${x + u / 2} ${y + u - 4}V${y + 4}M${x + u / 2} ${y + u - 4}L${x + 4} ${y + 6}M${x + u / 2} ${y + u - 4}L${x + u - 4} ${y + 6}`, 0.8); if (p === 'field') for (let a = 1; a < 5; a++) ln(x + a * u / 5, y, x + a * u / 5, y + u, 0.6); if (p === 'forest') P(`M${x + 3} ${y + u - 3}l${u / 2 - 3} ${-u + 6}l${u / 2 - 3} ${u - 6}z`, 0.8); if (p === 'line') for (let a = 1; a < 5; a++) ln(x, y + a * u / 5, x + u, y + a * u / 5, 0.7); };
+    for (const i of G.items) { for (let a = 0; a < i.n; a++, k++) cell((k % 10) * u, Math.floor(k / 10) * u, i.p); const X = 10 * u + 20; cell(X, ly, i.p); tx(X + u + 8, ly + 13, i.t); W = Math.max(W, X + u + 8 + _w(i.t)); ly += u + 8; } H = Math.max(10 * u, ly);
+  } else if (K === 'sq') {        // 넓이를 같은 자로: 정사각형의 넓이 = 그 넓이
+    const z = G.k, sd = i => Math.sqrt(i.a) * z, mh = Math.max(...G.items.map(sd)); let x = 0, dm = 0;
+    for (const i of G.items) { const q = sd(i), y = mh - q; bx(x, y, q, q, i.b, 1.2);
+      if (i.car) { const cw = 2.5 * z, cl = 5 * z, cx = x + (q - cw) / 2, cy = y + (q - cl) / 2; bx(cx, cy, cw, cl, false, 0.8, true); el('rect', {x: cx + cw * 0.14, y: cy + cl * 0.04, width: cw * 0.72, height: cl * 0.92, rx: 4, fill: ink}, g); }
+      i.l.forEach((t, j) => tx(x, mh + 17 + j * 15, t)); let yy = mh + 12 + i.l.length * 15;
+      if (i.dots) { const c = 10, p = 7.4; for (let a = 0; a < i.dots; a++) bx(x + (a % c) * p, yy + 4 + Math.floor(a / c) * p, 5, 5, true, 0); yy += 8 + Math.ceil(i.dots / c) * p; }
+      dm = Math.max(dm, yy); x += Math.max(q, i.dots ? 74 : 0, ...i.l.map(_w)) + (G.gap || 16); }
+    W = x - (G.gap || 16); H = dm + 2; (G.foot || []).forEach(t => { for (const l of wrapText(t, NM, UFS, Math.max(W, 380)).lines) { H += 16; tx(0, H, l); W = Math.max(W, _w(l)); } H += 4; });
+  } else if (K === 'within') {    // 큰 땅 안의 작은 땅, 그것을 키운 것
+    const a = 150, q = Math.sqrt(G.a / G.b) * a, X = a + 70, z = 176, c = 16, r = 13, u = z / c, v = 150 / r; bx(0, 0, a, a, false, 1.2); bx(a - q - 34, 62, q, q, true, 0); ln(a - 34, 62, X, 0, 0.7, true); ln(a - 34, 62 + q, X, 150, 0.7, true); for (let k = 0; k < c * r; k++) bx(X + (k % c) * u + 1, Math.floor(k / c) * v + 1, u - 2, v - 2, true, 0); G.l.forEach((t, j) => tx(0, 168 + j * 15, t)); G.r.forEach((t, j) => tx(X, 168 + j * 15, t)); W = X + z; H = 160 + 15 * Math.max(G.l.length, G.r.length);
+  } else if (K === 'roads') {     // 길의 단면: 같은 자. 차와 사람도 같은 자
+    const z = 12, X = 128; let y = 0; for (const i of G.items) { const w = i.v * z, b = y + 34; tx(0, b - 14, i.t); tx(0, b + 1, i.v + ' m'); ln(X - 8, b, X + w + 8, b, 1.3); ln(X, b, X, y, 2.2); ln(X + w, b, X + w, y, 2.2); const cx = X + w / 2 - 11; el('rect', {x: cx, y: b - 17, width: 21.6, height: 15, rx: 4, fill: ink}, g); bx(cx + 2, b - 4, 4, 4, true, 0); bx(cx + 15.6, b - 4, 4, 4, true, 0); const px = X + 10; el('circle', {cx: px, cy: b - 18, r: 2.4, fill: ink}, g); ln(px, b - 16, px, b - 7, 1.8); ln(px, b - 7, px - 2.6, b, 1.4); ln(px, b - 7, px + 2.6, b, 1.4); y += 50; } W = X + 20 * z + 10; H = y - 10;
+  } else if (K === 'mass') {      // 같은 대지에 쌓은 바닥: 높이 = 용적률
+    const z = G.z || 0.2, bw = 40, sw = G.sw || 74, top = Math.max(...G.items.map(i => i.v + (i.add || 0))) * z + 16; let x = 0, ml = 0;
+    for (const i of G.items) { const h = i.v * z, X = x + (sw - bw) / 2, ha = (i.add || 0) * z; bx(X, top - h, bw, h, false, 1.2, i.dash); for (let q = 10; q < h - 1; q += 10) ln(X, top - q, X + bw, top - q, 0.5); if (ha) { bx(X, top - h - ha, bw, ha, !!i.solid, 1.2, !i.solid); if (!i.solid) for (let q = 5; q < ha - 1; q += 10) ln(X, top - h - q, X + bw, top - h - q, 0.5, true); }
+      ln(x + 3, top, x + sw - 3, top, 1.5); tx(x + sw / 2, top - h - ha - 5, i.l, 'middle'); i.t.forEach((t, j) => tx(x + sw / 2, top + 16 + j * 14, t, 'middle', {fs: 12})); ml = Math.max(ml, i.t.length); x += sw; } W = x; H = top + 6 + ml * 14;
+  } else if (K === 'dots') {      // 점 하나 = 하나
+    const c = G.cols, u = G.u, p = u + (G.s || 1.4); let d1 = '', d0 = ''; for (let k = 0; k < G.n; k++) { const q = `M${((k % c) * p).toFixed(1)} ${(Math.floor(k / c) * p).toFixed(1)}h${u}v${u}h${-u}z`; if (k < G.fill) d1 += q; else d0 += q; } el('path', {d: d1, fill: ink}, g); el('path', {d: d0, fill: 'none', stroke: ink, 'stroke-width': 0.5}, g); W = c * p; H = Math.ceil(G.n / c) * p + 4; G.l.forEach((t, j) => { for (const l of wrapText(t, NM, UFS, Math.max(W, 380)).lines) { H += 15; if (l === wrapText(t, NM, UFS, Math.max(W, 380)).lines[0] && j < 2) bx(0, H - 9, 9, 9, j === 0, 0.7); tx(j < 2 ? 15 : 0, H, l); W = Math.max(W, 15 + _w(l)); } H += 3; });
+  } else if (K === 'north') {     // 정북 쪽 경계에서 물러나는 단면
+    const z = 5, X = 112, top = 212, y = m2 => top - m2 * z, hm = 40; ln(0, top, 372, top, 1.5); ln(X, top + 8, X, 0, 1, true); tx(X, top + 24, G.b, 'middle'); bx(6, y(6), 40, 30, false, 1.1); P(`M2 ${y(6)}L26 ${y(9)}L50 ${y(6)}`, 1.1); const q = `M${X + 1.5 * z} ${top}V${y(10)}H${X + 5 * z}L${X + hm / 2 * z} ${y(hm)}H${X + 40 * z}V${top}z`; el('path', {d: q, fill: '#fff', stroke: ink, 'stroke-width': 1.6}, g);
+    for (let f = 3; f < hm; f += 3) { const l = f <= 10 ? 1.5 : f / 2; ln(X + l * z, y(f), X + 40 * z, y(f), 0.4); } ln(X, y(10), X + 5 * z, y(10), 0.9, true); ln(X, y(30), X + 15 * z, y(30), 1); ln(X, y(30) - 4, X, y(30) + 4); ln(X + 15 * z, y(30) - 4, X + 15 * z, y(30) + 4); tx(X + 5, y(30) - 6, G.h); tx(X - 5, y(10) + 4, '10 m', 'end'); tx(X - 5, y(4.2), '1.5 m', 'end'); ln(X, y(4.7), X + 7.5, y(4.7), 1); P(`M30 14H4M10 9L4 14L10 19`, 1.2); tx(36, 18, G.n); W = 372; H = top + 28;
+  } else if (K === 'compass') {   // 방위마다 순위: 길수록 앞
+    const R = 74, dir = {N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0], SE: [.71, .71], SW: [-.71, .71]}; G.items.forEach((i, n) => { const cx = 92 + n * 206, cy = 116; tx(cx, 11, i.t, 'middle'); el('circle', {cx, cy, r: R, fill: 'none', stroke: ink, 'stroke-width': 0.5, 'stroke-dasharray': '2 3'}, g); for (const [k, v] of Object.entries(i.r)) { const l = R - (v - 1) * 10, [a, b] = dir[k], e = k === G.mark.slice(1); ln(cx, cy, cx + a * (l - 9), cy + b * (l - 9), e ? 5 : 1.6); el('circle', {cx: cx + a * l, cy: cy + b * l, r: 9, fill: e ? ink : '#fff', stroke: ink, 'stroke-width': 1.2}, g); const t = el('text', {x: cx + a * l, y: cy + b * l + 4.5, 'text-anchor': 'middle', style: `font-family:${NM};font-size:12px;fill:${e ? '#fff' : ink}`}, g); t.textContent = v; }
+      G.d.forEach(([t, a, b]) => tx(cx + a * (R + 13), cy + b * (R + 20) + 4, KOD ? t : t[0].toUpperCase(), 'middle', {fs: 12})); }); W = 390; H = 222;
+  } else if (K === 'shade') {     // 마당을 둘러싼 네 동, 놓은 방향 둘. 아래 100칸 = 벽면
+    G.items.forEach((i, n) => { const X = n * 196, cx = X + 80, cy = 56, q = el('g', {transform: `rotate(${i.rot} ${cx} ${cy})`}, g), g1 = g; g = q; bx(cx - 32, cy - 40, 64, 11, false, 1.1); bx(cx - 32, cy + 29, 64, 11, false, 1.1); bx(cx - 43, cy - 27, 11, 54, false, 1.1); bx(cx + 32, cy - 27, 11, 54, false, 1.1); bx(cx - 32, cy - 40, 64, 11, true, 0); g = g1; const u = 14; for (let k = 0; k < 100; k++) bx(X + 10 + (k % 10) * u, 122 + (9 - Math.floor(k / 10)) * u, u - 2, u - 2, k < i.v, k < i.v ? 0 : 0.5); tx(X + 10, 278, i.t); tx(X + 10, 293, i.l); }); P('M188 84V40M183 46L188 40L193 46', 1.1); tx(188, 34, 'N', 'middle'); W = 350; H = 297;
+  } else if (K === 'facade') {    // 위 = 평면의 외벽과 발코니, 아래 = 입면의 벽 40칸
+    G.items.forEach((i, n) => { const X = n * 206, w = 180; tx(X, 11, i.t); bx(X, 24, w, 26, false, 1.4); bx(X, 50, w * i.v, 18, true, 0); if (i.v < 1) { ln(X + w * i.v, 68, X + w, 68, 0.8, true); ln(X + w, 50, X + w, 68, 0.8, true); } tx(X, 86, i.l); }); const u = 18; for (let k = 0; k < 100; k++) { const a = k % 20, b = Math.floor(k / 20), f = [0, 1, 5, 6, 10, 11, 15, 16].includes(a); bx(a * u, 112 + b * u, f ? u : u, u, f, 0.5); } tx(0, 112 + 5 * u + 17, G.f); W = 386; H = 112 + 5 * u + 21;
+  } else if (K === 'axis') {      // 값 하나의 축 위에서 켜지는 것들
+    const X = v => v / G.max * 372; let y = 14; const yb = 14 + G.rows.length * 40; for (const t of G.ticks) { ln(X(t), 0, X(t), yb, 0.7, true); tx(X(t), yb + 15, G.tl[String(t)], 'middle'); } for (const r of G.rows) { const p = el('text', {x: 0, y: y + 10, style: `font-family:${NM};font-size:${UFS}px;fill:${ink};paint-order:stroke;stroke:#fff;stroke-width:5px`}, g); p.textContent = r.t; bx(X(r.a), y + 16, X(r.b) - X(r.a), 8, !r.o, 1); y += 40; } W = 380; H = yb + 19;
+  } else if (K === 'era') {       // 대지 한 줄을 자른 것: 나무 = 녹지의 몫, 칸 = 100세대의 차
+    const w = 372; let y = 0; for (const i of G.items) { tx(0, y + 11, i.t); const b = y + 84, gw = w * i.g / 100; bx(w - 70, y + 6, 44, 78, false, 1.2); for (let q = 14; q < 78; q += 8) ln(w - 70, y + 6 + q - 6, w - 26, y + 6 + q - 6, 0.5); ln(0, b, w, b, 1.5); ln(0, b, gw, b, 5); for (let a = 7; a < gw - 3; a += 13) { el('circle', {cx: a, cy: b - 15, r: 5.5, fill: 'none', stroke: ink, 'stroke-width': 0.8}, g); ln(a, b - 10, a, b, 0.8); }
+      const cars = (n, x0, y0, c, up) => { for (let k = 0; k < n; k++) bx(x0 + (k % c) * 9, y0 + (up ? -1 : 1) * Math.floor(k / c) * 7, 7, 4.5, true, 0); }; cars(i.up, gw + 10, b - 7, Math.max(8, Math.floor((w - 82 - gw) / 9)), true); let d = 0; if (i.dn) { const c = 40, rr = Math.ceil(i.dn / c); d = rr * 7 + 7; bx(0, b + 4, w, d, false, 1.1, true); cars(i.dn, 6, b + 9, c); } tx(0, b + d + 20, i.l); y = b + d + 42; } W = w; H = y - 16;
+  } else if (K === 'piloti') {    // 작은 필지의 1층
+    const z = 13, pw = 15 * z, ph = 17 * z, X = 34, sx = X + 1.25 * z, sy = ph - 5 * z; bx(X, 0, pw, ph, false, 1.4); el('rect', {x: X + z * 0.7, y: z, width: pw - 1.4 * z, height: ph - 1.6 * z, fill: 'none', stroke: ink, 'stroke-width': 1, 'stroke-dasharray': '6 4'}, g); for (let k = 0; k < 5; k++) { bx(sx + k * 2.5 * z, sy, 2.5 * z, 5 * z, false, 0.7); el('rect', {x: sx + k * 2.5 * z + 5, y: sy + 5, width: 2.5 * z - 10, height: 5 * z - 9, rx: 5, fill: ink}, g); }
+    for (const a of [0, 2, 3, 5]) for (const b of [z * 1.3, z * 6.5, sy - 8]) if (a % 5 === 0 || b !== z * 6.5) bx(sx + a * 2.5 * z - 4, b, 8, 8, true, 0); const cx = X + pw / 2 - 1.4 * z, cy = z * 2.6; bx(cx, cy, 2.8 * z, 5.4 * z, false, 1.4); for (let q = 1; q < 9; q++) ln(cx, cy + q * 5.4 * z / 9, cx + 2.8 * z, cy + q * 5.4 * z / 9, 0.6); ln(cx + 1.4 * z, cy, cx + 1.4 * z, cy + 4.8 * z, 0.8); ln(0, ph + 6, X + pw + 34, ph + 6, 1.6); tx(X, ph + 23, '15 m'); tx(X - 6, ph / 2, '17 m', 'end'); tx(X + pw, ph + 23, G.s, 'end'); const T0 = X + pw + 22; [[cy + 22, cx + 2.8 * z, G.c], [z * 6.5 + 8, sx + 12.5 * z + 4, G.p], [sy + 36, sx + 12.5 * z, G.k]].forEach(([y, x, t]) => { ln(x + 2, y - 4, T0 - 4, y - 4, 0.7); tx(T0, y, t); }); tx(T0, 14, G.o); W = T0 + Math.max(...[G.c, G.p, G.k, G.o].map(_w)); H = ph + 28;
   } else if (K === 'chron') {     // 연혁: 점선 칸 = 규칙, 검은 네모 = 지어진 것, × = 거둔 안, ㄴ 화살표 = 그 뒤
     const WW = G.w || 392, yw = G.yw || 72, lh = 16; let y = 0;
     G.rows.forEach((r, i) => {
@@ -1524,7 +1566,7 @@ function measCard(m) {
 function showLead(id) { if (drag && drag.moved) return; if (LEADON !== (id || null)) { LEADON = id || null; updateSketch(); } }
 function formSVG(m) {
   if (m.kind === 'mark') return ''; const g = el('g', {}, L.sketch), [w, h] = drawMeasure(m, g); g.remove();
-  const lg = m.long || m.kind === 'chron' || m.kind === 'sect' || m.kind === 'reads';
+  const lg = m.long || m.kind === 'chron' || m.kind === 'sect' || m.kind === 'reads' || m.kind === 'multi' || m.kind === 'era' || m.kind === 'roads' || m.kind === 'piloti' || m.kind === 'shade' || m.kind === 'north' || m.kind === 'dots' || m.kind === 'axis' || m.kind === 'compass' || m.kind === 'mass' || m.kind === 'sq' || m.kind === 'facade' || m.kind === 'mosaic' || m.kind === 'within';
   return `<svg viewBox="-4 -8 ${(w + 8).toFixed(0)} ${(h + 14).toFixed(0)}" class="form${lg ? ' long' : h > w * 0.9 ? ' tall' : ''}" style="width:100%;max-height:${lg ? 'none' : '260px'};display:block;margin:10px 0 4px">${g.innerHTML}</svg>${m.note ? `<div class="k">${esc(m.note)}</div>` : ''}`;
 }
 function showMeasure(id) {
@@ -1532,7 +1574,7 @@ function showMeasure(id) {
   const ps = new Set(), ns = new Set(S.nodes[m.host] ? [m.host] : []); for (const num of m.nums) S.pieces.forEach((pc, i) => { if (pc.num === num) { ps.add(i); ns.add(pc.n1); ns.add(pc.n2); } });
   highlight(ps, ns);
   openPanel(`<h3>${esc(m.title)}</h3>${/^\d/.test(m.n || '') ? `<div class="k">${esc(m.n)}</div>` : ''}${RING && RING.on ? '' : formSVG(m)}` +
-    evItem({text: m.text, src: m.src, url: m.url, more: m.more}) + `<div class="sub2"></div>` + m.nums.map(n => relLink(n)).join(''));
+    mText(m) + `<div class="sub2"></div>` + m.nums.map(n => relLink(n)).join(''));
 }
 function pathBack(l) {      // 이 선이 닫는 가장 짧은 고리
   if (!S.nodes[l.a] || !S.nodes[l.b]) return null; const out = {}; for (const pc of S.pieces) if (pc.num && pc.n1 !== pc.n2 && pc.style < 3) (out[pc.n1] = out[pc.n1] || []).push(pc.n2);
@@ -1552,7 +1594,7 @@ function relBody(r) {              // 줄 하나를 눌렀을 때 그 아래에 
   if (r.dataset.path != null) return envC().paths[+r.dataset.path].lines.map(n => relLink(n)).join('');
   if (r.dataset.did) { const d = DATA.find(x => x.id === r.dataset.did); return d ? evItem(dataRec(d)) : ''; }
   if (r.dataset.pi != null) { const pc = S.pieces[+r.dataset.pi]; return noteHTML(pc.num, $('pBody').dataset.gate, pc); }
-  if (r.dataset.meas) { const m = MEAS.find(x => x.id === r.dataset.meas); return m ? formSVG(m) + (r.closest('.ev') ? '' : evItem({text: m.text, src: m.src, url: m.url, more: m.more})) : ''; }   // 근거 안에서 펼칠 때는 그림만: 글은 바로 위에 있다
+  if (r.dataset.meas) { const m = MEAS.find(x => x.id === r.dataset.meas); return m ? formSVG(m) + (r.closest('.ev') ? '' : mText(m)) : ''; }   // 근거 안에서 펼칠 때는 그림만: 글은 바로 위에 있다
   if (r.dataset.skl) { const l = SK.lines.find(x => x.id === r.dataset.skl); if (!l) return ''; const ms = skForms(l), fr = (l.from || []).filter(n => S.notes[n]);
     return (l.t && !onSheet() ? `<div class="en" style="margin-top:6px">${esc(l.t)}</div>` : '') + (l.src && !onSheet() ? evItem({text: l.src, url: l.url}) : '') + formsHTML(ms) + fr.map(n => { const q = S.notes[n]; return evItem({text: q.text, src: q.src, url: q.url}); }).join(''); }
   return '';
