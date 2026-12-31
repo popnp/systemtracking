@@ -1992,6 +1992,47 @@
      "https://www.seoul.co.kr/news/plan/2005/07/15/20050715011008"
     ]
    ]
+  },
+  {
+   "id": "D52",
+   "nums": [
+    "B–16"
+   ],
+   "text": "Parking went underground by rule. When the housing construction standard was made in 1991 the newspaper headline read ‘60% or more of parking underground’. The 1994 revision raised the spaces required by 27% on average (Seoul, 85 sq m: 1 → 1.13 per home) and, for capital-area apartments over 85 sq m, the underground share from 30% to 50% or more. That year, in the five new towns still being occupied, more than half the households could not park.",
+   "ko": "주차는 규정을 따라 지하로 갔다. 1991년 주택건설기준을 만들 때 신문 제목이 ‘주차장 60% 이상 지하에’였다. 1994년 개정안은 대수를 평균 27% 늘리고(서울 25.7평: 세대당 1대 → 1.13대), 수도권 시 지역의 25.7평 초과 아파트는 지하 비율을 30%에서 50% 이상으로 올렸다. 그해 입주 중이던 5개 신도시에서는 절반 넘는 가구가 차를 대지 못했다.",
+   "bars": [
+    [
+     "Underground share, before",
+     "지하 비율, 개정 전",
+     30,
+     "30%",
+     0
+    ],
+    [
+     "1994 revision",
+     "1994년 개정안",
+     50,
+     "50%",
+     1
+    ]
+   ],
+   "cap": "capital-area apartments over 85 sq m",
+   "capko": "수도권 시 지역, 25.7평 초과",
+   "src": "Seoul Shinmun 3 Apr 1991 · 29 Sep 1994 · 7 May 1994",
+   "sko": "서울신문 1991.4.3 · 1994.9.29 · 1994.5.7",
+   "url": "https://www.seoul.co.kr/news/1994/09/29/19940929008001",
+   "more": [
+    [
+     "1991: ‘60% or more underground’",
+     "1991: ‘주차장 60% 이상 지하에’",
+     "https://www.seoul.co.kr/news/1991/04/03/19910403006005"
+    ],
+    [
+     "1994: new towns cannot park",
+     "1994: 신도시의 주차난",
+     "https://www.seoul.co.kr/news/1994/05/07/19940507021001"
+    ]
+   ]
   }
  ]
 }
