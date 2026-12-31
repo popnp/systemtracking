@@ -2114,7 +2114,7 @@
    "nums": [
     "04–1"
    ],
-   "title": "HANNAM 3 · PRICE PAID PER M², KRW M",
+   "title": "HANNAM 3 · THE HALF-BASEMENT COSTS MORE PER M², KRW M",
    "kind": "rows",
    "g": {
     "k": 6.5,
@@ -2140,7 +2140,7 @@
     ]
    },
    "scope": "ONE ZONE, AUG 2020–2023",
-   "text": "Homes half below ground sold for KRW 43.84m per sq m, homes above ground for 34.86m. In July 2022, 9.5% of the owners of half-basement homes had an address in the zone. They changed hands 2.6 times in twenty years, homes above ground 2.1 times. A member receives one new home whichever floor the old one is on. Half-basement homes are smaller, which raises the price per sq m.",
+   "text": "One old home, whatever its floor or size, is the right to one new apartment. So the smallest home costs the most per sq m: half-basements sold for KRW 43.84m per sq m, homes above ground for 34.86m (sales, Aug 2020–2023). A half-basement is about 10 sq m smaller. The buyers did not live there: in July 2022, 9.5% of half-basement owners had an address in the zone. In twenty years a half-basement changed hands 2.6 times, a home above ground 2.1 times.",
    "n": "1,671 homes in shared buildings",
    "src": "Newstapa 2026",
    "url": "https://newstapa.org/article/8brmn",
@@ -2402,10 +2402,12 @@
    "g": {
     "rows": [
      {
+      "h": "NO ONE LIVED THERE",
+      "h2": "SHARE OF THE NEW TOWN’S LAND",
       "q": "paddy",
       "t": "PADDY · FIELD",
-      "p": "BUNDANG, 1989",
-      "n": "69% OF THE LAND"
+      "p": "BUNDANG",
+      "n": "69%"
      },
      {
       "q": "green",
@@ -2414,28 +2416,30 @@
       "n": "OVER 90%"
      },
      {
+      "h": "PEOPLE LIVED THERE",
+      "h2": "HOUSEHOLDS BEFORE → HOMES AFTER",
       "q": "hill",
       "t": "HILLSIDE",
-      "p": "NANGOK, 1972 → 2006",
-      "n": "2,600 → 3,322 HOMES"
+      "p": "NANGOK",
+      "n": "2,600 → 3,322"
      },
      {
       "q": "low",
       "t": "LOW-RISE",
       "p": "HANNAM 3",
-      "n": "3,244 PARCELS"
+      "n": "8,373 → 5,970"
      },
      {
       "q": "apt0",
       "t": "APARTMENTS",
       "p": "DUNCHON",
-      "n": "5,930 → 12,032 HOMES"
+      "n": "5,930 → 12,032"
      }
     ]
    },
-   "text": "Five kinds of ground that became apartments. The last kind is apartments. The textures are drawn by hand of the kind of ground, not from a survey.",
-   "n": "6 places",
-   "src": "Hankook Ilbo 9 Feb 2010 · Segye Ilbo 7 May 2019 · Seoul Shinmun 20 Aug 2004",
+   "text": "What became apartments, counted two ways. Where no one lived: the share of the new town’s land that had been farmland or greenbelt. Where people lived: the households there before and the homes built after. The hillside and the old estate gained homes; the low-rise quarter holds fewer than the households it had. Dunchon’s first figure is the homes of the old estate. The textures are drawn by hand, not from a survey.",
+   "n": "5 places",
+   "src": "Hankook Ilbo 9 Feb 2010 · Segye Ilbo 7 May 2019 · Seoul Shinmun 20 Aug 2004 · CCEJ via Asia Time 2026",
    "url": "https://www.hankookilbo.com/news/article/201002090069736019",
    "more": [
     [
@@ -2445,6 +2449,10 @@
     [
      "Nangok",
      "https://go.seoul.co.kr/news/newsView.php?id=20040820055001"
+    ],
+    [
+     "Hannam 3: 8,373 households",
+     "https://www.asiatime.co.kr/article/20261208500200"
     ]
    ],
    "note": ""

@@ -62,6 +62,9 @@ button.ico{padding:3px 6px;display:inline-flex;align-items:center}
 #panel .k{color:#666;font-size:11.5px}
 #panel .hw{font-family:'HandB','Nanum Pen Script',cursive;font-size:22px;line-height:1.22;margin:12px 0 0;letter-spacing:0}
 html[lang] #panel .hw.kr{font-size:21px}
+#panel .hw.sm{font-size:19px;margin:14px 0 2px}
+#panel .hw .rm{font-family:'NimbusMonoLive','Courier New',monospace;font-size:11.5px;color:#666;margin-right:2px}
+#panel .hw .k{font-family:'Noto Sans KR',sans-serif}
 #panel .rel{border-top:1px solid #ddd;padding:7px 0;cursor:pointer}
 @media (hover:hover){#panel .rel:hover{background:#f4f4f4}}
 #panel .ev{position:relative;margin-top:16px;padding-left:15px}
@@ -92,6 +95,7 @@ html[lang] #panel .hw.kr{font-size:21px}
   #bar{font-size:11px}
   #bar button,#bar label.btn{padding:3px 6px}
   #panel svg.form{max-height:120px!important}
+  #panel svg.form.tall{max-height:300px!important}
   #bar .sub,#bar b+br{display:none}
 }
 @media print{
@@ -956,13 +960,18 @@ function lifeTrace() {            // 생애 문장이 놓인 선, 그 선의 코
   for (const rd of S.reds) if (rd.roman) ps.add(rd.piece);
   for (const ids of Object.values(LC)) for (const id of ids) { const c = CODES.find(q => q.id === id); if (c && c._pi != null) ps.add(c._pi); }
   for (const i of ps) { ns.add(S.pieces[i].n1); ns.add(S.pieces[i].n2); }
-  traceShow({ps, ns, sl: new Set(), fm: new Set()});
+  traceShow({ps, ns, sl: new Set(), fm: new Set()}); return ns;
+}
+function lifeShow() {            // 생애의 순서: 저자의 문장, 그 문장이 놓인 선, 그 문장이 지나는 코드. 지도에 있는 것만으로
+  const LC = GRAM.life_codes_off || {};
+  openPanel(`<h3>A Life</h3>` + ROMANS.map(r => { const rd = S.reds.find(x => x.roman === r); if (!rd) return ''; const pc = S.pieces[rd.piece], seen = new Set(lineCodes(pc.num || '', pc).map(c => c.id));
+    return `<div class="hw sm"><span class="rm">${r}</span> <span>${esc(rd._text.replace(/^[ivx]+\s+/, ''))}</span></div>` + (pc.num ? relLink(pc.num, rd.piece) : '') + (LC[r] || []).map(id => CODES.find(c => c.id === id)).filter(c => c && !seen.has(c.id) && c._pi != null).map(c => relLink(c.num, c._pi)).join(''); }).join(''));
 }
 async function lifeStep(n) {      // 0 지도, 1 남는 것, 2 고리
-  if (n === LIFE_ST) { if (n === 1) lifeTrace(); return; }
+  if (n === LIFE_ST) { if (n === 1) { lifeTrace(); lifeShow(); } return; }
   if (ENVST) envStep(0, true);
   if (n === 2) { LIFE_ST = 2; $('panel').style.display = 'none'; if (!LIFE_ON) await lifeToggle(); }
-  else { LIFE_ST = n; if (LIFE_ON) await lifeToggle(); else { if (RING) ringJump(); if (TURN) setTurn(false); } if (n === 1) lifeTrace(); else { clearSel(); $('panel').style.display = 'none'; } }
+  else { const was = LIFE_ON; LIFE_ST = n; if (LIFE_ON) await lifeToggle(); else { if (RING) ringJump(); if (TURN) setTurn(false); } if (n === 1) { const ns = lifeTrace(); lifeShow(); if (!was && !MUTE) fitNodes([...ns]); } else { clearSel(); $('panel').style.display = 'none'; } }
   tabSync();
 }
 function stageKeep() { if (ENVST === 1) { if (ENVSEL == null) traceShow(envAll()); else traceShow(traceSet(envC().paths[ENVSEL].lines)); } else if (LIFE_ST === 1 && !LIFE_ON && !lifeRaf) lifeTrace(); }
@@ -1290,7 +1299,7 @@ function drawMeasure(m, g, small) {
       else if (q === 'low') for (let r = 0; r < 5; r++) for (let a = 0; a < 9; a++) bx(x + 4 + a * 8.8, y + 4 + r * 8.2, 5.6 - (a + r) % 3 * 0.7, 5.4, true, 0);
       else for (let r = 0; r < (q === 'apt0' ? 4 : 3); r++) for (let a = 0; a < 3; a++) bx(x + 6 + a * 25, y + (q === 'apt0' ? 6 + r * 10 : 6 + r * 13), 21, q === 'apt0' ? 2.6 : 6.5, true, 0);
       g = g1; };
-    for (const i of G.rows) { tex(i.q, 0, y); ln(w + 8, y + h / 2, w + 30, y + h / 2, 1.2); P(`M${w + 23} ${y + h / 2 - 5}L${w + 30} ${y + h / 2}L${w + 23} ${y + h / 2 + 5}`, 1.2); tex('apt', w + 38, y); const x = 2 * w + 52; tx(x, y + 13, i.t); tx(x, y + 28, i.p); tx(x, y + 43, i.n); W = Math.max(W, x + Math.max(_w(i.t), _w(i.p), _w(i.n))); y += h + 16; }
+    for (const i of G.rows) { if (i.h) { if (y) y += 10; tx(0, y + 11, i.h); if (i.h2) { tx(0, y + 26, i.h2); y += 15; } y += 22; W = Math.max(W, _w(i.h), _w(i.h2 || '')); } tex(i.q, 0, y); ln(w + 8, y + h / 2, w + 30, y + h / 2, 1.2); P(`M${w + 23} ${y + h / 2 - 5}L${w + 30} ${y + h / 2}L${w + 23} ${y + h / 2 + 5}`, 1.2); tex('apt', w + 38, y); const x = 2 * w + 52; tx(x, y + 13, i.t); tx(x, y + 28, i.p); tx(x, y + 43, i.n); W = Math.max(W, x + Math.max(_w(i.t), _w(i.p), _w(i.n))); y += h + 16; }
     H = y - 14;
   } else if (K === 'rows') {
     const bh = 24; let y = 0; W = 0; const seg = (x, y, w, h, q) => { bx(x, y, w, h, q === 0, 0.9); if (q === 4) for (let b = 3; b < h - 0.5; b += 3) ln(x, y + b, x + w, y + b, 0.7); if (q === 1 || q === 2) for (let a = q === 1 ? 2.5 : 5; a < w - 0.5; a += q === 1 ? 2.5 : 5) ln(x + a, y, x + a, y + h, 0.8); };
@@ -1476,7 +1485,7 @@ function measCard(m) {
 function showLead(id) { if (drag && drag.moved) return; if (LEADON !== (id || null)) { LEADON = id || null; updateSketch(); } }
 function formSVG(m) {
   if (m.kind === 'mark') return ''; const g = el('g', {}, L.sketch), [w, h] = drawMeasure(m, g); g.remove();
-  return `<svg viewBox="-4 -8 ${(w + 8).toFixed(0)} ${(h + 14).toFixed(0)}" class="form" style="width:100%;max-height:260px;display:block;margin:10px 0 4px">${g.innerHTML}</svg>${m.note ? `<div class="k">${esc(m.note)}</div>` : ''}`;
+  return `<svg viewBox="-4 -8 ${(w + 8).toFixed(0)} ${(h + 14).toFixed(0)}" class="form${h > w * 0.9 ? ' tall' : ''}" style="width:100%;max-height:260px;display:block;margin:10px 0 4px">${g.innerHTML}</svg>${m.note ? `<div class="k">${esc(m.note)}</div>` : ''}`;
 }
 function showMeasure(id) {
   const m = MEAS.find(x => x.id === id); if (!m) return; showLead(id);
@@ -2160,7 +2169,7 @@ function go(first, resume) {
 }
 // 창을 연 부름을 적어 둔다(가장 바깥 것 하나). 언어를 바꾼 뒤 같은 것을 다시 부른다
 const PENC = {showLoop: lp => [lp.id], showRed: rd => [S.reds.indexOf(rd)]}, PDEC = {showLoop: id => [S.loops.find(l => l.id === id)], showRed: i => [S.reds[i]]};
-for (const nm of ['showPiece', 'showNode', 'showLoop', 'showRed', 'showGate', 'showApt', 'showMeasure', 'showSketchLine', 'showSkNode', 'showData', 'showLifeStep', 'showLifeStop', 'showBandStep', 'showSupport', 'showRingRead', 'showRingStep', 'showRingStop', 'showRingQ', 'envShow']) {
+for (const nm of ['showPiece', 'showNode', 'showLoop', 'showRed', 'showGate', 'showApt', 'showMeasure', 'showSketchLine', 'showSkNode', 'showData', 'showLifeStep', 'showLifeStop', 'showBandStep', 'showSupport', 'showRingRead', 'showRingStep', 'showRingStop', 'showRingQ', 'envShow', 'lifeShow']) {
   const f = window[nm]; if (typeof f !== 'function') continue;
   window[nm] = function (...a) { const top = !PCALL; if (top) PCALL = [nm, ...(PENC[nm] ? PENC[nm](...a) : a)]; try { return f.apply(this, a); } finally { if (top) PCALL = null; } };
 }
@@ -2181,7 +2190,7 @@ async function applyState(st) {
     if (!pn || !pn.src) { $('panel').style.display = 'none'; if (st.env === 1 && st.envSel != null) envPath(st.envSel); }
     else {
       const [nm, ...a] = pn.src;
-      if (nm !== 'envShow') { if (st.env === 1 && st.envSel != null) { ENVSEL = st.envSel; stageKeep(); } window[nm](...(PDEC[nm] ? PDEC[nm](...a) : a)); } else if (!st.env) envShow(true);
+      if (nm === 'envShow') { if (!st.env) envShow(true); } else if (nm === 'lifeShow') { if (st.life !== 1) lifeShow(); } else { if (st.env === 1 && st.envSel != null) { ENVSEL = st.envSel; stageKeep(); } window[nm](...(PDEC[nm] ? PDEC[nm](...a) : a)); }
       for (const i of pn.log || []) { const rs = $('pBody').querySelectorAll('.rel'); if (rs[i]) rs[i].click(); }
       $('panel').scrollTop = pn.top || 0;
     }

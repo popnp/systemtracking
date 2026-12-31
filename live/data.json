@@ -1318,8 +1318,8 @@
   {
    "id": "D33",
    "nums": [],
-   "text": "Residential built-up area per inhabitant: about 40 sq m in Korea, the least in the OECD; about 460 sq m in Finland.",
-   "ko": "주민 한 사람당 주거용 시가화 면적: 한국 약 40㎡로 OECD에서 가장 작고, 핀란드는 약 460㎡.",
+   "text": "Residential built-up land per city inhabitant, 2021: about 40 sq m in Korea, the least in the OECD; about 460 in Finland. What is counted is land in residential use, read from satellite images: the footprints of buildings and the ground around them, gardens included. Cities in Korea and Japan are the tallest, over 8 m on average.",
+   "ko": "도시 주민 한 사람당 주거용 시가화 면적, 2021년: 한국 약 40㎡로 OECD에서 가장 작고, 핀란드는 약 460㎡. 세는 것은 위성 영상으로 읽은 주거 용도의 땅이다. 건물이 선 자리와 그 둘레의 땅, 마당까지 들어간다. 한국과 일본의 도시는 평균 8m가 넘어 가장 높다.",
    "bars": [
     [
      "Korea",
@@ -1639,10 +1639,10 @@
   {
    "id": "D39",
    "nums": [],
-   "text": "What stood there before, in six cases. Paddy and field: Bundang, 69% of its land; Myeongji, 1.922 of 4.483 sq km. Greenbelt: the Changneung and Daejang new towns, over 90%. Hillside: Nangok, lot ‘San 101’, where people cleared from the centre had built 2,600 homes by 1972; now 3,322 apartments. A low-rise quarter: Hannam 3, 3,244 parcels. An apartment estate: Dunchon, 5,930 homes cleared for 12,032.",
-   "ko": "전에 있던 것, 여섯 사례. 논밭: 분당은 땅의 69%, 명지는 4.483㎢ 중 1.922㎢. 그린벨트: 창릉 · 대장 신도시, 90% 이상. 산비탈: 난곡(신림7동 산101). 도심에서 철거된 사람들이 1972년까지 2,600여 가구를 이뤘고, 지금은 아파트 3,322세대다. 저층 주거지: 한남3구역, 3,244필지. 아파트 단지: 둔촌, 5,930세대를 헐고 12,032세대.",
-   "src": "Segye Ilbo 7 May 2019 · Seoul Shinmun 20 Aug 2004 · Hankook Ilbo 9 Feb 2010 · records M24, M40 and X–5 of this map",
-   "sko": "세계일보 2019.5.7 · 서울신문 2004.8.20 · 한국일보 2010.2.9 · 이 지도의 M24, M40, X–5 기록",
+   "text": "What stood there before, counted two ways. Where no one lived: 69% of Bundang’s land was paddy and field (Myeongji, 1.922 of 4.483 sq km), and over 90% of the Changneung and Daejang new towns was greenbelt. Where people lived: at Nangok, lot ‘San 101’, people cleared from the centre had made 2,600 households by 1972, and 3,322 apartments stand there now. Hannam 3 held 8,373 households on 3,244 parcels, and 5,970 homes will be built. Dunchon cleared 5,930 homes for 12,032.",
+   "ko": "전에 있던 것, 두 가지로 센다. 사람이 살지 않던 땅: 분당은 땅의 69%가 논밭이었고(명지는 4.483㎢ 중 1.922㎢), 창릉 · 대장 신도시는 90% 이상이 그린벨트였다. 사람이 살던 땅: 난곡(신림7동 산101)은 도심에서 철거된 사람들이 1972년까지 2,600여 가구를 이뤘고 지금은 아파트 3,322세대다. 한남3구역은 3,244필지에 8,373가구가 살았고 5,970세대를 짓는다. 둔촌은 5,930세대를 헐고 12,032세대를 지었다.",
+   "src": "Segye Ilbo 7 May 2019 · Seoul Shinmun 20 Aug 2004 · Hankook Ilbo 9 Feb 2010 · records M24, M31, M40 and X–5 of this map",
+   "sko": "세계일보 2019.5.7 · 서울신문 2004.8.20 · 한국일보 2010.2.9 · 이 지도의 M24, M31, M40, X–5 기록",
    "url": "https://www.segye.com/newsView/20190507512010",
    "more": [
     [
@@ -2292,6 +2292,90 @@
    "src": "Kim & Bae (Kolon E&C), Architectural Structure 14(1), 2007",
    "sko": "김진 · 배병호(코오롱건설), 건축구조 14(1), 2007",
    "url": "https://koreascience.kr/article/JAKO200762680435454.pdf"
+  },
+  {
+   "id": "D61",
+   "nums": [],
+   "text": "Parks, outside and inside. Seoul’s neighbourhood parks came to 4.51 sq m per person in 2002 and 4.77 in 2005. Its urban forest within reach was 4.97 sq m per person by the forest service’s count in 2023, 11.79 by the city’s, which adds the hill parks; the WHO’s line is 9. Apartments were 8% of Seoul’s homes in 1975 and 59% in 2020. Estates stand on 18.4% of the city’s residential land and leave 77.6% of their own ground open. The city calls that private green ‘half-public’ and pays for old estate walls to come down: 123 estates by 2010, of 3,351.",
+   "ko": "공원, 밖과 안. 서울의 1인당 생활권 공원은 2002년 4.51㎡, 2005년 4.77㎡였다. 걸어서 닿는 도시숲은 2023년 산림청 셈으로 1인당 4.97㎡, 산자락 공원을 넣은 서울시 셈으로 11.79㎡이고 WHO가 권하는 선은 9㎡다. 서울 집에서 아파트는 1975년 8%, 2020년 59%다. 단지는 서울 주거지의 18.4%에 서 있고 제 땅의 77.6%를 비워 둔다. 서울시는 그 사유 녹지를 ‘준 공개녹지’라 부르며 낡은 단지 담장을 허무는 데 돈을 댄다. 3,351개 단지 가운데 2010년까지 123곳이다.",
+   "bars": [
+    [
+     "1975",
+     "1975년",
+     8,
+     "8%",
+     0
+    ],
+    [
+     "2020",
+     "2020년",
+     59,
+     "59%",
+     1
+    ]
+   ],
+   "cap": "apartments among Seoul’s homes",
+   "capko": "서울의 집 가운데 아파트",
+   "src": "Seoul Metropolitan Government 22 Jul 2005, 5 Apr 2023, 27 Oct 2023 · Lee & Kim 2023, citing the Seoul Institute · Hwang 2018",
+   "sko": "서울특별시 2005.7.22, 2023.4.5, 2023.10.27 · 이상훈 · 김건우 2023(서울연구원 인용) · Hwang 2018",
+   "url": "https://mediahub.seoul.go.kr/archives/148762",
+   "more": [
+    [
+     "Urban forest per person: 4.97 or 11.79 sq m",
+     "1인당 생활권 도시숲: 4.97㎡ 또는 11.79㎡",
+     "https://mediahub.seoul.go.kr/archives/2007517"
+    ],
+    [
+     "Open green in estates",
+     "아파트 열린녹지",
+     "https://news.seoul.go.kr/env/?p=527236"
+    ],
+    [
+     "Apartments 8% → 59%",
+     "아파트 8% → 59%",
+     "https://koreascience.kr/article/CFKO202332443314719.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "D62",
+   "nums": [
+    "E–1"
+   ],
+   "text": "Fewer households, more room. The zone is 386,364.5 sq m. Before, 8,373 households: 46 sq m of the zone each. After, 5,970 homes: 65 sq m each. The homes planned hold 472,279 sq m of exclusive floor, 79 sq m on average; shared among the households that lived there it would be 56 sq m each. The plan of 2023 put the new floor at 1,048,998.52 sq m and the ratio at 232.47%; in December 2024 the ratio went up to 238.2%. The per-household figures are worked out here, from the plan’s sixteen sizes.",
+   "ko": "가구는 줄고 넓이는 늘었다. 구역은 386,364.5㎡. 전: 8,373가구, 가구당 구역 땅 46㎡. 후: 5,970세대, 세대당 65㎡. 지을 집의 전용면적은 모두 472,279㎡, 평균 79㎡다. 살던 가구 수로 나누면 가구당 56㎡다. 2023년 계획의 신축 연면적은 1,048,998.52㎡, 용적률 232.47%였고 2024년 12월 용적률은 238.2%로 올랐다. 가구당 넓이는 계획의 16개 평형에서 여기서 계산.",
+   "bars": [
+    [
+     "Before, per household",
+     "전, 가구당",
+     46.1,
+     "46 m²",
+     0
+    ],
+    [
+     "After, per home",
+     "후, 세대당",
+     64.7,
+     "65 m²",
+     1
+    ]
+   ],
+   "barsko": [
+    "46㎡",
+    "65㎡"
+   ],
+   "cap": "land of the zone per household",
+   "capko": "가구당 구역 땅",
+   "src": "Asia Economy 22 Jun 2023 · Bizwatch 24 Dec 2024 · records M31 and M43 of this map",
+   "sko": "아시아경제 2023.6.22 · 비즈워치 2024.12.24 · 이 지도의 M31, M43 기록",
+   "url": "https://view.asiae.co.kr/article/2023062207292690342",
+   "more": [
+    [
+     "Dec 2024: 5,988 homes, 238.2%",
+     "2024.12: 5,988세대, 238.2%",
+     "https://news.bizwatch.co.kr/article/real_estate/2024/12/24/0005"
+    ]
+   ]
   }
  ]
 }
