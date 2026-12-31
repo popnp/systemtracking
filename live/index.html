@@ -88,6 +88,9 @@ html[lang] #panel .hw.kr{font-size:21px}
 #panel a{color:#151515}
 #panel .x{position:sticky;top:0;float:right;margin:-6px -4px 0 8px;border:0;font-size:18px;padding:2px 6px;background:#fff;z-index:2}
 #panel .x:hover{background:#fff;color:#151515}
+#walk{position:sticky;top:-14px;z-index:1;background:#fff;gap:10px;align-items:center;margin:-14px -16px 8px;padding:10px 16px 6px;font-family:'NimbusMonoLive','Courier New',monospace;font-size:12.5px}
+#walk button{padding:1px 11px 3px;font-size:17px;line-height:1.1}
+#panel .cur{box-shadow:-3px 0 0 #151515;padding-left:9px;margin-left:-9px}
 #toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#151515;color:#fff;padding:6px 12px;font-size:12px;font-family:'Noto Sans KR',sans-serif;display:none;z-index:5}
 #print{display:none}
 @media (max-width:720px){
@@ -146,7 +149,7 @@ html[lang] #panel .hw.kr{font-size:21px}
   </div>
 </div>
 <div id="zoom"><button id="zIn">+</button><button id="zOut">−</button><button id="zFit" title="Fit all">◻</button></div>
-<div id="panel"><button class="x" id="pX">×</button><div id="pBody"></div></div>
+<div id="panel"><button class="x" id="pX">×</button><div id="walk" class="nt" style="display:none"><button id="wPrev" aria-label="Previous">‹</button><span id="wN"></span><button id="wNext" aria-label="Next">›</button></div><div id="pBody"></div></div>
 <div id="cover"><div class="cvin">
   <div class="cvt">APARTMENT</div><div class="cvs">THROUGH RECORDS · TO JANUARY 2027 · V35</div>
   <button class="go" data-go="life"><span class="cn">1</span><span><span class="ch hand">A life that fits the apartment.</span><span class="cd">A Life · one life in fifteen sentences</span></span></button>
@@ -943,7 +946,7 @@ function pathHTML(q) {            // 길 하나: 항 → [코드] 항 → …  �
 }
 function envShow(open) {
   const c = envC(); ENVSEL = null; traceShow(envAll());
-  if (open) openPanel(`<h3>Environment</h3>` + (c.paths || []).map((q, i) => (q.hand ? `<div class="hw${KOD ? ' kr' : ''} nt">${esc(KOD ? q.hand.ko : q.hand.en || q.hand.ko)}</div>` : '') + `<div class="rel" data-path="${i}"><span class="en">${pathHTML(q)}</span></div>`).join(''));
+  if (open) openPanel(`<h3>Environment</h3>` + (c.hand || []).map(hd => `<div class="hw${KOD ? ' kr' : ''} nt" style="margin:6px 0 10px">${esc(KOD ? hd.ko : hd.en || hd.ko)}</div>`).join('') + (c.paths || []).map((q, i) => (q.hand ? `<div class="hw${KOD ? ' kr' : ''} nt">${esc(KOD ? q.hand.ko : q.hand.en || q.hand.ko)}</div>` : '') + `<div class="rel" data-path="${i}"><span class="en">${pathHTML(q)}</span></div>`).join(''));
 }
 function envPath(i) { ENVSEL = i; if (i == null) { const A = envAll(); traceShow(A); fitNodes([...A.ns]); return; } const T = traceSet(envC().paths[i].lines); traceShow(T); fitNodes([...T.ns]); }
 function envStep(n, quiet) {      // 0 지도, 1 큰 지도 위에서, 2 펼친 것
@@ -965,7 +968,7 @@ function lifeTrace() {            // 생애 문장이 놓인 선, 그 선의 코
 function lifeShow() {            // 생애의 순서: 저자의 문장, 그 문장이 놓인 선, 그 문장이 지나는 코드. 지도에 있는 것만으로
   const LC = GRAM.life_codes_off || {};
   openPanel(`<h3>A Life</h3>` + ROMANS.map(r => { const rd = S.reds.find(x => x.roman === r); if (!rd) return ''; const pc = S.pieces[rd.piece], seen = new Set(lineCodes(pc.num || '', pc).map(c => c.id));
-    return `<div class="hw sm"><span class="rm">${r}</span> <span>${esc(rd._text.replace(/^[ivx]+\s+/, ''))}</span></div>` + (pc.num ? relLink(pc.num, rd.piece) : '') + (LC[r] || []).map(id => CODES.find(c => c.id === id)).filter(c => c && !seen.has(c.id) && c._pi != null).map(c => relLink(c.num, c._pi)).join(''); }).join(''));
+    return `<div class="hw sm" data-pi="${rd.piece}"><span class="rm">${r}</span> <span>${esc(rd._text.replace(/^[ivx]+\s+/, ''))}</span></div>` + (pc.num ? relLink(pc.num, rd.piece) : '') + (LC[r] || []).map(id => CODES.find(c => c.id === id)).filter(c => c && !seen.has(c.id) && c._pi != null).map(c => relLink(c.num, c._pi)).join(''); }).join(''));
 }
 async function lifeStep(n) {      // 0 지도, 1 남는 것, 2 고리
   if (n === LIFE_ST) { if (n === 1) { lifeTrace(); lifeShow(); } return; }
@@ -1879,6 +1882,7 @@ function ringSheet(c, lay) {        // 물리적 환경: 말 하나, 그 말을 
   const blocks = groups.map(q => { const a = [...q.ds.map(d => { const e = el('g', {}, g), b = dataBlock(d, e); return {act: 'cdata:' + d.id, e, w: b[0], h: b[1]}; }), ...q.ms.map(m => { const from = fromOf(m.id), e = el('g', {}, gm), b = formBlock(m, e); let hh = b[1] + 4; if (m.scope) for (const l of wrapText(m.scope, NM, FCAP, Math.max(b[0], 230)).lines) { const t = el('text', {x: 0, y: hh + 8, 'fill-opacity': 0.6, style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, e); t.textContent = l; hh += 15; } return {act: 'cmeas:' + m.id, e, from, mv: 1, w: Math.max(b[0], m.scope ? 230 : 0), h: hh}; })]; if (q.lead) { const i = a.findIndex(f => f.mv); if (i > 0) a.unshift(a.splice(i, 1)[0]); } return a; });
   const wmax = Math.max(...blocks.flat().map(q => q.w)), k0 = small ? (r.width - 36) / (wmax + 8) : 0.66, WC = small ? wmax + 8 : Math.max(wmax, (r.width - 70) / k0), GX = 54, GY = 46;
   let y = 0, ix = 0; const secY = [];
+  if (c.hand && c.hand.length) { const LS = c.hand.flatMap(hd => [...wrapText(KOD ? hd.ko : hd.en || hd.ko, HF, HS, Math.min(small ? wmax : WC, 780)).lines, null]); let yy = -22 - LS.length * HS * 1.16; for (const l of LS) { if (l) { const e = el('text', {x: 0, y: yy.toFixed(1), style: `font-family:${HF};font-size:${HS}px;fill:${S.ink}`}, g); e.textContent = l; yy += HS * 1.16; } else yy += 10; } }
   if (c.nest) y = ringNest(c, g, hg, hit, T, groups, small ? wmax : Math.min(WC, 760)); else groups.forEach((q, i) => { const e = T(ix, y + 30, q.t, 32), w = e.getComputedTextLength(); if (!small && ix > 0 && ix + w > WC) { ix = 0; y += 50; e.setAttribute('x', 0); e.setAttribute('y', y + 30); } hit(ix - 6, y, w + 12, 40, 'csec:' + i); if (small) y += 46; else ix += w + 46; });
   y += small ? 40 : 96;
   groups.forEach((q, gi) => {
@@ -2159,7 +2163,7 @@ function setup() {
   for (const pc of S.pieces) { pc.style0 = pc.style; if (LEDGER.verdicts && LEDGER.verdicts[pc.num]) pc.style = LEDGER.verdicts[pc.num]; }
   for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y];
   load(); $('cover').innerHTML = COVER0; langUI(); if (KOD) koWatch();
-  if (KOD && document.fonts && document.fonts.load) try { document.fonts.load('29px "Nanum Pen Script"', CIRCS.flatMap(c => [...(c.sheet || []).flatMap(q => (q.hand || []).map(h => h.ko)), ...(c.paths || []).map(q => (q.hand || {}).ko || '')]).join('') || '가'); } catch (e) {}
+  if (KOD && document.fonts && document.fonts.load) try { document.fonts.load('29px "Nanum Pen Script"', CIRCS.flatMap(c => [...(c.hand || []).map(h => h.ko), ...(c.sheet || []).flatMap(q => (q.hand || []).map(h => h.ko)), ...(c.paths || []).map(q => (q.hand || {}).ko || '')]).join('') || '가'); } catch (e) {}
 }
 function go(first, resume) {
   build(); status(); setNote(NOTE, true); buildSketch(); koWalk(world); placeGates(); placeSketch(); placeKeys(); document.querySelectorAll('#cover .hand').forEach(e => { e.style.fontFamily = memoFont().fam; });
@@ -2173,6 +2177,43 @@ for (const nm of ['showPiece', 'showNode', 'showLoop', 'showRed', 'showGate', 's
   const f = window[nm]; if (typeof f !== 'function') continue;
   window[nm] = function (...a) { const top = !PCALL; if (top) PCALL = [nm, ...(PENC[nm] ? PENC[nm](...a) : a)]; try { return f.apply(this, a); } finally { if (top) PCALL = null; } };
 }
+// ---------------- 따라가기: 창 위의 ‹ n / N ›. 선 하나를 열면 그 선이 든 고리의 앞뒤 선으로, Environment의 길과 A Life는 그 순서대로. 지나온 것은 지도에 남는다
+const natKey = t => t.replace(/\d+/g, d => d.padStart(4, '0'));
+function loopLines(pi) {          // 같은 고리(번호 앞머리가 같은 선)를 번호 순으로
+  const pc = S.pieces[pi]; if (!pc || !pc.num || pc.n1 === pc.n2) return []; const pre = pc.num.split('–')[0], seen = new Set();
+  return S.pieces.map((q, i) => [q, i]).filter(([q, i]) => { if (!q.num || q.n1 === q.n2 || q.num.split('–')[0] !== pre) return false; const k = q.num + '|' + q.n1 + '|' + q.n2; if (i !== pi && seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b) => { const x = natKey(a[0].num), y = natKey(b[0].num); return x < y ? -1 : x > y ? 1 : a[1] - b[1]; }).map(([, i]) => i);
+}
+function walkStops() {            // 지금 창에 있는 순서: A Life의 문장들, 또는 열어 둔 길의 선들
+  const B = $('pBody'), out = [];
+  if (PSRC && PSRC[0] === 'lifeShow') { for (const e of B.children) { if (e.classList.contains('hw') && e.dataset.pi != null) out.push({hw: e, pi: +e.dataset.pi, rows: []}); else if (e.classList.contains('rel') && out.length) out[out.length - 1].rows.push(e); } return out; }
+  const op = ENVST === 1 && PSRC && PSRC[0] === 'envShow' ? B.querySelector('.rel.open[data-path]') : null, x = op && op.nextElementSibling;
+  if (x && x.classList.contains('relx')) for (const r of x.children) if (r.classList.contains('rel')) out.push({rows: [r], path: +op.dataset.path});
+  return out;
+}
+const rowNum = r => r.dataset.pi != null ? S.pieces[+r.dataset.pi].num : r.dataset.skl;
+function walkTo(st, k) {
+  st.forEach((q, i) => { (q.hw || q.rows[0]).classList.toggle('cur', i === k); q.rows.forEach((r, j) => { const want = i === k && j === 0; if (r.classList.contains('open') !== want) r.click(); }); });
+  const lines = [], extra = []; let nodes = [];
+  if (st[k].path != null) { const P = envC().paths[st[k].path].lines, u = P.indexOf(rowNum(st[k].rows[0])); lines.push(...P.slice(0, u < 0 ? P.length : u + 1)); }
+  else for (let i = 0; i <= k; i++) { extra.push(st[i].pi); for (const r of st[i].rows) lines.push(rowNum(r)); }
+  const T = traceSet(lines.filter(Boolean)); for (const i of extra) { T.ps.add(i); T.ns.add(S.pieces[i].n1); T.ns.add(S.pieces[i].n2); }
+  traceShow(T);
+  const r0 = st[k].rows[0], pc = st[k].pi != null ? S.pieces[st[k].pi] : r0 && r0.dataset.pi != null ? S.pieces[+r0.dataset.pi] : null, sl = !pc && r0 && SK.lines.find(l => l.id === r0.dataset.skl);
+  nodes = pc ? [pc.n1, pc.n2] : sl ? [sl.a, sl.b] : []; if (nodes.length) fitNodes(nodes);
+  const e = st[k].hw || r0; $('panel').scrollTop = Math.max(0, e.offsetTop - $('walk').offsetHeight - 6);
+}
+function walkCtx() {
+  if ($('panel').style.display !== 'block' || !PSRC || !S) return null;
+  if (PSRC[0] === 'showPiece') { const L0 = loopLines(PSRC[1]), k = L0.indexOf(PSRC[1]); return L0.length > 1 && k >= 0 ? {n: k + 1, N: L0.length, go: d => { const i = L0[(k + d + L0.length) % L0.length], pc = S.pieces[i]; showPiece(i); fitNodes([pc.n1, pc.n2]); }} : null; }
+  const st = walkStops(); if (!st.length) return null;
+  let k = st.findIndex(q => (q.hw || q.rows[0]).classList.contains('cur')); if (k < 0) for (let i = st.length - 1; i >= 0 && k < 0; i--) if (st[i].rows.some(r => r.classList.contains('open'))) k = i;
+  return {n: k + 1, N: st.length, go: d => walkTo(st, k < 0 ? (d > 0 ? 0 : st.length - 1) : Math.max(0, Math.min(st.length - 1, k + d)))};
+}
+function walkSync() { const c = walkCtx(); $('walk').style.display = c ? 'flex' : 'none'; if (c) $('wN').textContent = (c.n || '–') + ' / ' + c.N; }
+$('wPrev').onclick = () => { const c = walkCtx(); if (c) { c.go(-1); walkSync(); } }; $('wNext').onclick = () => { const c = walkCtx(); if (c) { c.go(1); walkSync(); } };
+$('pBody').addEventListener('click', ev => { const h = ev.target.closest('.hw[data-pi]'); if (!h || ev.target.closest('a')) return; const st = walkStops(), k = st.findIndex(q => q.hw === h); if (k >= 0) { walkTo(st, k); walkSync(); } });
+new MutationObserver(walkSync).observe($('pBody'), {childList: true, subtree: true});
 function snapState() {
   const open = $('panel').style.display === 'block';
   return {view: {...view}, aptz: APTZ, life: LIFE_ON ? 2 : LIFE_ST, lifeV0: LIFE ? {...LIFE.V0} : null, env: ENVST, envSel: ENVSEL, ring: RING && RING.on ? RING.c.id : null, ringV0: RING ? {...RING.V0} : null,
