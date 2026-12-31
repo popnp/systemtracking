@@ -2376,6 +2376,56 @@
      "https://news.bizwatch.co.kr/article/real_estate/2024/12/24/0005"
     ]
    ]
+  },
+  {
+   "id": "D63",
+   "nums": [
+    "B–2"
+   ],
+   "text": "The more homes in one estate, the wider the road the rule asks for. Entry road to an apartment estate outside planned urban areas, 1994 revision: under 300 homes, 6 m or more; 300–500, 8 m; 500–1,000, 12 m; 1,000–2,000, 15 m; 2,000 or more, 20 m.",
+   "ko": "한 단지에 집이 많을수록 규칙은 더 넓은 길을 요구한다. 도시계획구역 밖에 짓는 아파트 단지의 진입도로 폭, 1994년 개정안: 300가구 미만 6m 이상, 300~500가구 8m, 500~1,000가구 12m, 1,000~2,000가구 15m, 2,000가구 이상 20m.",
+   "bars": [
+    [
+     "Under 300 homes",
+     "300가구 미만",
+     6,
+     "6 m",
+     0
+    ],
+    [
+     "300–500",
+     "300~500",
+     8,
+     "8 m",
+     0
+    ],
+    [
+     "500–1,000",
+     "500~1,000",
+     12,
+     "12 m",
+     0
+    ],
+    [
+     "1,000–2,000",
+     "1,000~2,000",
+     15,
+     "15 m",
+     0
+    ],
+    [
+     "2,000 or more",
+     "2,000 이상",
+     20,
+     "20 m",
+     1
+    ]
+   ],
+   "cap": "width of the entry road",
+   "capko": "진입도로의 폭",
+   "src": "Seoul Shinmun 29 Sep 1994",
+   "sko": "서울신문 1994.9.29",
+   "url": "https://www.seoul.co.kr/news/1994/09/29/19940929008001"
   }
  ]
 }
