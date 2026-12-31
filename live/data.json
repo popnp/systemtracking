@@ -1716,26 +1716,21 @@
   {
    "id": "D44",
    "nums": [],
-   "text": "One piece of ground without a public street through it. The most common block in Tokyo is about 1,000 sq m. A Manhattan block is about 180 × 76 m. Olympic Park Foreon, the rebuilt Dunchon estate, stands on 460,000 sq m: about 34 Manhattan blocks (worked out here). New York built such a piece too, Stuyvesant Town in 1947, at most 640 × 660 m.",
-   "ko": "가운데로 길이 지나지 않는 땅 한 덩어리. 도쿄에서 가장 흔한 블록은 약 1,000㎡다. 맨해튼 블록은 약 180 × 76m. 둔촌을 다시 지은 올림픽파크 포레온은 46만㎡, 맨해튼 블록 34개쯤이다(여기서 계산). 뉴욕에도 하나 있다. 1947년 스타이버슨트 타운, 최대 640 × 660m.",
+   "text": "One piece of ground without a public street through it. The most common block in Tokyo is about 1,000 sq m. A Manhattan block is about 180 × 76 m. Olympic Park Foreon, the rebuilt Dunchon estate, stands on 460,000 sq m: about 34 Manhattan blocks (worked out here).",
+   "ko": "가운데로 길이 지나지 않는 땅 한 덩어리. 도쿄에서 가장 흔한 블록은 약 1,000㎡다. 맨해튼 블록은 약 180 × 76m. 둔촌을 다시 지은 올림픽파크 포레온은 46만㎡, 맨해튼 블록 34개쯤이다(여기서 계산).",
    "src": "J. Phys. Soc. Jpn. 92, 104801 (2023) · Korea Economic Daily 30 Jul 2025 · E-Today 29 Nov 2022",
    "sko": "일본물리학회지 92, 104801 (2023) · 한국경제 2025.7.30 · 이투데이 2022.11.29",
    "url": "https://journals.jps.jp/doi/10.7566/JPSJ.92.104801",
    "more": [
     [
-     "Manhattan block, Stuyvesant Town",
-     "맨해튼 블록, 스타이버슨트 타운",
+     "Manhattan block",
+     "맨해튼 블록",
      "https://www.hankyung.com/article/202507301093i"
     ],
     [
      "Olympic Park Foreon: 460,000 sq m",
      "올림픽파크 포레온 46만㎡",
      "https://www.etoday.co.kr/news/view/2197482"
-    ],
-    [
-     "Gangnam superblock: about 500 m a side",
-     "강남 슈퍼블록: 한 변 약 500m",
-     "https://sonomad.tistory.com/146"
     ]
    ]
   },
@@ -1747,8 +1742,8 @@
    "codes": [
     "C06"
    ],
-   "text": "Who lowered it, and who objected. In May 2000 Seoul proposed 300% for the densest class; rebuilding associations and builders protested. In June the city went further, fixed 250% and sent it to the council. The law behind it was rewritten by the Ministry of Construction and Transport in the year when sprawl on semi-agricultural land became a public issue; the ministry spoke of leaving ‘development-centred planning’. Later an ordinance bill to raise classes 2 and 3 by 50 points appeared, and the city and the ministry agreed it was undesirable. In May 2025 Seoul raised small buildings to the legal ceiling for three years.",
-   "ko": "낮춘 쪽과 반대한 쪽. 2000년 5월 서울시가 3종 300% 안을 내놓자 재건축 조합과 건설업체가 반발했다. 6월에 시는 250%로 더 낮춰 확정하고 시의회에 올렸다. 바탕이 된 법은 건설교통부가 고쳤다. 준농림지 난개발이 사회문제가 된 해였고, 건교부는 ‘개발 위주의 도시계획에서 탈피’를 내걸었다. 그 뒤 2종 · 3종을 50%p씩 올리는 조례 개정안이 나오자 서울시와 건교부는 바람직하지 않다는 데 뜻을 같이했다. 2025년 5월 서울시는 소규모 건축물에 3년 동안 법 상한까지 올려 주었다.",
+   "text": "Who lowered it, and who objected. In May 2000 Seoul proposed 300% for the densest class; rebuilding associations and builders protested. In June the city went further, fixed 250% and sent it to the council. The mayor was Goh Kun, elected in 1998 as the candidate of the National Congress, the party of President Kim Dae-jung. The law behind it was rewritten by that government’s Ministry of Construction and Transport in the year when sprawl on semi-agricultural land became a public issue; the ministry spoke of leaving ‘development-centred planning’. Later an ordinance bill to raise classes 2 and 3 by 50 points appeared, and the city and the ministry agreed it was undesirable. In May 2025 Seoul raised small buildings to the legal ceiling for three years.",
+   "ko": "낮춘 쪽과 반대한 쪽. 2000년 5월 서울시가 3종 300% 안을 내놓자 재건축 조합과 건설업체가 반발했다. 6월에 시는 250%로 더 낮춰 확정하고 시의회에 올렸다. 시장은 1998년 국민회의 후보로 당선된 고건이었고, 국민회의는 김대중 대통령의 당이었다. 바탕이 된 법은 그 정부의 건설교통부가 고쳤다. 준농림지 난개발이 사회문제가 된 해였고, 건교부는 ‘개발 위주의 도시계획에서 탈피’를 내걸었다. 그 뒤 2종 · 3종을 50%p씩 올리는 조례 개정안이 나오자 서울시와 건교부는 바람직하지 않다는 데 뜻을 같이했다. 2025년 5월 서울시는 소규모 건축물에 3년 동안 법 상한까지 올려 주었다.",
    "src": "Seoul Shinmun 11 May, 17 Jun 2000 · Ministry of Construction and Transport 2000 · Seoul Metropolitan Government",
    "sko": "서울신문 2000.5.11, 6.17 · 건설교통부 2000 · 서울특별시",
    "url": "https://www.seoul.co.kr/news/2000/05/11/20000511013004",
@@ -1767,6 +1762,11 @@
      "19 May 2025: three years at the legal ceiling",
      "2025.5.19: 3년 동안 법 상한까지",
      "https://mediahub.seoul.go.kr/archives/2016308"
+    ],
+    [
+     "Goh Kun: elected 1998, National Congress",
+     "고건: 1998년 국민회의 후보로 당선",
+     "https://www.seoul.co.kr/news/2003/01/22/20030122003001"
     ]
    ]
   },
@@ -1778,8 +1778,8 @@
    "codes": [
     "C04"
    ],
-   "text": "The order. The 85 sq m line dates from 1973; using a balcony as a room has been legal since 2 December 2005. In between, opening the balcony was already common. In July 2005 one side said the rule ignored reality, the other that safety came first. On 13 October the ministry announced the change after consulting the governing party, then brought it forward to the end of November at the request of 78,000 households moving in that year, cutting the notice period to eight days. A year later an architecture journal listed what it cost: fire safety, the buyer’s bill, real density, distorted plans.",
-   "ko": "순서. 85㎡라는 선은 1973년부터 있었고, 발코니를 방으로 쓰는 것은 2005년 12월 2일부터 합법이다. 그 사이 발코니를 트는 일은 이미 흔했다. 2005년 7월 찬성 쪽은 규제가 현실을 외면한다고 했고 반대 쪽은 안전이 먼저라고 했다. 건설교통부는 10월 13일 당정협의를 거쳐 허용을 발표했고, 그해 입주할 7만 8천 세대의 요구를 받아 11월 말로 앞당기며 입법예고를 8일로 줄였다. 이듬해 건축 전문지는 화재 안전, 소비자 부담, 실질 밀도 상승, 설계 왜곡을 문제로 꼽았다.",
+   "text": "The order. The 85 sq m line dates from 1973; using a balcony as a room has been legal since 2 December 2005. In between, opening the balcony was already common. In July 2005 one side said the rule ignored reality, the other that safety came first. On 13 October the ministry, under the Roh Moo-hyun government, announced the change after consulting the governing party, then brought it forward to the end of November at the request of 78,000 households moving in that year, cutting the notice period to eight days. A year later an architecture journal listed what it cost: fire safety, the buyer’s bill, real density, distorted plans.",
+   "ko": "순서. 85㎡라는 선은 1973년부터 있었고, 발코니를 방으로 쓰는 것은 2005년 12월 2일부터 합법이다. 그 사이 발코니를 트는 일은 이미 흔했다. 2005년 7월 찬성 쪽은 규제가 현실을 외면한다고 했고 반대 쪽은 안전이 먼저라고 했다. 노무현 정부의 건설교통부는 10월 13일 당정협의를 거쳐 허용을 발표했고, 그해 입주할 7만 8천 세대의 요구를 받아 11월 말로 앞당기며 입법예고를 8일로 줄였다. 이듬해 건축 전문지는 화재 안전, 소비자 부담, 실질 밀도 상승, 설계 왜곡을 문제로 꼽았다.",
    "bars": [
     [
      "85 sq m line",
@@ -1824,10 +1824,10 @@
    "nums": [
     "G–3"
    ],
-   "text": "The rental duty came in and went out. Rebuilding: a duty to build rental homes arrived in 2005; in February 2009 the National Assembly committee struck it out. Seoul now allows 250%, and 300% if public rental homes are included; twelve estates in Gwacheon gave up the extra and built none. Redevelopment: 17% in Seoul in 2005, 20% in 2020; one study finds the share fell under conservative governments and rose under progressive ones. After completion, an association was reported keeping its members’ homes apart from the rental ones.",
-   "ko": "임대주택 의무는 들어왔다 나갔다 했다. 재건축: 2005년 임대주택을 짓게 하는 의무가 생겼고, 2009년 2월 국회 국토해양위가 그 조항을 없앴다. 지금 서울은 250%이고 공공임대를 넣으면 300%까지 받는다. 과천의 12개 단지는 그만큼을 포기하고 임대를 짓지 않았다. 재개발: 2005년 서울 17%, 2020년 20%. 한 연구는 이 비율이 보수 정권에서 내려가고 진보 정권에서 올라갔다고 적는다. 지은 뒤에는 조합이 조합원 집과 임대를 섞지 않으려 한 사례가 보도됐다.",
-   "src": "Segye Ilbo 29 Jul 2021 · People’s Solidarity for Participatory Democracy 25 Feb 2009 · Newsis 13 Sep 2019",
-   "sko": "세계일보 2021.7.29 · 참여연대 2009.2.25 · 뉴시스 2019.9.13",
+   "text": "The rental duty came in, went out, and came back as an exchange. Rebuilding: a duty to build rental homes arrived in 2005; in February 2009, under the Lee Myung-bak government, the National Assembly committee struck it out. Seoul now allows 250%, and 300% if public rental homes are included; twelve estates in Gwacheon gave up the extra and built none. Redevelopment: Seoul asked for rental homes from August 1989, 17% in 2005, 20% in 2020; one study finds the share fell under conservative governments and rose under progressive ones. After completion, an association was reported keeping its members’ homes apart from the rental ones.",
+   "ko": "임대주택 의무는 들어왔다가 나갔고, 교환으로 돌아왔다. 재건축: 2005년 임대주택을 짓게 하는 의무가 생겼고, 2009년 2월 이명박 정부 때 국회 국토해양위가 그 조항을 없앴다. 지금 서울은 250%이고 공공임대를 넣으면 300%까지 받는다. 과천의 12개 단지는 그만큼을 포기하고 임대를 짓지 않았다. 재개발: 서울은 1989년 8월부터 임대를 짓게 했고 2005년 17%, 2020년 20%다. 한 연구는 이 비율이 보수 정권에서 내려가고 진보 정권에서 올라갔다고 적는다. 지은 뒤에는 조합이 조합원 집과 임대를 섞지 않으려 한 사례가 보도됐다.",
+   "src": "Segye Ilbo 29 Jul 2021 · PSPD 25 Feb 2009 · Park Shinyoung 2021, Land and Housing Review 12(3) · Newsis 13 Sep 2019",
+   "sko": "세계일보 2021.7.29 · 참여연대 2009.2.25 · 박신영 2021, 토지주택연구 12(3) · 뉴시스 2019.9.13",
    "url": "https://www.segye.com/newsView/20210729516300",
    "more": [
     [
@@ -1845,36 +1845,153 @@
      "조합원 집과 임대를 섞지 않음",
      "https://www.newsis.com/view/NISX20190912_0000768704"
     ]
-   ]
+   ],
+   "bars": [
+    [
+     "Without rental homes",
+     "임대 없이",
+     250,
+     "250%",
+     0
+    ],
+    [
+     "With public rental homes",
+     "공공임대를 넣으면",
+     300,
+     "300%",
+     1
+    ]
+   ],
+   "cap": "floor area ratio allowed in Seoul",
+   "capko": "서울에서 받는 용적률"
   },
   {
    "id": "D48",
    "nums": [
     "U–1"
    ],
-   "text": "Why an estate. Park In-seok calls it the government’s ‘estate strategy’: put the least infrastructure on a piece of land, an access road for instance, and build inside it as densely as possible. Streets, parks and playgrounds laid by the public purse cost the government more. After the Housing Construction Promotion Act of 1972, a separate standard of 1979 set out what an estate must contain.",
-   "ko": "왜 단지인가. 박인석은 이것을 정부의 ‘단지화 전략’이라 부른다. 땅에 진입도로 같은 최소한의 기반시설만 놓고 그 안을 최대한 높은 밀도로 짓는 방식이다. 길 · 공원 · 놀이터를 공공이 까는 쪽은 정부 예산이 많이 든다. 1972년 주택건설촉진법에 이어 1979년 주택 건설 기준이 따로 만들어지면서 단지가 갖춰야 할 시설의 체계가 생겼다.",
-   "src": "Park In-seok, Kyunghyang Shinmun 26 Jul 2013 · LH, YTN 13 Feb 2020",
-   "sko": "박인석, 경향신문 2013.7.26 · LH, YTN 2020.2.13",
+   "text": "Why an estate. Park In-seok’s account: roads, green, a nursery, a seniors’ room, things the public purse would lay, were put inside the estate and sold with it; the buyer pays for them. The rule still reads that way. An estate of 100 homes or more must hold shared facilities in proportion to its homes, 2.5 sq m per home under 1,000: a seniors’ room, a playground, a nursery, sports rooms, a small library. The larger the estate, the more it holds.",
+   "ko": "왜 단지인가. 박인석의 설명은 이렇다. 도로 · 녹지 · 어린이집 · 노인정처럼 공공이 깔아야 할 것을 단지 안에 넣어 함께 팔게 했고, 그 값은 집을 사는 사람이 낸다. 지금 조문도 그렇게 읽힌다. 100세대가 넘는 단지는 세대수에 비례한 넓이의 주민공동시설을 안에 두어야 한다. 1,000세대 미만이면 세대당 2.5㎡다. 경로당, 놀이터, 어린이집, 운동시설, 작은도서관이 그것이다. 단지가 클수록 안에 갖는 것이 많아진다.",
+   "src": "Park In-seok, Kyunghyang Shinmun 26 Jul 2013 · Housing Construction Standards",
+   "sko": "박인석, 경향신문 2013.7.26 · 주택건설기준 등에 관한 규정",
    "url": "https://www.khan.co.kr/article/201307262134175/amp",
    "more": [
     [
-     "1972, 1979: the standards",
-     "1972, 1979: 기준의 체계",
-     "https://www.ytn.co.kr/_ln/0128_202002132312391675"
+     "Art. 55-2 in full",
+     "제55조의2 전문",
+     "https://www.nepla.ai/wiki/주택과-임대차/주택-집합건물/-유권해석-주택건설기준-등에-관한-규정-제55조의2-주민공동시설-zxk9e6wejn7m"
     ]
-   ]
+   ],
+   "law": {
+    "q": "100세대 이상의 주택을 건설하는 주택단지에는 다음 각 호에 따라 산정한 면적 이상의 주민공동시설을 설치하여야 한다",
+    "ref": "주택건설기준 등에 관한 규정 제55조의2 제1항",
+    "url": "https://www.law.go.kr/법령/주택건설기준등에관한규정/제55조의2"
+   }
   },
   {
    "id": "D49",
    "nums": [
     "10–4"
    ],
-   "text": "June 2008, Seoul’s review standard for apartments: a new block must keep a wall ratio of 40% or more and a balcony length of 70%. With 300 homes or more, or five blocks or more, the blocks must take at least two forms and heights.",
-   "ko": "2008년 6월 서울시 공동주택 심의기준. 새 아파트는 벽면율 40% 이상, 발코니 길이 70%라는 입면 기준을 지켜야 한다. 300세대 이상이거나 5개 동 이상이면 동의 형태와 높이를 두 가지 이상으로 지어야 한다.",
-   "src": "Kyunghyang Shinmun 6 Jun 2008",
-   "sko": "경향신문 2008.6.6",
-   "url": "https://www.khan.co.kr/article/200806060318055"
+   "text": "June 2008, Seoul’s review standard for apartments. Balconies may run along only 70% of each unit’s outer wall, and the wall ratio must be 40% or more; the city said balconies were being extended to about 40% of the unit’s area. With 300 homes or more, or five blocks or more, the blocks must take at least two forms and heights. Rebuilding associations complained of lost area, and in October 2010 the 70% rule was lifted for designs judged outstanding.",
+   "ko": "2008년 6월 서울시 공동주택 심의기준. 발코니는 각 세대 벽면 길이의 70%까지만 둘 수 있고 벽면율은 40% 이상이어야 한다. 시는 발코니 확장이 전용면적의 약 40%에 이른다고 했다. 300세대 이상이거나 5개 동 이상이면 동의 형태와 높이를 두 가지 이상으로 지어야 한다. 재건축 조합이 면적이 준다고 반발했고, 2010년 10월 우수디자인으로 인정되면 70% 제한을 받지 않게 됐다.",
+   "src": "Seoul Metropolitan Government 8 Jun 2008 · Seoul Economic Daily 4 Oct 2010 · Kyunghyang Shinmun 6 Jun 2008",
+   "sko": "서울특별시 2008.6.8 · 서울경제 2010.10.4 · 경향신문 2008.6.6",
+   "url": "https://mediahub.seoul.go.kr/archives/150025",
+   "more": [
+    [
+     "2010: lifted for outstanding designs",
+     "2010: 우수디자인에는 적용하지 않음",
+     "https://www.sedaily.com/article/10820321"
+    ],
+    [
+     "Kyunghyang, 6 Jun 2008",
+     "경향신문 2008.6.6",
+     "https://www.khan.co.kr/article/200806060318055"
+    ]
+   ]
+  },
+  {
+   "id": "D50",
+   "nums": [
+    "B–1"
+   ],
+   "text": "Estates of 1,000 homes or more, by the period in which they were approved for use, Seoul. To 2000: 198 of 1,366 estates, 14.5%. 2001–2010: 82 of 1,042, 7.9%; more than half of that decade’s estates had under 300 homes. 2011–2020: 88 of 495, 17.8%. Since 2021: 53 of 292, 18.2%.",
+   "ko": "1,000세대가 넘는 단지의 비율, 사용승인 시기별, 서울. 2000년까지: 1,366곳 중 198곳, 14.5%. 2001~2010년: 1,042곳 중 82곳, 7.9%. 이 10년의 단지는 절반 이상이 300세대 미만이었다. 2011~2020년: 495곳 중 88곳, 17.8%. 2021년부터: 292곳 중 53곳, 18.2%.",
+   "bars": [
+    [
+     "To 2000",
+     "2000년까지",
+     14.5,
+     "14.5%",
+     0
+    ],
+    [
+     "2001–2010",
+     "2001~2010",
+     7.9,
+     "7.9%",
+     0
+    ],
+    [
+     "2011–2020",
+     "2011~2020",
+     17.8,
+     "17.8%",
+     0
+    ],
+    [
+     "Since 2021",
+     "2021년부터",
+     18.2,
+     "18.2%",
+     1
+    ]
+   ],
+   "cap": "estates of 1,000 homes or more",
+   "capko": "1,000세대 이상 단지",
+   "src": "Zippoom via Supple 2026",
+   "sko": "집품, 서플 2026",
+   "url": "https://supple.kr/news/cmwoeibhlca6lkwp8uunm8wzf"
+  },
+  {
+   "id": "D51",
+   "nums": [
+    "N–3"
+   ],
+   "codes": [
+    "C04"
+   ],
+   "text": "How the balcony became a room. September 1973: the rule first appears, and the balcony counts as floor area. December 1986: up to 1.2 m is left out. February 1988: 1.5 m, and enclosing it is allowed; builders had asked for more balcony to help sales. June 2000: 2.0 m with a planter. 2002: Seoul proposes counting it again and the ministry refuses. July 2005, the industry’s own estimate: 30% of existing apartments and 60% of those occupied since 2000 had already taken the balcony in, about two million homes in breach, and KRW 13 trillion to put them back. December 2005: allowed, and the depth returns to 1.5 m.",
+   "ko": "발코니가 방이 되기까지. 1973년 9월: 규정이 처음 생겼고 발코니는 면적에 넣었다. 1986년 12월: 1.2m까지 빼 주었다. 1988년 2월: 1.5m로 늘리고 창을 달아 실내로 쓰는 것을 허용했다. 건설업체가 분양을 위해 발코니를 넓혀 달라고 한 때다. 2000년 6월: 화단을 두면 2.0m. 2002년: 서울시가 다시 면적에 넣자고 건의했고 건교부가 반대했다. 2005년 7월 업계 추정: 기존 아파트의 30%, 2000년 이후 입주한 아파트의 60%가 이미 발코니를 텄다. 법을 어긴 집이 200만 가구쯤이고, 되돌리는 데 13조 원이 든다고 했다. 2005년 12월: 허용, 깊이는 1.5m로 되돌렸다.",
+   "bars": [
+    [
+     "Existing apartments",
+     "기존 아파트",
+     30,
+     "30%",
+     0
+    ],
+    [
+     "Occupied since 2000",
+     "2000년 이후 입주",
+     60,
+     "60%",
+     1
+    ]
+   ],
+   "cap": "balcony already taken in, industry estimate, July 2005",
+   "capko": "이미 발코니를 튼 집, 업계 추정, 2005년 7월",
+   "src": "Park In-seok 2006 · Seoul Shinmun 15 Jul 2005",
+   "sko": "박인석 2006 · 서울신문 2005.7.15",
+   "url": "https://koreascience.kr/article/JAKO200617639066742.pdf",
+   "more": [
+    [
+     "For and against, July 2005",
+     "2005년 7월의 찬반",
+     "https://www.seoul.co.kr/news/plan/2005/07/15/20050715011008"
+    ]
+   ]
   }
  ]
 }

@@ -1950,63 +1950,56 @@
    "nums": [
     "I–1"
    ],
-   "title": "HANNAM 3 · STREETS CLOSED, LAND GIVEN",
+   "title": "HANNAM 3 · STREETS REMOVED, PUBLIC LAND LAID OUT, % OF THE ZONE",
    "kind": "rows",
    "g": {
-    "k": 0.0043,
+    "k": 12,
+    "kw": 320,
+    "cats": [
+     "STREETS",
+     "PARKS",
+     "SCHOOL"
+    ],
+    "cp": [
+     0,
+     4,
+     3
+    ],
     "items": [
      {
-      "t": "OLD STREETS CLOSED",
+      "t": "STREETS REMOVED",
       "v": [
-       69586
+       18.0
       ],
       "p": [
        0
       ],
       "l": [
-       "69,586 M²"
+       "18.0%"
       ]
      },
      {
-      "t": "NEW ROADS",
+      "t": "PUBLIC LAND LAID OUT",
       "v": [
-       51849
+       13.4,
+       7.1,
+       2.8
       ],
       "p": [
-       1
-      ],
-      "l": [
-       "51,849"
-      ]
-     },
-     {
-      "t": "PARKS",
-      "v": [
-       27264
-      ],
-      "p": [
-       2
-      ],
-      "l": [
-       "27,264"
-      ]
-     },
-     {
-      "t": "SCHOOL",
-      "v": [
-       10755
-      ],
-      "p": [
+       0,
+       4,
        3
       ],
       "l": [
-       "10,755"
+       "13.4%",
+       "7.1%",
+       "2.8%"
       ]
      }
     ]
    },
    "scope": "ONE ZONE, PLAN OF 2023",
-   "text": "The plan closes 69,585.77 sq m of public street, 18.0% of the zone, and lays 16 roads of 51,849.3 sq m, 13.4%. It gives seven parks of 27,263.6 sq m, a primary school of 10,755.4, and a welfare centre and public offices.",
+   "text": "The plan removes the public streets that were there, 69,585.77 sq m, 18.0% of the zone. In their place it lays 16 roads of 51,849.3 sq m (13.4%), seven parks of 27,263.6 sq m (7.1%) and a primary school of 10,755.4 sq m (2.8%), with a welfare centre and public offices. Street area falls; parks and a school appear. 7.1 and 2.8 are worked out here.",
    "n": "One zone; the plan has since been revised",
    "src": "Yongsan-gu Notice, Management and Disposal Plan, Jun 2023",
    "url": "https://files-scs.pstatic.net/2023/08/15/AT3b4XK9of/%ED%95%9C%EB%82%A83%EA%B5%AC%EC%97%AD_%EA%B4%80%EB%A6%AC%EC%B2%98%EB%B6%84%EC%9D%B8%EA%B0%80_20230623.pdf",
@@ -2487,11 +2480,19 @@
       "b": 1
      },
      {
-      "t": "SEOUL, GANGNAM",
-      "s": "SUPERBLOCK",
-      "l": "500 × 500 M",
-      "w": 500,
-      "h": 500
+      "t": "SEOUL, HANNAM 3",
+      "s": "ONE PARCEL, BEFORE",
+      "l": "119 M²",
+      "w": 10.9,
+      "h": 10.9,
+      "b": 1
+     },
+     {
+      "t": "SEOUL, SANGDO 15",
+      "s": "ONE PLOT, AFTER",
+      "l": "119,881 M²",
+      "w": 346.2,
+      "h": 346.2
      },
      {
       "t": "SEOUL, DUNCHON",
@@ -2500,19 +2501,12 @@
       "w": 678,
       "h": 678,
       "b": 1
-     },
-     {
-      "t": "NEW YORK",
-      "s": "STUYVESANT TOWN",
-      "l": "640 × 660 M",
-      "w": 640,
-      "h": 660
      }
     ]
    },
-   "text": "Blocks and estates at the same scale. Tokyo: the most common block area, about 1,000 sq m. New York: a typical Manhattan block. Gangnam: the average superblock, about 500 m a side, which holds many streets inside. Dunchon: Olympic Park Foreon, 460,000 sq m, one estate. Tokyo and Dunchon are drawn as squares of their area. Stuyvesant Town is drawn at its greatest length and width.",
+   "text": "Pieces of ground at the same scale. Tokyo: the most common block area, about 1,000 sq m. New York: a typical Manhattan block. Seoul before: in Hannam 3 the zone of 386,364.5 sq m held 3,244 parcels, 119 sq m each (worked out here). Seoul after: in Sangdo 15, 589 buildings were cleared for one housing plot of 119,881 sq m; Olympic Park Foreon at Dunchon stands on 460,000 sq m. Areas without recorded sides are drawn as squares.",
    "n": "5 pieces of ground",
-   "src": "J. Phys. Soc. Jpn. 92, 104801 (2023) · Korea Economic Daily 30 Jul 2025 · Kim Sung Hong 2016 · E-Today 29 Nov 2022",
+   "src": "J. Phys. Soc. Jpn. 92, 104801 (2023) · Korea Economic Daily 30 Jul 2025 · Newstapa 2026 · Seoul Notice 2025-178 · E-Today 29 Nov 2022",
    "url": "https://www.hankyung.com/article/202507301093i",
    "more": [
     [
@@ -2520,12 +2514,12 @@
      "https://journals.jps.jp/doi/10.7566/JPSJ.92.104801"
     ],
     [
-     "Gangnam superblock",
-     "https://sonomad.tistory.com/146"
-    ],
-    [
      "Olympic Park Foreon",
      "https://www.etoday.co.kr/news/view/2197482"
+    ],
+    [
+     "Hannam 3: 3,244 parcels",
+     "https://newstapa.org/article/HBDz0"
     ]
    ],
    "note": ""
