@@ -88,6 +88,7 @@ html[lang] #panel .hw.kr{font-size:21px}
 #panel a{color:#151515}
 #panel .x{position:sticky;top:0;float:right;margin:-6px -4px 0 8px;border:0;font-size:18px;padding:2px 6px;background:#fff;z-index:2}
 #panel .x:hover{background:#fff;color:#151515}
+#panel .srcl{padding:5px 34px 5px 0}#panel .srcl a{color:inherit;text-decoration:none}
 #walk{position:sticky;top:-14px;z-index:1;background:#fff;gap:10px;align-items:center;margin:-14px -16px 8px;padding:10px 16px 6px;font-family:'NimbusMonoLive','Courier New',monospace;font-size:12.5px}
 #walk button{padding:1px 11px 3px;font-size:17px;line-height:1.1}
 #panel .cur{box-shadow:-3px 0 0 #151515;padding-left:9px;margin-left:-9px}
@@ -1008,7 +1009,7 @@ function codeBox(c) { return `<div class="codebox"><div class="v${c.sign === 'wh
 function formsHTML(ms) { return ms.slice(0, 2).map(m => `<div class="fig"><div class="en">${esc(m.id)} · ${esc(m.title)}</div>${formSVG(m)}${evItem({text: m.text, src: m.src, url: m.url, more: m.more})}</div>`).join('') + ms.slice(2).map(measCard).join(''); }
 function noteHTML(num, skip, pc) {
   const nt = S.notes[num];
-  return DATA.filter(d => (d.nums || []).includes(num) && !(skip && (d.codes || []).includes(skip))).map(d => evItem(dataRec(d))).join('') + (nt && nt.text ? evItem({text: nt.text, src: nt.src === 'no data' ? '' : nt.src, url: nt.url}) : '') + ledgerHTML(num)
+  return DATA.filter(d => (d.nums || []).includes(num) && !(onSheet() && PSRC[1] === d.id) && !(skip && (d.codes || []).includes(skip))).map(d => evItem(dataRec(d))).join('') + (nt && nt.text ? evItem({text: nt.text, src: nt.src === 'no data' ? '' : nt.src, url: nt.url}) : '') + ledgerHTML(num)
     + (skip ? '' : lineCodes(num, pc).map(codeBox).join('') + formsHTML(lineForms(num, pc)));
 }
 function showPiece(pi, label) {
@@ -1530,7 +1531,7 @@ function showMeasure(id) {
   const m = MEAS.find(x => x.id === id); if (!m) return; showLead(id);
   const ps = new Set(), ns = new Set(S.nodes[m.host] ? [m.host] : []); for (const num of m.nums) S.pieces.forEach((pc, i) => { if (pc.num === num) { ps.add(i); ns.add(pc.n1); ns.add(pc.n2); } });
   highlight(ps, ns);
-  openPanel(`<h3>${esc(m.title)}</h3>${/^\d/.test(m.n || '') ? `<div class="k">${esc(m.n)}</div>` : ''}${formSVG(m)}` +
+  openPanel(`<h3>${esc(m.title)}</h3>${/^\d/.test(m.n || '') ? `<div class="k">${esc(m.n)}</div>` : ''}${RING && RING.on ? '' : formSVG(m)}` +
     evItem({text: m.text, src: m.src, url: m.url, more: m.more}) + `<div class="sub2"></div>` + m.nums.map(n => relLink(n)).join(''));
 }
 function pathBack(l) {      // 이 선이 닫는 가장 짧은 고리
@@ -1553,7 +1554,7 @@ function relBody(r) {              // 줄 하나를 눌렀을 때 그 아래에 
   if (r.dataset.pi != null) { const pc = S.pieces[+r.dataset.pi]; return noteHTML(pc.num, $('pBody').dataset.gate, pc); }
   if (r.dataset.meas) { const m = MEAS.find(x => x.id === r.dataset.meas); return m ? formSVG(m) + (r.closest('.ev') ? '' : evItem({text: m.text, src: m.src, url: m.url, more: m.more})) : ''; }   // 근거 안에서 펼칠 때는 그림만: 글은 바로 위에 있다
   if (r.dataset.skl) { const l = SK.lines.find(x => x.id === r.dataset.skl); if (!l) return ''; const ms = skForms(l), fr = (l.from || []).filter(n => S.notes[n]);
-    return (l.t ? `<div class="en" style="margin-top:6px">${esc(l.t)}</div>` : '') + (l.src ? evItem({text: l.src, url: l.url}) : '') + formsHTML(ms) + fr.map(n => { const q = S.notes[n]; return evItem({text: q.text, src: q.src, url: q.url}); }).join(''); }
+    return (l.t && !onSheet() ? `<div class="en" style="margin-top:6px">${esc(l.t)}</div>` : '') + (l.src && !onSheet() ? evItem({text: l.src, url: l.url}) : '') + formsHTML(ms) + fr.map(n => { const q = S.notes[n]; return evItem({text: q.text, src: q.src, url: q.url}); }).join(''); }
   return '';
 }
 $('pBody').addEventListener('click', ev => {      // 창은 그대로 두고, 누른 줄 아래에 펼치고 다시 누르면 접는다
@@ -1895,7 +1896,11 @@ function dataBlock(d, g) {      // 원자료 한 건: 문장, 막대, 출처
   for (const l of wrapText(r.src || '', NM, 11, W).lines) { T(0, y + 12, l, 11, 0.6); y += 14; }
   return [W, y + 4];
 }
-function showData(id) { const d = DATA.find(x => x.id === id); if (d) openPanel(evItem(dataRec(d))); }
+function showData(id) {          // 펼친 장의 기록을 눌렀을 때: 글과 막대는 장에 있으니 다시 적지 않는다. 원문 링크와 지도에서 붙은 선만
+  const d = DATA.find(x => x.id === id); if (!d) return; const r = dataRec(d), A = (t, u) => `<div class="k srcl"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ${EXT}</a></div>`;
+  openPanel((r.law ? A(r.law.ref, r.law.url) : '') + (r.url ? A(r.src, r.url) : '') + (r.more || []).map(a => A(a.length > 2 && KOD ? a[1] : a[0], a[a.length - 1])).join('') + (d.nums || []).map(n => relLink(n)).join(''));
+}
+const onSheet = () => !!(PSRC && PSRC[0] === 'showData');
 function showSec(i) { if (!RING || !RING.secY) return; view = {k: RING.V1.k, tx: RING.V1.tx, ty: RING.top - RING.secY[i] * RING.V1.k}; applyView(); }
 function ringNest(c, g, hg, hit, T, groups, W) {      // 전에 있던 땅이 위에서 들어오고, 안은 포개지고, 30년 뒤 다시 처음으로 돈다
   const N = c.nest, tw = e => e.getComputedTextLength(), idx = t => groups.findIndex(q => q.t === t || (KOD && q.t === KOD.misc[t])), n = N.in.length, R = 26, mr = 56, bw = W - mr, ln = (d, w) => el('path', {d, fill: 'none', stroke: S.ink, 'stroke-width': w || 1.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, g), ar = (x, y, dx, dy) => ln(arrowD([x, y], [dx, dy]), 1.4);

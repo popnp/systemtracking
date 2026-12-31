@@ -3028,6 +3028,129 @@
    "src": "Herald Business 18 Mar 2026",
    "url": "https://www.heraldk.com/article/2026031818132535509",
    "note": "LINE = ₩1.2 BN: COMPREHENSIVE REAL-ESTATE TAX BEGINS, ONE HOME"
+  },
+  {
+   "id": "M56",
+   "host": "SK_PARCELS",
+   "nums": [
+    "B–1"
+   ],
+   "title": "ESTATES BY SIZE · HOW MANY WERE BUILT",
+   "kind": "rows",
+   "status": 1,
+   "off": true,
+   "cluster": "URBAN FABRIC",
+   "g": {
+    "k": 0.29,
+    "kw": 340,
+    "cats": [
+     "UNDER 300 HOMES",
+     "300–999",
+     "1,000 OR MORE"
+    ],
+    "cp": [
+     3,
+     4,
+     0
+    ],
+    "items": [
+     {
+      "t": "APPROVED TO 2000",
+      "v": [
+       584,
+       584,
+       198
+      ],
+      "p": [
+       3,
+       4,
+       0
+      ],
+      "l": [
+       "584",
+       "584",
+       "198"
+      ]
+     },
+     {
+      "t": "2001–2010",
+      "v": [
+       599,
+       361,
+       82
+      ],
+      "p": [
+       3,
+       4,
+       0
+      ],
+      "l": [
+       "599",
+       "361",
+       "82"
+      ]
+     },
+     {
+      "t": "2011–2020",
+      "v": [
+       185,
+       222,
+       88
+      ],
+      "p": [
+       3,
+       4,
+       0
+      ],
+      "l": [
+       "185",
+       "222",
+       "88"
+      ]
+     },
+     {
+      "t": "SINCE 2021",
+      "v": [
+       114,
+       125,
+       53
+      ],
+      "p": [
+       3,
+       4,
+       0
+      ],
+      "l": [
+       "114",
+       "125",
+       "53"
+      ]
+     }
+    ]
+   },
+   "scope": "3,195 ESTATES, SEOUL",
+   "text": "Number of estates in Seoul by the period in which they were approved for use. Between 2001–2010 and 2011–2020 estates of 1,000 homes or more went from 82 to 88, those under 300 from 599 to 185. Apartments completed in Seoul averaged 56,740 homes a year in the 2000s and 31,239 in the 2010s: after the 2008 crisis redevelopment and rebuilding slowed for three or four years and new housing-land projects stopped.",
+   "n": "3,195 estates",
+   "src": "Zippoom, in Daehan Economy 19 Nov 2026 · Seoul Economic Daily 2019 · Hankook Ilbo 26 Mar 2015",
+   "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202611191004316310745",
+   "more": [
+    [
+     "Estates by size and period",
+     "시기별 · 규모별 단지 수",
+     "https://www.seoulfn.com/news/articleView.html?idxno=643324"
+    ],
+    [
+     "Homes completed a year: 56,740 → 31,239",
+     "연평균 준공 5만 6,740 → 3만 1,239가구",
+     "https://m.sedaily.com/NewsView/1VKEZGV6X0"
+    ],
+    [
+     "2015: why completions fell",
+     "2015: 입주가 줄어든 까닭",
+     "https://www.hankookilbo.com/news/article/201503260866350388"
+    ]
+   ],
+   "long": true
   }
  ]
 }
