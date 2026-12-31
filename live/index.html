@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'NimbusMonoLive';src:url(fonts/NimbusMonoPS-Regular.otf) format('opentype');font-display:block}
 @font-face{font-family:'HandA';src:url(fonts/architects-daughter-latin-400-normal.woff2) format('woff2');font-display:block}
@@ -60,6 +60,8 @@ button.ico{padding:3px 6px;display:inline-flex;align-items:center}
 #panel .en{font-family:'NimbusMonoLive','Courier New','Noto Sans KR',monospace;font-size:13.5px}
 #panel h3{font-family:'NimbusMonoLive','Courier New','Noto Sans KR',monospace;font-weight:400;font-size:15px;margin:0 22px 6px 0;letter-spacing:.03em}
 #panel .k{color:#666;font-size:11.5px}
+#panel .hw{font-family:'HandB','Nanum Pen Script',cursive;font-size:22px;line-height:1.22;margin:12px 0 0;letter-spacing:0}
+html[lang] #panel .hw.kr{font-size:21px}
 #panel .rel{border-top:1px solid #ddd;padding:7px 0;cursor:pointer}
 @media (hover:hover){#panel .rel:hover{background:#f4f4f4}}
 #panel .ev{position:relative;margin-top:16px;padding-left:15px}
@@ -111,6 +113,7 @@ button.ico{padding:3px 6px;display:inline-flex;align-items:center}
     <button id="bLife" title="Only the life sentences stay, and move onto the life circle">A Life</button>
     <span class="seg"><button id="bEn" class="nt">ENG</button><button id="bKr" class="nt">KR</button></span>
     <button id="bResetAll" class="ico" aria-label="Reset" title="Reset" style="display:none"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>
+    <button id="bLock" class="ico" aria-label="Lock" title="Lock: nothing moves"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path id="bLockP" d="M7 11V7a5 5 0 0 1 9.9-1"/></svg></button>
     <button id="bTools" class="ico" aria-label="Settings"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <button id="bLang" hidden></button>
   </div>
@@ -141,7 +144,7 @@ button.ico{padding:3px 6px;display:inline-flex;align-items:center}
 <div id="zoom"><button id="zIn">+</button><button id="zOut">−</button><button id="zFit" title="Fit all">◻</button></div>
 <div id="panel"><button class="x" id="pX">×</button><div id="pBody"></div></div>
 <div id="cover"><div class="cvin">
-  <div class="cvt">APARTMENT</div><div class="cvs">THROUGH RECORDS · FROM 1999 TO THE PRESENT · ONGOING</div>
+  <div class="cvt">APARTMENT</div><div class="cvs">THROUGH RECORDS · TO JANUARY 2027 · V35</div>
   <button class="go" data-go="life"><span class="cn">1</span><span><span class="ch hand">A life that fits the apartment.</span><span class="cd">A Life · one life in fifteen sentences</span></span></button>
   <button class="go" data-go="place"><span class="cn">2</span><span><span class="ch hand">A city that fits the apartment.</span><span class="cd">A Place · one hill becomes one estate, in seven steps</span></span></button>
   <button class="go" data-go="map"><span class="cn">3</span><span><span class="ch tw">The map</span><span class="cd">The index behind both: every relation with its record and source</span></span></button>
@@ -162,7 +165,7 @@ const VERSION = 'v35';
 const STORE = 'aptmap-live-' + VERSION;
 const NS = 'http://www.w3.org/2000/svg';
 const NM = "'NimbusMonoLive','Nimbus Mono PS','Courier New',Courier,'Noto Sans KR','Noto Sans CJK KR',monospace";
-const LANG = (() => { const q = new URLSearchParams(location.search).get('lang'); try { if (q === 'ko' || q === 'en') localStorage.setItem('aptmap-lang', q); return q || localStorage.getItem('aptmap-lang') || 'en'; } catch (e) { return q || 'en'; } })();
+let LANG = (() => { const q = new URLSearchParams(location.search).get('lang'); try { if (q === 'ko' || q === 'en') localStorage.setItem('aptmap-lang', q); return q || localStorage.getItem('aptmap-lang') || 'en'; } catch (e) { return q || 'en'; } })();
 let KOD = null;                 // 한국어판 사전(ko.json). 영어판이면 비어 있다
 const KO = "'Noto Sans KR','Noto Sans CJK KR',sans-serif";
 const W = 0.7;                 // 32판부터: 선 굵기 · 화살표 머리 70%
@@ -175,7 +178,8 @@ const stage = $('stage'), world = $('world');
 function el(tag, at, parent) { const e = document.createElementNS(NS, tag); for (const k in at) if (at[k] != null) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
 function fixStyle(s) { return (s || '').replace(/#B44338/gi, '#C0304C').replace(/'Noto Sans CJK KR','Space Mono',monospace/g, KO).replace(/'Space Mono',monospace/g, NM); }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-function toast(t) { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = 'none', 2200); }
+let MUTE = false, SWITCHING = false;
+function toast(t) { if (MUTE) return; const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = 'none', 2200); }
 
 // ---------------- 기하
 function curve(pc) {
@@ -544,6 +548,10 @@ $('zFit').onclick = () => { if (typeof RING !== 'undefined' && RING && RING.on &
 
 // ---------------- 끌기 · 물리 (끄는 항의 이웃이 조금 따라오고, 놓으면 출렁이며 자리 잡는다)
 const ptrs = new Map(); let drag = null, pinch = null;
+let LOCK = false; try { LOCK = localStorage.getItem('aptmap-lock') === '1'; } catch (e) {}
+function lockSync() { $('bLock').classList.toggle('on', LOCK); $('bLockP').setAttribute('d', LOCK ? 'M7 11V7a5 5 0 0 1 10 0v4' : 'M7 11V7a5 5 0 0 1 9.9-1'); $('bLock').title = LOCK ? 'Locked · tap to unlock' : 'Lock: nothing moves'; $('bLock').setAttribute('aria-label', LOCK ? 'Unlock' : 'Lock'); }
+$('bLock').onclick = () => { LOCK = !LOCK; try { localStorage.setItem('aptmap-lock', LOCK ? '1' : '0'); } catch (e) {} lockSync(); toast(LOCK ? 'Locked' : 'Unlocked'); };
+lockSync();
 const PHYS = new Map(), RANIM = new Map(), SRC = new Map();   // 따라오는 이웃 · 원 위에서 칸에 앉는 노드 · 지금 끄는 항(시작 자리)
 let PHYSMODE = 'keep';            // 고정: drag along
 const PHYSLABEL = {spring: 'Physics: spring back', keep: 'Physics: drag along', off: 'Physics: off'}, PHYSNEXT = {spring: 'keep', keep: 'off', off: 'spring'};
@@ -663,6 +671,7 @@ stage.addEventListener('pointerdown', ev => {
     const lp = S.loops.find(l => l.id === tg.dataset.loop), ks = lp.nodes.filter(k => S.nodes[k].kind === 'free');
     drag = {type: 'loop', loop: lp, ks, start: w, p0: Object.fromEntries(ks.map(k => [k, pos[k].slice()])), moved: false, sx: ev.clientX, sy: ev.clientY};
   } else { drag = pan(ka || (act ? act.dataset.act : null)); stage.classList.add('panning'); }
+  if (LOCK && drag && drag.type !== 'pan') { drag.lock = true; drag.tx = view.tx; drag.ty = view.ty; stage.classList.add('panning'); }   // 잠금: 끌면 화면만 움직인다. 누르는 것은 그대로
   stage.setPointerCapture(ev.pointerId);
 });
 const MOVERS = ['node', 'loop', 'line'];
@@ -673,8 +682,8 @@ stage.addEventListener('pointermove', ev => {
   if (!drag) return;
   const dx = ev.clientX - drag.sx, dy = ev.clientY - drag.sy;
   if (!drag.moved && Math.hypot(dx, dy) < 4) return;
-  if (!drag.moved) { drag.moved = true; if (MOVERS.includes(drag.type)) { skStore(); pushUndo(); physStart(drag.type === 'node' ? [drag.k] : drag.ks); } else if (drag.type === 'sk') { pushUndo(); skPhysStart(drag.id); LEADON = drag.id; } }
-  if (drag.type === 'pan') { view.tx = drag.tx + dx; view.ty = drag.ty + dy; applyView(); return; }
+  if (!drag.moved) { drag.moved = true; if (drag.lock) {} else if (MOVERS.includes(drag.type)) { skStore(); pushUndo(); physStart(drag.type === 'node' ? [drag.k] : drag.ks); } else if (drag.type === 'sk') { pushUndo(); skPhysStart(drag.id); LEADON = drag.id; } }
+  if (drag.type === 'pan' || drag.lock) { view.tx = drag.tx + dx; view.ty = drag.ty + dy; applyView(); return; }
   const w = toWorld(ev), mx = w[0] - drag.start[0], my = w[1] - drag.start[1];
   const place = (k, p0) => { const p = [p0[0] + mx, p0[1] + my]; pos[k] = S.nodes[k].kind === 'free' ? p : onRing(k, angOf(p)); dirty.add(k); };   // 원 위: 끄는 동안은 자유롭게 돈다
   if (drag.type === 'node') place(drag.k, drag.p0);
@@ -687,13 +696,13 @@ function endPtr(ev) {
   ptrs.delete(ev.pointerId); if (ptrs.size < 2) pinch = null;
   if (!drag) return;
   stage.classList.remove('panning');
-  if (drag.moved && MOVERS.includes(drag.type)) {
+  if (drag.moved && !drag.lock && MOVERS.includes(drag.type)) {
     const ks = drag.type === 'node' ? [drag.k] : drag.ks;
     if (snap) for (const k of ks) if (isRing(k)) { const a = angOf(pos[k]); RANIM.set(k, {a, va: 0, a1: slotFor(k, a)}); }   // 놓으면 칸에 앉는다
     physRelease(); saveAfter = true;
   }
   if (!drag.moved && drag.type === 'sk') { if (drag.fa && drag.fa.startsWith('meas:')) doAct(drag.fa); else if (MEAS.some(m => m.id === drag.id)) showMeasure(drag.id); else showSkNode(drag.id); }
-  if (drag.moved && drag.type === 'sk') { physRelease(); saveAfter = true; }
+  if (drag.moved && !drag.lock && drag.type === 'sk') { physRelease(); saveAfter = true; }
   if (!drag.moved) {
     if (drag.type === 'node') showNode(drag.k);
     else if (drag.type === 'none' && drag.k === 'APT') showApt();
@@ -876,7 +885,8 @@ function doAct(a) {
   else if (kind === 'bstep') showBandStep(+v);
 }
 function nodeName(k) { const n = S.nodes[k]; return n ? n.en : k; }
-function openPanel(html) { delete $('pBody').dataset.gate; $('pBody').innerHTML = html; $('panel').style.display = 'block'; }
+let PCALL = null, PSRC = null, PLOG = [];   // 지금 열린 창을 연 것 · 그 안에서 펼친 줄
+function openPanel(html) { PSRC = PCALL ? PCALL.slice() : null; PLOG = []; delete $('pBody').dataset.gate; $('pBody').innerHTML = html; $('panel').style.display = 'block'; }
 $('pX').onclick = () => { $('panel').style.display = 'none'; ENVSEL = null; clearSel(); aptOut(); };
 function clearSel(keepPanel) { selected = null; showLead(null); world.querySelectorAll('.dim').forEach(e => e.classList.remove('dim')); stageKeep(); }
 function highlight(keepPieces, keepNodes) {
@@ -929,7 +939,7 @@ function pathHTML(q) {            // 길 하나: 항 → [코드] 항 → …  �
 }
 function envShow(open) {
   const c = envC(); ENVSEL = null; traceShow(envAll());
-  if (open) openPanel(`<h3>Environment</h3>` + (c.paths || []).map((q, i) => `<div class="rel" data-path="${i}"><span class="en">${pathHTML(q)}</span></div>`).join(''));
+  if (open) openPanel(`<h3>Environment</h3>` + (c.paths || []).map((q, i) => (q.hand ? `<div class="hw${KOD ? ' kr' : ''} nt">${esc(KOD ? q.hand.ko : q.hand.en || q.hand.ko)}</div>` : '') + `<div class="rel" data-path="${i}"><span class="en">${pathHTML(q)}</span></div>`).join(''));
 }
 function envPath(i) { ENVSEL = i; if (i == null) { const A = envAll(); traceShow(A); fitNodes([...A.ns]); return; } const T = traceSet(envC().paths[i].lines); traceShow(T); fitNodes([...T.ns]); }
 function envStep(n, quiet) {      // 0 지도, 1 큰 지도 위에서, 2 펼친 것
@@ -1447,9 +1457,16 @@ function pctRow(id) {           // 숫자 하나와 그만큼 채운 원. 누르
 }
 let APTZ = false;
 function aptZoom() { const r = stage.getBoundingClientRect(), small = r.width < 720, n = pos.APT || [0, 26], k = Math.min(2.2, (Math.min(r.width, 760) - 60) / 330), cy = small ? (96 + r.height * 0.54) / 2 : r.height / 2; view = {k, tx: r.width / 2 - n[0] * k, ty: cy - n[1] * k}; applyView(); APTZ = true; }
-function viewTo(B, ms) { const A = {...view}, t0 = performance.now(), r = stage.getBoundingClientRect(), c0 = [(r.width / 2 - A.tx) / A.k, (r.height / 2 - A.ty) / A.k], c1 = [(r.width / 2 - B.tx) / B.k, (r.height / 2 - B.ty) / B.k]; const step = now => { const u = Math.min(1, (now - t0) / ms), e = ease(u), k = A.k * Math.pow(B.k / A.k, e), cc = lerp2(c0, c1, e); view = {k, tx: r.width / 2 - cc[0] * k, ty: r.height / 2 - cc[1] * k}; applyView(); if (u < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+let VTK = 0;
+function viewTo(B, ms) { const tk = ++VTK, A = {...view}, t0 = performance.now(), r = stage.getBoundingClientRect(), c0 = [(r.width / 2 - A.tx) / A.k, (r.height / 2 - A.ty) / A.k], c1 = [(r.width / 2 - B.tx) / B.k, (r.height / 2 - B.ty) / B.k]; const step = now => { if (tk !== VTK) return; const u = Math.min(1, (now - t0) / ms), e = ease(u), k = A.k * Math.pow(B.k / A.k, e), cc = lerp2(c0, c1, e); view = {k, tx: r.width / 2 - cc[0] * k, ty: r.height / 2 - cc[1] * k}; applyView(); if (u < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+function mapOut() {             // 지도에서 Map을 한 번 더: 전체가 보이게. 창이 열려 있으면 창에 가리지 않는 자리에
+  APTZ = false; const r = stage.getBoundingClientRect(), pn = $('panel'), open = pn.style.display === 'block', pr = pn.getBoundingClientRect(), mob = innerWidth <= 720, b = {x0: -1750, x1: 1900, y0: -1200, y1: 1150};
+  if (typeof SKON !== 'undefined' && SKON) for (const q of SKBOX) { b.x0 = Math.min(b.x0, q[0] - 30); b.y0 = Math.min(b.y0, q[1] - 30); b.x1 = Math.max(b.x1, q[2] + 30); b.y1 = Math.max(b.y1, q[3] + 30); }
+  const top = 40, W = open && !mob ? Math.max(240, pr.left - 8) : r.width, H = (open && mob ? pr.top : r.height) - top, k = Math.min(W / (b.x1 - b.x0), H / (b.y1 - b.y0));
+  viewTo({k, tx: W / 2 - (b.x0 + b.x1) / 2 * k, ty: top + H / 2 - (b.y0 + b.y1) / 2 * k}, 700);
+}
 function aptOut() { if (!APTZ) return; APTZ = false; const keep = {...view}; fit(); const B = {...view}; view = keep; applyView(); viewTo(B, 1200); }
-$('bar').addEventListener('pointerdown', ev => { if (APTZ && !ev.target.closest('#bResetAll')) { APTZ = false; fit(); } }, true);
+$('bar').addEventListener('pointerdown', ev => { if (APTZ && !ev.target.closest('#bResetAll,#bLock,#bTools,#tools,.seg,#bMap')) { APTZ = false; fit(); } }, true);
 function showApt() {            // 가운데 제목: 숫자가 먼저, 누르면 내용
   clearSel(); openPanel(`<h3>${esc(S.nodes.APT.en)}</h3>` + (GRAM.apt || []).map(pctRow).join(''));
 }
@@ -1492,7 +1509,7 @@ function relBody(r) {              // 줄 하나를 눌렀을 때 그 아래에 
   return '';
 }
 $('pBody').addEventListener('click', ev => {      // 창은 그대로 두고, 누른 줄 아래에 펼치고 다시 누르면 접는다
-  if (ev.target.closest('a')) return; const r = ev.target.closest('.rel'); if (!r || r.onclick) return;
+  if (ev.target.closest('a')) return; const r = ev.target.closest('.rel'); if (!r || r.onclick) return; PLOG.push([...$('pBody').querySelectorAll('.rel')].indexOf(r));
   const nx = r.nextElementSibling; if (nx && nx.classList.contains('relx')) { nx.remove(); r.classList.remove('open'); if (r.dataset.path != null) envPath(null); return; }
   const h = relBody(r); if (!h) return; const d = document.createElement('div'); d.className = 'relx'; d.innerHTML = h; if (r.dataset.path != null) { for (const o of $('pBody').querySelectorAll('.rel.open[data-path]')) { o.classList.remove('open'); if (o.nextElementSibling && o.nextElementSibling.classList.contains('relx')) o.nextElementSibling.remove(); } }
   r.after(d); r.classList.add('open'); if (KOD) koWalk(d); if (r.dataset.path != null) envPath(+r.dataset.path);
@@ -1676,7 +1693,7 @@ function tabSync() {        // 단추 이름은 그대로. 지금 보는 것 하
   $('steps').style.display = md ? '' : 'none'; [$('bS1'), $('bS2')].forEach((b, i) => { b.textContent = lb[i]; b.classList.toggle('on', st === i + 1); b.onclick = () => (md === 'life' ? lifeStep(i + 1) : envStep(i + 1)); });
   resetSync();
 }
-$('bMap').onclick = () => { if (ENVST) envStep(0); else if (RING && RING.on) ringClose(); else if (LIFE_ON || LIFE_ST) lifeStep(0); tabSync(); };
+$('bMap').onclick = () => { if (SWITCHING) return; if (ENVST) envStep(0); else if (RING && RING.on) ringClose(); else if (LIFE_ON || LIFE_ST) lifeStep(0); else mapOut(); tabSync(); };
 function lifeSel(j) {
   if (!LIFE) return;
   LIFE.stepPaths.forEach((ps, i) => ps.forEach(p => p.setAttribute('stroke-width', i === j ? '1.1' : '0.45')));
@@ -1848,7 +1865,8 @@ function ringSheet(c, lay) {        // 물리적 환경: 말 하나, 그 말을 
   const wi = world.getCTM().inverse(), fromOf = id => { const q = document.querySelector('#L-sketch g[data-act="meas:' + id + '"]'); if (!q || !q.getCTM()) return null; const mt = wi.multiply(q.getCTM()); return [mt.e, mt.f]; };
   const T = (x, y, t, fs, o) => { const e = el('text', {x, y, 'fill-opacity': o || null, style: `font-family:${NM};font-size:${fs}px;fill:${S.ink}`}, g); e.textContent = t; return e; };
   const hit = (x, y, w, h, act) => { const q = el('rect', {x: x.toFixed(1), y: y.toFixed(1), width: w.toFixed(1), height: h.toFixed(1), class: 'lifestop'}, hg); q.dataset.lact = act; };
-  const groups = c.sheet.map(col => ({t: col.t, lead: col.lead, ds: (col.d || []).map(id => DATA.find(q => q.id === id)).filter(Boolean), ms: (col.m ? col.m.map(id => MEAS.find(q => q.id === id)) : MEAS.filter(m => m.cluster === col.cluster || (KOD && m.cluster === KOD.misc[col.cluster]))).filter(m => m && m.kind !== 'mark')})).filter(q => q.ms.length || q.ds.length);
+  const HF = KOD ? "'HandB','Nanum Pen Script',cursive" : memoFont().fam, HS = KOD ? 29 : 31;   // 저자의 문장은 손글씨로. 한국어판은 저자가 한 말 그대로
+  const groups = c.sheet.map(col => ({t: col.t, lead: col.lead, hand: col.hand || [], ds: (col.d || []).map(id => DATA.find(q => q.id === id)).filter(Boolean), ms: (col.m ? col.m.map(id => MEAS.find(q => q.id === id)) : MEAS.filter(m => m.cluster === col.cluster || (KOD && m.cluster === KOD.misc[col.cluster]))).filter(m => m && m.kind !== 'mark')})).filter(q => q.ms.length || q.ds.length);
   const blocks = groups.map(q => { const a = [...q.ds.map(d => { const e = el('g', {}, g), b = dataBlock(d, e); return {act: 'cdata:' + d.id, e, w: b[0], h: b[1]}; }), ...q.ms.map(m => { const from = fromOf(m.id), e = el('g', {}, gm), b = formBlock(m, e); let hh = b[1] + 4; if (m.scope) for (const l of wrapText(m.scope, NM, FCAP, Math.max(b[0], 230)).lines) { const t = el('text', {x: 0, y: hh + 8, 'fill-opacity': 0.6, style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, e); t.textContent = l; hh += 15; } return {act: 'cmeas:' + m.id, e, from, mv: 1, w: Math.max(b[0], m.scope ? 230 : 0), h: hh}; })]; if (q.lead) { const i = a.findIndex(f => f.mv); if (i > 0) a.unshift(a.splice(i, 1)[0]); } return a; });
   const wmax = Math.max(...blocks.flat().map(q => q.w)), k0 = small ? (r.width - 36) / (wmax + 8) : 0.66, WC = small ? wmax + 8 : Math.max(wmax, (r.width - 70) / k0), GX = 54, GY = 46;
   let y = 0, ix = 0; const secY = [];
@@ -1856,6 +1874,7 @@ function ringSheet(c, lay) {        // 물리적 환경: 말 하나, 그 말을 
   y += small ? 40 : 96;
   groups.forEach((q, gi) => {
     secY.push(y - 8); const he = T(0, y + 30, KOD ? KOD.misc[q.t] || q.t : q.t, 32), hw = he.getComputedTextLength(); if (hw > WC) he.style.fontSize = (32 * WC / hw).toFixed(1) + 'px'; el('path', {d: `M0 ${y + 44}H${WC.toFixed(0)}`, stroke: S.ink, 'stroke-width': 1.2}, g); y += 78;
+    for (const hd of q.hand) { for (const l of wrapText(KOD ? hd.ko : hd.en || hd.ko, HF, HS, Math.min(WC, 780)).lines) { const e = el('text', {x: 0, y: (y + HS * 0.42).toFixed(1), style: `font-family:${HF};font-size:${HS}px;fill:${S.ink}`}, g); e.textContent = l; y += HS * 1.16; } y += 10; } if (q.hand.length) y += 26;
     let x = 0, rh = 0;
     for (const f of blocks[gi]) {
       if (x > 0 && x + f.w > WC) { x = 0; y += rh + GY; rh = 0; }
@@ -1933,7 +1952,7 @@ function ringCleanup() {
   L.hits.style.pointerEvents = ''; if (L.ring) { L.ring.innerHTML = ''; L.ring.style.display = 'none'; }
   if (RING) { const b = $('bC_' + RING.c.id); if (b) { b.textContent = RING.c.button; b.classList.remove('on'); } if (RING.c.hidden && location.hash === '#' + RING.c.id) history.replaceState(null, '', location.pathname); }
   if (RING && RING.c.id === 'env' && ENVST === 2) ENVST = 0;
-  RING = null; RING_T = 0;
+  RING = null; RING_T = 0; if (typeof tabSync === 'function' && CIRCS.length) tabSync();   // 펼친 것에서 돌아온 뒤에도 지금 보는 단추가 검게
 }
 function ringRun(on) {
   if (ringRaf) cancelAnimationFrame(ringRaf);
@@ -2001,7 +2020,7 @@ function printRing(id) {
 function ringButtons() {
   for (const c of CIRCS) {
     if (c.hidden || $('bC_' + c.id)) continue;
-    const b = document.createElement('button'); b.id = 'bC_' + c.id; b.textContent = c.button; b.title = c.hint || ''; b.onclick = () => { if (c.id === 'env') { if (!ENVST) envStep(1); } else if (!(RING && RING.c === c && RING.on)) ringToggle(c.id); }; $('bLife').after(b);
+    const b = document.createElement('button'); b.id = 'bC_' + c.id; b.textContent = c.button; b.title = c.hint || ''; b.onclick = () => { if (SWITCHING) return; if (c.id === 'env') { if (!ENVST) envStep(1); } else if (!(RING && RING.c.id === c.id && RING.on)) ringToggle(c.id); }; $('bLife').after(b);
     const a = document.createElement('a'); a.href = '#'; a.dataset.pdf = 'ring:' + c.id; a.textContent = c.button; const m = $('pdfMenu'), lf = m.querySelector('[data-pdf="life"]'); lf.after(a); lf.after(document.createElement('br'));
   }
 }
@@ -2085,15 +2104,14 @@ function koWalk(root) {
   for (const n of L0) { if (n.parentElement && n.parentElement.closest('style,#bLang,.nt,#bar,#toast')) continue; const t = koText(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t;
     const q = n.nodeValue.trim().replace(/^[ivx]+\s+/, ''), rd = q.length > 18 && !n.parentElement.closest('svg') && S && S.reds.find(r => r._text && r._text.replace(/^[ivx]+\s+/, '') === q); if (rd && !n.parentElement.dataset.gl) { n.parentElement.dataset.gl = 1; const g = document.createElement('div'); g.className = 'k'; g.textContent = KOD.gloss[rd.roman || rd.key]; n.parentElement.appendChild(g); } }
 }
+let KOWATCH = false;
 function koWatch() {
   koText.p = KOD.pat.map(([a, b]) => [new RegExp(a, 'g'), b]); document.documentElement.lang = 'ko';
-  for (const id of ['pBody', 'print', 'cover']) { const e = $(id); koWalk(e); new MutationObserver(() => koWalk(e)).observe(e, {childList: true, subtree: true, characterData: true}); }
+  for (const id of ['pBody', 'print', 'cover']) { const e = $(id); koWalk(e); if (!KOWATCH) new MutationObserver(() => koWalk(e)).observe(e, {childList: true, subtree: true, characterData: true}); }
+  KOWATCH = true;
 }
-$('bLang').textContent = LANG === 'ko' ? 'English' : '한국어';
-$('bEn').classList.toggle('on', LANG !== 'ko'); $('bKr').classList.toggle('on', LANG === 'ko');
-$('bEn').onclick = () => { if (LANG === 'ko') $('bLang').onclick(); }; $('bKr').onclick = () => { if (LANG !== 'ko') $('bLang').onclick(); };
-$('bLang').onclick = () => { const u = new URL(location.href); u.searchParams.set('lang', LANG === 'ko' ? 'en' : 'ko'); u.hash = RING && RING.on ? RING.c.id : LIFE_ON ? 'life' : $('cover').style.display === 'block' ? '' : 'map'; location.href = u.href; };
-$('cvLang').textContent = $('bLang').textContent; $('cvLang').onclick = $('bLang').onclick;
+function langUI() { $('bLang').textContent = LANG === 'ko' ? 'English' : '한국어'; $('bEn').classList.toggle('on', LANG !== 'ko'); $('bKr').classList.toggle('on', LANG === 'ko'); const c = $('cvLang'); if (c) { c.textContent = $('bLang').textContent; c.onclick = $('bLang').onclick; } }
+$('bEn').onclick = () => setLang('en'); $('bKr').onclick = () => setLang('ko'); $('bLang').onclick = () => setLang(LANG === 'ko' ? 'en' : 'ko');
 const TOOLKEY = '888b19a43b151683c87895f6211d9f8640f97bdc8ef32f03dbe057c8f5e56d32';
 async function toolsOK() {
   try { if (sessionStorage.getItem('aptmap-unlock') === TOOLKEY) return true; } catch (e) {}
@@ -2107,19 +2125,19 @@ try { localStorage.removeItem('aptmap-tools'); } catch (e) {}
 function coverShow(on) { $('cover').style.display = on ? 'block' : 'none'; }
 $('cover').addEventListener('click', ev => { const b = ev.target.closest('[data-go]'); if (!b) return; const go = b.dataset.go; coverShow(false); history.replaceState(null, '', location.pathname + location.search + '#' + go); if (go === 'life') lifeToggle(); else if (go === 'place') ringToggle('place'); });
 const homeOpen = () => { if (RING) ringJump(); if (LIFE_ON || LIFE) lifeJump(); if (TURN) setTurn(false); $('panel').style.display = 'none'; history.replaceState(null, '', location.pathname + location.search); coverShow(true); };
-Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {records: []}).catch(() => ({records: []})),
-             fetch('grammar.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-             fetch('sketch.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null),
-             fetch('measures.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {measures: []}).catch(() => ({measures: []})),
-             fetch('codes.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {codes: []}).catch(() => ({codes: []})),
-             fetch('circuits.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {circuits: []}).catch(() => ({circuits: []})),
-             LANG === 'ko' ? fetch('ko.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null) : null,
-             fetch('data.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {data: []}).catch(() => ({data: []}))]).then(([j, lg, gm, sk, ms, cs, cr, ko, dt]) => {
+// ---------------- 시작과 언어 바꾸기: 자료는 글로 한 번 받아 두고, 언어마다 새로 풀어 그린다. 화면 · 단계 · 열린 창은 그대로
+const FILES = ['scene_v35.json', 'ledger.json', 'grammar.json', 'sketch.json', 'measures.json', 'codes.json', 'circuits.json', 'data.json'];
+let RAW = null, KO_RAW = null; const COVER0 = $('cover').innerHTML;
+const rawText = (f, opt) => fetch(f, opt).then(r => r.ok ? r.text() : null).catch(() => null), pj = (t, d) => { try { return t ? JSON.parse(t) : d; } catch (e) { return d; } };
+function setup() {
+  const j = JSON.parse(RAW[0]), lg = pj(RAW[1], {records: []}), gm = pj(RAW[2], {}), sk = pj(RAW[3], null), ms = pj(RAW[4], {measures: []}), cs = pj(RAW[5], {codes: []}), cr = pj(RAW[6], {circuits: []}), dt = pj(RAW[7], {data: []}), ko = LANG === 'ko' ? pj(KO_RAW, null) : null;
+  KOD = null;
   DATA = (dt && dt.data) || []; if (LANG === 'ko') for (const [k, w] of Object.entries((gm && gm.node_words) || {})) if (j.nodes[k] && w.ko) j.nodes[k].ko = w.ko; if (LANG !== 'ko') for (const [k, w] of Object.entries((gm && gm.node_words) || {})) { const n = j.nodes[k]; if (!n || !w.en) continue; const st = n.label[0], keep = n.label.filter(l => l.t === 'MY INTERVENTION'), hx = st.cls === 'a' || n.shape !== 1; n.en = w.en.join(' '); n.label = [...w.en.map((t, i) => ({...st, t, dy: 8.4 + (i - (w.en.length - 1) / 2) * 25.7})), ...keep]; if (n.shape !== 1) { n.hw = Math.max(...w.en.map(t => t.length)) * 7.05 + 4; n.hh = w.en.length * 13 + 8; } }   // 영어 화면도 기록의 말과 숫자로
   for (const [k, t] of Object.entries((gm && gm.note_text) || {})) if (j.notes[k]) j.notes[k].text = t;
   for (const [k, t] of Object.entries((gm && gm.note_src) || {})) if (j.notes[k]) j.notes[k].src = t;
   for (const k of (gm && gm.hide_nums) || []) { j.tags = j.tags.filter(t => t.piece == null || !j.pieces[t.piece] || j.pieces[t.piece].num !== k); for (const pc of j.pieces) if (pc.num === k) pc.num = ''; delete j.notes[k]; }   // 저자가 지도에서 내린 관계
   if (ms && ms.measures) ms.measures = ms.measures.filter(m => m.status !== 3);
+  for (const l of ((j.nodes.APT || {}).label || [])) if ((gm.apt_label || {})[l.t]) l.t = gm.apt_label[l.t];   // 가운데 제목의 셋째 줄
   if (ko) { KOD = ko; koData(j, lg, gm, sk, ms, cs, cr); }
   S = j; LEDGER = lg || {records: []}; GRAM = gm || {}; for (const [k, u] of Object.entries(GRAM.note_urls || {})) if (j.notes[k]) j.notes[k].url = u; SK = sk; MEAS = (ms && ms.measures) || []; S.red = S.ink;   // 2026-12-24: 빨강을 없앴다. 구분은 선 모양(실선 · 점선 · 끊김 · 점)으로만
   CODES = cs.codes || []; for (const c of CODES) if ((GRAM.code_urls || {})[c.id]) c.url = GRAM.code_urls[c.id]; CIRCS = (cr && cr.circuits) || []; ringButtons(); S.codes = S.codes.filter(c => !CODES.some(q => q.replaces === c.node));   // 관문이 된 코드는 상자를 없앤다
@@ -2131,9 +2149,72 @@ Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {
   S.tags = S.tags.filter(t => t.kind !== 'num' || !CODES.some(c => { const q = S.pieces[t.piece]; return q.num === c.num && q.n1 === c.n1 && q.n2 === c.n2; }));   // 번호는 관문 안에
   for (const pc of S.pieces) { pc.style0 = pc.style; if (LEDGER.verdicts && LEDGER.verdicts[pc.num]) pc.style = LEDGER.verdicts[pc.num]; }
   for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y];
-  load(); if (KOD) koWatch();
-  const go = () => { build(); status(); setNote(NOTE, true); buildSketch(); koWalk(world); placeGates(); placeSketch(); placeKeys(); fit(); const h = location.hash.slice(1); if (CIRCS.some(c => c.id === h)) setTimeout(() => (h === 'env' ? envStep(2) : ringToggle(h)), 600); else if (h === 'life') setTimeout(lifeToggle, 600); else if (!h) { aptZoom(); setTimeout(showApt, 350); } tabSync(); document.querySelectorAll('#cover .hand').forEach(e => { e.style.fontFamily = memoFont().fam; }); };
-  if (document.fonts && document.fonts.load) Promise.all(['NimbusMonoLive', 'HandA', 'HandB', 'HandC', 'Noto Sans KR'].map(f => document.fonts.load(`20px "${f}"`))).then(go, go); else go();
+  load(); $('cover').innerHTML = COVER0; langUI(); if (KOD) koWatch();
+  if (KOD && document.fonts && document.fonts.load) try { document.fonts.load('29px "Nanum Pen Script"', CIRCS.flatMap(c => [...(c.sheet || []).flatMap(q => (q.hand || []).map(h => h.ko)), ...(c.paths || []).map(q => (q.hand || {}).ko || '')]).join('') || '가'); } catch (e) {}
+}
+function go(first, resume) {
+  build(); status(); setNote(NOTE, true); buildSketch(); koWalk(world); placeGates(); placeSketch(); placeKeys(); document.querySelectorAll('#cover .hand').forEach(e => { e.style.fontFamily = memoFont().fam; });
+  if (!first) return; fit();
+  if (resume) { applyState(resume); return; }
+  const h = location.hash.slice(1); if (CIRCS.some(c => c.id === h)) setTimeout(() => (h === 'env' ? envStep(2) : ringToggle(h)), 600); else if (h === 'life') setTimeout(lifeToggle, 600); else if (!h) { aptZoom(); setTimeout(showApt, 350); } tabSync();
+}
+// 창을 연 부름을 적어 둔다(가장 바깥 것 하나). 언어를 바꾼 뒤 같은 것을 다시 부른다
+const PENC = {showLoop: lp => [lp.id], showRed: rd => [S.reds.indexOf(rd)]}, PDEC = {showLoop: id => [S.loops.find(l => l.id === id)], showRed: i => [S.reds[i]]};
+for (const nm of ['showPiece', 'showNode', 'showLoop', 'showRed', 'showGate', 'showApt', 'showMeasure', 'showSketchLine', 'showSkNode', 'showData', 'showLifeStep', 'showLifeStop', 'showBandStep', 'showSupport', 'showRingRead', 'showRingStep', 'showRingStop', 'showRingQ', 'envShow']) {
+  const f = window[nm]; if (typeof f !== 'function') continue;
+  window[nm] = function (...a) { const top = !PCALL; if (top) PCALL = [nm, ...(PENC[nm] ? PENC[nm](...a) : a)]; try { return f.apply(this, a); } finally { if (top) PCALL = null; } };
+}
+function snapState() {
+  const open = $('panel').style.display === 'block';
+  return {view: {...view}, aptz: APTZ, life: LIFE_ON ? 2 : LIFE_ST, lifeV0: LIFE ? {...LIFE.V0} : null, env: ENVST, envSel: ENVSEL, ring: RING && RING.on ? RING.c.id : null, ringV0: RING ? {...RING.V0} : null,
+    panel: open ? {src: PSRC, log: PLOG.slice(), top: $('panel').scrollTop} : null,
+    sheet: RING && RING.on && RING.secY && RING_T > 0.99 ? (() => { const y = (RING.top - view.ty) / view.k, Y = RING.secY; let i = -1; Y.forEach((v, q) => { if (v <= y + 1) i = q; }); if (i < 0) return null; const h = (i + 1 < Y.length ? Y[i + 1] : Y[i] + 600) - Y[i]; return {i, f: (y - Y[i]) / h}; })() : null};   // 펼친 장에서는 보던 칸과 그 안의 자리(언어마다 줄 수가 달라 칸의 높이가 다르다)
+}
+async function applyState(st) {
+  const was = MUTE; MUTE = true;
+  try {
+    if (st.life === 2) { view = {...(st.lifeV0 || st.view)}; applyView(); await lifeStep(2); if (lifeRaf) cancelAnimationFrame(lifeRaf); lifeRaf = 0; if (LIFE) { LIFE_T = 1; lifeApply(1); } }
+    else if (st.life === 1) await lifeStep(1);
+    else if (st.env === 2 || st.ring) { view = {...(st.ringV0 || st.view)}; applyView(); if (st.env === 2) envStep(2); else ringToggle(st.ring); if (ringRaf) cancelAnimationFrame(ringRaf); ringRaf = 0; if (RING) { RING_T = 1; ringApply(1); } }
+    else if (st.env === 1) envStep(1);
+    const pn = st.panel;
+    if (!pn || !pn.src) { $('panel').style.display = 'none'; if (st.env === 1 && st.envSel != null) envPath(st.envSel); }
+    else {
+      const [nm, ...a] = pn.src;
+      if (nm !== 'envShow') { if (st.env === 1 && st.envSel != null) { ENVSEL = st.envSel; stageKeep(); } window[nm](...(PDEC[nm] ? PDEC[nm](...a) : a)); } else if (!st.env) envShow(true);
+      for (const i of pn.log || []) { const rs = $('pBody').querySelectorAll('.rel'); if (rs[i]) rs[i].click(); }
+      $('panel').scrollTop = pn.top || 0;
+    }
+  } catch (e) { console.error(e); }
+  const V = {...st.view}; if (st.sheet && RING && RING.secY && RING.secY[st.sheet.i] != null) { const Y = RING.secY, i = st.sheet.i, h = (i + 1 < Y.length ? Y[i + 1] : Y[i] + 600) - Y[i]; V.ty = RING.top - (Y[i] + st.sheet.f * h) * V.k; }
+  VTK++; view = V; applyView(); APTZ = !!st.aptz; tabSync(); MUTE = was;
+}
+function teardown() {
+  physStop(); save(); SKHOLD = null; drag = null; if (TURN) setTurn(false);
+  if (RING) ringJump(); if (LIFE_ON || LIFE || lifeRaf) lifeJump();
+  ENVST = 0; ENVSEL = null; LIFE_ST = 0; selected = null; LEADON = null; ADJ = null; KEYDIR = {}; for (const k in MINI) delete MINI[k]; SK_OFF = {}; SKBOX = []; for (const k in FB) delete FB[k];
+  $('panel').style.display = 'none'; $('pBody').innerHTML = ''; $('print').innerHTML = ''; PSRC = null; PLOG = [];
+  items = []; dep = new Map(); delete L.life; delete L.ring;
+}
+async function setLang(lg) {
+  if (lg === LANG || SWITCHING || !RAW) return; SWITCHING = true; const st = snapState(), u = new URL(location.href); u.searchParams.set('lang', lg);
+  try {
+    if (lg === 'ko' && !KO_RAW) KO_RAW = await rawText('ko.json', {cache: 'no-store'});
+    if (lg === 'ko' && !KO_RAW) throw new Error('ko.json');
+    MUTE = true; teardown(); LANG = lg; try { localStorage.setItem('aptmap-lang', lg); } catch (e) {}
+    setup(); world.removeAttribute('transform'); go(false); applyView();   // 처음 그릴 때와 같은 조건(배율 1)에서 재고 놓는다
+    await applyState(st); MUTE = false;
+    history.replaceState(null, '', u.pathname + u.search + u.hash);
+  } catch (e) {           // 그 자리에서 못 바꾸면 다시 불러오되, 보던 자리 · 단계 · 창을 되살린다
+    console.error(e); try { sessionStorage.setItem('aptmap-resume', JSON.stringify(st)); localStorage.setItem('aptmap-lang', lg); } catch (e2) {} location.replace(u.href); return;
+  }
+  SWITCHING = false;
+}
+Promise.all([rawText('scene_v35.json'), ...FILES.slice(1).map(f => rawText(f, {cache: 'no-store'})), LANG === 'ko' ? rawText('ko.json', {cache: 'no-store'}) : null]).then(a => {
+  RAW = a.slice(0, 8); KO_RAW = a[8]; setup();
+  let rs = null; try { const q = sessionStorage.getItem('aptmap-resume'); sessionStorage.removeItem('aptmap-resume'); rs = q ? JSON.parse(q) : null; } catch (e) {}
+  const start = () => go(true, rs);
+  if (document.fonts && document.fonts.load) Promise.all(['NimbusMonoLive', 'HandA', 'HandB', 'HandC', 'Noto Sans KR'].map(f => document.fonts.load(`20px "${f}"`))).then(start, start); else start();
 });
 window.addEventListener('resize', () => { if (S) { if (APTZ) aptZoom(); else fit(); } });
 </script>

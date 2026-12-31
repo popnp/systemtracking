@@ -2051,43 +2051,25 @@
    "nums": [
     "B–16"
    ],
-   "text": "Going underground costs more. With no parking on the ground, the garage structure costs 13–20% more; the garage is 15–20% of the whole construction cost; each car takes 37.6 sq m instead of 31.1. What the rules count leans the other way. Floor area ratio leaves out the basement: in May 2005 the ministry proposed counting part of it, and on 12 July the cabinet passed the bill without that clause after builders and architects objected. The open ground floor under an apartment block is not floor area either; the decree amendments of June 2000 and May 2003 also left its height out of the building height.",
-   "ko": "지하로 가면 돈이 더 든다. 지상주차를 없애면 지하주차장 골조 공사비가 13~20% 늘고, 지하주차장은 전체 공사비의 15~20%이며, 차 한 대에 31.1㎡ 대신 37.6㎡가 든다. 규칙이 세는 방식은 반대쪽으로 기운다. 용적률은 지하층을 빼고 센다. 2005년 5월 건설교통부가 지하층 일부를 용적률에 넣는 안을 입법예고했고, 주택협회와 건축사협회가 반대하자 7월 12일 국무회의는 그 조항을 뺀 채 의결했다. 아파트 동 아래 필로티도 바닥면적에 넣지 않는다. 2000년 6월과 2003년 5월 시행령 개정은 필로티의 층고를 건물 높이에서도 뺐다.",
-   "bars": [
-    [
-     "With parking on the ground",
-     "지상주차 있는 단지",
-     31.1,
-     "31.1 m²",
-     0
-    ],
-    [
-     "No parking on the ground",
-     "지상주차 없는 단지",
-     37.6,
-     "37.6 m²",
-     1
-    ]
-   ],
-   "cap": "garage area per car",
-   "capko": "차 한 대당 주차장 면적",
+   "text": "What the floor area ratio does not count. The basement is left out, and so are floors above ground used for the building’s own parking (Enforcement Decree art. 119(1)4). The open ground floor under housing is not floor area at all. In May 2005 the ministry gave notice of counting 30% of the rooms on the third basement floor and below. The housing and architects’ associations objected, and on 12 July the cabinet passed the bill without the clause. The industry’s sum: on a mixed-use plot of 5,000 pyeong one basement floor covers about 80% of the site, so counting it would cost about 1,000 pyeong, some 33 homes of 30 pyeong.",
+   "ko": "용적률이 세지 않는 것. 지하층은 빠지고, 지상층이라도 그 건물의 주차용으로 쓰는 면적은 빠진다(건축법 시행령 제119조 제1항 제4호). 주택 아래의 필로티는 처음부터 바닥면적이 아니다. 2005년 5월 건설교통부는 지하 3층 이하 거실면적의 30%를 용적률에 넣는 안을 입법예고했다. 주택협회와 건축사협회가 반대했고, 7월 12일 국무회의는 그 조항을 뺀 채 의결했다. 업계의 셈: 대지 5,000평 주상복합에서 지하 한 층은 부지의 약 80%를 차지하므로, 넣으면 약 1,000평, 30평형 33가구를 못 짓는다.",
    "law": {
     "q": "그 부분이 공중의 통행이나 차량의 통행 또는 주차에 전용되는 경우와 공동주택의 경우에는 바닥면적에 산입하지 아니한다",
     "ref": "건축법 시행령 제119조 제1항 제3호 다목",
     "url": "https://www.law.go.kr/법령/건축법시행령/제119조"
    },
-   "src": "Kim & Bae (Kolon E&C), Architectural Structure 14(1), 2007 · Kyunghyang Shinmun 14 Jul 2005 · Song Byung-ha, J. Korea Academia-Industrial 12(2), 2011",
-   "sko": "김진 · 배병호(코오롱건설), 건축구조 14(1), 2007 · 경향신문 2005.7.14 · 송병하, 한국산학기술학회논문지 12(2), 2011",
-   "url": "https://koreascience.kr/article/JAKO200762680435454.pdf",
+   "src": "Building Act Enforcement Decree art. 119(1)3–4 · Kyunghyang Shinmun 14 Jul 2005",
+   "sko": "건축법 시행령 제119조 제1항 제3호 · 제4호 · 경향신문 2005.7.14",
+   "url": "https://www.khan.co.kr/article/200507141819191",
    "more": [
     [
-     "2005: basements stay out of floor area ratio",
-     "2005: 지하층 용적률 포함 철회",
-     "https://www.khan.co.kr/article/200507141819191"
+     "Art. 119(1)3: pilotis, as read by the Ministry of Government Legislation",
+     "제119조 제1항 제3호 다목: 법제처 해석",
+     "https://opinion.lawmaking.go.kr/nl4li/lsItptEmp/424201?mode=all"
     ],
     [
-     "Piloti rules for apartments",
-     "아파트 필로티 관련 법규",
+     "Piloti rules for apartments, 2000 and 2003",
+     "아파트 필로티 관련 법규, 2000 · 2003",
      "https://koreascience.kr/article/JAKO201110264496254.pdf"
     ]
    ]
@@ -2240,6 +2222,76 @@
    "src": "Lee Jae-in, Building Law in Pictures (2016), in midasCAD 26 Aug 2021",
    "sko": "이재인, 『그림으로 이해하는 건축법』(2016), 마이다스캐드 2021.8.26",
    "url": "https://www.midascad.com/cad_archive/arhcitectrule-57"
+  },
+  {
+   "id": "D59",
+   "nums": [
+    "B–16"
+   ],
+   "text": "The same rules on a small plot. From September 2002 the parking decree asked more of low-rise housing: a one-room building of four or five storeys had to hold at least five cars on its own plot. The ground floor became columns and a stair core, and such buildings went up in large numbers. In 2015, 88.4% of urban-type housing buildings, 12,321 of them, stood on pilotis. A basement garage needs room for a ramp, more plot than these houses have, and is rare there.",
+   "ko": "같은 규칙, 작은 필지. 2002년 9월 주차장법 시행령이 저층 주거지의 주차 요건을 올렸다. 4~5층 원룸 건물은 제 필지 안에 5대 이상을 두어야 했다. 1층은 기둥과 계단실만 남았고, 그런 건물이 대량으로 지어졌다. 2015년 도시형생활주택의 88.4%, 12,321동이 필로티였다. 지하주차장은 주차 통로가 들어갈 만큼 필지가 커야 해서 다가구 · 다세대에는 드물다.",
+   "bars": [
+    [
+     "On pilotis",
+     "필로티",
+     88.4,
+     "88.4%",
+     1
+    ],
+    [
+     "Other",
+     "그 밖",
+     11.6,
+     "11.6%",
+     0
+    ]
+   ],
+   "cap": "urban-type housing buildings, 2015",
+   "capko": "도시형생활주택(동), 2015년",
+   "src": "Joo & Kim, J. Earthquake Eng. Soc. of Korea 26(2), 2022 · National Assembly land committee count, in The Sidae 5 Mar 2020 · ‘Does it have to be an apartment?’, Daum News",
+   "sko": "주창혁 · 김태완, 한국지진공학회 논문집 26(2), 2022 · 국회 국토교통위원회 조사, 시대신문 2020.3.5 · 「꼭 아파트여야 할까?… 서울 ‘중간주택’ 실험」, 다음 뉴스",
+   "url": "https://koreascience.kr/article/JAKO202209655200034.pdf",
+   "more": [
+    [
+     "2015: 88.4% on pilotis",
+     "2015: 88.4%가 필로티",
+     "https://www.sidae.com/article/2020030418148082452"
+    ],
+    [
+     "Why basement garages are rare in multi-family houses",
+     "다가구 · 다세대에 지하주차장이 드문 이유",
+     "https://v.daum.net/v/pifNA1gRvF"
+    ]
+   ]
+  },
+  {
+   "id": "D60",
+   "nums": [
+    "B–16"
+   ],
+   "text": "Going underground costs more. With no parking left on the ground, the garage structure costs 13–20% more; the garage is 15–20% of the whole construction cost; each car takes 37.6 sq m instead of 31.1. Estates built since 2000, a builder’s own figures.",
+   "ko": "지하로 가면 돈이 더 든다. 지상주차를 없애면 지하주차장 골조 공사비가 13~20% 늘고, 지하주차장은 전체 공사비의 15~20%이며, 차 한 대에 31.1㎡ 대신 37.6㎡가 든다. 2000년 이후 지은 단지, 건설사가 낸 숫자.",
+   "bars": [
+    [
+     "With parking on the ground",
+     "지상주차 있는 단지",
+     31.1,
+     "31.1 m²",
+     0
+    ],
+    [
+     "No parking on the ground",
+     "지상주차 없는 단지",
+     37.6,
+     "37.6 m²",
+     1
+    ]
+   ],
+   "cap": "garage area per car",
+   "capko": "차 한 대당 주차장 면적",
+   "src": "Kim & Bae (Kolon E&C), Architectural Structure 14(1), 2007",
+   "sko": "김진 · 배병호(코오롱건설), 건축구조 14(1), 2007",
+   "url": "https://koreascience.kr/article/JAKO200762680435454.pdf"
   }
  ]
 }

@@ -2523,6 +2523,80 @@
     ]
    ],
    "note": ""
+  },
+  {
+   "id": "M50",
+   "host": "SK_PARK",
+   "nums": [
+    "B–16",
+    "B–17"
+   ],
+   "title": "WHERE THE CARS ARE · ON THE GROUND, UNDERGROUND",
+   "kind": "rows",
+   "g": {
+    "k": 0.42,
+    "kw": 320,
+    "cats": [
+     "ON THE GROUND",
+     "UNDERGROUND"
+    ],
+    "cp": [
+     4,
+     0
+    ],
+    "items": [
+     {
+      "t": "OCCUPIED 1987–1990",
+      "v": [
+       86
+      ],
+      "p": [
+       4
+      ],
+      "l": [
+       "86"
+      ]
+     },
+     {
+      "t": "1991–1996",
+      "v": [
+       182,
+       297.67
+      ],
+      "p": [
+       4,
+       0
+      ],
+      "l": [
+       "182",
+       "298"
+      ]
+     },
+     {
+      "t": "2004–2007",
+      "v": [
+       118.33,
+       582
+      ],
+      "p": [
+       4,
+       0
+      ],
+      "l": [
+       "118",
+       "582"
+      ]
+     }
+    ]
+   },
+   "scope": "9 ESTATES, AVERAGE SPACES PER ESTATE",
+   "text": "Parking spaces per estate, three estates for each period. Occupied 1987–1990: 86, all on the ground. 1991–1996: 182 on the ground, 298 underground. 2004–2007: 118 on the ground, 582 underground.",
+   "n": "9 estates",
+   "src": "Hong, Jung & Shim, J. Korean Inst. of Landscape Architecture 37(1), 2009",
+   "url": "https://koreascience.kr/article/JAKO200916762902353.pdf",
+   "status": 1,
+   "off": true,
+   "cluster": "GROUND · ACCESS"
   }
  ]
 }

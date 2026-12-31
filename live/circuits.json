@@ -810,7 +810,14 @@
       "M17",
       "M39"
      ],
-     "lead": 1
+     "lead": 1,
+     "hand": [
+      {
+       "ko": "작은 폭의 도로와 작은 건물들이 분포된 것이 큰 대지의 어떤 집합적인 주거로 변환된 모습인 거잖아.",
+       "en": "Narrow streets and small buildings, spread out, turned into collective housing on one large plot.",
+       "at": "2026-12-31"
+      }
+     ]
     },
     {
      "t": "CLOSED ESTATE",
@@ -825,6 +832,13 @@
      ],
      "d": [
       "D47"
+     ],
+     "hand": [
+      {
+       "ko": "사회적 보장을 인센티브로, 교환하는 거네요.",
+       "en": "A social guarantee, exchanged for an incentive.",
+       "at": "2026-12-31"
+      }
      ]
     },
     {
@@ -844,6 +858,13 @@
       "M23",
       "M19",
       "M46"
+     ],
+     "hand": [
+      {
+       "ko": "왜 이렇게 남향에 대한 선호가 강한 건지. 상식선에서 공유되는 강한 믿음과 같은 것인지.",
+       "en": "Why is the preference for south this strong? Is it something like a strong belief, shared as common sense?",
+       "at": "2026-12-31"
+      }
      ]
     },
     {
@@ -851,15 +872,35 @@
      "d": [
       "D35",
       "D52",
+      "D60",
       "D53",
       "D36",
+      "D59",
       "D54",
       "D55"
      ],
      "m": [
+      "M50",
       "M09",
       "M10",
       "M38"
+     ],
+     "hand": [
+      {
+       "ko": "지상주차가 용적률에서 빠지기 때문에 그렇게 됐군요.",
+       "en": "It turned out this way because parking above ground is left out of the floor area ratio.",
+       "at": "2026-12-31"
+      },
+      {
+       "ko": "이것 때문에 우리는 주차장의 외벽을 보면서 걷게 된 거네요.",
+       "en": "Because of this, we came to walk along the outer walls of car parks.",
+       "at": "2026-12-31"
+      },
+      {
+       "ko": "어떤 건축적인 해결책이 굉장히 클레버하다라는 합의였는지.",
+       "en": "Or was it an agreement that some architectural solution was very clever?",
+       "at": "2026-12-31"
+      }
      ]
     },
     {
@@ -874,7 +915,14 @@
       "D46",
       "D51"
      ],
-     "lead": 1
+     "lead": 1,
+     "hand": [
+      {
+       "ko": "베란다를 만든 게 사실 84제곱미터의 상한을 둔 법규였잖아.",
+       "en": "What made the veranda was, in fact, the rule that set the ceiling at 84 square metres.",
+       "at": "2026-12-31"
+      }
+     ]
     },
     {
      "t": "84",
@@ -887,6 +935,13 @@
       "M35",
       "M34",
       "M45"
+     ],
+     "hand": [
+      {
+       "ko": "실내화된 발코니로 우리의 입면이 다 완성이 되게 된 것은 결국 84제곱미터의 세제 혜택을 준 이 법안 때문이라는 거지.",
+       "en": "That our facades came to be completed by balconies turned into rooms is, in the end, because of the law that gave tax benefits up to 84 square metres.",
+       "at": "2026-12-31"
+      }
      ]
     },
     {
@@ -906,7 +961,19 @@
       "M04",
       "M02"
      ],
-     "lead": 1
+     "lead": 1,
+     "hand": [
+      {
+       "ko": "서울의 아파트 용적률 상한이 400이었다가 오히려 낮춰진 그 계기.",
+       "en": "The moment Seoul’s ceiling on apartment floor area ratio, once 400, was lowered instead.",
+       "at": "2026-12-31"
+      },
+      {
+       "ko": "입법기관에 대한 욕망은 정말 선한 쪽으로 흘러가는가, 그 욕망이 끝까지 닿기 위해 제재하는 쪽으로만 흘러가는가.",
+       "en": "Does the desire aimed at the legislature really flow toward the good, or only toward restraint, so that the desire can reach its end?",
+       "at": "2026-12-31"
+      }
+     ]
     }
    ],
    "about": "2026-12-31: 발생부터. 전에 있던 것 → 단지 → 닫힌 단지 → 판상형 · 남향 → 주차 · 필로티 → 베란다 → 84 → 30년 뒤(용적률). 마지막은 처음으로 돌아간다: 아파트가 다시 아파트가 된다.",
@@ -972,7 +1039,11 @@
       "10–3",
       "10–4"
      ],
-     "by": "author"
+     "by": "author",
+     "hand": {
+      "ko": "베란다를 만든 게 사실 84제곱미터의 상한을 둔 법규였잖아.",
+      "en": "What made the veranda was, in fact, the rule that set the ceiling at 84 square metres."
+     }
     },
     {
      "lines": [
@@ -1040,7 +1111,8 @@
      "by": "claude"
     }
    ],
-   "paths_about": "지도에 이미 있는 선을 이어 읽은 길. 첫 줄은 저자의 발견(85㎡ → 입면, 2026-12-31). 나머지는 Claude가 같은 방식으로 짚은 후보이며 저자가 빼라고 하면 뺀다."
+   "paths_about": "지도에 이미 있는 선을 이어 읽은 길. 첫 줄은 저자의 발견(85㎡ → 입면, 2026-12-31). 나머지는 Claude가 같은 방식으로 짚은 후보이며 저자가 빼라고 하면 뺀다.",
+   "hand_about": "손글씨는 저자가 대화에서 한 말 그대로다(받아쓰기 오타만 고침: 인면→입면, 됬→됐, 띄어쓰기). 긴 말은 자르기만 하고 고쳐 쓰지 않았다. 영어(en)는 Claude의 번역 초안이며 저자가 고친다."
   }
  ]
 }

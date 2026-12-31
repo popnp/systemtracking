@@ -447,6 +447,13 @@
    "n": "땅 다섯",
    "note": "",
    "scope": ""
+  },
+  "M50": {
+   "title": "차가 있는 곳 · 지상과 지하",
+   "text": "단지 하나의 주차 대수, 시기마다 세 단지의 평균. 1987~1990년 입주: 86대, 전부 지상. 1991~1996년: 지상 182대, 지하 298대. 2004~2007년: 지상 118대, 지하 582대.",
+   "n": "단지 9곳",
+   "note": "",
+   "scope": "단지 9곳, 단지당 평균 대수"
   }
  },
  "ledger": [
@@ -973,7 +980,13 @@
   "119,881 M²": "119,881㎡",
   "STREETS": "길",
   "STREETS REMOVED": "없애는 옛길",
-  "PUBLIC LAND LAID OUT": "새로 내는 공공의 땅"
+  "PUBLIC LAND LAID OUT": "새로 내는 공공의 땅",
+  "ON THE GROUND": "지상",
+  "UNDERGROUND": "지하",
+  "OCCUPIED 1987–1990": "1987~1990년 입주",
+  "1991–1996": "1991~1996년",
+  "2004–2007": "2004~2007년",
+  "9 ESTATES, AVERAGE SPACES PER ESTATE": "단지 9곳, 단지당 평균 대수"
  },
  "src": {
   "Annual reports": "연간 보고서",
@@ -1139,7 +1152,8 @@
   "Olympic Park Foreon": "올림픽파크 포레온",
   "Zippoom": "집품",
   "Supple": "서플",
-  "Hannam 3: 3,244 parcels": "한남3구역 3,244필지"
+  "Hannam 3: 3,244 parcels": "한남3구역 3,244필지",
+  "The Sidae": "시대신문"
  },
  "place": {
   "button": "A Place",
@@ -1535,7 +1549,9 @@
   "Questions": "질문",
   "M19 SPACING BETWEEN BLOCKS": "M19 동 사이 거리",
   "Back in place": "제자리로 돌렸습니다",
-  "Wrong password": "비밀번호가 다릅니다"
+  "Wrong password": "비밀번호가 다릅니다",
+  "TO JANUARY 2027 · V35": "2027년 1월까지 · v35",
+  "THROUGH RECORDS · TO JANUARY 2027 · V35": "기록을 따라 · 2027년 1월까지 · v35"
  },
  "pat": [
   [
