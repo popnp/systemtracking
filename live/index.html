@@ -28,6 +28,7 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden;color:#151515;
 .lifestop{fill:#151515;fill-opacity:0;cursor:pointer}
 .click{cursor:pointer}
 .dim{opacity:.13}
+#panel .rel .cv{border:1.2px solid #151515;padding:0 5px;font-weight:600;white-space:nowrap}#panel .rel[data-path]{line-height:1.75}
 #bar{position:fixed;top:10px;left:10px;background:#fff;border:1px solid #151515;padding:8px 10px;font-size:12px;line-height:1.35;max-width:calc(100% - 42px);z-index:3}
 #bar b{font-weight:400;letter-spacing:.04em}
 #bar .sub{display:none}
@@ -113,6 +114,7 @@ button.ico{padding:3px 6px;display:inline-flex;align-items:center}
     <button id="bTools" class="ico" aria-label="Settings"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <button id="bLang" hidden></button>
   </div>
+  <div class="btns" id="steps" style="display:none"><button id="bS1"></button><button id="bS2"></button></div>
   <div class="btns" id="tools" style="display:none">
     <button id="bUndo" title="Undo (Ctrl+Z)">Undo</button>
     <button id="bReset" hidden></button>
@@ -875,8 +877,8 @@ function doAct(a) {
 }
 function nodeName(k) { const n = S.nodes[k]; return n ? n.en : k; }
 function openPanel(html) { delete $('pBody').dataset.gate; $('pBody').innerHTML = html; $('panel').style.display = 'block'; }
-$('pX').onclick = () => { $('panel').style.display = 'none'; clearSel(); aptOut(); };
-function clearSel(keepPanel) { selected = null; showLead(null); world.querySelectorAll('.dim').forEach(e => e.classList.remove('dim')); if (!keepPanel) {} }
+$('pX').onclick = () => { $('panel').style.display = 'none'; ENVSEL = null; clearSel(); aptOut(); };
+function clearSel(keepPanel) { selected = null; showLead(null); world.querySelectorAll('.dim').forEach(e => e.classList.remove('dim')); stageKeep(); }
 function highlight(keepPieces, keepNodes) {
   for (const it of items) {
     let on = true;
@@ -886,6 +888,74 @@ function highlight(keepPieces, keepNodes) {
     for (const e of it.els) e.classList.toggle('dim', !on);
   }
 }
+// 큰 지도 위에 남기기: 선 번호 몇 개와 그 양 끝의 항, 그 선에 걸린 코드와 도식만 진하게 둔다. A Life와 Environment의 첫 단계가 이것이다
+let ENVST = 0, ENVSEL = null, LIFE_ST = 0;
+function traceSet(lines) {
+  const ps = new Set(), ns = new Set(), sl = new Set(), fm = new Set();
+  for (const id of lines) {
+    const l = SK && SK.lines.find(x => x.id === id);
+    if (l) { sl.add(id); ns.add(l.a); ns.add(l.b); } else S.pieces.forEach((pc, i) => { if (pc.num === id) { ps.add(i); ns.add(pc.n1); ns.add(pc.n2); } });
+    for (const m of MEAS) if ((m.nums || []).includes(id)) fm.add(m.id);
+    for (const c of CODES) if (c.num === id) for (const q of c.m || []) fm.add(q);
+  }
+  return {ps, ns, sl, fm};
+}
+function traceShow(T) {
+  highlight(T.ps, T.ns); if (!SK || !SK_EL || !SK_EL._lines) return;
+  for (const d of SK.nodes) if (SK_EL[d.id]) SK_EL[d.id].g.classList.toggle('dim', !T.ns.has(d.id));
+  for (const m of MEAS) { const it = SK_EL[m.id]; if (it && it.lead) { const on = T.fm.has(m.id) && T.ns.has(m.host); it.g.classList.toggle('dim', !on); it.lead.classList.toggle('dim', !on); } }
+  for (const l of SK_EL._lines) for (const e of [l.p, l.h, l.tag]) if (e) e.classList.toggle('dim', !T.sl.has(l.id));
+  for (const q of SK_EL._keys || []) q.t.classList.toggle('dim', !T.ns.has(q.k));
+}
+function fitNodes(ids) {          // 남긴 것이 창에 가려지지 않게 화면을 맞춘다
+  const P = ids.map(k => (S.nodes[k] ? pos[k] : skPos(k))).filter(Boolean); if (!P.length) return;
+  const r = stage.getBoundingClientRect(), pn = $('panel').getBoundingClientRect(), mob = innerWidth <= 720, top = $('bar').getBoundingClientRect().bottom + 8, W = mob ? r.width : Math.max(240, pn.left - 16), H = (mob ? pn.top : r.height) - top - 12;
+  const x0 = Math.min(...P.map(q => q[0])) - 240, x1 = Math.max(...P.map(q => q[0])) + 240, y0 = Math.min(...P.map(q => q[1])) - 170, y1 = Math.max(...P.map(q => q[1])) + 170, k = Math.min(W / (x1 - x0), H / (y1 - y0), 1.1);
+  viewTo({k, tx: W / 2 - (x0 + x1) / 2 * k, ty: top + H / 2 - (y0 + y1) / 2 * k}, 500);
+}
+function envC() { return CIRCS.find(c => c.id === 'env'); }
+function envAll() {               // Environment의 선: 그 도식과 자료가 걸린 선, 그리고 길에 든 선
+  const c = envC(), ids = new Set();
+  for (const col of c.sheet) { for (const id of col.m || []) { const m = MEAS.find(x => x.id === id); if (m && m.status !== 3) for (const n of m.nums || []) ids.add(n); } for (const id of col.d || []) { const d = DATA.find(x => x.id === id); if (d) for (const n of d.nums || []) ids.add(n); } }
+  for (const q of c.paths || []) for (const n of q.lines) ids.add(n);
+  return traceSet([...ids]);
+}
+function pathHTML(q) {            // 길 하나: 항 → [코드] 항 → …  지도에 있는 선과 이름만으로 만든다
+  let out = '', last = null;
+  for (const id of q.lines) { const l = SK.lines.find(x => x.id === id), pc = l ? null : S.pieces.find(x => x.num === id); if (!l && !pc) continue; const a = l ? l.a : pc.n1, b = l ? l.b : pc.n2;
+    if (a !== last) out += (out ? ' · ' : '') + esc(skName(a));
+    out += ' → ' + (pc ? lineCodes(id, pc) : []).map(c => `<span class="cv">${esc(c.value)}</span> `).join('') + esc(skName(b)); last = b; }
+  return out;
+}
+function envShow(open) {
+  const c = envC(); ENVSEL = null; traceShow(envAll());
+  if (open) openPanel(`<h3>Environment</h3>` + (c.paths || []).map((q, i) => `<div class="rel" data-path="${i}"><span class="en">${pathHTML(q)}</span></div>`).join(''));
+}
+function envPath(i) { ENVSEL = i; if (i == null) { const A = envAll(); traceShow(A); fitNodes([...A.ns]); return; } const T = traceSet(envC().paths[i].lines); traceShow(T); fitNodes([...T.ns]); }
+function envStep(n, quiet) {      // 0 지도, 1 큰 지도 위에서, 2 펼친 것
+  const c = envC(); if (!c) return;
+  if (n && (LIFE_ON || LIFE || LIFE_ST)) { LIFE_ST = 0; lifeJump(); }
+  if (n && TURN) setTurn(false);
+  const was = ENVST;
+  if (n === 2) { if (was === 2) return; ENVST = 2; ENVSEL = null; clearSel(); $('panel').style.display = 'none'; if (!(RING && RING.c === c && RING.on)) ringToggle('env'); }
+  else { ENVST = n; ENVSEL = null; if (was === 2 && RING && RING.on) ringClose(); else if (RING && n) ringJump(); if (n === 1) { envShow(true); if (was !== 2) fitNodes([...envAll().ns]); } else { clearSel(); $('panel').style.display = 'none'; } }
+  if (!quiet) tabSync();
+}
+function lifeTrace() {            // 생애 문장이 놓인 선, 그 선의 코드
+  const ps = new Set(), ns = new Set(), LC = GRAM.life_codes_off || {};
+  for (const rd of S.reds) if (rd.roman) ps.add(rd.piece);
+  for (const ids of Object.values(LC)) for (const id of ids) { const c = CODES.find(q => q.id === id); if (c && c._pi != null) ps.add(c._pi); }
+  for (const i of ps) { ns.add(S.pieces[i].n1); ns.add(S.pieces[i].n2); }
+  traceShow({ps, ns, sl: new Set(), fm: new Set()});
+}
+async function lifeStep(n) {      // 0 지도, 1 남는 것, 2 고리
+  if (n === LIFE_ST) { if (n === 1) lifeTrace(); return; }
+  if (ENVST) envStep(0, true);
+  if (n === 2) { LIFE_ST = 2; $('panel').style.display = 'none'; if (!LIFE_ON) await lifeToggle(); }
+  else { LIFE_ST = n; if (LIFE_ON) await lifeToggle(); else { if (RING) ringJump(); if (TURN) setTurn(false); } if (n === 1) lifeTrace(); else { clearSel(); $('panel').style.display = 'none'; } }
+  tabSync();
+}
+function stageKeep() { if (ENVST === 1) { if (ENVSEL == null) traceShow(envAll()); else traceShow(traceSet(envC().paths[ENVSEL].lines)); } else if (LIFE_ST === 1 && !LIFE_ON && !lifeRaf) lifeTrace(); }
 const EXT = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/><path d="M11 13l9-9"/><path d="M15 4h5v5"/></svg>`;
 function cmpHTML(q) {             // 비교: 같은 단위의 막대 몇 개. 검은 막대가 이 지도가 말하는 쪽
   if (!q.bars) return ''; const mx = Math.max(...q.bars.map(b => b[2])) || 1;
@@ -1413,6 +1483,7 @@ function showSketchLine(id) {      // 선의 글, 그리고 그 선에 걸린 �
     ((l.from || []).length ? `<div class="sub2"></div>` + l.from.map(n => relLink(n)).join('') : ''));
 }
 function relBody(r) {              // 줄 하나를 눌렀을 때 그 아래에 펼칠 것
+  if (r.dataset.path != null) return envC().paths[+r.dataset.path].lines.map(n => relLink(n)).join('');
   if (r.dataset.did) { const d = DATA.find(x => x.id === r.dataset.did); return d ? evItem(dataRec(d)) : ''; }
   if (r.dataset.pi != null) { const pc = S.pieces[+r.dataset.pi]; return noteHTML(pc.num, $('pBody').dataset.gate, pc); }
   if (r.dataset.meas) { const m = MEAS.find(x => x.id === r.dataset.meas); return m ? formSVG(m) + (r.closest('.ev') ? '' : evItem({text: m.text, src: m.src, url: m.url, more: m.more})) : ''; }   // 근거 안에서 펼칠 때는 그림만: 글은 바로 위에 있다
@@ -1422,8 +1493,9 @@ function relBody(r) {              // 줄 하나를 눌렀을 때 그 아래에 
 }
 $('pBody').addEventListener('click', ev => {      // 창은 그대로 두고, 누른 줄 아래에 펼치고 다시 누르면 접는다
   if (ev.target.closest('a')) return; const r = ev.target.closest('.rel'); if (!r || r.onclick) return;
-  const nx = r.nextElementSibling; if (nx && nx.classList.contains('relx')) { nx.remove(); r.classList.remove('open'); return; }
-  const h = relBody(r); if (!h) return; const d = document.createElement('div'); d.className = 'relx'; d.innerHTML = h; r.after(d); r.classList.add('open'); if (KOD) koWalk(d);
+  const nx = r.nextElementSibling; if (nx && nx.classList.contains('relx')) { nx.remove(); r.classList.remove('open'); if (r.dataset.path != null) envPath(null); return; }
+  const h = relBody(r); if (!h) return; const d = document.createElement('div'); d.className = 'relx'; d.innerHTML = h; if (r.dataset.path != null) { for (const o of $('pBody').querySelectorAll('.rel.open[data-path]')) { o.classList.remove('open'); if (o.nextElementSibling && o.nextElementSibling.classList.contains('relx')) o.nextElementSibling.remove(); } }
+  r.after(d); r.classList.add('open'); if (KOD) koWalk(d); if (r.dataset.path != null) envPath(+r.dataset.path);
 });
 function setRead(m, quiet) {
   READ = READS.includes(m) ? m : 'hand1'; try { localStorage.setItem('aptmap-read', READ); } catch (e) {}
@@ -1586,7 +1658,7 @@ function lifeRun(on) {
 async function lifeToggle() {
   if (RING) ringJump(); if (TURN) setTurn(false);
   if (!LIFE_ON) {
-    if (lifeRaf || LIFE) { LIFE_ON = true; LIFE.V1 = LIFE.V1; } else { physStop(); clearSel(); $('panel').style.display = 'none'; await lifePrep(); LIFE_ON = true; }
+    if (lifeRaf || LIFE) { LIFE_ON = true; LIFE.V1 = LIFE.V1; } else { physStop(); if (LIFE_ST !== 2) clearSel(); $('panel').style.display = 'none'; await lifePrep(); LIFE_ON = true; }
     L.hits.style.pointerEvents = 'none';
     lifeRun(true); tabSync(); toast('Tap a sentence for its records');
   } else {
@@ -1594,14 +1666,17 @@ async function lifeToggle() {
     lifeRun(false); tabSync();
   }
 }
-function lifeJump() { if (lifeRaf) cancelAnimationFrame(lifeRaf); lifeRaf = 0; if (LIFE) { LIFE_T = 0; lifeApply(0); lifeCleanup(); } LIFE_ON = false; LIFE_T = 0; tabSync(); }
-$('bLife').onclick = () => { if (!LIFE_ON) lifeToggle(); };
+function lifeJump() { if (lifeRaf) cancelAnimationFrame(lifeRaf); lifeRaf = 0; if (LIFE) { LIFE_T = 0; lifeApply(0); lifeCleanup(); } LIFE_ON = false; LIFE_T = 0; LIFE_ST = 0; tabSync(); }
+$('bLife').onclick = () => { if (!LIFE_ON && !LIFE_ST) lifeStep(1); };
 function tabSync() {        // 단추 이름은 그대로. 지금 보는 것 하나만 검다
-  const ring = RING && RING.on ? RING.c.id : null; $('bLife').classList.toggle('on', !!LIFE_ON && !ring);
-  for (const c of CIRCS) { const b = $('bC_' + c.id); if (b) b.classList.toggle('on', ring === c.id); }
-  $('bMap').classList.toggle('on', !LIFE_ON && !ring); resetSync();
+  const ring = RING && RING.on ? RING.c.id : null; $('bLife').classList.toggle('on', !!(LIFE_ON || LIFE_ST) && !ring);
+  for (const c of CIRCS) { const b = $('bC_' + c.id); if (b) b.classList.toggle('on', ring === c.id || (c.id === 'env' && ENVST > 0)); }
+  $('bMap').classList.toggle('on', !LIFE_ON && !ring && !LIFE_ST && !ENVST);
+  const md = LIFE_ON || LIFE_ST ? 'life' : ENVST ? 'env' : null, st = md === 'life' ? (LIFE_ON ? 2 : 1) : ENVST, lb = md === 'life' ? ['1 What stays', '2 The loop'] : ['1 On the map', '2 Laid out'];
+  $('steps').style.display = md ? '' : 'none'; [$('bS1'), $('bS2')].forEach((b, i) => { b.textContent = lb[i]; b.classList.toggle('on', st === i + 1); b.onclick = () => (md === 'life' ? lifeStep(i + 1) : envStep(i + 1)); });
+  resetSync();
 }
-$('bMap').onclick = () => { if (RING && RING.on) ringClose(); else if (LIFE_ON) lifeToggle(); tabSync(); };
+$('bMap').onclick = () => { if (ENVST) envStep(0); else if (RING && RING.on) ringClose(); else if (LIFE_ON || LIFE_ST) lifeStep(0); tabSync(); };
 function lifeSel(j) {
   if (!LIFE) return;
   LIFE.stepPaths.forEach((ps, i) => ps.forEach(p => p.setAttribute('stroke-width', i === j ? '1.1' : '0.45')));
@@ -1857,6 +1932,7 @@ function ringCleanup() {
   for (const q of ringLayers()) { q.style.opacity = ''; q.style.display = q === L.sketch && !SKON ? 'none' : ''; }
   L.hits.style.pointerEvents = ''; if (L.ring) { L.ring.innerHTML = ''; L.ring.style.display = 'none'; }
   if (RING) { const b = $('bC_' + RING.c.id); if (b) { b.textContent = RING.c.button; b.classList.remove('on'); } if (RING.c.hidden && location.hash === '#' + RING.c.id) history.replaceState(null, '', location.pathname); }
+  if (RING && RING.c.id === 'env' && ENVST === 2) ENVST = 0;
   RING = null; RING_T = 0;
 }
 function ringRun(on) {
@@ -1925,7 +2001,7 @@ function printRing(id) {
 function ringButtons() {
   for (const c of CIRCS) {
     if (c.hidden || $('bC_' + c.id)) continue;
-    const b = document.createElement('button'); b.id = 'bC_' + c.id; b.textContent = c.button; b.title = c.hint || ''; b.onclick = () => { if (!(RING && RING.c === c && RING.on)) ringToggle(c.id); }; $('bLife').after(b);
+    const b = document.createElement('button'); b.id = 'bC_' + c.id; b.textContent = c.button; b.title = c.hint || ''; b.onclick = () => { if (c.id === 'env') { if (!ENVST) envStep(1); } else if (!(RING && RING.c === c && RING.on)) ringToggle(c.id); }; $('bLife').after(b);
     const a = document.createElement('a'); a.href = '#'; a.dataset.pdf = 'ring:' + c.id; a.textContent = c.button; const m = $('pdfMenu'), lf = m.querySelector('[data-pdf="life"]'); lf.after(a); lf.after(document.createElement('br'));
   }
 }
@@ -2056,7 +2132,7 @@ Promise.all([fetch('scene_v35.json').then(r => r.json()), fetch('ledger.json', {
   for (const pc of S.pieces) { pc.style0 = pc.style; if (LEDGER.verdicts && LEDGER.verdicts[pc.num]) pc.style = LEDGER.verdicts[pc.num]; }
   for (const [k, n] of Object.entries(S.nodes)) pos[k] = [n.x, n.y];
   load(); if (KOD) koWatch();
-  const go = () => { build(); status(); setNote(NOTE, true); buildSketch(); koWalk(world); placeGates(); placeSketch(); placeKeys(); fit(); const h = location.hash.slice(1); if (CIRCS.some(c => c.id === h)) setTimeout(() => ringToggle(h), 600); else if (h === 'life') setTimeout(lifeToggle, 600); else if (!h) { aptZoom(); setTimeout(showApt, 350); } tabSync(); document.querySelectorAll('#cover .hand').forEach(e => { e.style.fontFamily = memoFont().fam; }); };
+  const go = () => { build(); status(); setNote(NOTE, true); buildSketch(); koWalk(world); placeGates(); placeSketch(); placeKeys(); fit(); const h = location.hash.slice(1); if (CIRCS.some(c => c.id === h)) setTimeout(() => (h === 'env' ? envStep(2) : ringToggle(h)), 600); else if (h === 'life') setTimeout(lifeToggle, 600); else if (!h) { aptZoom(); setTimeout(showApt, 350); } tabSync(); document.querySelectorAll('#cover .hand').forEach(e => { e.style.fontFamily = memoFont().fam; }); };
   if (document.fonts && document.fonts.load) Promise.all(['NimbusMonoLive', 'HandA', 'HandB', 'HandC', 'Noto Sans KR'].map(f => document.fonts.load(`20px "${f}"`))).then(go, go); else go();
 });
 window.addEventListener('resize', () => { if (S) { if (APTZ) aptZoom(); else fit(); } });
