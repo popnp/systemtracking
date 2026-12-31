@@ -3041,8 +3041,8 @@
    "off": true,
    "cluster": "URBAN FABRIC",
    "g": {
-    "k": 0.29,
-    "kw": 340,
+    "k": 0.345,
+    "kw": 460,
     "cats": [
      "UNDER 300 HOMES",
      "300–999",
