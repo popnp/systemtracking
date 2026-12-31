@@ -99,6 +99,7 @@ html[lang] #panel .hw.kr{font-size:21px}
   #bar button,#bar label.btn{padding:3px 6px}
   #panel svg.form{max-height:120px!important}
   #panel svg.form.tall{max-height:300px!important}
+  #panel svg.form.long{max-height:none!important}
   #bar .sub,#bar b+br{display:none}
 }
 @media print{
@@ -471,9 +472,9 @@ function gateAt(c, pc, f) {
   const C = pc._C || curve(pc), v = pc._v || [0, C.length - 1], fi = v[0] + (v[1] - v[0]) * f, p = at(C, fi); let [tx, ty] = tangentAt(C, fi);
   if (tx < -1e-6 || (Math.abs(tx) < 1e-6 && ty > 0)) { tx = -tx; ty = -ty; } return [p, tx, ty];
 }
-function gateBox(c, tx, ty, side) {     // 값은 늘 가로. 가파른 선이면 이름이 옆에, 누운 선이면 위아래에
+function gateBox(c, tx, ty, side) {     // 값은 늘 가로. 가파른 선이면 이름이 옆에, 누운 선이면 위아래에. flat = 가파른 선이어도 위아래에(옆이 막힌 자리)
   const t = c.sign === 'who' ? Math.min(c._w / 2 / Math.max(Math.abs(tx), 1e-6), GH / Math.max(Math.abs(ty), 1e-6)) : Math.abs(tx) * (c._w / 2 - 2) + Math.abs(ty) * 13;
-  if (Math.abs(ty) > 0.5) return {t, steep: true, B: side > 0 ? [-c._w / 2, -20, c._w / 2 + 8 + c._nw, 20] : [-c._w / 2 - 8 - c._nw, -20, c._w / 2, 20]};
+  if (Math.abs(ty) > 0.5 && !c.flat) return {t, steep: true, B: side > 0 ? [-c._w / 2, -20, c._w / 2 + 8 + c._nw, 20] : [-c._w / 2 - 8 - c._nw, -20, c._w / 2, 20]};
   return {t, steep: false, B: [-Math.max(c._w, c._nw) / 2, -38, Math.max(c._w, c._nw) / 2, 40]};
 }
 function placeGate(c, pc) {
@@ -1341,6 +1342,40 @@ function drawMeasure(m, g, small) {
     W = x - 16; H = hm + (!gate && G.items.length >= 3 ? 34 : 19);
   } else if (K === 'stalls') {
     let y = 0; const w = 14, h = 22; for (const i of G.items) { tx(0, y + 15, i.t); for (let k = 0; k < Math.ceil(i.v); k++) { const f = Math.min(1, i.v - k); P(`M${56 + k * w} ${y + h}V${y}M${56 + (k + 1) * w} ${y + h}V${y}`, 0.9); bx(56 + k * w + 2.5, y + 2, (w - 5) * f, h - 5, true, 0); } tx(56 + 13 * w + 8, y + 15, fmt(i.v)); y += h + 5; } ln(56 + G.rule * w, -4, 56 + G.rule * w, y, 2.2); W = 56 + 13 * w + 42; H = y;
+  } else if (K === 'chron') {     // 연혁: 점선 칸 = 규칙, 검은 네모 = 지어진 것, × = 거둔 안, ㄴ 화살표 = 그 뒤
+    const WW = G.w || 392, yw = G.yw || 72, lh = 16; let y = 0;
+    G.rows.forEach((r, i) => {
+      const x0 = yw + (r.to ? 18 : 0), box = r.k === 'r', ls = wrapText(r.t, NM, UFS, WW - x0 - (box ? 16 : 18)).lines, h = ls.length * lh + (box ? 10 : 2);
+      if (i) y += r.to ? 5 : 9;
+      if (r.y) r.y.split('|').forEach((t, j) => tx(0, y + (box ? 17 : 12) + j * 14, t, null, {fs: 12}));
+      if (r.to) { P(`M${yw + 5} ${y - 3}V${y + (box ? 13 : 8)}H${yw + 14}`, 0.9); P(`M${yw + 10} ${y + (box ? 9 : 4)}l4 4l-4 4`, 0.9); }
+      if (box) { bx(x0, y, WW - x0, h, false, 0.9, true); ls.forEach((l, j) => tx(x0 + 8, y + 17 + j * lh, l)); }
+      else { if (r.k === 'x') { ln(x0 + 1, y + 3, x0 + 9, y + 11, 1.6); ln(x0 + 9, y + 3, x0 + 1, y + 11, 1.6); } else bx(x0 + 1, y + 3, 8, 8, true, 0); ls.forEach((l, j) => tx(x0 + 18, y + 12 + j * lh, l)); }
+      y += h;
+    });
+    W = WW; H = y + 4;
+  } else if (K === 'sect') {      // 단면 둘: 실선 = 용적률이 세는 층, 점선 = 세지 않는 자리, 검은 칸 = 차
+    const gy = 124, car = (x, y) => bx(x, y, 11, 4.5, true, 0), dash = (x, y, w, h) => el('rect', {x, y, width: w, height: h, fill: 'none', stroke: ink, 'stroke-width': 1.1, 'stroke-dasharray': '3.2 2.6'}, g);
+    tx(0, 11, G.l.t); bx(66, 24, 44, gy - 24, false, 1.2); for (let q = 34; q < gy - 2; q += 10) ln(66, q, 110, q, 0.6);
+    ln(0, gy, 184, gy, 1.4); dash(10, gy + 1.5, 164, 34); ln(10, gy + 18.5, 174, gy + 18.5, 0.5);
+    for (let r2 = 0; r2 < 2; r2++) for (let a = 0; a < 10; a++) car(17 + a * 15.4, gy + 9 + r2 * 17);
+    for (const x of [22, 42, 134, 154, 172]) { el('circle', {cx: x, cy: gy - 11, r: 5.5, fill: 'none', stroke: ink, 'stroke-width': 0.8}, g); ln(x, gy - 5.5, x, gy, 0.8); }
+    const X = 212; tx(X, 11, G.r.t); bx(X + 46, 64, 76, gy - 64 - 22, false, 1.2); for (let q = 74; q < gy - 24; q += 10) ln(X + 46, q, X + 122, q, 0.6);
+    ln(X, gy, X + 180, gy, 1.4); dash(X + 46, gy - 21.5, 76, 21); for (const x of [X + 46, X + 71, X + 97, X + 122]) ln(x, gy - 22, x, gy, 1.7); bx(X + 101, gy - 22, 12, 22, true, 0);
+    car(X + 53, gy - 6); car(X + 78.5, gy - 6);
+    [G.l, G.r].forEach((q, i) => { const x = i ? X : 10; q.s.forEach((t, j) => tx(x, gy + 54 + j * 14, t, null, {fs: 11.5})); tx(x, gy + 60 + q.s.length * 14, q.n, null, {fs: 11.5}); });
+    W = 392; H = gy + 64 + Math.max(G.l.s.length, G.r.s.length) * 14;
+  } else if (K === 'reads') {     // 값 하나가 읽는 것: 칸 = 보는 항목, 굵은 칸 = 등급을 매긴 항목, 점선 칸 = 그 값, 아래 = 그 값을 쓰는 곳
+    const WW = G.w || 392, fs = 12, ch = 19; let y = 0;
+    const chips = items => { let x = 0; _cv.font = `${fs}px ${NM}`; for (const it of items) { const o = typeof it === 'string' ? {t: it} : it, t = o.g ? o.t + ' · ' + o.g : o.t, w = _cv.measureText(t).width + 12; if (x > 0 && x + w > WW) { x = 0; y += ch + 4; } bx(x, y, w, ch, false, o.g ? 2 : 0.7); tx(x + 6, y + 13.5, t, null, {fs}); x += w + 5; } y += ch; };
+    const down = () => { const cx = WW / 2; ln(cx, y + 5, cx, y + 21, 1.2); P(`M${cx - 5} ${y + 16}L${cx} ${y + 21}L${cx + 5} ${y + 16}`, 1.2); y += 28; };
+    for (const q of G.groups) { tx(0, y + 11, q.t); y += 17; chips(q.items); y += 12; } y -= 10; down();
+    const [a, m, b] = G.mid, aw = _w(a) + 18, bw = _w(b) + 26, mw = _w(m) + 26, x1 = (WW - aw - mw - bw) / 2;
+    bx(x1, y, aw, 30, false, 1.1); tx(x1 + aw / 2, y + 19.5, a, 'middle'); ln(x1 + aw + 3, y + 17, x1 + aw + mw - 3, y + 17, 1.2); P(`M${x1 + aw + mw - 9} ${y + 12}l6 5l-6 5`, 1.2); tx(x1 + aw + mw / 2, y + 11, m, 'middle', {fs: 12});
+    el('rect', {x: x1 + aw + mw, y, width: bw, height: 30, fill: '#fff', stroke: ink, 'stroke-width': 1.6, 'stroke-dasharray': '2.4 2.6'}, g); tx(x1 + aw + mw + bw / 2, y + 19.5, b, 'middle'); y += 30;
+    if (G.sub) { tx(WW / 2, y + 15, G.sub, 'middle', {fs: 11}); y += 16; }
+    down(); tx(0, y + 11, G.out.t); y += 17; chips(G.out.items);
+    W = WW; H = y + 4;
   } else { el('circle', {cx: 7, cy: 7, r: 5, fill: 'none', stroke: ink, 'stroke-width': 1.2, 'stroke-dasharray': '2.4 1.8'}, g); W = 14; H = 14; }
   return [W, H];
 }
@@ -1488,7 +1523,8 @@ function measCard(m) {
 function showLead(id) { if (drag && drag.moved) return; if (LEADON !== (id || null)) { LEADON = id || null; updateSketch(); } }
 function formSVG(m) {
   if (m.kind === 'mark') return ''; const g = el('g', {}, L.sketch), [w, h] = drawMeasure(m, g); g.remove();
-  return `<svg viewBox="-4 -8 ${(w + 8).toFixed(0)} ${(h + 14).toFixed(0)}" class="form${h > w * 0.9 ? ' tall' : ''}" style="width:100%;max-height:260px;display:block;margin:10px 0 4px">${g.innerHTML}</svg>${m.note ? `<div class="k">${esc(m.note)}</div>` : ''}`;
+  const lg = m.long || m.kind === 'chron' || m.kind === 'sect' || m.kind === 'reads';
+  return `<svg viewBox="-4 -8 ${(w + 8).toFixed(0)} ${(h + 14).toFixed(0)}" class="form${lg ? ' long' : h > w * 0.9 ? ' tall' : ''}" style="width:100%;max-height:${lg ? 'none' : '260px'};display:block;margin:10px 0 4px">${g.innerHTML}</svg>${m.note ? `<div class="k">${esc(m.note)}</div>` : ''}`;
 }
 function showMeasure(id) {
   const m = MEAS.find(x => x.id === id); if (!m) return; showLead(id);
@@ -1879,7 +1915,7 @@ function ringSheet(c, lay) {        // 물리적 환경: 말 하나, 그 말을 
   const hit = (x, y, w, h, act) => { const q = el('rect', {x: x.toFixed(1), y: y.toFixed(1), width: w.toFixed(1), height: h.toFixed(1), class: 'lifestop'}, hg); q.dataset.lact = act; };
   const HF = KOD ? "'HandB','Nanum Pen Script',cursive" : memoFont().fam, HS = KOD ? 29 : 31;   // 저자의 문장은 손글씨로. 한국어판은 저자가 한 말 그대로
   const groups = c.sheet.map(col => ({t: col.t, lead: col.lead, hand: col.hand || [], ds: (col.d || []).map(id => DATA.find(q => q.id === id)).filter(Boolean), ms: (col.m ? col.m.map(id => MEAS.find(q => q.id === id)) : MEAS.filter(m => m.cluster === col.cluster || (KOD && m.cluster === KOD.misc[col.cluster]))).filter(m => m && m.kind !== 'mark')})).filter(q => q.ms.length || q.ds.length);
-  const blocks = groups.map(q => { const a = [...q.ds.map(d => { const e = el('g', {}, g), b = dataBlock(d, e); return {act: 'cdata:' + d.id, e, w: b[0], h: b[1]}; }), ...q.ms.map(m => { const from = fromOf(m.id), e = el('g', {}, gm), b = formBlock(m, e); let hh = b[1] + 4; if (m.scope) for (const l of wrapText(m.scope, NM, FCAP, Math.max(b[0], 230)).lines) { const t = el('text', {x: 0, y: hh + 8, 'fill-opacity': 0.6, style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, e); t.textContent = l; hh += 15; } return {act: 'cmeas:' + m.id, e, from, mv: 1, w: Math.max(b[0], m.scope ? 230 : 0), h: hh}; })]; if (q.lead) { const i = a.findIndex(f => f.mv); if (i > 0) a.unshift(a.splice(i, 1)[0]); } return a; });
+  const blocks = groups.map(q => { const a = [...q.ds.map(d => { const e = el('g', {}, g), b = dataBlock(d, e); return {act: 'cdata:' + d.id, e, w: b[0], h: b[1]}; }), ...q.ms.map(m => { const from = fromOf(m.id), e = el('g', {}, gm), b = formBlock(m, e); let hh = b[1] + 4; if (m.scope) for (const l of wrapText(m.scope, NM, FCAP, Math.max(b[0], 230)).lines) { const t = el('text', {x: 0, y: hh + 8, 'fill-opacity': 0.6, style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, e); t.textContent = l; hh += 15; } return {act: 'cmeas:' + m.id, e, from, mv: 1, w: Math.max(b[0], m.scope ? 230 : 0), h: hh}; })]; if (q.lead) { const i = a.findIndex(f => f.mv); if (i > 0) a.unshift(...a.splice(i, q.lead === true ? 1 : +q.lead)); } return a; });
   const wmax = Math.max(...blocks.flat().map(q => q.w)), k0 = small ? (r.width - 36) / (wmax + 8) : 0.66, WC = small ? wmax + 8 : Math.max(wmax, (r.width - 70) / k0), GX = 54, GY = 46;
   let y = 0, ix = 0; const secY = [];
   if (c.hand && c.hand.length) { const LS = c.hand.flatMap(hd => [...wrapText(KOD ? hd.ko : hd.en || hd.ko, HF, HS, Math.min(small ? wmax : WC, 780)).lines, null]); let yy = -22 - LS.length * HS * 1.16; for (const l of LS) { if (l) { const e = el('text', {x: 0, y: yy.toFixed(1), style: `font-family:${HF};font-size:${HS}px;fill:${S.ink}`}, g); e.textContent = l; yy += HS * 1.16; } else yy += 10; } }

@@ -51,6 +51,81 @@
    "cluster": "UNIT"
   },
   {
+   "id": "M55",
+   "host": "BALCONY",
+   "nums": [
+    "N–3"
+   ],
+   "title": "BALCONY · THE RULE, AND WHAT WAS ALREADY BUILT",
+   "kind": "chron",
+   "status": 1,
+   "off": true,
+   "cluster": "UNIT",
+   "g": {
+    "w": 392,
+    "yw": 62,
+    "rows": [
+     {
+      "y": "1973.9",
+      "k": "r",
+      "t": "FIRST RULE: THE BALCONY IS COUNTED AS FLOOR AREA"
+     },
+     {
+      "y": "1986.12",
+      "k": "r",
+      "t": "UP TO 1.2 M LEFT OUT"
+     },
+     {
+      "y": "1988.2",
+      "k": "r",
+      "t": "1.5 M. GLAZING IT FOR INDOOR USE ALLOWED. BUILDERS HAD ASKED FOR WIDER BALCONIES TO SELL"
+     },
+     {
+      "y": "2000.6",
+      "k": "r",
+      "t": "2.0 M WITH A PLANTER"
+     },
+     {
+      "y": "2002",
+      "k": "x",
+      "t": "SEOUL PROPOSES COUNTING IT AGAIN. THE MINISTRY OBJECTS"
+     },
+     {
+      "y": "2005.7",
+      "k": "b",
+      "t": "TRADE ESTIMATE: 30% OF EXISTING APARTMENTS AND 60% OF THOSE OCCUPIED SINCE 2000 ALREADY OPENED UP. ABOUT 2 MILLION HOMES AGAINST THE LAW"
+     },
+     {
+      "y": "2005.12",
+      "k": "r",
+      "t": "CONVERSION INTO ROOMS ALLOWED. DEPTH BACK TO 1.5 M"
+     },
+     {
+      "y": "",
+      "k": "b",
+      "to": 1,
+      "t": "AN 84 M² HOME USES 111.95 M²"
+     }
+    ]
+   },
+   "text": "How the balcony became a room. September 1973: the rule first appears, and the balcony counts as floor area. December 1986: up to 1.2 m is left out. February 1988: 1.5 m, and enclosing it is allowed; builders had asked for more balcony to help sales. June 2000: 2.0 m with a planter. 2002: Seoul proposes counting it again and the ministry refuses. July 2005, the industry’s own estimate: 30% of existing apartments and 60% of those occupied since 2000 had already taken the balcony in, about two million homes in breach, and KRW 13 trillion to put them back. December 2005: allowed, and the depth returns to 1.5 m.",
+   "n": "",
+   "src": "Park In-seok 2006 · Seoul Shinmun 15 Jul 2005",
+   "url": "https://koreascience.kr/article/JAKO200617639066742.pdf",
+   "more": [
+    [
+     "For and against, July 2005",
+     "2005년 7월의 찬반",
+     "https://www.seoul.co.kr/news/plan/2005/07/15/20050715011008"
+    ],
+    [
+     "An 84 sq m home uses 111.95 sq m",
+     "84㎡ 세대가 쓰는 111.95㎡",
+     "https://koreascience.kr/article/JAKO201414753675382.pdf"
+    ]
+   ]
+  },
+  {
    "id": "M05",
    "host": "PLAN84",
    "nums": [
@@ -1139,6 +1214,200 @@
     },
     "cap": "M15 MIXED, SH"
    }
+  },
+  {
+   "id": "M53",
+   "host": "SK_PARK",
+   "nums": [
+    "B–16",
+    "B–17"
+   ],
+   "title": "WHERE THE CAR IS · WHAT THE RATIO COUNTS",
+   "kind": "sect",
+   "status": 1,
+   "off": true,
+   "cluster": "GROUND · ACCESS",
+   "g": {
+    "l": {
+     "t": "ESTATE",
+     "s": [
+      "BASEMENT",
+      "NOT IN THE FLOOR AREA RATIO"
+     ],
+     "n": "2004–07: 582 OF 700 SPACES"
+    },
+    "r": {
+     "t": "SMALL PLOT",
+     "s": [
+      "PILOTI",
+      "NOT FLOOR AREA,",
+      "NOT A STOREY"
+     ],
+     "n": "2015: 88.4% OF BUILDINGS"
+    }
+   },
+   "text": "On a large site the cars are in the basement, and the basement is left out of the floor area ratio. On a small plot they are under the house in a piloti, which is not floor area and, when it takes the whole ground floor, not a storey either. Estates occupied 2004–2007 averaged 582 of 700 spaces underground; in 2015, 88.4% of urban-type housing buildings stood on pilotis.",
+   "n": "",
+   "src": "Enforcement Decree of the Building Act, art. 119 · Hong, Jung & Shim, J. Korean Inst. of Landscape Architecture 37(1), 2009 · National Assembly land committee count, in The Sidae 5 Mar 2020",
+   "url": "https://opinion.lawmaking.go.kr/nl4li/lsItptEmp/424201?mode=all",
+   "more": [
+    [
+     "Estates by period: spaces on the ground and underground",
+     "시기별 단지: 지상 · 지하 주차 대수",
+     "https://koreascience.kr/article/JAKO200916762902353.pdf"
+    ],
+    [
+     "2015: 88.4% on pilotis",
+     "2015: 88.4%가 필로티",
+     "https://www.sidae.com/article/2020030418148082452"
+    ]
+   ]
+  },
+  {
+   "id": "M54",
+   "host": "SK_PARK",
+   "nums": [
+    "B–16",
+    "B–17"
+   ],
+   "title": "PARKING · THE RULE, THEN WHAT WAS BUILT",
+   "kind": "chron",
+   "status": 1,
+   "off": true,
+   "cluster": "GROUND · ACCESS",
+   "g": {
+    "w": 392,
+    "yw": 72,
+    "rows": [
+     {
+      "y": "1986",
+      "k": "b",
+      "t": "ASIA VILLAGE, JAMSIL: THE FIRST UNDERGROUND GARAGE IN AN APARTMENT ESTATE"
+     },
+     {
+      "y": "1989.11",
+      "k": "r",
+      "t": "BUNDANG DEMONSTRATION ESTATE, BUILDING GUIDELINE: 60% OR MORE OF PARKING UNDERGROUND"
+     },
+     {
+      "y": "1991.4",
+      "k": "r",
+      "t": "MINISTRY OF CONSTRUCTION FIXES IT FOR BUNDANG · PYEONGCHON. 30–40% OF EACH SITE PLANTED"
+     },
+     {
+      "y": "1991–96",
+      "k": "b",
+      "to": 1,
+      "t": "ESTATES OCCUPIED: 182 SPACES ON THE GROUND, 298 UNDERGROUND"
+     },
+     {
+      "y": "1994",
+      "k": "r",
+      "t": "NATIONAL STANDARD: 27% MORE SPACES. APARTMENTS OVER 85 M² IN CAPITAL-AREA CITIES, 50% OR MORE UNDERGROUND, UP FROM 30%"
+     },
+     {
+      "y": "2004–07",
+      "k": "b",
+      "to": 1,
+      "t": "ESTATES OCCUPIED: 118 ON THE GROUND, 582 UNDERGROUND"
+     },
+     {
+      "y": "2000.6|2003.5",
+      "k": "r",
+      "t": "BUILDING ACT DECREE: PILOTIS LEFT OUT OF FLOOR AREA, OF HEIGHT, AND OF THE STOREY COUNT"
+     },
+     {
+      "y": "2000–",
+      "k": "b",
+      "to": 1,
+      "t": "PILOTIS IN MOST NEW APARTMENT BLOCKS"
+     },
+     {
+      "y": "2002.7",
+      "k": "r",
+      "t": "INCHEON ORDINANCE: 0.8 → 1 SPACE PER HOME FOR MULTI-HOUSEHOLD, MULTI-UNIT AND APARTMENT HOUSING"
+     },
+     {
+      "y": "2002.9",
+      "k": "r",
+      "t": "PARKING LOT ACT DECREE: REQUIREMENTS RAISED"
+     },
+     {
+      "y": "",
+      "k": "b",
+      "to": 1,
+      "t": "LOW-RISE ONE-ROOM BUILDINGS: THE GROUND FLOOR BECOMES COLUMNS, A STAIR CORE AND CARS"
+     },
+     {
+      "y": "2015",
+      "k": "b",
+      "to": 1,
+      "t": "88.4% OF URBAN-TYPE HOUSING BUILDINGS ON PILOTIS · 12,321"
+     },
+     {
+      "y": "2005.5",
+      "k": "r",
+      "t": "NOTICE: COUNT 30% OF THE ROOMS ON THE THIRD BASEMENT AND BELOW IN THE FLOOR AREA RATIO"
+     },
+     {
+      "y": "2005.7.12",
+      "k": "x",
+      "to": 1,
+      "t": "DROPPED BY THE CABINET. THE HOUSING ASSOCIATION AND THE ARCHITECTS’ ASSOCIATION HAD OBJECTED"
+     },
+     {
+      "y": "2025.6",
+      "k": "r",
+      "t": "REBUILDING DIAGNOSIS: AN UNDERGROUND GARAGE BECOMES AN ITEM OF THE LIVING-ENVIRONMENT SCORE"
+     }
+    ]
+   },
+   "text": "Rules on where the car goes, and what was built after them. The basement and the piloti are places the floor area ratio does not count. In May 2005 the ministry proposed counting 30% of the rooms on the third basement floor and below, because theatres, cinemas and shops were multiplying underground. The housing and architects’ associations objected that fewer homes could be sold, and on 12 July the cabinet passed the bill without the clause. The industry’s sum: on a mixed-use plot of 5,000 pyeong one basement floor covers about 80% of the site, so counting it would cost about 1,000 pyeong, some 33 homes of 30 pyeong. Estate figures are averages of three estates surveyed for each period.",
+   "n": "",
+   "src": "Financial News 3 Sep 2000 · Seoul Shinmun 3 Apr 1991, 29 Sep 1994 · Kyunghyang Shinmun 14 Jul 2005, 17 Apr 2025 · Hong, Jung & Shim, J. Korean Inst. of Landscape Architecture 37(1), 2009",
+   "url": "https://www.khan.co.kr/article/200507141819191",
+   "more": [
+    [
+     "Asia Village: first underground garage",
+     "아시아선수촌: 첫 지하주차장",
+     "https://www.fnnews.com/news/200009030501050921"
+    ],
+    [
+     "1991: new towns, 60% or more underground",
+     "1991: 신도시, 주차장 60% 이상 지하에",
+     "https://www.seoul.co.kr/news/1991/04/03/19910403006005"
+    ],
+    [
+     "1994: more spaces, 50% underground",
+     "1994: 대수 27% 확대, 지하 50%",
+     "https://www.seoul.co.kr/news/1994/09/29/19940929008001"
+    ],
+    [
+     "Piloti rules for apartments, 2000 and 2003",
+     "아파트 필로티 관련 법규, 2000 · 2003",
+     "https://koreascience.kr/article/JAKO201110264496254.pdf"
+    ],
+    [
+     "Incheon ordinance, July 2002",
+     "인천 조례, 2002년 7월",
+     "https://www.incheon.go.kr/traffic/TR060002/1539800"
+    ],
+    [
+     "September 2002 and the piloti building",
+     "2002년 9월과 필로티 건물",
+     "https://koreascience.kr/article/JAKO202422643202733.pdf"
+    ],
+    [
+     "2015: 88.4% on pilotis",
+     "2015: 88.4%가 필로티",
+     "https://www.sidae.com/article/2020030418148082452"
+    ],
+    [
+     "2025: rebuilding diagnosis",
+     "2025: 재건축 진단",
+     "https://www.khan.co.kr/article/202504172049015"
+    ]
+   ]
   },
   {
    "id": "M09",
@@ -2605,6 +2874,160 @@
    "status": 1,
    "off": true,
    "cluster": "GROUND · ACCESS"
+  },
+  {
+   "id": "M51",
+   "host": "HOLDTAX",
+   "nums": [
+    "07–5"
+   ],
+   "title": "WHAT THE OFFICIAL PRICE READS",
+   "kind": "reads",
+   "status": 1,
+   "off": true,
+   "cluster": "BUILDING",
+   "g": {
+    "w": 392,
+    "groups": [
+     {
+      "t": "THE AREA",
+      "items": [
+       "STREET WIDTH · PAVING",
+       "TRANSIT · DISTANCE TO THE CENTRE",
+       "SHOPS · OFFICES · SCHOOLS · HOSPITALS",
+       "SUN · TEMPERATURE",
+       "VIEW · NATURE",
+       "RESIDENTS’ JOBS · AGE · SCHOOL ZONE",
+       "SUBSTATION · SEWAGE PLANT",
+       "NEW RAIL · ROADS · MALL",
+       "STAGE OF RENEWAL"
+      ]
+     },
+     {
+      "t": "THE ESTATE",
+      "items": [
+       "AGE",
+       "SIZE",
+       "UPKEEP",
+       "SAFETY"
+      ]
+     },
+     {
+      "t": "THE HOME",
+      "items": [
+       {
+        "t": "FLOOR",
+        "g": "UP TO 5 GRADES"
+       },
+       {
+        "t": "ORIENTATION",
+        "g": "8 DIRECTIONS"
+       },
+       "VIEW",
+       "NOISE",
+       "PRIVACY",
+       "HEATING · INSULATION",
+       "DAYLIGHT"
+      ]
+     }
+    ],
+    "mid": [
+     "MARKET PRICE",
+     "× 69%",
+     "OFFICIAL PRICE"
+    ],
+    "sub": "15.85 MILLION HOMES · 1 JANUARY 2026",
+    "out": {
+     "t": "67 USES",
+     "items": [
+      "PROPERTY TAX",
+      "COMPREHENSIVE REAL-ESTATE TAX",
+      "HEALTH INSURANCE",
+      "BASIC PENSION",
+      "LIVELIHOOD SUPPORT",
+      "STUDENT GRANTS",
+      "EARNED-INCOME CREDIT",
+      "HOUSING PENSION ≤ ₩1.2 BN",
+      "DEPOSIT GUARANTEE × 126%"
+     ]
+    }
+   },
+   "text": "What the Korea Real Estate Board looks at to price an apartment, as reported in March 2026. About 690 staff cover some 15.85 million homes. A best floor is priced for each estate and the other homes are marked down from it: in the report’s example a south-facing 15th floor without noise is 1,000 million won and an east-facing 4th floor with noise 875 million. Floor and orientation have been graded since 2025; view and noise are entered by the surveyor’s judgment. For estates such as those on the Han the view from each home is sometimes simulated in three dimensions. The official price is 69% of that value, and 67 administrative systems use it.",
+   "n": "",
+   "src": "Financial News 22 Mar 2026 · Bizwatch 17 Mar 2026 · Herald Business 18 Mar 2026",
+   "url": "https://www.fnnews.com/news/202603220608453909",
+   "more": [
+    [
+     "Floor and orientation grades, view and noise: MOLIT’s answers",
+     "층 · 향 등급, 조망 · 소음: 국토교통부 답변",
+     "https://news.bizwatch.co.kr/article/real_estate/2026/03/17/0037"
+    ],
+    [
+     "69% for 2027, fifth year",
+     "2027년도 69%, 5년째",
+     "https://www.fnnews.com/news/202611201723359635"
+    ],
+    [
+     "Standard for homes without a published price, art. 10: outside, building, unit",
+     "미공시 공동주택 조사 · 산정 기준 제10조: 외부 · 건물 · 개별요인",
+     "https://www.law.go.kr/LSW/flDownload.do?flSeq=128536425"
+    ],
+    [
+     "Housing pension: official price of 1.2 billion won or less",
+     "주택연금: 공시가격 12억 원 이하",
+     "https://www.hf.go.kr/ko/sub03/sub03_01_01_01.do"
+    ]
+   ]
+  },
+  {
+   "id": "M52",
+   "host": "HOLDTAX",
+   "nums": [
+    "07–5"
+   ],
+   "title": "SAME ESTATE, SAME 84 M², ONE FLOOR APART",
+   "kind": "cut",
+   "status": 1,
+   "off": true,
+   "long": true,
+   "cluster": "BUILDING",
+   "g": {
+    "x0": 0,
+    "x1": 13.2,
+    "kx": 28,
+    "at": 12,
+    "ticks": [
+     0,
+     3,
+     6,
+     9,
+     12
+    ],
+    "rows": [
+     {
+      "t": "OKSU SAMSUNG · 2ND FLOOR · 12.53",
+      "to": 12.53
+     },
+     {
+      "t": "OKSU SAMSUNG · 1ST FLOOR · 11.77",
+      "to": 11.77
+     },
+     {
+      "t": "GUUI HYUNDAI 2 · 7TH FLOOR · 12.14",
+      "to": 12.14
+     },
+     {
+      "t": "GUUI HYUNDAI 2 · 6TH FLOOR · 11.76",
+      "to": 11.76
+     }
+    ]
+   },
+   "scope": "2026 OFFICIAL PRICES, ₩100 MILLION",
+   "text": "Official prices for 2026, same estate and same 84 sq m. Oksu Samsung: 1st floor 1,177 million won, 2nd floor of the same block 1,253 million. Guui Hyundai 2: 6th floor 1,176 million, 7th floor 1,214 million. A household with one home pays the comprehensive real-estate tax above 1,200 million won, so in each pair only the upper floor is taxed. In Raemian One Bailey the 4th floor is 4,416 million and the 14th 5,282 million; in Acro Riverheim the 1st floor is 1,969 million and the 20th 2,461 million. The ministry says floors fall into up to five grades, and that the same floor can be graded differently from block to block because the blocks differ in height.",
+   "n": "4 estates",
+   "src": "Herald Business 18 Mar 2026",
+   "url": "https://www.heraldk.com/article/2026031818132535509",
+   "note": "LINE = ₩1.2 BN: COMPREHENSIVE REAL-ESTATE TAX BEGINS, ONE HOME"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "about": "코드 = 선 위의 관문. sign: limit(굵은 세로선 둘 = 채우거나 넘지 말아야 할 수치·시간), who(점선 칸 = 누가 통과하는가), change(점선 세로선 = 규칙이 바뀐 날). by = 어떤 힘으로 작동하는가(법·금융 심사·관행). replaces = 상자를 대신한 옛 코드 자리. nudge = 관문이 들어갈 만큼만 옮긴 항의 자리. f · side = 손으로 정한 자리(선의 어디, 이름이 어느 쪽). names = 고리 이름을 돌린 각도, slots = 남은 상자를 옮긴 거리.",
+ "about": "코드 = 선 위의 관문. sign: limit(굵은 세로선 둘 = 채우거나 넘지 말아야 할 수치·시간), who(점선 칸 = 누가 통과하는가), change(점선 세로선 = 규칙이 바뀐 날). by = 어떤 힘으로 작동하는가(법·금융 심사·관행). replaces = 상자를 대신한 옛 코드 자리. nudge = 관문이 들어갈 만큼만 옮긴 항의 자리. f · side = 손으로 정한 자리(선의 어디, 이름이 어느 쪽). names = 고리 이름을 돌린 각도, slots = 남은 상자를 옮긴 거리. flat = 선이 가팔라도 이름을 값의 위아래에 둔다(옆이 막힌 자리).",
  "codes": [
   {
    "id": "C01",
@@ -212,6 +212,24 @@
    "text": "With the sale report a buyer files a funding plan (homes of KRW 600m or more, and every home in a regulated area). Item 9, under 'borrowings', is the lease deposit of the home being bought, newly leased or taken over from the seller. Item 16 is the amount of deposits and loans taken over in place of payment. A false entry is fined.",
    "src": "Enforcement Rule of the Act on Report on Real Estate Transactions, form 1-3 (rev. Feb 2026)",
    "url": "https://kbthink.com/content/dam/tam-dcp-cms/kbcontent/realestate/home-funding-plan/home-funding-plan-document.pdf"
+  },
+  {
+   "id": "C14",
+   "num": "07–5",
+   "n1": "O",
+   "n2": "HOLDTAX",
+   "sign": "who",
+   "value": "OFFICIAL PRICE",
+   "name": "MULTI-UNIT HOUSING PRICE",
+   "by": "REAL ESTATE PRICE NOTICE ACT, ART. 18",
+   "m": [
+    "M51",
+    "M52"
+   ],
+   "text": "Each year the minister sets one price for every apartment as of 1 January and publishes it: 15.85 million homes in 2026. The target is 69% of the market price, the same for five years (2023–2027). Property tax and the comprehensive real-estate tax start from it, and so do health-insurance contributions, the basic pension and student grants: 67 administrative uses.",
+   "src": "MOLIT plan for the 2027 notice, in Financial News 20 Nov 2026 · Financial News 22 Mar 2026 · MOLIT Q&A on apartment prices",
+   "url": "https://www.fnnews.com/news/202611201723359635",
+   "flat": true
   }
  ],
  "nudge": {
