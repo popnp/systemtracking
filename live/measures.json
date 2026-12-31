@@ -869,7 +869,7 @@
     "B–1",
     "U–1"
    ],
-   "title": "SEOUL ESTATES BY NUMBER OF HOMES",
+   "title": "SEOUL ESTATES BY NUMBER OF HOMES · ALL STANDING, NOV 2026",
    "kind": "sizes",
    "status": 1,
    "g": {
@@ -878,19 +878,22 @@
       "t": "UNDER 300",
       "n": 46,
       "l": "46.4%",
-      "s": 4
+      "s": 4,
+      "w": 1
      },
      {
       "t": "300–499",
       "n": 20,
       "l": "20.1%",
-      "s": 6.3
+      "s": 6.3,
+      "w": 1
      },
      {
       "t": "500–999",
       "n": 21,
       "l": "20.3%",
-      "s": 9
+      "s": 9,
+      "w": 1
      },
      {
       "t": "1,000 +",
@@ -1651,8 +1654,8 @@
        1818
       ],
       "p": [
-       0,
-       1
+       3,
+       4
       ]
      },
      {
@@ -1661,9 +1664,14 @@
        5970
       ],
       "p": [
-       2
+       0
       ]
      }
+    ],
+    "cp": [
+     3,
+     4,
+     0
     ]
    },
    "scope": "ONE ZONE, YONGSAN, SEOUL",
@@ -1833,39 +1841,6 @@
    "cluster": "BEFORE · AFTER"
   },
   {
-   "id": "M36",
-   "host": "SK_PERMEAB",
-   "nums": [
-    "B–2"
-   ],
-   "title": "WALKING ON THE MAIN STREETS AFTER RENEWAL",
-   "kind": "grids",
-   "status": 2,
-   "g": {
-    "cols": 10,
-    "u": 7,
-    "items": [
-     {
-      "t": "BEFORE",
-      "fill": 100,
-      "l": "100"
-     },
-     {
-      "t": "AFTER",
-      "fill": 42,
-      "l": "42"
-     }
-    ]
-   },
-   "scope": "JANGWI NEW TOWN · SIMULATED, THE LARGEST FALL",
-   "text": "In a network model of Jangwi New Town, movement on main streets falls by up to 58% after renewal while paths inside the estates gain up to twenty times. Opening the passages raises movement on the main streets by 78–113%. A simulation weighted by site survey, read from the abstract; the figure drawn is the largest fall, not the average.",
-   "n": "One district, model",
-   "src": "Min, Lee & Woo, J. Urban Design Institute of Korea 26(1)",
-   "url": "https://paper.cricit.kr/user/listview/udik2021/doc_rdoc.asp?dn=254400&page=1&returnVal=CMAG&seid=&step=4&usernum=0&yearmonth=202502",
-   "off": true,
-   "cluster": "BEFORE · AFTER"
-  },
-  {
    "id": "M37",
    "host": "CONTRIB",
    "nums": [
@@ -1883,7 +1858,7 @@
        14000
       ],
       "p": [
-       0
+       3
       ],
       "l": [
        "14,000 M²"
@@ -1907,7 +1882,7 @@
        13879
       ],
       "p": [
-       0
+       3
       ],
       "l": [
        "13,879"
@@ -2746,7 +2721,7 @@
       "l": "1,000 M²",
       "w": 31.6,
       "h": 31.6,
-      "b": 1
+      "b": 0
      },
      {
       "t": "NEW YORK",
@@ -2754,7 +2729,7 @@
       "l": "180 × 76 M",
       "w": 180,
       "h": 76,
-      "b": 1
+      "b": 0
      },
      {
       "t": "SEOUL, HANNAM 3",
@@ -2762,14 +2737,15 @@
       "l": "119 M²",
       "w": 10.9,
       "h": 10.9,
-      "b": 1
+      "b": 0
      },
      {
       "t": "SEOUL, SANGDO 15",
       "s": "ONE PLOT, AFTER",
       "l": "119,881 M²",
       "w": 346.2,
-      "h": 346.2
+      "h": 346.2,
+      "b": 1
      },
      {
       "t": "SEOUL, DUNCHON",
@@ -3035,13 +3011,13 @@
    "nums": [
     "B–1"
    ],
-   "title": "ESTATES BY SIZE · HOW MANY WERE BUILT",
+   "title": "ESTATES BUILT PER YEAR, BY SIZE",
    "kind": "rows",
    "status": 1,
    "off": true,
    "cluster": "URBAN FABRIC",
    "g": {
-    "k": 0.345,
+    "k": 3.6,
     "kw": 460,
     "cats": [
      "UNDER 300 HOMES",
@@ -3055,29 +3031,11 @@
     ],
     "items": [
      {
-      "t": "APPROVED TO 2000",
-      "v": [
-       584,
-       584,
-       198
-      ],
-      "p": [
-       3,
-       4,
-       0
-      ],
-      "l": [
-       "584",
-       "584",
-       "198"
-      ]
-     },
-     {
       "t": "2001–2010",
       "v": [
-       599,
-       361,
-       82
+       59.9,
+       36.1,
+       8.2
       ],
       "p": [
        3,
@@ -3085,17 +3043,17 @@
        0
       ],
       "l": [
-       "599",
-       "361",
-       "82"
+       "59.9",
+       "36.1",
+       "8.2"
       ]
      },
      {
       "t": "2011–2020",
       "v": [
-       185,
-       222,
-       88
+       18.5,
+       22.2,
+       8.8
       ],
       "p": [
        3,
@@ -3103,17 +3061,17 @@
        0
       ],
       "l": [
-       "185",
-       "222",
-       "88"
+       "18.5",
+       "22.2",
+       "8.8"
       ]
      },
      {
-      "t": "SINCE 2021",
+      "t": "2021 – NOV 2026",
       "v": [
-       114,
-       125,
-       53
+       19.3,
+       21.2,
+       9.0
       ],
       "p": [
        3,
@@ -3121,15 +3079,15 @@
        0
       ],
       "l": [
-       "114",
-       "125",
-       "53"
+       "19.3",
+       "21.2",
+       "9"
       ]
      }
     ]
    },
-   "scope": "3,195 ESTATES, SEOUL",
-   "text": "Number of estates in Seoul by the period in which they were approved for use. Between 2001–2010 and 2011–2020 estates of 1,000 homes or more went from 82 to 88, those under 300 from 599 to 185. Apartments completed in Seoul averaged 56,740 homes a year in the 2000s and 31,239 in the 2010s: after the 2008 crisis redevelopment and rebuilding slowed for three or four years and new housing-land projects stopped.",
+   "scope": "SEOUL, ESTATES PER YEAR",
+   "text": "Estates per year, so that periods of different length can be compared. All estates: 104 a year in 2001–2010, about 50 since. Estates of 1,000 homes or more: 8.2, 8.8 and 9.0 a year. The large ones kept their pace; those under 300 fell from 59.9 to about 19. Apartments completed in Seoul averaged 56,740 homes a year in the 2000s and 31,239 in the 2010s: after the 2008 crisis redevelopment and rebuilding slowed for three or four years and new housing-land projects stopped.",
    "n": "3,195 estates",
    "src": "Zippoom, in Daehan Economy 19 Nov 2026 · Seoul Economic Daily 2019 · Hankook Ilbo 26 Mar 2015",
    "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202611191004316310745",
@@ -3219,7 +3177,8 @@
       "l": [
        "AFTER · 65 m²",
        "5,970 HOMES"
-      ]
+      ],
+      "b": 1
      }
     ]
    },
@@ -3239,83 +3198,76 @@
    "nums": [
     "U–1"
    ],
-   "title": "WHAT AN ESTATE MUST HOLD INSIDE",
-   "kind": "sq",
+   "title": "WHAT THE CITY LAYS, WHAT THE BUYER BUYS",
+   "kind": "multi",
    "g": {
-    "k": 1.9,
-    "gap": 14,
-    "items": [
+    "parts": [
      {
-      "a": 250,
-      "b": 1,
-      "l": [
-       "100 HOMES",
-       "250 m²"
-      ]
+      "kind": "who",
+      "g": {
+       "a": "THE CITY PAYS",
+       "b": "THE BUYERS PAY",
+       "ia": [
+        "ROAD TO THE GATE",
+        "WATER · SEWER"
+       ],
+       "ib": [
+        "ROADS INSIDE",
+        "PARKING",
+        "WALL",
+        "OFFICE",
+        "PLAYGROUND",
+        "NURSERY",
+        "SENIORS’ ROOM",
+        "SPORTS",
+        "LIBRARY"
+       ]
+      }
      },
      {
-      "a": 750,
-      "b": 1,
-      "l": [
-       "300 HOMES",
-       "750 m²"
-      ]
+      "kind": "chron",
+      "g": {
+       "w": 392,
+       "yw": 62,
+       "rows": [
+        {
+         "y": "1963",
+         "k": "r",
+         "t": "PUBLIC HOUSING ACT: SHARED FACILITIES REQUIRED, ONLY IN HOMES SUPPLIED BY GOVERNMENT"
+        },
+        {
+         "y": "1972.12",
+         "k": "r",
+         "t": "HOUSING CONSTRUCTION PROMOTION ACT: EVERY ESTATE OVER A SET SIZE MUST PLAN THEM IN"
+        },
+        {
+         "y": "1979.4",
+         "k": "r",
+         "t": "PLAYGROUND: 3.3 m² PER HOME UP TO 100 HOMES"
+        },
+        {
+         "y": "NOW",
+         "k": "r",
+         "t": "FROM 100 HOMES: 2.5 m² PER HOME. FROM 1,000: 500 m² + 2 m² PER HOME"
+        }
+       ]
+      }
      },
      {
-      "a": 1250,
-      "b": 1,
-      "l": [
-       "500 HOMES",
-       "1,250 m²"
-      ]
-     },
-     {
-      "a": 2500,
-      "b": 1,
-      "l": [
-       "1,000 HOMES",
-       "2,500 m²"
-      ]
-     },
-     {
-      "a": 4500,
-      "b": 1,
-      "l": [
-       "2,000 HOMES",
-       "4,500 m²"
-      ]
+      "t": "84 m² HOME, ITS SHARE OF THIS: 2.5 m²",
+      "kind": "grids",
+      "g": {
+       "cols": 25,
+       "u": 10,
+       "items": [
+        {
+         "t": "3 / 100",
+         "fill": 3,
+         "l": ""
+        }
+       ]
+      }
      }
-    ],
-    "foot": [
-     "FROM 300 HOMES: SENIORS’ ROOM, PLAYGROUND, NURSERY",
-     "FROM 500: + SPORTS, SMALL LIBRARY, AFTER-SCHOOL CARE"
-    ]
-   },
-   "status": 1,
-   "off": true,
-   "cluster": "ENV",
-   "text": "",
-   "n": "",
-   "src": "",
-   "url": "",
-   "note": ""
-  },
-  {
-   "id": "M60",
-   "host": "SK_PARCEL",
-   "nums": [],
-   "title": "SEOUL’S 14 APARTMENT DISTRICTS",
-   "kind": "within",
-   "g": {
-    "a": 11.2,
-    "b": 605.2,
-    "l": [
-     "SEOUL 605 km²",
-     "BLACK: 11.2 km²"
-    ],
-    "r": [
-     "208 ESTATES",
-     "149,684 HOMES"
     ]
    },
    "status": 1,
@@ -3331,48 +3283,25 @@
    "id": "M61",
    "host": "SK_PARCEL",
    "nums": [],
-   "title": "ONE PERSON’S GROUND",
+   "title": "HOUSING LAND PER CITY DWELLER",
    "kind": "sq",
    "g": {
     "k": 8,
-    "gap": 14,
+    "gap": 40,
     "items": [
-     {
-      "a": 4.77,
-      "b": 1,
-      "l": [
-       "4.77",
-       "PARK, 2005"
-      ]
-     },
-     {
-      "a": 9,
-      "l": [
-       "9",
-       "WHO LINE"
-      ]
-     },
-     {
-      "a": 11.79,
-      "b": 1,
-      "l": [
-       "11.79",
-       "CITY’S 2023"
-      ]
-     },
      {
       "a": 40,
       "b": 1,
       "l": [
-       "40",
-       "KOREA"
+       "KOREA",
+       "40 m²"
       ]
      },
      {
       "a": 460,
       "l": [
-       "460",
-       "FINLAND"
+       "FINLAND",
+       "460 m²"
       ]
      }
     ]
@@ -3385,7 +3314,7 @@
    "src": "",
    "url": "",
    "note": "",
-   "scope": "m² PER PERSON: PARK AND URBAN FOREST, THEN RESIDENTIAL LAND"
+   "scope": "HOUSES AND THE GROUND AROUND THEM, 2021 · OECD’S SMALLEST: KOREA"
   },
   {
    "id": "M62",
@@ -3440,6 +3369,84 @@
    "g": {
     "parts": [
      {
+      "t": "RECONSTRUCTION · ESTATE → ESTATE",
+      "kind": "chron",
+      "g": {
+       "w": 392,
+       "yw": 72,
+       "rows": [
+        {
+         "y": "2003.10",
+         "k": "r",
+         "t": "ANNOUNCED IN THE 29 OCTOBER MEASURES"
+        },
+        {
+         "y": "2005.5.17",
+         "k": "r",
+         "t": "IN: 25% OF THE ADDED FLOOR AREA AS RENTAL HOMES"
+        },
+        {
+         "y": "2008.10",
+         "k": "b",
+         "t": "CONSTITUTIONAL COURT UPHOLDS IT",
+         "to": 1
+        },
+        {
+         "y": "2009",
+         "k": "x",
+         "t": "OUT: THE DUTY IS REPEALED"
+        },
+        {
+         "y": "",
+         "k": "r",
+         "t": "INSTEAD: MORE FLOOR AREA UP TO THE LEGAL CEILING, IF 30–50% OF THE EXTRA IS SMALL HOMES",
+         "to": 1
+        },
+        {
+         "y": "2021",
+         "k": "b",
+         "t": "12 ESTATES IN GWACHEON GIVE UP THE EXTRA AND BUILD NO RENTAL"
+        }
+       ]
+      }
+     },
+     {
+      "t": "REDEVELOPMENT · LOW-RISE → ESTATE",
+      "kind": "chron",
+      "g": {
+       "w": 392,
+       "yw": 72,
+       "rows": [
+        {
+         "y": "1989.8",
+         "k": "r",
+         "t": "IN: SEOUL. AS MANY AS THE TENANTS WHO WANT ONE"
+        },
+        {
+         "y": "2005.5",
+         "k": "r",
+         "t": "NATIONWIDE. SEOUL: 17% OF THE HOMES"
+        },
+        {
+         "y": "2014",
+         "k": "r",
+         "t": "CEILING LOWERED: 20 → 15%"
+        },
+        {
+         "y": "2020.6",
+         "k": "r",
+         "t": "CEILING RAISED: 15 → 20%, UP TO +10 POINTS"
+        },
+        {
+         "y": "2020.9",
+         "k": "b",
+         "t": "SEOUL KEEPS 15%",
+         "to": 1
+        }
+       ]
+      }
+     },
+     {
       "kind": "mass",
       "g": {
        "z": 0.36,
@@ -3462,47 +3469,8 @@
          ]
         }
        ]
-      }
-     },
-     {
-      "kind": "chron",
-      "g": {
-       "w": 392,
-       "yw": 62,
-       "rows": [
-        {
-         "y": "1989.8",
-         "k": "r",
-         "t": "REDEVELOPMENT: SEOUL REQUIRES RENTAL HOMES"
-        },
-        {
-         "y": "2005",
-         "k": "r",
-         "t": "RECONSTRUCTION: RENTAL REQUIRED. REDEVELOPMENT 17%"
-        },
-        {
-         "y": "2009.2",
-         "k": "x",
-         "t": "RECONSTRUCTION: THE DUTY IS REMOVED"
-        },
-        {
-         "y": "2020",
-         "k": "r",
-         "t": "REDEVELOPMENT 20%"
-        },
-        {
-         "y": "",
-         "k": "r",
-         "t": "NOW: 50 POINTS MORE FLOOR AREA FOR PUBLIC RENTAL"
-        },
-        {
-         "y": "",
-         "k": "b",
-         "t": "12 ESTATES IN GWACHEON GIVE THE 50 POINTS UP",
-         "to": 1
-        }
-       ]
-      }
+      },
+      "t": "THE EXCHANGE NOW, SEOUL"
      }
     ]
    },
@@ -3514,36 +3482,6 @@
    "src": "",
    "url": "",
    "note": ""
-  },
-  {
-   "id": "M64",
-   "host": "SK_PARCEL",
-   "nums": [
-    "B–4"
-   ],
-   "title": "ESTATES THAT TOOK THEIR WALLS DOWN",
-   "kind": "dots",
-   "g": {
-    "n": 3351,
-    "fill": 123,
-    "cols": 76,
-    "u": 3.8,
-    "s": 1.3,
-    "l": [
-     "OPENED 2005–2010: 123 ESTATES, 31.8 km OF WALL",
-     "ALL OTHERS",
-     "2005: 2 · 2006: 5 · 2007: 31 · 2008: 21 · 2009–10: 64"
-    ]
-   },
-   "status": 1,
-   "off": true,
-   "cluster": "ENV",
-   "text": "",
-   "n": "",
-   "src": "",
-   "url": "",
-   "note": "",
-   "scope": "3,351 ESTATES IN SEOUL"
   },
   {
    "id": "M65",
@@ -4216,6 +4154,104 @@
    "url": "",
    "note": "",
    "scope": "300 PROJECTS UNDER WAY, SEOUL"
+  },
+  {
+   "id": "M80",
+   "host": "SK_PARCELS",
+   "nums": [
+    "B–1"
+   ],
+   "title": "THE SAME COUNT, BY WHEN THEY WERE BUILT",
+   "kind": "multi",
+   "status": 1,
+   "off": true,
+   "cluster": "URBAN FABRIC",
+   "g": {
+    "parts": [
+     {
+      "t": "BUILT TO 2000 · 1,366 ESTATES",
+      "kind": "sizes",
+      "g": {
+       "items": [
+        {
+         "t": "UNDER 300",
+         "s": 4,
+         "n": 43,
+         "l": "42.8%",
+         "w": 1
+        },
+        {
+         "t": "300–499",
+         "s": 6.3,
+         "n": 21,
+         "l": "20.8%",
+         "w": 1
+        },
+        {
+         "t": "500–999",
+         "s": 9,
+         "n": 22,
+         "l": "22.0%",
+         "w": 1
+        },
+        {
+         "t": "1,000 +",
+         "s": 13,
+         "n": 14,
+         "l": "14.5%"
+        }
+       ]
+      }
+     },
+     {
+      "t": "BUILT SINCE 2021 · 292 ESTATES",
+      "kind": "sizes",
+      "g": {
+       "items": [
+        {
+         "t": "UNDER 300",
+         "s": 4,
+         "n": 39,
+         "l": "39.0%",
+         "w": 1
+        },
+        {
+         "t": "300–499",
+         "s": 6.3,
+         "n": 19,
+         "l": "19.2%",
+         "w": 1
+        },
+        {
+         "t": "500–999",
+         "s": 9,
+         "n": 24,
+         "l": "23.6%",
+         "w": 1
+        },
+        {
+         "t": "1,000 +",
+         "s": 13,
+         "n": 18,
+         "l": "18.2%"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "text": "The same squares for two periods: 1 square = 1 estate in 100. Estates of 1,000 homes or more are 14.5% of those approved to 2000 and 18.2% of those approved since 2021. Only estates still standing are counted, so those already rebuilt are missing from the older group.",
+   "n": "1,658 estates",
+   "src": "Zippoom, in Daehan Economy 19 Nov 2026",
+   "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202611191004316310745",
+   "more": [
+    [
+     "Estates by size and period",
+     "시기별 · 규모별 단지 수",
+     "https://www.seoulfn.com/news/articleView.html?idxno=643324"
+    ]
+   ],
+   "note": "1 SQUARE = 1 ESTATE IN 100"
   }
  ]
 }

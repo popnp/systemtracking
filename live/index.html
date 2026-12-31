@@ -1258,7 +1258,7 @@ function drawMeasure(m, g, small) {
     const Hb = G.h || 96, wb = 24, gap = Hb * G.ratio; for (const x of [30, 30 + wb + gap]) { bx(x, 0, wb, Hb, false, 1.2); for (let y = 6; y < Hb; y += 6) ln(x, y, x + wb, y, 1.2); }
     ln(8, Hb, 60 + 2 * wb + gap, Hb, 1.4); ln(18, 0, 18, Hb); tx(12, Hb / 2, 'H', 'end'); ln(30 + wb, Hb + 9, 30 + wb + gap, Hb + 9, 1.8); tx(30 + wb + gap / 2, Hb + 25, G.ratio + ' H', 'middle'); W = 60 + 2 * wb + gap; H = Hb + 28;
   } else if (K === 'merge') {      // 필지 → 획지: 칸 하나 = 하나, 땅 넓이는 같다
-    const sd = 150, c = Math.ceil(Math.sqrt(G.n)), u = sd / c; let d = ''; for (let i = 0; i < G.n; i++) { const x = (i % c) * u, y = Math.floor(i / c) * u; d += `M${x.toFixed(2)} ${y.toFixed(2)}h${(u * 0.62).toFixed(2)}v${(u * 0.62).toFixed(2)}h${(-u * 0.62).toFixed(2)}z`; } el('path', {d, fill: ink}, g);
+    const sd = 150, c = Math.ceil(Math.sqrt(G.n)), u = sd / c; let d = ''; for (let i = 0; i < G.n; i++) { const x = (i % c) * u, y = Math.floor(i / c) * u; d += `M${x.toFixed(2)} ${y.toFixed(2)}h${(u * 0.62).toFixed(2)}v${(u * 0.62).toFixed(2)}h${(-u * 0.62).toFixed(2)}z`; } el('path', {d, fill: '#fff', stroke: ink, 'stroke-width': 0.4}, g);
     const x0 = sd + 44, cc = 4, rr = Math.ceil(G.m / cc), w = sd / cc, h = sd / rr; ln(sd + 10, sd / 2, sd + 34, sd / 2, 1.2); P(`M${sd + 27} ${sd / 2 - 5}L${sd + 34} ${sd / 2}L${sd + 27} ${sd / 2 + 5}`); for (let i = 0; i < G.m; i++) { const last = i >= cc * (rr - 1), nl = G.m - cc * (rr - 1), ww = last ? sd / nl : w; bx(x0 + (last ? (i - cc * (rr - 1)) * ww : (i % cc) * w) + 1.5, Math.floor(i / cc) * h + 1.5, ww - 3, h - 3, true, 0); }
     tx(0, sd + 16, G.a); tx(x0, sd + 16, G.b); W = x0 + sd; H = sd + 20;
   } else if (K === 'hist') {
@@ -1315,7 +1315,7 @@ function drawMeasure(m, g, small) {
   } else if (K === 'plots') {
     let x = 0; const S0 = a => Math.sqrt(a) * G.k, sm = Math.max(...G.items.map(i => S0(i.a)));
     for (const i of G.items) { const s = S0(i.a), c = Math.ceil(Math.sqrt(i.n)), u = s / c, y0 = sm - s;
-      for (let k = 0; k < i.n; k++) bx(x + (k % c) * u + u * 0.14, y0 + s - (Math.floor(k / c) + 1) * u + u * 0.14, u * 0.72, u * 0.72, true, 0);
+      for (let k = 0; k < i.n; k++) bx(x + (k % c) * u + u * 0.14, y0 + s - (Math.floor(k / c) + 1) * u + u * 0.14, u * 0.72, u * 0.72, false, 0.45);
       const p = S0(i.p); el('rect', {x: (x + 1).toFixed(1), y: (sm + 26 + (sm - s)).toFixed(1), width: s.toFixed(1), height: s.toFixed(1), fill: 'none', stroke: ink, 'stroke-width': 0.7, 'stroke-dasharray': '3 2.4'}, g); bx(x + 1, sm + 26 + sm - p, p, p, true, 0);
       tx(x, sm + 17, String(i.n)); tx(x, 2 * sm + 42, '→ 1'); tx(x, 2 * sm + 57, i.t); x += Math.max(s, i.t.length * UFS * 0.6) + 22; }
     W = x - 22; H = 2 * sm + 61;
@@ -1328,7 +1328,7 @@ function drawMeasure(m, g, small) {
       ln(x - 3, rm + 2, x + G.cols * p, rm + 2, 1.2); tx(x + G.cols * p / 2, rm - Math.ceil(i.n / G.cols) * p - 4, G.unit ? i.n + ' ' + G.unit : String(i.n), 'middle'); tx(x + G.cols * p / 2, rm + 16, i.t, 'middle', {fs: 11}); x += Math.max(G.cols * p, i.t.length * 6.8) + 20; }
     W = x - 20; H = rm + 20;
   } else if (K === 'sizes') {
-    let x = 0; const HH = 88; for (const i of G.items) { const p = i.s + 3.5, r = Math.floor(HH / p); for (let k = 0; k < i.n; k++) bx(x + Math.floor(k / r) * p, HH - (k % r + 1) * p, i.s, i.s, true, 0); tx(x, HH + 14, i.l); tx(x, HH + 29, i.t, null, {fs: 11}); x += Math.max(Math.ceil(i.n / r) * p, i.t.length * 6.8) + 20; } W = x - 20; H = HH + 33;
+    let x = 0; const HH = 88; for (const i of G.items) { const p = i.s + 3.5, r = Math.floor(HH / p); for (let k = 0; k < i.n; k++) bx(x + Math.floor(k / r) * p, HH - (k % r + 1) * p, i.s, i.s, !i.w, i.w ? 0.8 : 0); tx(x, HH + 14, i.l); tx(x, HH + 29, i.t, null, {fs: 11}); x += Math.max(Math.ceil(i.n / r) * p, i.t.length * 6.8) + 20; } W = x - 20; H = HH + 33;
   } else if (K === 'kept') {
     const s = 130, k = s * Math.sqrt(G.in / G.all); bx(0, 0, s, s, false, 1.2); for (let y = 6; y < s; y += 6) ln(0, y, s, y, 0.4); bx((s - k) / 2, 0, k, k, true, 0); tx(s + 10, 20, G.t2); tx(s + 10, s - 6, G.t); W = s + 10 + G.t2.length * UFS * 0.6; H = s;
   } else if (K === 'give') {
@@ -1385,6 +1385,10 @@ function drawMeasure(m, g, small) {
   } else if (K === 'piloti') {    // 작은 필지의 1층
     const z = 13, pw = 15 * z, ph = 17 * z, X = 34, sx = X + 1.25 * z, sy = ph - 5 * z; bx(X, 0, pw, ph, false, 1.4); el('rect', {x: X + z * 0.7, y: z, width: pw - 1.4 * z, height: ph - 1.6 * z, fill: 'none', stroke: ink, 'stroke-width': 1, 'stroke-dasharray': '6 4'}, g); for (let k = 0; k < 5; k++) { bx(sx + k * 2.5 * z, sy, 2.5 * z, 5 * z, false, 0.7); el('rect', {x: sx + k * 2.5 * z + 5, y: sy + 5, width: 2.5 * z - 10, height: 5 * z - 9, rx: 5, fill: ink}, g); }
     for (const a of [0, 2, 3, 5]) for (const b of [z * 1.3, z * 6.5, sy - 8]) if (a % 5 === 0 || b !== z * 6.5) bx(sx + a * 2.5 * z - 4, b, 8, 8, true, 0); const cx = X + pw / 2 - 1.4 * z, cy = z * 2.6; bx(cx, cy, 2.8 * z, 5.4 * z, false, 1.4); for (let q = 1; q < 9; q++) ln(cx, cy + q * 5.4 * z / 9, cx + 2.8 * z, cy + q * 5.4 * z / 9, 0.6); ln(cx + 1.4 * z, cy, cx + 1.4 * z, cy + 4.8 * z, 0.8); ln(0, ph + 6, X + pw + 34, ph + 6, 1.6); tx(X, ph + 23, '15 m'); tx(X - 6, ph / 2, '17 m', 'end'); tx(X + pw, ph + 23, G.s, 'end'); const T0 = X + pw + 22; [[cy + 22, cx + 2.8 * z, G.c], [z * 6.5 + 8, sx + 12.5 * z + 4, G.p], [sy + 36, sx + 12.5 * z, G.k]].forEach(([y, x, t]) => { ln(x + 2, y - 4, T0 - 4, y - 4, 0.7); tx(T0, y, t); }); tx(T0, 14, G.o); W = T0 + Math.max(...[G.c, G.p, G.k, G.o].map(_w)); H = ph + 28;
+  } else if (K === 'who') {       // 길은 단지 앞까지, 그 안은 산 사람이. 흰 칸 = 공공이 까는 것, 검은 칸 = 입주자가 사는 것
+    const X = 150, w = 242; let y = 24; tx(0, 11, G.a); tx(X, 11, G.b); _cv.font = `${UFS}px ${NM}`; let x = X + 10, yy = y + 10; const chip = (t, x, y, f) => { const cw = _w(t) + 14; bx(x, y, cw, 21, f, 0.9); const e = el('text', {x: x + 7, y: y + 14.5, style: `font-family:${NM};font-size:${UFS}px;fill:${f ? '#fff' : ink}`}, g); e.textContent = t; return cw; };
+    for (const t of G.ib) { const cw = _w(t) + 14; if (x + cw > X + w - 6) { x = X + 10; yy += 26; } chip(t, x, yy, true); x += cw + 5; } const h = yy + 31 - y; const fr = el('rect', {x: X, y, width: w, height: h, fill: 'none', stroke: ink, 'stroke-width': 2.4}, g);
+    G.ia.forEach((t, i) => chip(t, 0, y + 10 + i * 26, false)); const py = y + h - 14; ln(0, py - 5, X - 2, py - 5, 1.2); ln(0, py + 5, X - 2, py + 5, 1.2); W = X + w + 2; H = y + h + 4;
   } else if (K === 'chron') {     // 연혁: 점선 칸 = 규칙, 검은 네모 = 지어진 것, × = 거둔 안, ㄴ 화살표 = 그 뒤
     const WW = G.w || 392, yw = G.yw || 72, lh = 16; let y = 0;
     G.rows.forEach((r, i) => {

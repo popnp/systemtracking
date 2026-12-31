@@ -1373,23 +1373,6 @@
    "fig": "M61"
   },
   {
-   "id": "D34",
-   "nums": [],
-   "text": "Seoul’s fourteen ‘apartment districts’ cover 11.2 sq km: 208 estates, 149,684 homes. The city names as their limit the break with the surrounding area that self-contained estates bring. In 2019 it described one estate as ‘one giant block (superblock)’, to be cut into smaller ones.",
-   "ko": "서울의 아파트지구 14곳은 11.2㎢, 208개 단지, 149,684세대다. 서울시는 그 한계로 ‘자족적 주거단지 조성에 따른 주변 지역과의 단절’을 든다. 2019년에는 하나의 단지를 ‘하나의 거대 블록(슈퍼블록)’이라 적고 이를 중소 블록으로 나누겠다고 했다.",
-   "src": "Seoul Metropolitan Government, 2022 · 2019",
-   "sko": "서울특별시 2022 · 2019",
-   "url": "https://mediahub.seoul.go.kr/archives/2006387",
-   "more": [
-    [
-     "Seoul, 12 Mar 2019: superblock",
-     "서울시 2019.3.12: 슈퍼블록",
-     "https://mediahub.seoul.go.kr/archives/1215283"
-    ]
-   ],
-   "fig": "M60"
-  },
-  {
    "id": "D35",
    "nums": [
     "B–16"
@@ -1856,26 +1839,41 @@
    "nums": [
     "G–3"
    ],
-   "text": "The rental duty came in, went out, and came back as an exchange. Rebuilding: a duty to build rental homes arrived in 2005; in February 2009, under the Lee Myung-bak government, the National Assembly committee struck it out. Seoul now allows 250%, and 300% if public rental homes are included; twelve estates in Gwacheon gave up the extra and built none. Redevelopment: Seoul asked for rental homes from August 1989, 17% in 2005, 20% in 2020; one study finds the share fell under conservative governments and rose under progressive ones. After completion, an association was reported keeping its members’ homes apart from the rental ones.",
-   "ko": "임대주택 의무는 들어왔다가 나갔고, 교환으로 돌아왔다. 재건축: 2005년 임대주택을 짓게 하는 의무가 생겼고, 2009년 2월 이명박 정부 때 국회 국토해양위가 그 조항을 없앴다. 지금 서울은 250%이고 공공임대를 넣으면 300%까지 받는다. 과천의 12개 단지는 그만큼을 포기하고 임대를 짓지 않았다. 재개발: 서울은 1989년 8월부터 임대를 짓게 했고 2005년 17%, 2020년 20%다. 한 연구는 이 비율이 보수 정권에서 내려가고 진보 정권에서 올라갔다고 적는다. 지은 뒤에는 조합이 조합원 집과 임대를 섞지 않으려 한 사례가 보도됐다.",
-   "src": "Segye Ilbo 29 Jul 2021 · PSPD 25 Feb 2009 · Park Shinyoung 2021, Land and Housing Review 12(3) · Newsis 13 Sep 2019",
-   "sko": "세계일보 2021.7.29 · 참여연대 2009.2.25 · 박신영 2021, 토지주택연구 12(3) · 뉴시스 2019.9.13",
-   "url": "https://www.segye.com/newsView/20210729516300",
+   "text": "The two duties have different reasons. In redevelopment the rental homes are for tenants who would lose theirs; in reconstruction they are a share of the gain from added floor area (Constitutional Court, 30 Oct 2008).",
+   "ko": "두 의무는 이유가 다르다. 재개발의 임대는 쫓겨날 세입자의 집이고, 재건축의 임대는 늘어난 용적률에서 거둔 개발이익이다(헌법재판소 2008.10.30).",
+   "src": "Constitutional Court 2005Hun-Ma222 · Park Shinyoung 2021, Land and Housing Review 12(3) · CERIK Briefing 876 · Segye Ilbo 29 Jul 2021",
+   "sko": "헌법재판소 2005헌마222 · 박신영 2021, 토지주택연구 12(3) · 건설동향브리핑 876호 · 세계일보 2021.7.29",
+   "url": "https://www.alphalaw.co.kr/case/question/2005%ED%97%8C%EB%A7%88222",
    "more": [
     [
-     "2009: the duty struck out",
-     "2009: 의무 조항 폐지",
-     "https://peoplepower21.org/stablelife/633805"
+     "2003, 2005: how the duty came in",
+     "2003 · 2005: 의무가 들어온 과정",
+     "http://www.rcnews.co.kr/news/articleView.html?idxno=17710"
     ],
     [
-     "Redevelopment rental share by government",
-     "정권별 재개발 임대 비율",
-     "https://koreascience.kr/article/JAKO202130865200568.page"
+     "2009: repeal",
+     "2009: 폐지",
+     "https://www.etoday.co.kr/news/view/211055"
     ],
     [
-     "Members and rental homes kept apart",
-     "조합원 집과 임대를 섞지 않음",
-     "https://www.newsis.com/view/NISX20190912_0000768704"
+     "Redevelopment: 1989, 2005",
+     "재개발: 1989 · 2005",
+     "https://koreascience.kr/article/JAKO202130865200568.page?lang=ko"
+    ],
+    [
+     "2014: 20 → 15%",
+     "2014: 20 → 15%",
+     "https://now.rememberapp.co.kr/2020/04/16/7638/"
+    ],
+    [
+     "2020: Seoul keeps 15%",
+     "2020: 서울은 15% 유지",
+     "https://www.cerik.re.kr/report/briefing/2658"
+    ],
+    [
+     "Gwacheon, 12 estates",
+     "과천 12개 단지",
+     "https://www.segye.com/newsView/20210729516300"
     ]
    ],
    "bars": [
@@ -1903,16 +1901,31 @@
    "nums": [
     "U–1"
    ],
-   "text": "Why an estate. Park In-seok’s account: roads, green, a nursery, a seniors’ room, things the public purse would lay, were put inside the estate and sold with it; the buyer pays for them. The rule still reads that way. An estate of 100 homes or more must hold shared facilities in proportion to its homes, 2.5 sq m per home under 1,000, and 500 sq m plus 2 per home from there: a seniors’ room, a playground, a nursery, sports rooms, a small library. The larger the estate, the more it holds.",
-   "ko": "왜 단지인가. 박인석의 설명은 이렇다. 도로 · 녹지 · 어린이집 · 노인정처럼 공공이 깔아야 할 것을 단지 안에 넣어 함께 팔게 했고, 그 값은 집을 사는 사람이 낸다. 지금 조문도 그렇게 읽힌다. 100세대가 넘는 단지는 세대수에 비례한 넓이의 주민공동시설을 안에 두어야 한다. 1,000세대 미만이면 세대당 2.5㎡, 그 이상이면 500㎡에 세대당 2㎡를 더한다. 경로당, 놀이터, 어린이집, 운동시설, 작은도서관이 그것이다. 단지가 클수록 안에 갖는 것이 많아진다.",
-   "src": "Park In-seok, Kyunghyang Shinmun 26 Jul 2013 · Housing Construction Standards",
-   "sko": "박인석, 경향신문 2013.7.26 · 주택건설기준 등에 관한 규정",
+   "text": "Park In-seok’s account: roads, green, a nursery, a seniors’ room, things the public purse would lay, were put inside the estate and sold with it. Park Han-jin’s study traces the rule: compulsory from 1963 only in housing supplied by government, extended to every estate over a set size by the Act of 1972; as facilities changed category, the cost borne by residents in the sale price rose and estates turned closed.",
+   "ko": "박인석의 설명: 도로 · 녹지 · 어린이집 · 노인정처럼 공공이 깔아야 할 것을 단지 안에 넣어 팔게 했다. 박한진의 연구는 그 규칙을 따라간다. 1963년에는 정부가 공급하는 집에만 의무였고, 1972년 법이 일정 규모가 넘는 모든 단지로 넓혔다. 시설의 분류가 바뀌며 입주자가 분양가로 내는 몫이 늘고 단지는 닫힌 꼴이 됐다.",
+   "src": "Park In-seok, Kyunghyang Shinmun 26 Jul 2013 · Park Han-jin, thesis on facility standards in estates",
+   "sko": "박인석, 경향신문 2013.7.26 · 박한진 「아파트 단지 내 부대복리시설 설치기준의 변천에 관한 연구」(초록)",
    "url": "https://www.khan.co.kr/article/201307262134175/amp",
    "more": [
     [
-     "Art. 55-2 in full",
-     "제55조의2 전문",
-     "https://www.nepla.ai/wiki/주택과-임대차/주택-집합건물/-유권해석-주택건설기준-등에-관한-규정-제55조의2-주민공동시설-zxk9e6wejn7m"
+     "Park Han-jin: 1963, 1972 (abstract)",
+     "박한진: 1963, 1972 (초록)",
+     "https://www.dbpia.co.kr/journal/detail?nodeId=T13971754"
+    ],
+    [
+     "Housing Construction Promotion Act, 1972",
+     "주택건설촉진법, 1972년 제정문",
+     "https://ko.wikisource.org/wiki/주택건설촉진법"
+    ],
+    [
+     "1979 table of facilities",
+     "1979년 시설 설치기준 별표",
+     "https://www.law.go.kr/LSW/flDownload.do?flSeq=84934565"
+    ],
+    [
+     "Park Cheol-soo: the buyer pays, the state secures only the access road",
+     "박철수: 구매자가 부담하고 정부는 접근도로만",
+     "https://www.khan.co.kr/article/201608012131005"
     ],
     [
      "Art. 55-2 in full",
@@ -2295,41 +2308,6 @@
    "fig": "M73"
   },
   {
-   "id": "D61",
-   "nums": [],
-   "text": "Seoul’s neighbourhood parks came to 4.51 sq m per person in 2002 and 4.77 in 2005. Its urban forest within reach was 4.97 sq m per person by the forest service’s count in 2023, 11.79 by the city’s, which adds the hill parks; the WHO’s line is 9. Apartment estates stand on 18.4% of the city’s residential land and leave 77.6% of their own ground open.",
-   "ko": "서울의 1인당 생활권 공원은 2002년 4.51㎡, 2005년 4.77㎡였다. 걸어서 닿는 도시숲은 2023년 산림청 셈으로 1인당 4.97㎡, 산자락 공원을 넣은 서울시 셈으로 11.79㎡이고 WHO가 권하는 선은 9㎡다. 아파트 단지는 서울 주거지의 18.4%에 서 있고 제 땅의 77.6%를 비워 둔다.",
-   "bars": [
-    [
-     "Open ground",
-     "비워 둔 땅",
-     77.6,
-     "77.6%",
-     1
-    ],
-    [
-     "Under buildings",
-     "건물이 앉은 땅",
-     22.4,
-     "22.4%",
-     0
-    ]
-   ],
-   "cap": "ground of Seoul’s apartment estates",
-   "capko": "서울 아파트 단지의 땅",
-   "src": "Seoul Metropolitan Government 22 Jul 2005, 5 Apr 2023 · Hwang 2018",
-   "sko": "서울특별시 2005.7.22, 2023.4.5 · Hwang 2018",
-   "url": "https://mediahub.seoul.go.kr/archives/148762",
-   "more": [
-    [
-     "Urban forest per person: 4.97 or 11.79 sq m",
-     "1인당 생활권 도시숲: 4.97㎡ 또는 11.79㎡",
-     "https://mediahub.seoul.go.kr/archives/2007517"
-    ]
-   ],
-   "fig": "M61"
-  },
-  {
    "id": "D62",
    "nums": [
     "E–1"
@@ -2504,55 +2482,23 @@
    "fb": 1
   },
   {
-   "id": "D65",
+   "id": "D66",
    "nums": [
-    "B–4"
+    "U–1"
    ],
-   "text": "Apartment estates whose walls the city paid to take down. Seoul’s open-green programme for apartments removed 31.8 km of estate wall at 123 sites from 2005 to 2010 and planted 14.2 ha along them, for 27.8 billion won. The city had 3,351 estates.",
-   "ko": "담장을 허문 아파트 단지. 서울시 ‘아파트 열린녹지’ 사업은 2005년부터 2010년까지 아파트 단지 123곳에서 담장 31.8km를 걷어 내고 그 자리에 녹지 14.2ha를 만들었다. 사업비 278억 원. 서울의 아파트 단지는 3,351곳이었다.",
-   "bars": [
-    [
-     "2005",
-     "2005년",
-     2,
-     "2",
-     0
-    ],
-    [
-     "2006",
-     "2006년",
-     5,
-     "5",
-     0
-    ],
-    [
-     "2007",
-     "2007년",
-     31,
-     "31",
-     0
-    ],
-    [
-     "2008",
-     "2008년",
-     21,
-     "21",
-     0
-    ],
-    [
-     "2009–10",
-     "2009~10년",
-     64,
-     "64",
-     1
-    ]
-   ],
-   "cap": "apartment estates opened, by year",
-   "capko": "담장을 허문 아파트 단지, 연도별",
-   "src": "Seoul Metropolitan Government, open green in apartment estates",
-   "sko": "서울특별시 「아파트 열린녹지 조성현황 및 계획」",
-   "url": "https://news.seoul.go.kr/env/archives/527236",
-   "fig": "M64"
+   "fig": "M59",
+   "text": "The Housing Act counts the wall and the roads inside among the estate’s own facilities. For estates over a set size, the municipality installs and pays for the roads and water lines that reach the estate.",
+   "ko": "주택법은 담장과 단지 안의 도로를 단지에 딸린 시설로 센다. 일정 규모가 넘는 단지라면 단지까지 오는 도로와 상하수도는 지방자치단체가 설치하고 비용도 낸다.",
+   "law": {
+    "q": "주차장, 관리사무소, 담장 및 주택단지 안의 도로",
+    "ref": "주택법 제2조 제13호 가목 (부대시설)",
+    "url": "https://www.law.go.kr/법령/주택법/제2조",
+    "qe": "parking lots, management office, walls and roads within the housing complex",
+    "refe": "Housing Act, art. 2, item 13(a) (incidental facilities) · translated"
+   },
+   "src": "Housing Act, arts. 2 and 28",
+   "sko": "주택법 제2조 · 제28조",
+   "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=147082"
   }
  ]
 }
