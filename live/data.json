@@ -1998,41 +1998,248 @@
    "nums": [
     "B–16"
    ],
-   "text": "Parking went underground by rule. When the housing construction standard was made in 1991 the newspaper headline read ‘60% or more of parking underground’. The 1994 revision raised the spaces required by 27% on average (Seoul, 85 sq m: 1 → 1.13 per home) and, for capital-area apartments over 85 sq m, the underground share from 30% to 50% or more. That year, in the five new towns still being occupied, more than half the households could not park.",
-   "ko": "주차는 규정을 따라 지하로 갔다. 1991년 주택건설기준을 만들 때 신문 제목이 ‘주차장 60% 이상 지하에’였다. 1994년 개정안은 대수를 평균 27% 늘리고(서울 25.7평: 세대당 1대 → 1.13대), 수도권 시 지역의 25.7평 초과 아파트는 지하 비율을 30%에서 50% 이상으로 올렸다. 그해 입주 중이던 5개 신도시에서는 절반 넘는 가구가 차를 대지 못했다.",
+   "text": "Where the cars went. 1986, Asia Village in Jamsil: the first underground garage in a Korean apartment estate. November 1989, the Bundang demonstration estate: the building guideline puts 60% or more of parking underground. 2 April 1991: the Ministry of Construction fixes that design for Bundang and Pyeongchon, with 30–40% of each site planted. 1994: the national standard asks for 27% more spaces on average, and in capital-area cities apartments over 85 sq m must put 50% or more underground, up from 30%. Estates surveyed, by decade of building: 32 spaces per 100 homes, all on the ground (1980s); 77, mixed (1990s); 131, underground (since 2000).",
+   "ko": "차가 간 곳. 1986년 잠실 아시아선수촌: 국내 아파트에서 처음으로 지하주차장을 넣었다. 1989년 11월 분당 시범단지: 건설지침이 주차장의 60% 이상을 지하에 두게 했다. 1991년 4월 2일: 건설부가 분당 · 평촌 공동주택 설계를 그렇게 확정하고, 조경은 대지의 30~40%로 정했다. 1994년: 전국 기준이 주차 대수를 평균 27% 늘리고, 수도권 시 지역의 25.7평 초과 아파트는 지하 비율을 30%에서 50% 이상으로 올렸다. 지은 시기별로 조사한 단지: 100세대당 32대, 전부 지상(1980년대). 77대, 지상과 지하(1990년대). 131대, 지하(2000년 이후).",
    "bars": [
     [
-     "Underground share, before",
-     "지하 비율, 개정 전",
+     "1980s, on the ground",
+     "1980년대, 지상",
+     32,
+     "32",
+     0
+    ],
+    [
+     "1990s, mixed",
+     "1990년대, 지상 · 지하",
+     77,
+     "77",
+     0
+    ],
+    [
+     "Since 2000, underground",
+     "2000년 이후, 지하",
+     131,
+     "131",
+     1
+    ]
+   ],
+   "cap": "parking spaces per 100 homes, estates surveyed",
+   "capko": "100세대당 주차 대수, 조사한 단지",
+   "src": "Financial News 3 Sep 2000 · Seoul Shinmun 3 Apr 1991, 29 Sep 1994 · Hong, Jung & Shim, J. Korean Inst. of Landscape Architecture 37(1), 2009",
+   "sko": "파이낸셜뉴스 2000.9.3 · 서울신문 1991.4.3, 1994.9.29 · 홍성래 · 정대영 · 심상렬, 한국조경학회지 37(1), 2009",
+   "url": "https://koreascience.kr/article/JAKO200916762902353.pdf",
+   "more": [
+    [
+     "Asia Village: first underground garage",
+     "아시아선수촌: 첫 지하주차장",
+     "https://www.fnnews.com/news/200009030501050921"
+    ],
+    [
+     "1991: new towns, 60% or more underground",
+     "1991: 신도시, 주차장 60% 이상 지하에",
+     "https://www.seoul.co.kr/news/1991/04/03/19910403006005"
+    ],
+    [
+     "1994: more spaces, 50% underground",
+     "1994: 대수 27% 확대, 지하 50%",
+     "https://www.seoul.co.kr/news/1994/09/29/19940929008001"
+    ]
+   ]
+  },
+  {
+   "id": "D53",
+   "nums": [
+    "B–16"
+   ],
+   "text": "Going underground costs more. With no parking on the ground, the garage structure costs 13–20% more; the garage is 15–20% of the whole construction cost; each car takes 37.6 sq m instead of 31.1. What the rules count leans the other way. Floor area ratio leaves out the basement: in May 2005 the ministry proposed counting part of it, and on 12 July the cabinet passed the bill without that clause after builders and architects objected. The open ground floor under an apartment block is not floor area either; the decree amendments of June 2000 and May 2003 also left its height out of the building height.",
+   "ko": "지하로 가면 돈이 더 든다. 지상주차를 없애면 지하주차장 골조 공사비가 13~20% 늘고, 지하주차장은 전체 공사비의 15~20%이며, 차 한 대에 31.1㎡ 대신 37.6㎡가 든다. 규칙이 세는 방식은 반대쪽으로 기운다. 용적률은 지하층을 빼고 센다. 2005년 5월 건설교통부가 지하층 일부를 용적률에 넣는 안을 입법예고했고, 주택협회와 건축사협회가 반대하자 7월 12일 국무회의는 그 조항을 뺀 채 의결했다. 아파트 동 아래 필로티도 바닥면적에 넣지 않는다. 2000년 6월과 2003년 5월 시행령 개정은 필로티의 층고를 건물 높이에서도 뺐다.",
+   "bars": [
+    [
+     "With parking on the ground",
+     "지상주차 있는 단지",
+     31.1,
+     "31.1 m²",
+     0
+    ],
+    [
+     "No parking on the ground",
+     "지상주차 없는 단지",
+     37.6,
+     "37.6 m²",
+     1
+    ]
+   ],
+   "cap": "garage area per car",
+   "capko": "차 한 대당 주차장 면적",
+   "law": {
+    "q": "그 부분이 공중의 통행이나 차량의 통행 또는 주차에 전용되는 경우와 공동주택의 경우에는 바닥면적에 산입하지 아니한다",
+    "ref": "건축법 시행령 제119조 제1항 제3호 다목",
+    "url": "https://www.law.go.kr/법령/건축법시행령/제119조"
+   },
+   "src": "Kim & Bae (Kolon E&C), Architectural Structure 14(1), 2007 · Kyunghyang Shinmun 14 Jul 2005 · Song Byung-ha, J. Korea Academia-Industrial 12(2), 2011",
+   "sko": "김진 · 배병호(코오롱건설), 건축구조 14(1), 2007 · 경향신문 2005.7.14 · 송병하, 한국산학기술학회논문지 12(2), 2011",
+   "url": "https://koreascience.kr/article/JAKO200762680435454.pdf",
+   "more": [
+    [
+     "2005: basements stay out of floor area ratio",
+     "2005: 지하층 용적률 포함 철회",
+     "https://www.khan.co.kr/article/200507141819191"
+    ],
+    [
+     "Piloti rules for apartments",
+     "아파트 필로티 관련 법규",
+     "https://koreascience.kr/article/JAKO201110264496254.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "D54",
+   "nums": [
+    "B–17"
+   ],
+   "text": "With the cars below, the planted share of the site rose. Estates surveyed, by decade of building: 19.9% (1980s, parking on the ground), 21.1% (1990s, mixed), 36.6% (since 2000, underground). By 2014 sales notices were written around ‘an estate with no cars on the ground’.",
+   "ko": "차가 내려가자 대지에서 녹지가 차지하는 몫이 늘었다. 지은 시기별로 조사한 단지: 19.9%(1980년대, 지상주차), 21.1%(1990년대, 지상 · 지하), 36.6%(2000년 이후, 지하). 2014년 분양 광고는 ‘지상에 차 없는 단지’를 앞에 내세웠다.",
+   "bars": [
+    [
+     "1980s, on the ground",
+     "1980년대, 지상",
+     19.9,
+     "19.9%",
+     0
+    ],
+    [
+     "1990s, mixed",
+     "1990년대, 지상 · 지하",
+     21.1,
+     "21.1%",
+     0
+    ],
+    [
+     "Since 2000, underground",
+     "2000년 이후, 지하",
+     36.6,
+     "36.6%",
+     1
+    ]
+   ],
+   "cap": "planted share of the site, estates surveyed",
+   "capko": "녹지율, 조사한 단지",
+   "src": "Hong, Jung & Shim, J. Korean Inst. of Landscape Architecture 37(1), 2009 · Newstomato 7 Sep 2014",
+   "sko": "홍성래 · 정대영 · 심상렬, 한국조경학회지 37(1), 2009 · 뉴스토마토 2014.9.7",
+   "url": "https://koreascience.kr/article/JAKO200916762902353.pdf",
+   "more": [
+    [
+     "2014: estates with no cars on the ground",
+     "2014: 지상에 차 없는 단지",
+     "https://newstomato.com/ReadNews.aspx?no=496881"
+    ]
+   ]
+  },
+  {
+   "id": "D55",
+   "nums": [
+    "03–2",
+    "B–16"
+   ],
+   "text": "April 2025, the ministry’s notice of a new rebuilding diagnosis, to apply from 4 June: living environment is 40% of the score instead of 30%, and its items now include an underground garage, lifts, green space, shared facilities and ventilation. An old estate without an underground garage passes more easily.",
+   "ko": "2025년 4월 국토교통부가 재건축 진단 기준 개정안을 행정예고했다(6월 4일부터 적용). 주거환경 비중이 30%에서 40%로 늘고, 세부 항목에 지하주차장, 승강기, 녹지환경, 주민공동시설, 환기 설비가 새로 들어갔다. 지하주차장이 없는 오래된 단지는 진단을 통과하기 쉬워진다.",
+   "bars": [
+    [
+     "Before",
+     "개정 전",
      30,
      "30%",
      0
     ],
     [
-     "1994 revision",
-     "1994년 개정안",
-     50,
-     "50%",
+     "From June 2025",
+     "2025년 6월부터",
+     40,
+     "40%",
      1
     ]
    ],
-   "cap": "capital-area apartments over 85 sq m",
-   "capko": "수도권 시 지역, 25.7평 초과",
-   "src": "Seoul Shinmun 3 Apr 1991 · 29 Sep 1994 · 7 May 1994",
-   "sko": "서울신문 1991.4.3 · 1994.9.29 · 1994.5.7",
-   "url": "https://www.seoul.co.kr/news/1994/09/29/19940929008001",
-   "more": [
+   "cap": "weight of living environment in the rebuilding diagnosis",
+   "capko": "재건축 진단에서 주거환경의 비중",
+   "src": "MOLIT administrative notice 17 Apr 2025, in Kyunghyang Shinmun",
+   "sko": "국토교통부 행정예고 2025.4.17, 경향신문",
+   "url": "https://www.khan.co.kr/article/202504172049015"
+  },
+  {
+   "id": "D56",
+   "nums": [
+    "10–2"
+   ],
+   "text": "Measured. Haeundae, Busan, heat meters read home by home: east-facing homes used the most heating, then west, southeast, southwest, and south the least. Among homes facing the same way, use differed by 29–58% with the hours of sun, and the worst-lit used about 67% more than the best-lit. Courtyard-type estates in Busan, winter solstice, flat ground: blocks facing south stood 51% in shadow, blocks facing southeast 39%.",
+   "ko": "잰 것. 부산 해운대, 세대별 열량계: 난방을 가장 많이 쓴 집은 동향, 그다음 서향, 남동향, 남서향, 가장 적게 쓴 집이 남향. 같은 향 안에서도 일조시간에 따라 29~58% 차이가 났고, 해가 가장 덜 드는 집은 가장 잘 드는 집보다 약 67% 더 썼다. 부산의 ㅁ자형 배치 단지, 동짓날, 평지: 남향 동은 51%가 그림자, 남동향 동은 39%.",
+   "bars": [
     [
-     "1991: ‘60% or more underground’",
-     "1991: ‘주차장 60% 이상 지하에’",
-     "https://www.seoul.co.kr/news/1991/04/03/19910403006005"
+     "Blocks facing south",
+     "남향 동",
+     51,
+     "51%",
+     0
     ],
     [
-     "1994: new towns cannot park",
-     "1994: 신도시의 주차난",
-     "https://www.seoul.co.kr/news/1994/05/07/19940507021001"
+     "Blocks facing southeast",
+     "남동향 동",
+     39,
+     "39%",
+     1
+    ]
+   ],
+   "cap": "share in shadow, winter solstice, courtyard-type estates on flat ground, Busan",
+   "capko": "그림자 비율, 동짓날, 부산 평지의 ㅁ자형 배치 단지",
+   "src": "Lee & Hwang, Korean J. of Air-Conditioning and Refrigeration Eng. 17(3), 2005 · ‘Sunshine by block direction and site type in apartment estates’, 2003",
+   "sko": "이종원 · 황혜영, 설비공학논문집 17(3), 2005 · 「아파트단지의 입지유형별 주동향에 따른 일조분석」 2003",
+   "url": "https://koreascience.or.kr/article/JAKO200531935949312.page?lang=en",
+   "more": [
+    [
+     "Shadow by block direction, Busan 2003",
+     "주동향별 그림자, 부산 2003",
+     "https://koreascience.kr/article/JAKO200311922026176.page?lang=en"
     ]
    ]
+  },
+  {
+   "id": "D57",
+   "nums": [
+    "10–2"
+   ],
+   "text": "Asked, June 2005: 704 households planning to buy an apartment within five years. ‘It must face south’: 35.8%. ‘It need not, if the view is good’: 42.6%. Slab 52.7%, tower 32.1%.",
+   "ko": "물은 것, 2005년 6월: 5년 안에 아파트를 살 뜻이 있는 704가구. ‘반드시 남향이어야 한다’ 35.8%. ‘전망이 좋으면 남향이 아니어도 된다’ 42.6%. 판상형 52.7%, 타워형 32.1%.",
+   "bars": [
+    [
+     "It must face south",
+     "반드시 남향",
+     35.8,
+     "35.8%",
+     0
+    ],
+    [
+     "Not if the view is good",
+     "전망이 좋으면 아니어도",
+     42.6,
+     "42.6%",
+     1
+    ]
+   ],
+   "cap": "704 households, four regions",
+   "capko": "704가구, 수도권 · 부산 · 대구 · 대전",
+   "src": "Real Estate 114, survey of 20–28 Jun 2005",
+   "sko": "부동산114 설문, 2005.6.20~28",
+   "url": "https://www.newswire.co.kr/newsRead.php?no=64675"
+  },
+  {
+   "id": "D58",
+   "nums": [
+    "10–c"
+   ],
+   "text": "How the sun entered the law. 1971: the enforcement decree first limits height for sunlight, in residential zones, at 8 m. 1976: the word for a right to sunlight appears in the Building Act. 1980: the setback from the boundary to true north takes its present form. November 1989: for apartments, two hours of unbroken sun between 9 and 15 on the winter solstice. 1993: left to local ordinance. September 2001: back in the decree.",
+   "ko": "해가 법에 들어온 순서. 1971년: 건축법 시행령이 처음으로 일조를 위해 높이를 묶는다. 주거지역, 8m. 1976년: 건축법에 ‘일조권’이라는 말이 들어온다. 1980년: 정북 쪽 경계에서 물러나는 규정이 지금과 비슷한 꼴이 된다. 1989년 11월: 공동주택에 동짓날 9~15시 사이 이어서 2시간. 1993년: 건축조례로 넘긴다. 2001년 9월: 시행령으로 돌아온다.",
+   "src": "Lee Jae-in, Building Law in Pictures (2016), in midasCAD 26 Aug 2021",
+   "sko": "이재인, 『그림으로 이해하는 건축법』(2016), 마이다스캐드 2021.8.26",
+   "url": "https://www.midascad.com/cad_archive/arhcitectrule-57"
   }
  ]
 }
