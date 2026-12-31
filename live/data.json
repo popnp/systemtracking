@@ -840,7 +840,9 @@
    "law": {
     "q": "대통령령으로 정하는 국민주택 및 그 주택의 건설용역",
     "ref": "조세특례제한법 제106조 제1항 제4호 (부가가치세의 면제)",
-    "url": "https://www.law.go.kr/법령/조세특례제한법/제106조"
+    "url": "https://www.law.go.kr/법령/조세특례제한법/제106조",
+    "qe": "national housing prescribed by Presidential Decree, and construction services for that housing",
+    "refe": "Restriction of Special Taxation Act, art. 106(1)4 (exemption from value-added tax) · translated"
    }
   },
   {
@@ -884,7 +886,9 @@
    "law": {
     "q": "대통령령으로 정하는 서민주택 및 농가주택에 대한 취득세",
     "ref": "농어촌특별세법 제4조 제11호 (비과세)",
-    "url": "https://www.law.go.kr/법령/농어촌특별세법/제4조"
+    "url": "https://www.law.go.kr/법령/농어촌특별세법/제4조",
+    "qe": "acquisition tax on housing for low-income households and on farmhouses, as prescribed by Presidential Decree",
+    "refe": "Act on Special Rural Development Tax, art. 4, item 11 (non-taxation) · translated"
    }
   },
   {
@@ -1009,7 +1013,9 @@
    "law": {
     "q": "재건축사업의 경우 국민주택규모의 주택이 건설하는 주택 전체 세대수의 100분의 60 이하",
     "ref": "도시 및 주거환경정비법 시행령 제9조 제1항 제3호",
-    "url": "https://www.law.go.kr/법령/도시및주거환경정비법시행령/제9조"
+    "url": "https://www.law.go.kr/법령/도시및주거환경정비법시행령/제9조",
+    "qe": "in a reconstruction project, housing of national housing size: 60/100 or less of all the homes to be built",
+    "refe": "Enforcement Decree of the Urban Renewal Act, art. 9(1)3 · translated"
    }
   },
   {
@@ -1046,7 +1052,9 @@
    "law": {
     "q": "주거의 용도로만 쓰이는 면적(이하 “주거전용면적”이라 한다)이 1호(戶) 또는 1세대당 85제곱미터 이하인 주택",
     "ref": "주택법 제2조 제6호 (국민주택규모)",
-    "url": "https://www.law.go.kr/법령/주택법/제2조"
+    "url": "https://www.law.go.kr/법령/주택법/제2조",
+    "qe": "housing whose area used solely for dwelling (“exclusive residential area”) is 85 square metres or less per house or household",
+    "refe": "Housing Act, art. 2, item 6 (national housing size) · translated"
    },
    "fig": "M75"
   },
@@ -1063,7 +1071,9 @@
    "law": {
     "q": "건축물의 각 부분을 정북(正北) 방향으로의 인접 대지경계선으로부터 … 띄어 건축하여야 한다",
     "ref": "건축법 시행령 제86조 제1항",
-    "url": "https://www.law.go.kr/법령/건축법시행령/제86조"
+    "url": "https://www.law.go.kr/법령/건축법시행령/제86조",
+    "qe": "each part of a building shall be built at a distance … from the boundary of the adjoining site to the due north",
+    "refe": "Enforcement Decree of the Building Act, art. 86(1) · translated"
    },
    "fig": "M65"
   },
@@ -1114,7 +1124,9 @@
    "law": {
     "q": "그 대지의 모든 세대가 동지(冬至)를 기준으로 9시에서 15시 사이에 2시간 이상을 계속하여 일조(日照)를 확보할 수 있는 거리 이상으로 할 수 있다",
     "ref": "건축법 시행령 제86조 제3항 제2호 단서",
-    "url": "https://www.law.go.kr/법령/건축법시행령/제86조"
+    "url": "https://www.law.go.kr/법령/건축법시행령/제86조",
+    "qe": "may be not less than the distance at which every household on the site can secure two or more continuous hours of sunlight between 9:00 and 15:00 on the winter solstice",
+    "refe": "Enforcement Decree of the Building Act, art. 86(3)2, proviso · translated"
    },
    "fig": "M46"
   },
@@ -1390,7 +1402,9 @@
    "law": {
     "q": "세대당 주차대수가 1대(세대당 전용면적이 60제곱미터 이하인 경우에는 0.7대)이상이 되도록",
     "ref": "주택건설기준 등에 관한 규정 제27조 제1항 제1호",
-    "url": "https://www.law.go.kr/법령/주택건설기준등에관한규정/제27조"
+    "url": "https://www.law.go.kr/법령/주택건설기준등에관한규정/제27조",
+    "qe": "so that there is at least 1 parking space per household (0.7 where the exclusive area per household is 60 square metres or less)",
+    "refe": "Regulations on Housing Construction Standards, art. 27(1)1 · translated"
    },
    "fig": "M72"
   },
@@ -1407,7 +1421,9 @@
    "law": {
     "q": "1층 전부를 필로티 구조로 하여 주차장으로 사용하는 경우에는 필로티 부분을 층수에서 제외하고",
     "ref": "건축법 시행령 별표 1 제2호",
-    "url": "https://www.law.go.kr/법령/건축법시행령"
+    "url": "https://www.law.go.kr/법령/건축법시행령",
+    "qe": "where the whole ground floor is built as pilotis and used as a parking lot, the piloti part is excluded from the number of storeys",
+    "refe": "Enforcement Decree of the Building Act, annexed table 1, item 2 · translated"
    },
    "fig": "M53"
   },
@@ -1422,7 +1438,9 @@
    "law": {
     "q": "제3종일반주거지역 : 100퍼센트 이상 300퍼센트 이하",
     "ref": "국토의 계획 및 이용에 관한 법률 시행령 제85조 제1항 제5호",
-    "url": "https://www.law.go.kr/법령/국토의계획및이용에관한법률시행령/제85조"
+    "url": "https://www.law.go.kr/법령/국토의계획및이용에관한법률시행령/제85조",
+    "qe": "Class 3 general residential area: 100 percent or more, 300 percent or less",
+    "refe": "Enforcement Decree of the National Land Planning and Utilization Act, art. 85(1)5 · translated"
    },
    "bars": [
     [
@@ -1494,7 +1512,9 @@
    "law": {
     "q": "준공된 후 20년 이상 30년 이하의 범위에서 시ㆍ도조례로 정하는 기간이 지난 건축물",
     "ref": "도시 및 주거환경정비법 시행령 제2조 제3항 제1호",
-    "url": "https://www.law.go.kr/법령/도시및주거환경정비법시행령/제2조"
+    "url": "https://www.law.go.kr/법령/도시및주거환경정비법시행령/제2조",
+    "qe": "a building for which the period set by City/Do ordinance, within the range of 20 to 30 years after completion, has passed",
+    "refe": "Enforcement Decree of the Urban Renewal Act, art. 2(3)1 · translated"
    },
    "bars": [
     [
@@ -1588,7 +1608,9 @@
    "law": {
     "q": "관계 법률에 따른 용적률의 상한(이하 이 조에서 “법적상한용적률”이라 한다)까지 건축할 수 있다",
     "ref": "도시 및 주거환경정비법 제54조 제1항 (재건축사업 등의 용적률 완화)",
-    "url": "https://www.law.go.kr/법령/도시및주거환경정비법/제54조"
+    "url": "https://www.law.go.kr/법령/도시및주거환경정비법/제54조",
+    "qe": "may be built up to the upper limit of the floor area ratio under the relevant Acts (“statutory maximum floor area ratio” in this article)",
+    "refe": "Urban Renewal Act, art. 54(1) (relaxation of floor area ratio for reconstruction and other projects) · translated"
    },
    "fig": "M78"
   },
@@ -1670,7 +1692,9 @@
    "law": {
     "q": "노대등이 접한 가장 긴 외벽에 접한 길이에 1.5미터를 곱한 값을 뺀 면적을 바닥면적에 산입한다",
     "ref": "건축법 시행령 제119조 제1항 제3호 나목",
-    "url": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=689"
+    "url": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=689",
+    "qe": "the floor area shall include the area less the value obtained by multiplying the length of the longest outer wall adjoining the balcony by 1.5 metres",
+    "refe": "Enforcement Decree of the Building Act, art. 119(1)3(b) · translated"
    },
    "bars": [
     [
@@ -1899,7 +1923,9 @@
    "law": {
     "q": "100세대 이상의 주택을 건설하는 주택단지에는 다음 각 호에 따라 산정한 면적 이상의 주민공동시설을 설치하여야 한다",
     "ref": "주택건설기준 등에 관한 규정 제55조의2 제1항",
-    "url": "https://www.law.go.kr/법령/주택건설기준등에관한규정/제55조의2"
+    "url": "https://www.law.go.kr/법령/주택건설기준등에관한규정/제55조의2",
+    "qe": "a housing complex in which 100 or more households are built shall have shared facilities for residents of at least the area calculated under the following items",
+    "refe": "Regulations on Housing Construction Standards, art. 55-2(1) · translated"
    },
    "fig": "M59"
   },
@@ -2013,7 +2039,9 @@
    "law": {
     "q": "그 부분이 공중의 통행이나 차량의 통행 또는 주차에 전용되는 경우와 공동주택의 경우에는 바닥면적에 산입하지 아니한다",
     "ref": "건축법 시행령 제119조 제1항 제3호 다목",
-    "url": "https://www.law.go.kr/법령/건축법시행령/제119조"
+    "url": "https://www.law.go.kr/법령/건축법시행령/제119조",
+    "qe": "where the part is used solely for public passage, the passage of vehicles or parking, and in the case of multi-unit housing, it is not included in the floor area",
+    "refe": "Enforcement Decree of the Building Act, art. 119(1)3(c) · translated"
    },
    "src": "Building Act Enforcement Decree art. 119(1)3–4",
    "sko": "건축법 시행령 제119조 제1항 제3호 · 제4호",
@@ -2438,7 +2466,9 @@
    "law": {
     "q": "이 법에서 적용하는 토지 및 주택에 대한 시가표준액은 「부동산 가격공시에 관한 법률」에 따라 공시된 가액",
     "ref": "지방세법 제4조 제1항",
-    "url": "https://www.law.go.kr/법령/지방세법/제4조"
+    "url": "https://www.law.go.kr/법령/지방세법/제4조",
+    "qe": "the standard market value of land and housing to which this Act applies is the value publicly announced under the Act on the Public Announcement of Real Estate Values",
+    "refe": "Local Tax Act, art. 4(1) · translated"
    },
    "src": "National Tax Service 26 Nov 2026 · Bizwatch 17 Mar 2026 · MTN 2 Dec 2026 · MOLIT Q&A on apartment prices",
    "sko": "국세청 2026.11.26 · 비즈워치 2026.3.17 · MTN 2026.12.2 · 국토교통부 공동주택가격 Q&A",

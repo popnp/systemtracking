@@ -494,7 +494,7 @@ function placeGates() {      // 선 위에서 글 · 번호 · 손글씨 · 다�
     if (!c._g) continue; const pc = S.pieces[c._pi]; if (!pc._C || !pc._v) continue; let L0 = 0; for (let i = Math.ceil(pc._v[0]); i < Math.floor(pc._v[1]); i++) L0 += Math.hypot(pc._C[i + 1][0] - pc._C[i][0], pc._C[i + 1][1] - pc._C[i][1]);
     c._len = L0; let best = null;
     for (let f = 0.08; f <= 0.921; f += 0.02) for (const sd of [1, -1]) {
-      if (c.f != null && (Math.abs(c.f - f) > 0.0101 || sd !== c.side)) continue;
+      if (c.f == null && (LAY().gate || {})[c.id]) [c.f, c.side] = LAY().gate[c.id]; if (c.f != null && (Math.abs(c.f - f) > 0.0101 || sd !== c.side)) continue;
       const [p, tx, ty] = gateAt(c, pc, f), {t, steep, B} = gateBox(c, tx, ty, sd); if (!steep && sd < 0 && c.f == null) continue; let s = 60 * Math.abs(f - 0.5);
       const room = Math.min(f, 1 - f) * L0 - t; if (room < 22) s += (22 - room) * 40;
       const b = [p[0] + B[0] - 4, p[1] + B[1], p[0] + B[2] + 4, p[1] + B[3]], In = q => q[0] > b[0] && q[0] < b[2] && q[1] > b[1] && q[1] < b[3];
@@ -988,13 +988,13 @@ function cmpHTML(q) {             // 비교: 같은 단위의 막대 몇 개. �
 }
 function evItem(q) {              // {text, src, url, more, bars, m}
   if (!q || !q.text) return ''; const A = (t, u) => `${esc(t)}${u ? ` <a class="ext" href="${esc(u)}" target="_blank" rel="noopener" title="Source" aria-label="Source">${EXT}</a>` : ''}`;
-  const law = q.law ? `<div class="law" lang="ko"><div class="nt">${esc(q.law.q)}</div><a class="nt" href="${esc(q.law.url)}" target="_blank" rel="noopener">${esc(q.law.ref)} ${EXT}</a></div>` : '';
+  const law = q.law ? `<div class="law" lang="${KOD ? 'ko' : 'en'}"><div class="nt">${esc(q.law.q)}</div><a class="nt" href="${esc(q.law.url)}" target="_blank" rel="noopener">${esc(q.law.ref)} ${EXT}</a></div>` : '';
   return `<div class="ev">${q.head ? `<div class="en" style="font-weight:700">${esc(q.head)}</div>` : ''}${law}<div class="en">${q.url ? `<a href="${esc(q.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(q.text)}</a>` : esc(q.text)}</div>${cmpHTML(q)}` +
     (q.src ? `<div class="k">${A(q.src, q.url)}</div>` : '') + (q.more || []).map(a => `<div class="k" style="margin-top:1px">${A(a.length > 2 ? (KOD ? a[1] : a[0]) : a[0], a[a.length - 1])}</div>`).join('') +
     (q.m ? `<div class="rel" data-meas="${esc(q.m)}" style="border:0;padding:3px 20px 0 0"><span class="k">${esc(q.m)}</span></div>` : '') + `</div>`;
 }
 const mText = m => evItem({text: m.text, src: m.src, url: m.url, more: m.more}) + DATA.filter(d => [].concat(d.fig || []).includes(m.id)).map(d => evItem({...dataRec(d), bars: d.fb ? d.bars : null, cap: d.fb ? d.cap : null, capko: d.fb ? d.capko : null})).join('');   // 도식의 글: 그 도식이 그린 기록까지
-const dataRec = d => ({text: KOD ? d.ko : d.text, src: KOD ? d.sko : d.src, url: d.url, more: d.more, bars: d.bars, barsko: d.barsko, cap: d.cap, capko: d.capko, law: d.law});
+const dataRec = d => ({text: KOD ? d.ko : d.text, src: KOD ? d.sko : d.src, url: d.url, more: d.more, bars: d.bars, barsko: d.barsko, cap: d.cap, capko: d.capko, law: d.law && !KOD && d.law.qe ? {...d.law, q: d.law.qe, ref: d.law.refe} : d.law});
 function recHTML(r) { return evItem({text: r.text, src: r.src, url: r.url, m: r.m}); }
 function ledgerHTML(num) { return (LEDGER.records || []).filter(r => r.num === num).map(recHTML).join(''); }
 // 선 하나에 딸린 것 전부: 원자료 → 기록 → 코드 → 도식. 어느 창에서 펼쳐도 같다
@@ -1429,20 +1429,21 @@ function formBlock(m, g, small) {
   let [w, h] = drawMeasure(m, f, small); w *= k; h *= k; el('rect', {x: 0, y: 0, width: w / k, height: h / k, fill: '#fff', 'fill-opacity': 0}, f);
   const cap = wrapText(small && m.mini ? m.mini.cap : m.id + ' ' + m.title, NM, FCAP, Math.max(w, small ? 230 : 170));
   cap.lines.forEach((l, i) => { const t = el('text', {class: 'click', x: 0, y: (h + 16 + i * FCAP * 1.12).toFixed(1), 'text-anchor': 'start', style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, g); t.textContent = l; t.dataset.act = 'meas:' + m.id; });
-  return [Math.max(w, cap.w), h + 18 + cap.lines.length * FCAP * 1.12];
+  const B = (LAY().box || {})[m.id + (small ? 's' : '')] || [0, 0]; return [Math.max(w, cap.w, B[0]), Math.max(h + 18 + cap.lines.length * FCAP * 1.12, B[1])];
 }
 const FSC = 0.95, FCAP = 13;
+const LAY = () => GRAM.layout || {};   // 영어판에서 잰 상자 크기와 자리. 한국어판도 이것을 써서 두 언어의 배치가 같다. 도식을 더하거나 옮기면 tools/bake_layout.py를 다시 돌린다
 function buildSketch() {
   const g = L.sketch; g.innerHTML = ''; SK_EL = {};
   if (!SK) return;
   const gl = el('g', {}, g), gn = el('g', {}, g);        // 선이 아래, 항 · 도식이 위
   for (const d of SK.nodes) {                           // 빨간 항 + 그 항의 도식 = 한 덩어리
     const gg = el('g', {'text-anchor': 'middle', style: `font-family:${NM};font-size:${SKFS}px;fill:${S.red};cursor:move`}, gn); gg.dataset.sk = d.id;
-    _cv.font = `${SKFS}px ${NM}`; const lw = Math.max(...d.en.map(l => _cv.measureText(l).width)), lh = d.en.length * SKFS * 1.1, ms = MEAS.filter(m => m.host === d.id), forms = ms.filter(onMap), marks = ms.filter(m => m.kind === 'mark');
+    _cv.font = `${SKFS}px ${NM}`; const LB = (LAY().box || {})[d.id] || [0, 0], nl = Math.max(d.en.length, LB[1]), lw = Math.max(LB[0], ...d.en.map(l => _cv.measureText(l).width)), lh = nl * SKFS * 1.1, ms = MEAS.filter(m => m.host === d.id), forms = ms.filter(onMap), marks = ms.filter(m => m.kind === 'mark');
     const fs = forms.map(m => { const q = el('g', {}, gg); return [q, formBlock(m, q)]; }), GAP = 34;
     const W0 = Math.max(lw, fs.reduce((a, [, b]) => a + b[0], 0) + GAP * Math.max(0, fs.length - 1)), Hf = fs.length ? Math.max(...fs.map(([, b]) => b[1])) + 12 : 0, H = lh + Hf + marks.length * 18, y0 = -H / 2;
     const bg = el('rect', {x: -W0 / 2 - 2, y: y0 - 2, width: W0 + 4, height: H + 4, fill: '#fff'}, gg); gg.insertBefore(bg, gg.firstChild);
-    d.en.forEach((l, i) => { const t = el('text', {x: 0, y: (y0 + (i + 0.5) * SKFS * 1.1 + SKFS * 0.35).toFixed(1)}, gg); t.textContent = l; });
+    d.en.forEach((l, i) => { const t = el('text', {x: 0, y: (y0 + (i + nl - d.en.length + 0.5) * SKFS * 1.1 + SKFS * 0.35).toFixed(1)}, gg); t.textContent = l; });
     let x = -(fs.reduce((a, [, b]) => a + b[0], 0) + GAP * Math.max(0, fs.length - 1)) / 2; for (const [q, b] of fs) { q.setAttribute('transform', `translate(${x.toFixed(1)} ${(y0 + lh + 12).toFixed(1)})`); x += b[0] + GAP; }
     marks.forEach((m, i) => { const t = el('text', {class: 'click', x: 0, y: (y0 + lh + Hf + 14 + i * 18).toFixed(1), style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, gg); t.textContent = '◌ ' + m.id + ' UNDER SURVEY'; t.dataset.act = 'meas:' + m.id; });
     SK_EL[d.id] = {d, g: gg, wh: [W0 + 10, H + 8]};
@@ -1474,7 +1475,7 @@ function placeSketch() {      // 빈자리 찾기: 글 · 선 · 손글씨를 �
   for (const pc of S.pieces) if (pc.num && pc._C) { const c = []; for (let i = 0; i < pc._C.length; i += 2) if (!pc._v || (i >= pc._v[0] && i <= pc._v[1])) c.push(pc._C[i]); GL.push([pc.n1, pc.n2, c]); }
   for (const rd of S.reds) for (const B of rd._pp || []) for (const q of B) add([q[0] - 12, q[1] - 12, q[0] + 12, q[1] + 12], 150);
   const all = [...SK.nodes.map(d => d.id), ...MEAS.filter(m => SK_EL[m.id]).map(m => m.id).sort((a, b) => SK_EL[b].wh[0] * SK_EL[b].wh[1] - SK_EL[a].wh[0] * SK_EL[a].wh[1])];
-  const FIX = {}; for (const [id, q] of Object.entries(SK.at || {})) if (SK_EL[id] && !SK_HAND[id]) { const n = S.nodes[SK_EL[id].d.near]; if (n) FIX[id] = [q[0] - n.x, q[1] - n.y]; }   // 정해 둔 자리(항 기준 거리로 기억)
+  const FIX = {}; const AT = {...(LAY().at || {}), ...(SK.at || {})}; for (const [id, q] of Object.entries(AT)) if (SK_EL[id] && !SK_HAND[id]) { const k = SK_EL[id].d.near, n = S.nodes[k] || (AT[k] && {x: AT[k][0], y: AT[k][1]}); if (n) FIX[id] = [q[0] - n.x, q[1] - n.y]; }   // 정해 둔 자리(항 기준 거리로 기억)
   for (const id of all) if (SK_HAND[id] || FIX[id]) { SK_OFF[id] = SK_HAND[id] || FIX[id]; const p = skPos(id); if (p) { const b = box(p, SK_EL[id].wh); SKBOX.push(b); add(b, 400); } }
   let lined = false;
   for (const id of all) {
@@ -1495,7 +1496,7 @@ let KEYDIR = {};
 function placeKeys() {
   for (const {k, t} of SK_EL._keys) { t.innerHTML = ''; MEAS.filter(m => (m.host === k && (m.kind === 'mark' || (SK_EL[m.id] && SK_EL[m.id].far))) || (MINI[k] && MINI[k].m === m)).forEach((m, i) => { const q = el('tspan', {class: 'click'}, t); q.textContent = (i ? ' ' : '') + (m.kind === 'mark' ? '◌ ' : '') + m.id; q.dataset.act = 'meas:' + m.id; }); }
   KEYDIR = {}; const {R, pts} = obstacles();
-  for (const q of SK_EL._keys) { const p = skPos(q.k); if (!p) continue; const h = skHalf(q.k), w = q.t.getBBox().width; let best = null;
+  for (const q of SK_EL._keys) { const p = skPos(q.k); if (!p) continue; if ((LAY().key || {})[q.k]) { KEYDIR[q.k] = LAY().key[q.k]; continue; } const h = skHalf(q.k), w = q.t.getBBox().width; let best = null;
     for (const d of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { const cx = p[0] + d[0] * (h[0] + 8 + w / 2), cy = p[1] + d[1] * (h[1] + 14); let c = d[1] > 0 ? 0 : 30;
       const b = [cx - w / 2, cy - 7, cx + w / 2, cy + 7]; for (const o of R) if (b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1] && !(Math.abs((o[0] + o[2]) / 2 - p[0]) < 3 && Math.abs((o[1] + o[3]) / 2 - p[1]) < 30)) c += o[4]; for (const t of pts) if (t[0] > b[0] && t[0] < b[2] && t[1] > b[1] && t[1] < b[3]) c += 25;
       if (!best || c < best[0]) best = [c, d]; } KEYDIR[q.k] = best[1]; }
@@ -2236,7 +2237,7 @@ function setup() {
   for (const l of ((j.nodes.APT || {}).label || [])) if ((gm.apt_label || {})[l.t]) l.t = gm.apt_label[l.t];   // 가운데 제목의 셋째 줄
   if (ko) { KOD = ko; koData(j, lg, gm, sk, ms, cs, cr); }
   S = j; LEDGER = lg || {records: []}; GRAM = gm || {}; for (const [k, u] of Object.entries(GRAM.note_urls || {})) if (j.notes[k]) j.notes[k].url = u; SK = sk; MEAS = (ms && ms.measures) || []; S.red = S.ink;   // 2026-12-24: 빨강을 없앴다. 구분은 선 모양(실선 · 점선 · 끊김 · 점)으로만
-  CODES = cs.codes || []; for (const c of CODES) if ((GRAM.code_urls || {})[c.id]) c.url = GRAM.code_urls[c.id]; CIRCS = (cr && cr.circuits) || []; ringButtons(); S.codes = S.codes.filter(c => !CODES.some(q => q.replaces === c.node));   // 관문이 된 코드는 상자를 없앤다
+  CODES = cs.codes || []; for (const c of CODES) if ((GRAM.code_urls || {})[c.id]) c.url = GRAM.code_urls[c.id]; CIRCS = (cr && cr.circuits) || []; ringButtons(); S.codes = S.codes.filter(c => !CODES.some(q => q.replaces === c.node)); if (!KOD) for (const c of S.codes) c.t = (GRAM.code_en || {})[c.t] || c.t;   // 관문이 된 코드는 상자를 없앤다
   for (const [k, q] of Object.entries(cs.nudge || {})) if (S.nodes[k]) { S.nodes[k].x = q[0]; S.nodes[k].y = q[1]; }
   for (const lp of S.loops) if (cs.names && cs.names[lp.id]) lp.name_phi += cs.names[lp.id];
   for (const c of S.codes) { const q = (cs.slots || {})[c.node]; if (q) { c.dx += q[0]; c.dy += q[1]; } }
