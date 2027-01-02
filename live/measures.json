@@ -126,6 +126,74 @@
    ]
   },
   {
+   "id": "M83",
+   "host": "BALCONY",
+   "nums": [
+    "N–3"
+   ],
+   "title": "BALCONY DEPTH LEFT OUT OF THE FLOOR AREA",
+   "kind": "steps",
+   "g": {
+    "x0": 1971,
+    "x1": 2027,
+    "kx": 8,
+    "max": 2.5,
+    "u": " m",
+    "line": [
+     [
+      1973.7,
+      0,
+      3,
+      -7
+     ],
+     [
+      1986.9,
+      1.2,
+      -4,
+      -7,
+      "end"
+     ],
+     [
+      1988.1,
+      1.5,
+      4,
+      -7
+     ],
+     [
+      2000.5,
+      2.0,
+      4,
+      -7
+     ],
+     [
+      2005.9,
+      1.5,
+      6,
+      -7
+     ]
+    ],
+    "built": [],
+    "years": [
+     1973,
+     1986,
+     2000,
+     2026
+    ],
+    "k": [
+     "DEPTH NOT COUNTED"
+    ]
+   },
+   "status": 1,
+   "off": true,
+   "cluster": "UNIT",
+   "text": "Depth of balcony left out of the floor area: none in 1973, 1.2 m from December 1986, 1.5 m from February 1988, 2.0 m with a planter from June 2000, back to 1.5 m in December 2005, when turning it into rooms was allowed.",
+   "n": "",
+   "src": "Park In-seok 2006",
+   "url": "https://koreascience.kr/article/JAKO200617639066742.pdf",
+   "note": "",
+   "scope": "DECEMBER 2005: ROOMS ALLOWED ON IT"
+  },
+  {
    "id": "M05",
    "host": "PLAN84",
    "nums": [
@@ -3516,7 +3584,6 @@
    "title": "WHAT THE MARKET RANKS, WHAT THE METER READS",
    "kind": "compass",
    "g": {
-    "mark": "mE",
     "d": [
      [
       "north",
