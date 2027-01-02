@@ -222,7 +222,8 @@
    "kstudy.com": "research",
    "busan.com": "press:trade",
    "seouleconews.com": "press:online",
-   "senmoney.co.kr": "press:online"
+   "senmoney.co.kr": "press:online",
+   "edaily.co.kr": "press:business"
   },
   "urls": {
    "v.daum.net/v/20260725074150551": "press:business",
