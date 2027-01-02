@@ -1579,7 +1579,7 @@ function srcStats() { const c = {}, p = {}; for (const u of SRCS) { const [t, s]
 function showAbout() {
   if (!ABOUT) return; clearSel(); const lg = KOD ? 'ko' : 'en', st = srcStats(), T = ABOUT.sources, V = {n: st.n, bizp: Math.round((st.p.business || 0) / Math.max(1, st.c.press || 0) * 100)};
   for (const [k] of T.types) { V[k] = st.c[k] || 0; V[k + 'p'] = Math.round(V[k] / Math.max(1, st.n) * 100); }
-  const fill = t => t.replace(/\{(\w+)\}/g, (m, k) => V[k] != null ? V[k] : m), cols = 30, u = 7, g = 2, W = cols * (u + g) - g; let y = 0, sv = '';
+  const fill = t => t.replace(/\[\[(.*?)\]\]/g, (m, x) => { const k = (x.match(/\{(\w+)\}/) || [])[1]; return k && !V[k] ? '' : x; }).replace(/\{(\w+)\}/g, (m, k) => V[k] != null ? V[k] : m), cols = 30, u = 7, g = 2, W = cols * (u + g) - g; let y = 0, sv = '';
   for (const [k, en, ko] of T.types) { const n = V[k]; if (!n) continue;
     sv += `<text x="0" y="${y + 10}" class="abl">${esc(KOD ? ko : en)} ${n}</text>`; y += 16;
     for (let i = 0; i < n; i++) sv += `<rect x="${(i % cols) * (u + g)}" y="${y + Math.floor(i / cols) * (u + g)}" width="${u}" height="${u}" fill="#151515"/>`; y += Math.ceil(n / cols) * (u + g) + 4;
@@ -2286,6 +2286,7 @@ function setup() {
   for (const k of (gm && gm.hide_nums) || []) { j.tags = j.tags.filter(t => t.piece == null || !j.pieces[t.piece] || j.pieces[t.piece].num !== k); for (const pc of j.pieces) if (pc.num === k) pc.num = ''; delete j.notes[k]; }   // 저자가 지도에서 내린 관계
   if (ms && ms.measures) ms.measures = ms.measures.filter(m => m.status !== 3);
   for (const l of ((j.nodes.APT || {}).label || [])) if ((gm.apt_label || {})[l.t]) l.t = gm.apt_label[l.t];   // 가운데 제목의 셋째 줄
+  for (const [k, u] of Object.entries((gm && gm.note_urls) || {})) { if (j.notes[k]) j.notes[k].url = u; for (const t of j.tags) if (t.kind === 'num' && t.t === k && t.href) t.href = u; }   // 바꾼 링크가 세는 데도 들어가게
   SRCS = srcScan([j.notes, j.tags, j.nodes, lg, gm, sk, ms, cs, ((cr && cr.circuits) || []).filter(c => !c.hidden), dt]);   // 화면에 나오는 것에 걸린 링크(같은 링크는 한 번)
   if (ko) { KOD = ko; koData(j, lg, gm, sk, ms, cs, cr); }
   S = j; LEDGER = lg || {records: []}; GRAM = gm || {}; for (const [k, u] of Object.entries(GRAM.note_urls || {})) if (j.notes[k]) j.notes[k].url = u; SK = sk; MEAS = (ms && ms.measures) || []; S.red = S.ink;   // 2026-12-24: 빨강을 없앴다. 구분은 선 모양(실선 · 점선 · 끊김 · 점)으로만

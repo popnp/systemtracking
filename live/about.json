@@ -11,7 +11,7 @@
    "아파트를 중심으로 도시 체계와 건축의 환경은 하나의 체계로 단단히 묶여 있다. 이 연구는 그 고리가 어떻게 맞물려 있는지를 분석한다. 아파트를 만드는 시스템에서 시작해, 그것을 실현하게 하는 사회적 코드의 장치들을 지나, 그 결과로 세워진 물리적 도시 공간까지. 그리고 그 공간에 산 사람은 다시 아파트를 원한다. 같은 고리가 한쪽에서는 사람을, 다른 한쪽에서는 공간을 만든다.",
    "지도는 지금까지 모은 기록으로 만든 잠정적인 모델이며, 연구는 계속 진행 중이다.",
    "이 지도는 인터넷에 공개된 정보로 만들어졌다. 법령, 정부와 지자체의 통계와 고시, 논문, 언론 기사다. 기록은 출처로 이어진다. 나의 해석은 손글씨로 따로 적었고, 기록이 다 받치지 못한 연결은 점선으로 그렸다. 그 밖의 모든 것은 이 정보들에 기대고 있다.",
-   "지금 출처는 {n}개다. 언론 기사 {press}({pressp}%), 법령과 공공기관의 원문 {public}({publicp}%), 논문과 연구 {research}({researchp}%), 기업과 개인의 글 {private}, 민간 사이트에 실린 법령 사본 {lawcopy}. 언론 기사의 {bizp}%는 경제 매체다. 기사에는 쓴 쪽의 의도가 있다. 이 지도는 중립적인 자료만으로 그려지지 않았다.",
+   "지금 출처는 {n}개다. 언론 기사 {press}({pressp}%), 법령과 공공기관의 원문 {public}({publicp}%), 논문과 연구 {research}({researchp}%), 기업과 개인의 글 {private}[[, 민간 사이트에 실린 법령 사본 {lawcopy}]]. 언론 기사의 {bizp}%는 경제 매체다. 기사에는 쓴 쪽의 의도가 있다. 이 지도는 중립적인 자료만으로 그려지지 않았다.",
    "고리를 분석하는 궁극적인 목표는, 단단한 시스템으로 보이는 것들 안에서 헐거운 연결을 찾는 것이다."
   ],
   "en": [
@@ -19,7 +19,7 @@
    "Around the apartment, the systems of the city and the built environment are bound tightly into one structure. This research analyses how those loops interlock. From the system that produces apartments, through the devices of social code that put it into practice, to the physical city built as a result. And those who have lived in that space want an apartment again. The same loops make people on one side and space on the other.",
    "The map is a provisional model made from the records collected so far, and the research is ongoing.",
    "This map is made from information that is public on the internet: laws, statistics and notices from national and city government, academic papers, and news reports. Each record leads to its source. My own readings are written by hand, and connections the records do not fully support are drawn dashed. Everything else rests on this information.",
-   "There are now {n} sources. News reports: {press} ({pressp}%). Original texts of laws and public bodies: {public} ({publicp}%). Papers and research: {research} ({researchp}%). Texts by companies and individuals: {private}. Law texts copied on private sites: {lawcopy}. Of the news reports, {bizp}% come from the business press. A news report carries the intent of whoever wrote it. This map is not drawn from neutral material alone.",
+   "There are now {n} sources. News reports: {press} ({pressp}%). Original texts of laws and public bodies: {public} ({publicp}%). Papers and research: {research} ({researchp}%). Texts by companies and individuals: {private}.[[ Law texts copied on private sites: {lawcopy}.]] Of the news reports, {bizp}% come from the business press. A news report carries the intent of whoever wrote it. This map is not drawn from neutral material alone.",
    "The ultimate aim of analysing these loops is to find the loose connections inside what appears to be a solid system."
   ]
  },
@@ -205,7 +205,9 @@
    "si.re.kr": "research",
    "sogang.ac.kr": "research",
    "tudelft.nl": "research",
-   "uos.ac.kr": "research"
+   "uos.ac.kr": "research",
+   "ebn.co.kr": "press:business",
+   "data.go.kr": "public"
   },
   "urls": {
    "v.daum.net/v/20260725074150551": "press:business",
@@ -216,7 +218,8 @@
    "fnnews.com/news/202608261202208775": "press:agency",
    "fnnews.com/news/202607050605254091": "press:agency",
    "knnews.co.kr/news/articleView.php?idxno=1455798": "press:agency",
-   "koreancenter.or.kr/news/articleView.html?idxno=1440809": "press:agency"
+   "koreancenter.or.kr/news/articleView.html?idxno=1440809": "press:agency",
+   "v.daum.net/v/20260414050249959": "press:daily"
   }
  }
 }

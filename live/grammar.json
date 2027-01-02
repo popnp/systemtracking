@@ -61,7 +61,8 @@
   "F–3": "https://www.khan.co.kr/article/202508151712001",
   "X–1": "https://www.newsis.com/view/NISX20221017_0002050570",
   "07–5": "https://www.newsis.com/view/NISX20260702_0003693975",
-  "07–6": "https://www.law.go.kr/법령/지방세특례제한법"
+  "07–6": "https://www.law.go.kr/법령/지방세특례제한법",
+  "05–3": "https://news.bizwatch.co.kr/article/finance/2025/09/19/0009"
  },
  "code_urls": {
   "C09": "https://www.hf.go.kr/ko/sub03/sub03_01_01_01.do"
@@ -226,7 +227,8 @@
  "note_src": {
   "E–3": "Kyunghyang Shinmun 2024",
   "12–3": "",
-  "13–3": ""
+  "13–3": "",
+  "05–3": "Financial Services Commission 2025 · Bizwatch · +2"
  },
  "note_text_about": "35판 주석 글에서 '자료가 없다 / 아직 / 여기서 재지 않았다' 같은 문장과 지도 만드는 과정의 말을 뺀 것(2026-12-31). scene_v35.json은 그대로 둔다.",
  "life_codes_about": "2026-12-31: A Life에서 문장 옆에 코드 문서가 갑자기 뜨는 것은 뺐다(저자: 작위적). 짝은 life_codes_off에 남겨 둔다.",

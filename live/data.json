@@ -1000,11 +1000,6 @@
    "url": "https://www.law.go.kr/법령/도시및주거환경정비법시행령/제9조",
    "more": [
     [
-     "Text of art. 9",
-     "제9조 조문",
-     "https://www.nepla.ai/wiki/국토와-건설-부동산/재개발-재건축/-유권해석-도시-및-주거환경정비법-시행령-제9조-주택의-규모-및-건설비율-gy3807vk69rx"
-    ],
-    [
      "Seoul, rebuilding plan notice 2026",
      "서울시 재건축 정비계획 고시문 2026",
      "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11470TTC202607280013/%EC%88%98%EC%A0%95%EC%95%84%ED%8C%8C%ED%8A%B8%20%EC%A0%95%EB%B9%84%EA%B3%84%ED%9A%8D%20%EB%B3%80%EA%B2%BD%28%EA%B2%BD%EB%AF%B8%ED%95%9C%20%EB%B3%80%EA%B2%BD%29%20%EA%B3%A0%EC%8B%9C%EB%AC%B8%28%EC%95%88%29.pdf"
@@ -1179,14 +1174,14 @@
      "https://toss.im/tossfeed/article/home-buyers-guide-04"
     ],
     [
-     "Real Estate Trends 2026, as quoted",
-     "「2026 부동산 트렌드」 인용",
-     "https://brunch.co.kr/@2002cta/4883"
+     "Real Estate Trends 2026, in Financial News 23 Nov 2026",
+     "「2026 부동산 트렌드」, 파이낸셜뉴스 2026.11.23",
+     "https://www.fnnews.com/news/202611230929183623"
     ],
     [
      "The sale register has no orientation",
      "실거래 자료에는 향이 없다",
-     "https://wikidocs.net/blog/@sinnake_town/29911/"
+     "https://www.data.go.kr/data/15126468/openapi.do"
     ]
    ],
    "fig": "M67"
@@ -1381,7 +1376,7 @@
    "ko": "주택법으로 짓는 집은 세대당 주차 1대 이상이 필요하다(60㎡ 이하는 0.7대).",
    "src": "Housing Construction Standards art. 27",
    "sko": "주택건설기준 등에 관한 규정 제27조",
-   "url": "https://v.daum.net/v/20250410121011428?f=p",
+   "url": "https://www.law.go.kr/법령/주택건설기준등에관한규정/제27조",
    "law": {
     "q": "세대당 주차대수가 1대(세대당 전용면적이 60제곱미터 이하인 경우에는 0.7대)이상이 되도록",
     "ref": "주택건설기준 등에 관한 규정 제27조 제1항 제1호",
@@ -1845,7 +1840,7 @@
    "ko": "두 의무는 이유가 다르다. 재개발의 임대는 쫓겨날 세입자의 집이고, 재건축의 임대는 늘어난 용적률에서 거둔 개발이익이다(헌법재판소 2008.10.30).",
    "src": "Constitutional Court 2005Hun-Ma222 · Park Shinyoung 2021, Land and Housing Review 12(3) · CERIK Briefing 876 · Segye Ilbo 29 Jul 2021",
    "sko": "헌법재판소 2005헌마222 · 박신영 2021, 토지주택연구 12(3) · 건설동향브리핑 876호 · 세계일보 2021.7.29",
-   "url": "https://www.alphalaw.co.kr/case/question/2005%ED%97%8C%EB%A7%88222",
+   "url": "https://www.law.go.kr/LSW/detcInfoP.do?detcSeq=130814",
    "more": [
     [
      "2003, 2005: how the duty came in",
@@ -1918,7 +1913,7 @@
     [
      "Housing Construction Promotion Act, 1972",
      "주택건설촉진법, 1972년 제정문",
-     "https://ko.wikisource.org/wiki/주택건설촉진법"
+     "https://law.go.kr/LSW/lsInfoP.do?docType=JO&lsiSeq=8449"
     ],
     [
      "1979 table of facilities",
@@ -1929,11 +1924,6 @@
      "Park Cheol-soo: the buyer pays, the state secures only the access road",
      "박철수: 구매자가 부담하고 정부는 접근도로만",
      "https://www.khan.co.kr/article/201608012131005"
-    ],
-    [
-     "Art. 55-2 in full",
-     "제55조의2 전문",
-     "https://www.nepla.ai/wiki/주택과-임대차/주택-집합건물/-유권해석-주택건설기준-등에-관한-규정-제55조의2-주민공동시설-zxk9e6wejn7m"
     ]
    ],
    "law": {
@@ -2253,8 +2243,8 @@
    ],
    "cap": "urban-type housing buildings, 2015",
    "capko": "도시형생활주택(동), 2015년",
-   "src": "Joo & Kim, J. Earthquake Eng. Soc. of Korea 26(2), 2022 · National Assembly land committee count, in The Sidae 5 Mar 2020 · ‘Does it have to be an apartment?’, Daum News",
-   "sko": "주창혁 · 김태완, 한국지진공학회 논문집 26(2), 2022 · 국회 국토교통위원회 조사, 시대신문 2020.3.5 · 「꼭 아파트여야 할까?… 서울 ‘중간주택’ 실험」, 다음 뉴스",
+   "src": "Joo & Kim, J. Earthquake Eng. Soc. of Korea 26(2), 2022 · National Assembly land committee count, in The Sidae 5 Mar 2020 · JoongAng Ilbo 14 Apr 2026",
+   "sko": "주창혁 · 김태완, 한국지진공학회 논문집 26(2), 2022 · 국회 국토교통위원회 조사, 시대신문 2020.3.5 · 중앙일보 2026.4.14",
    "url": "https://koreascience.kr/article/JAKO202209655200034.pdf",
    "more": [
     [
@@ -2265,17 +2255,12 @@
     [
      "Why basement garages are rare in multi-family houses",
      "다가구 · 다세대에 지하주차장이 드문 이유",
-     "https://v.daum.net/v/pifNA1gRvF"
+     "https://v.daum.net/v/20260414050249959"
     ],
     [
      "Size of a parking stall",
      "주차 칸의 크기",
-     "https://brunch.co.kr/@ratm820309n85i/511"
-    ],
-    [
-     "A usual plot: 15 × 17 m",
-     "보통의 필지: 15 × 17m",
-     "https://brunch.co.kr/@ratm820309n85i/359"
+     "https://www.law.go.kr/법령/주차장법시행규칙/제3조"
     ]
    ],
    "fig": "M74"

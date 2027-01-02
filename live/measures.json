@@ -548,7 +548,7 @@
     "rules": [],
     "items": [
      {
-      "v": 35,
+      "v": 33,
       "t": "SALE"
      },
      {
@@ -571,15 +571,15 @@
      "DAEYEON"
     ]
    },
-   "text": "THE H Honor Hills (Gaepo): sale blocks up to 35 floors; the two blocks holding rental homes, 301 and 323, up to 7. Of 23 blocks only those two are clad in near-black stone. Daeyeon Prugio Clacent (Busan): the first compound up to 36 floors, the separate one-block second compound 7 floors; the article implies, but does not state, that it is the rental block. Reported cases, not a rate for all estates.",
+   "text": "THE H Honor Hills (Gaepo): sale blocks up to 33 floors; the two blocks holding rental homes, 301 and 323, up to 7, their outer walls dark brown all over. Daeyeon Prugio Clacent (Busan): the first compound up to 36 floors, the separate one-block second compound 7 floors; the article implies, but does not state, that it is the rental block. Reported cases, not a rate for all estates.",
    "n": "2 estates",
-   "src": "Top Daily 2020 · Ttangjipgo 2022",
+   "src": "Top Daily 2020 · BizHankook 2019",
    "url": "https://www.topdaily.kr/articles/39009",
    "note": "1 LINE = 1 FLOOR · TWO CASES",
    "more": [
     [
      "Finish of the rental blocks",
-     "https://v.daum.net/v/E6czDx5ZXL?f=p"
+     "https://bizhankook.com/articles/18719.html"
     ]
    ],
    "cluster": "BUILDING"
@@ -1364,8 +1364,8 @@
    },
    "text": "Estates in the national management register average 1.06 spaces per home: 0.73 for the 1970s, 0.93 for the 1990s, 1.15 for the 2010s, 1.24 for the 2020s. The Housing Construction Standards (art. 27) ask for at least 1 per home (0.7 for 60 sq m or less). In Seoul 37.4% of 3,022 estates are below 1.0.",
    "n": "Estates registered in K-apt",
-   "src": "K-apt via Real Estate Info 2025 · Housing Construction Standards art. 27",
-   "url": "https://v.daum.net/v/20250410121011428?f=p",
+   "src": "K-apt via Real Estate Info, in EBN 10 Apr 2025 · Housing Construction Standards art. 27",
+   "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1658684",
    "more": [
     [
      "Seoul, 3,022 estates",
@@ -3845,7 +3845,7 @@
    "src": "",
    "url": "",
    "note": "",
-   "scope": "STALL 2.5 × 5 m. LAYOUT DRAWN HERE"
+   "scope": "STALL 2.5 × 5 m. PLOT 15 × 17 m AND LAYOUT DRAWN HERE"
   },
   {
    "id": "M75",
