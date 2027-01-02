@@ -1,5 +1,5 @@
 {
- "about": "가정 스케치(빨강) — 건축 · 도시 스케일의 관계를 만들기 위해 더하는 항과 선. 선 모양은 지도와 같은 문법(1 실선 = 기록이 받침, 2 점선 = 일부만, 3 자료 없음 = 끊긴 선). 판정 셈에는 넣지 않는다. 숫자로 그린 도식은 measures.json.",
+ "about": "가정 스케치(빨강) — 건축 · 도시 스케일의 관계를 만들기 위해 더하는 항과 선. 선 모양은 지도와 같은 문법(1 실선 = 기록이 받침, 2 점선 = 일부만, 3 자료 없음 = 끊긴 선). 판정 셈에는 넣지 않는다. 숫자로 그린 도식은 measures.json. 2027-01-02 (38): red = 1 인 손글씨는 밖에서 받은 표의 ‘실제로는 분리될 수 있는 것’ 칸을 그대로 옮긴 것이며 저자의 문장이 아니다(저자가 빨간 필기체로 넣으라고 함).",
  "nodes": [
   {
    "id": "SK_PARCELS",
@@ -113,6 +113,217 @@
    ],
    "near": "TAX",
    "hw": 1
+  },
+  {
+   "id": "SK_CARS",
+   "en": [
+    "CARS",
+    "1 FOR EVERY 2 PEOPLE"
+   ],
+   "near": "SK_PARK"
+  },
+  {
+   "id": "SK_BAY",
+   "en": [
+    "ONE PARKING SPACE",
+    "2.5 × 5.0 M"
+   ],
+   "near": "SK_PARK"
+  },
+  {
+   "id": "SK_TOKYO",
+   "en": [
+    "TOKYO 23 WARDS",
+    "30% OF HOMES"
+   ],
+   "near": "SK_PARK"
+  },
+  {
+   "id": "SK_NOCAR",
+   "en": [
+    "TENANT",
+    "WITHOUT A CAR"
+   ],
+   "near": "SK_PARK"
+  },
+  {
+   "id": "SK_PGRADE",
+   "en": [
+    "PARKING GRADE",
+    "· PRICE ADD-ON"
+   ],
+   "near": "SK_PARK"
+  },
+  {
+   "id": "SK_PCONF",
+   "en": [
+    "PARKING DISPUTE",
+    "0.93 A HOME"
+   ],
+   "near": "SK_PARK"
+  },
+  {
+   "id": "SK_OFFER",
+   "en": [
+    "REBUILDING OFFER",
+    "2.0 SPACES · 1,577 VIEWS"
+   ],
+   "near": "SUN"
+  },
+  {
+   "id": "SK_DECK",
+   "en": [
+    "ARTIFICIAL GROUND",
+    "SOIL 0.9 M"
+   ],
+   "near": "SK_GROUND"
+  },
+  {
+   "id": "SK_DELIV",
+   "en": [
+    "DELIVERY VAN",
+    "2.3 → 2.7 M"
+   ],
+   "near": "SK_GROUND"
+  },
+  {
+   "id": "SK_ACCESS",
+   "en": [
+    "RIGHT OF ACCESS"
+   ],
+   "near": "ASSEMBLY"
+  },
+  {
+   "id": "SK_DETOUR",
+   "en": [
+    "THE WAY AROUND",
+    "10 → 20 MIN"
+   ],
+   "near": "SK_ACCESS"
+  },
+  {
+   "id": "SK_UPKEEP",
+   "en": [
+    "COST OF KEEPING",
+    "A PRIVATE PATH PUBLIC"
+   ],
+   "near": "SK_PASSAGE"
+  },
+  {
+   "id": "SK_CITYFACE",
+   "en": [
+    "THE CITY'S",
+    "ELEVATION"
+   ],
+   "near": "SK_FRONT"
+  },
+  {
+   "id": "SK_OPENBAL",
+   "en": [
+    "BALCONY THAT",
+    "CANNOT BE CLOSED IN"
+   ],
+   "near": "SK_FRONT"
+  },
+  {
+   "id": "SK_WINDOW",
+   "en": [
+    "WINDOW · SIGHT LINE"
+   ],
+   "near": "SALE"
+  },
+  {
+   "id": "SK_VGRADE",
+   "en": [
+    "VIEW GRADE"
+   ],
+   "near": "SALE"
+  },
+  {
+   "id": "SK_SCHOOL",
+   "en": [
+    "A SCHOOL IS BUILT",
+    "IN FRONT"
+   ],
+   "near": "SK_VGRADE"
+  },
+  {
+   "id": "SK_REPAID",
+   "en": [
+    "DAMAGES",
+    "4.0 · 10.4 M WON"
+   ],
+   "near": "SK_VGRADE"
+  },
+  {
+   "id": "SK_HW_WHO",
+   "en": [
+    "Who is this home for?",
+    "When one person's need becomes the standard,",
+    "another may have to fit themselves to it. [assumed]"
+   ],
+   "near": "SK_BRIEF",
+   "hw": 1
+  },
+  {
+   "id": "SK_R1",
+   "en": [
+    "A home lived in",
+    "without a car"
+   ],
+   "near": "SK_NOCAR",
+   "hw": 1,
+   "red": 1
+  },
+  {
+   "id": "SK_R2",
+   "en": [
+    "Cars controlled,",
+    "the footpath open"
+   ],
+   "near": "SK_PASSAGE",
+   "hw": 1,
+   "red": 1
+  },
+  {
+   "id": "SK_R3",
+   "en": [
+    "A balcony that",
+    "is not extended"
+   ],
+   "near": "SK_OPENBAL",
+   "hw": 1,
+   "red": 1
+  },
+  {
+   "id": "SK_R4",
+   "en": [
+    "Surroundings paid for",
+    "and not owned"
+   ],
+   "near": "SK_REPAID",
+   "hw": 1,
+   "red": 1
+  },
+  {
+   "id": "SK_R5",
+   "en": [
+    "Public passage",
+    "inside private land"
+   ],
+   "near": "SK_UPKEEP",
+   "hw": 1,
+   "red": 1
+  },
+  {
+   "id": "SK_R6",
+   "en": [
+    "A shared car park,",
+    "run and shared out separately"
+   ],
+   "near": "SK_PCONF",
+   "hw": 1,
+   "red": 1
   }
  ],
  "lines": [
@@ -501,6 +712,249 @@
    "t": "A sale price list runs by orientation and view. In one Incheon estate sold in 2002 the same home cost 10.4 million won more with a view of the hill.",
    "bulge": 0.3,
    "tt": 0.9
+  },
+  {
+   "id": "B–38",
+   "a": "SK_CARS",
+   "b": "SK_PARK",
+   "style": 2,
+   "t": "Cars registered in Korea: 26.5 million at the end of 2025, about one for every two people. Existing estates hold 1 to 1.2 spaces a home.",
+   "src": "Korea Economic Daily 28 May 2026, on MOLIT figures",
+   "url": "https://www.hankyung.com/article/202605284925O"
+  },
+  {
+   "id": "B–39",
+   "a": "SK_BAY",
+   "b": "SK_PARK",
+   "style": 1,
+   "t": "The least size of one space: 2.3 × 5.0 m from 1990, 2.5 × 5.0 m in the revision announced in 2017. A wide space, 2.5 × 5.1 m, was added in 2008 and made 2.6 × 5.2 m.",
+   "src": "MOLIT notice 2017-1040 · korea.kr 2017",
+   "url": "https://www.korea.kr/news/issueQAView.do?newsId=148838703"
+  },
+  {
+   "id": "B–40",
+   "a": "SK_TOKYO",
+   "b": "SK_PARK",
+   "style": 2,
+   "t": "Tokyo's guideline for large blocks of flats in the 23 wards, outside the parking districts: the smaller of 30% of the homes or one space per 350 sq m of floor. Korea's standard: at least one space per home, 0.7 for homes of 60 sq m or less. Two minimums, each in its own rule.",
+   "src": "Tokyo Metropolitan Government, guideline on parking for blocks of flats (3 Jul 1992, as amended) · Housing Construction Standards art. 27",
+   "url": "https://www.toshiseibi.metro.tokyo.lg.jp/kenchiku/parking/file/07youkou.pdf"
+  },
+  {
+   "id": "B–41",
+   "a": "SK_NOCAR",
+   "b": "SK_PARK",
+   "style": 1,
+   "t": "Public rental homes built as urban-type housing within 500 m on foot of the facilities the Private Rental Housing Act names, and let on the condition that the tenant owns no car: the parking standard may be cut by up to seven tenths.",
+   "src": "Housing Construction Standards, art. 27 (1) 2 (a)",
+   "url": "https://www.law.go.kr/LSW/lsRvsDocListP.do?lsId=004948&chrClsCd=010102"
+  },
+  {
+   "id": "B–42",
+   "a": "SK_PARK",
+   "b": "SK_PGRADE",
+   "style": 1,
+   "t": "In January 2023 the ministry gave notice of a rule that grades parking beyond the legal number in homes under the price cap. Spaces at 120–160% of the legal count score 2–8 points, wide spaces at 40–60% of all spaces 1–4; 12 points make grade 1, 9 grade 2, 6 grade 3, 3 grade 4.",
+   "src": "MOLIT notice 2023-57 · Etoday 25 Jan 2023",
+   "url": "https://www.etoday.co.kr/news/view/2215303"
+  },
+  {
+   "id": "B–43",
+   "a": "SK_PGRADE",
+   "b": "SALE",
+   "style": 1,
+   "t": "Grade 1 counts 20 points, grade 2 18, grade 3 15, grade 4 2, of 171 in all. A total of 60% or more of the 171 adds 4% to the sale price, 56% adds 3%, 53% 2%, 50% 1%.",
+   "src": "Dailian 25 Jan 2023 · Bizwatch 25 Jan 2023",
+   "url": "https://dailian.co.kr/news/view/1195334/"
+  },
+  {
+   "id": "B–44",
+   "a": "SK_PARK",
+   "b": "SK_PCONF",
+   "style": 2,
+   "t": "One Seoul estate of about 600 rental and 600 sale homes was built to 0.93 spaces a home: 1,160 spaces. 650 homes keep one car, 134 two, 2 three; 453 none or no answer. The residents' head wrote the parking rule on the principle that ‘one space for each home is guaranteed without condition’.",
+   "src": "Anti-Corruption and Civil Rights Commission, public forum paper on parking disputes on private land",
+   "url": "https://www.acrc.go.kr/boardDownload.es?bid=1013&list_no=30712&seq=1"
+  },
+  {
+   "id": "B–45",
+   "a": "SK_PCONF",
+   "b": "SK_OFFER",
+   "style": 2,
+   "t": "Since June 2025 an underground garage is one of the items scored when an estate is examined for rebuilding.",
+   "src": "Kyunghyang Shinmun 17 Apr 2025",
+   "url": "https://www.khan.co.kr/article/202504172049015"
+  },
+  {
+   "id": "B–46",
+   "a": "SK_OFFER",
+   "b": "SK_PARK",
+   "style": 2,
+   "t": "A builder's offer to Mokdong 6 in June 2026: 2.0 spaces a home where the association's plan had 1.7, every space wide or extra wide, the basement 3.5 m high.",
+   "src": "Newspim 16 Jun 2026",
+   "url": "https://www.newspim.com/news/view/20260616000555"
+  },
+  {
+   "id": "B–47",
+   "a": "SK_DECK",
+   "b": "SK_GROUND",
+   "style": 1,
+   "t": "Where planting stands over an underground structure such as a garage, the standard asks for soil at least 0.9 m deep (added 30 Dec 1994).",
+   "src": "Housing Construction Standards, art. 29 (3)",
+   "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=96393"
+  },
+  {
+   "id": "B–48",
+   "a": "SK_GROUND",
+   "b": "SK_DELIV",
+   "style": 1,
+   "t": "Estates where no vehicle reaches the blocks at ground level: most delivery vans stand over 2.5 m, and a garage had to clear 2.3 m, a height unchanged since 1979. In 2018 couriers and residents of Dasan New Town fell out over it.",
+   "src": "Economist 22 Apr 2021 · BizHankook 2019",
+   "url": "https://economist.co.kr/article/view/ecn202104220043"
+  },
+  {
+   "id": "B–49",
+   "a": "SK_DELIV",
+   "b": "SK_DECK",
+   "style": 1,
+   "t": "From January 2019 the garage of such an estate must clear 2.7 m, on the one floor that reaches each block where there are several.",
+   "src": "Dailian 19 Jun 2018 · BizHankook 2019",
+   "url": "https://www.dailian.co.kr/news/view/720456"
+  },
+  {
+   "id": "B–50",
+   "a": "ASSEMBLY",
+   "b": "SK_ACCESS",
+   "style": 1,
+   "t": "In Busan the council of an estate of 7,300 homes charged outside cars that stayed over an hour from 2019, and in 2024 voted to charge every outside car from the moment it entered, 500 won per half hour. The district office fined it; the vote was withdrawn.",
+   "src": "SBS Biz 21 Nov 2024 · Segye Ilbo 8 Nov 2024 · Asia Economy 29 Nov 2024",
+   "url": "https://biz.sbs.co.kr/amp/article/20000202767"
+  },
+  {
+   "id": "B–51",
+   "a": "SK_ACCESS",
+   "b": "SK_DETOUR",
+   "style": 1,
+   "t": "In Jinhae an estate closed its gates to children of other estates on 30 May 2022. Through the estate the school is ten minutes away; around it, twenty. The residents named noise, litter, traffic and accidents for which the estate had answered. The education office said the path is private land.",
+   "src": "Gyeongnam Shinmun 10 Jul 2022",
+   "url": "https://www.knnews.co.kr/news/articleView.php?idxno=1380792"
+  },
+  {
+   "id": "B–52",
+   "a": "SK_DETOUR",
+   "b": "SK_PASSAGE",
+   "style": 2,
+   "t": "A simulation of eastern Mapo: with 44 estates opened and their paths redrawn, 2,657 of 13,405 buildings get a straighter walk to a subway station within 800 m, by up to 6.16%.",
+   "src": "Dogan, Han & Lee 2021, IJERPH 18(8)",
+   "url": "https://mdpi.com/1660-4601/18/8/4255"
+  },
+  {
+   "id": "B–53",
+   "a": "SK_PASSAGE",
+   "b": "SK_UPKEEP",
+   "style": 1,
+   "t": "In April 2026 Gangdong-gu began paying part of the upkeep of public passages that estates keep open: lamp electricity, cleaning, planting at the edge, paving repair.",
+   "src": "Gangdong-gu press release 22 Apr 2026",
+   "url": "https://gangdong.go.kr/web/newportal/press/15099"
+  },
+  {
+   "id": "B–54",
+   "a": "SK_UPKEEP",
+   "b": "SK_ACCESS",
+   "style": 2,
+   "t": "On 29 December 2026 the ministry's planning guideline defined the public passage as a path always open to anyone, with a sign at each entrance, and let local governments pay its upkeep. Estates in Gangnam, Seocho and Gangdong had restricted outsiders or considered it.",
+   "src": "Kyunghyang Shinmun 29 Dec 2026",
+   "url": "https://www.khan.co.kr/article/202612291704001/"
+  },
+  {
+   "id": "B–55",
+   "a": "SK_FRONT",
+   "b": "SK_CITYFACE",
+   "style": 2,
+   "t": "Among the objections recorded before balconies could lawfully become rooms: that they make the city bleak. Plans drawn after 2005 have longer fronts and more front bays, in slab and tower blocks alike.",
+   "src": "Park In-seok 2006 · Bae Dong-sig 2018, J. Korean Inst. of Rural Architecture 20(2)",
+   "url": "https://koreascience.kr/article/JAKO200617639066742.pdf"
+  },
+  {
+   "id": "B–56",
+   "a": "SK_CITYFACE",
+   "b": "SK_OPENBAL",
+   "style": 1,
+   "t": "Seoul's review standard keeps balconies off 30% of each home's outer wall to vary façades; in 2021 a revision was drafted to let that part carry a balcony 2.5 m deep that cannot be closed in. Since June 2023 such a balcony, at least half its edge open, may also be built above the 20th floor.",
+   "src": "Seoul Metropolitan Government 7 Jun 2023 · Kyunghyang Shinmun 29 Sep 2021",
+   "url": "https://mediahub.seoul.go.kr/archives/2008141"
+  },
+  {
+   "id": "B–57",
+   "a": "SK_OPENBAL",
+   "b": "BALCONY",
+   "style": 2,
+   "t": "If an open balcony is later closed in, the city treats it as an unlawful extension and charges a penalty.",
+   "src": "Seoul Metropolitan Government 7 Jun 2023",
+   "url": "https://mediahub.seoul.go.kr/archives/2008141"
+  },
+  {
+   "id": "B–58",
+   "a": "SK_WINDOW",
+   "b": "SK_VGRADE",
+   "style": 1,
+   "t": "A sale price list sorted the same plan by what its windows face: south without a view, south with an oblique view, south with a view, east with a view.",
+   "src": "Incheon District Court, 22 Nov 2007, 2005Gahap6248",
+   "url": "https://law.go.kr/LSW//precInfoP.do?precSeq=70984"
+  },
+  {
+   "id": "B–59",
+   "a": "SK_VGRADE",
+   "b": "SALE",
+   "style": 1,
+   "t": "On standard floors: 141.4 million won without the view, 145.4 with an oblique view, 151.8 with the view.",
+   "src": "Incheon District Court, 22 Nov 2007, 2005Gahap6248",
+   "url": "https://law.go.kr/LSW//precInfoP.do?precSeq=70984"
+  },
+  {
+   "id": "B–60",
+   "a": "SK_VGRADE",
+   "b": "SK_SCHOOL",
+   "style": 1,
+   "t": "After the sale a school was built between the homes and the hill.",
+   "src": "Incheon District Court, 22 Nov 2007, 2005Gahap6248",
+   "url": "https://law.go.kr/LSW//precInfoP.do?precSeq=70984"
+  },
+  {
+   "id": "B–61",
+   "a": "SK_SCHOOL",
+   "b": "SK_REPAID",
+   "style": 1,
+   "t": "The court ordered the seller to pay back the price of the view: 4.0 million won for an oblique view, 10.4 million for a full one, to 24 of 25 plaintiffs.",
+   "src": "Incheon District Court, 22 Nov 2007, 2005Gahap6248",
+   "url": "https://law.go.kr/LSW//precInfoP.do?precSeq=70984"
+  },
+  {
+   "id": "B–62",
+   "a": "SK_WINDOW",
+   "b": "SK_OFFER",
+   "style": 2,
+   "t": "In the offer to Mokdong 6, homes with a river view go from 714 in the association's plan to 1,577 of 2,173: 116% of the members' homes.",
+   "src": "Herald Business 16 Jun 2026 · Newspim 16 Jun 2026",
+   "url": "https://www.heraldk.com/article/2026061618280576452"
+  },
+  {
+   "id": "B–63",
+   "a": "SK_OFFER",
+   "b": "LAYOUT",
+   "style": 1,
+   "t": "The estate now stands low and faces south, and does not see the river in full; the offer lays the blocks out again for the view.",
+   "src": "Herald Business 16 Jun 2026",
+   "url": "https://www.heraldk.com/article/2026061618280576452"
+  },
+  {
+   "id": "B–64",
+   "a": "R",
+   "b": "SK_OFFER",
+   "style": 1,
+   "t": "The association chose its builder by vote on 27 June 2026: 1,032 of 1,196.",
+   "src": "Financial News 29 Jun 2026",
+   "url": "https://www.fnnews.com/news/202606291827476737"
   }
  ],
  "drawing_rule": "같은 축척, 흑백, 건축 도면 관례(형태 · 바닥, 배치, 평면, 입면 띠)로 두 단지를 똑같이 그린다. 화살표 · 색 · 개념도는 쓰지 않는다. 웹에서 가져온 사진은 넣지 않는다(작가가 찍은 명지 사진은 된다).",
@@ -769,6 +1223,106 @@
   "SK_HW_TAX": [
    -752,
    -995
+  ],
+  "SK_VGRADE": [
+   820,
+   -180
+  ],
+  "SK_SCHOOL": [
+   1260,
+   -200
+  ],
+  "SK_REPAID": [
+   1480,
+   -255
+  ],
+  "SK_R4": [
+   1500,
+   -200
+  ],
+  "SK_WINDOW": [
+   1060,
+   -140
+  ],
+  "SK_OFFER": [
+   1300,
+   -545
+  ],
+  "SK_R6": [
+   890,
+   -748
+  ],
+  "SK_R5": [
+   1488,
+   1098
+  ],
+  "SK_R2": [
+   1301,
+   1146
+  ],
+  "SK_HW_WHO": [
+   430,
+   -1225
+  ],
+  "SK_DECK": [
+   -1640,
+   120
+  ],
+  "SK_DELIV": [
+   -1650,
+   290
+  ],
+  "SK_CARS": [
+   1420,
+   -1180
+  ],
+  "SK_BAY": [
+   780,
+   -1180
+  ],
+  "SK_TOKYO": [
+   1380,
+   -1100
+  ],
+  "SK_NOCAR": [
+   1380,
+   -1020
+  ],
+  "SK_PGRADE": [
+   1380,
+   -940
+  ],
+  "SK_PCONF": [
+   1040,
+   -820
+  ],
+  "SK_ACCESS": [
+   1680,
+   700
+  ],
+  "SK_DETOUR": [
+   1820,
+   800
+  ],
+  "SK_UPKEEP": [
+   1320,
+   1020
+  ],
+  "SK_CITYFACE": [
+   1700,
+   -400
+  ],
+  "SK_OPENBAL": [
+   1740,
+   -480
+  ],
+  "SK_R1": [
+   1580,
+   -1060
+  ],
+  "SK_R3": [
+   1700,
+   -580
   ]
  }
 }

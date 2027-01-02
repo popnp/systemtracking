@@ -223,7 +223,11 @@
    "busan.com": "press:trade",
    "seouleconews.com": "press:online",
    "senmoney.co.kr": "press:online",
-   "edaily.co.kr": "press:business"
+   "edaily.co.kr": "press:business",
+   "acrc.go.kr": "public",
+   "mdpi.com": "research",
+   "gangdong.go.kr": "public",
+   "metro.tokyo.lg.jp": "public"
   },
   "urls": {
    "v.daum.net/v/20260725074150551": "press:business",
