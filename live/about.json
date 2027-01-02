@@ -213,7 +213,8 @@
    "journalist.or.kr": "press:trade",
    "ekn.kr": "press:business",
    "newspost.kr": "press:online",
-   "etnews.com": "press:business"
+   "etnews.com": "press:business",
+   "taxtimes.co.kr": "press:trade"
   },
   "urls": {
    "v.daum.net/v/20260725074150551": "press:business",

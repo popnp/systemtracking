@@ -2644,6 +2644,47 @@
      "https://www.fnnews.com/news/202611230929183623"
     ]
    ]
+  },
+  {
+   "id": "D73",
+   "nums": [
+    "07–1"
+   ],
+   "text": "Local tax in 2024 came to KRW 114.1 trillion. Acquisition tax, paid when property, vehicles and the like change hands, was the largest single tax: 26.0 trillion, or 22.8% (26.0 ÷ 114.1). Holding taxes were 18.6 trillion, 16.3%. In 2025 local tax rose to 120.9 trillion, and the ministry named more property sales among the reasons.",
+   "ko": "2024년 지방세는 114.1조 원이다. 부동산 · 차량 등을 취득할 때 내는 취득세가 26.0조 원으로 가장 큰 세목이고, 전체의 22.8%다(26.0 ÷ 114.1). 보유세는 18.6조 원, 16.3%. 2025년 지방세는 120.9조 원으로 늘었고, 행정안전부는 그 까닭의 하나로 부동산 거래 증가를 들었다.",
+   "bars": [
+    [
+     "Acquisition tax",
+     "취득세",
+     22.8,
+     "22.8%",
+     1
+    ],
+    [
+     "Holding taxes",
+     "보유세",
+     16.3,
+     "16.3%",
+     0
+    ]
+   ],
+   "cap": "Share of local tax, 2024",
+   "capko": "지방세에서 차지하는 몫, 2024",
+   "src": "Ministry of the Interior and Safety, in Korea Tax Times 2025 · e-Nara Index · Kyunghyang Shinmun 24 Feb 2026",
+   "sko": "행정안전부, 한국세정신문 2025 · e-나라지표 · 경향신문 2026.2.24",
+   "url": "https://www.taxtimes.co.kr/news/article.html?no=268979",
+   "more": [
+    [
+     "Holding taxes, 16.3% of local tax",
+     "보유세, 지방세의 16.3%",
+     "https://www.index.go.kr/unify/idx-info.do?idxCd=1050"
+    ],
+    [
+     "2025: 120.9 trillion",
+     "2025년: 120.9조 원",
+     "https://www.khan.co.kr/article/202602241200011"
+    ]
+   ]
   }
  ]
 }

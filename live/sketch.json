@@ -102,6 +102,17 @@
     "53% IN ESTATES"
    ],
    "near": "RULES"
+  },
+  {
+   "id": "SK_HW_TAX",
+   "en": [
+    "Holding tax is low,",
+    "tax on property is high.",
+    "A local government lives on sales.",
+    "It needs sales and prices to keep moving."
+   ],
+   "near": "TAX",
+   "hw": 1
   }
  ],
  "lines": [
@@ -745,6 +756,10 @@
   "SK_PUBLIC": [
    -640,
    1130
+  ],
+  "SK_HW_TAX": [
+   -752,
+   -995
   ]
  }
 }

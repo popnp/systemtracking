@@ -1288,13 +1288,14 @@ function drawMeasure(m, g, small) {
     for (const l of G.lines || []) { ln(-4, h - l.v * sc, W + 4, h - l.v * sc, 1, l.dash); tx(W + 9, h - l.v * sc + (l.dash ? -3 : 12), l.t); } if (G.lines) W += 9 + Math.max(...G.lines.map(l => l.t.length)) * UFS * 0.6;
     H = h + 22;
   } else if (K === 'steps') {     // 상한의 계단과, 그 아래 실제로 지은 평균
-    const X = v => (v - G.x0) * G.kx, h = 150, U = G.u != null ? G.u : '%', Y = v => h - v / G.max * h; ln(0, h, X(G.x1), h, 1.2);
+    const X = v => (v - G.x0) * G.kx, h = G.h || 150, U = G.u != null ? G.u : '%', Y = v => h - v / G.max * h; ln(0, h, X(G.x1), h, 1.2);
     const hat = (x, y, w, h) => { bx(x, y, w, h, false, 0.8); for (let q = y + 4; q < y + h - 1; q += 4) ln(x, q, x + w, q, 0.5); };
     for (const b of G.built) { hat(X(b.a) + 1, Y(b.v), X(b.b) - X(b.a) - 2, h - Y(b.v)); const cx = (X(b.a) + X(b.b)) / 2, w = _w(b.v + U) + 8; el('rect', {x: (cx - w / 2).toFixed(1), y: (h - 25).toFixed(1), width: w.toFixed(1), height: 17, fill: '#fff'}, g); tx(cx, h - 12, b.v + U, 'middle'); }
     let d = `M${X(G.line[0][0]).toFixed(1)} ${Y(G.line[0][1]).toFixed(1)}`; G.line.forEach(([a, v], i) => { if (i) d += `H${X(a).toFixed(1)}V${Y(v).toFixed(1)}`; }); P(d + `H${X(G.x1).toFixed(1)}`, 2.4);
     G.line.forEach(([a, v, dx, dy, an]) => tx(X(a) + (dx || 0), Y(v) + (dy || -6), v + U, an || 'start'));
+    for (const e of G.ex || []) { el('path', {d: `M${X(e.a).toFixed(1)} ${Y(e.from).toFixed(1)}V${Y(e.v).toFixed(1)}H${X(G.x1).toFixed(1)}`, fill: 'none', stroke: ink, 'stroke-width': 1.4, 'stroke-dasharray': '4 3'}, g); tx(X(e.a) - 6, Y(e.v) + 4, e.l, 'end'); }   // 일부에만 열리는 상한: 점선
     for (const v of G.years) { ln(X(v), h, X(v), h + 5, 0.9); tx(X(v), h + 18, String(v), 'middle', {fs: 11}); }
-    ln(0, h + 36, 22, h + 36, 2.4); tx(28, h + 40, G.k[0]); const kx = 28 + _w(G.k[0]) + 18; if (G.k[1]) { hat(kx, h + 30, 12, 12); tx(kx + 18, h + 40, G.k[1]); } W = Math.max(X(G.x1) + 4, kx + 18 + _w(G.k[1] || '')); H = h + 46;
+    ln(0, h + 36, 22, h + 36, 2.4); tx(28, h + 40, G.k[0]); const kx = 28 + _w(G.k[0]) + 18; if (G.k[1]) { hat(kx, h + 30, 12, 12); tx(kx + 18, h + 40, G.k[1]); } let kw = kx + 18 + _w(G.k[1] || ''); if (G.k[2]) { const k2 = kw + 18; el('path', {d: `M${k2} ${h + 36}H${k2 + 22}`, fill: 'none', stroke: ink, 'stroke-width': 1.4, 'stroke-dasharray': '4 3'}, g); tx(k2 + 28, h + 40, G.k[2]); kw = k2 + 28 + _w(G.k[2]); } W = Math.max(X(G.x1) + 4, kw); H = h + 46;
   } else if (K === 'areas') {     // 한 덩어리의 땅: 같은 축척
     const mh = Math.max(...G.items.map(i => i.h)) * G.k; let x = 0;
     for (const i of G.items) { const w = i.w * G.k, hh = i.h * G.k, tw = Math.max(...[i.t, i.s, i.l].map(_w)); bx(x, mh - hh, w, hh, i.b, 1.1); tx(x, mh + 17, i.t); tx(x, mh + 32, i.s); tx(x, mh + 47, i.l); x += Math.max(w, tw) + 20; if (G.wrap && x > G.wrap) break; }
@@ -1445,12 +1446,13 @@ function buildSketch() {
   if (!SK) return;
   const gl = el('g', {}, g), gn = el('g', {}, g);        // 선이 아래, 항 · 도식이 위
   for (const d of SK.nodes) {                           // 빨간 항 + 그 항의 도식 = 한 덩어리
-    const gg = el('g', {'text-anchor': 'middle', style: `font-family:${NM};font-size:${SKFS}px;fill:${S.red};cursor:move`}, gn); gg.dataset.sk = d.id;
-    _cv.font = `${SKFS}px ${NM}`; const LB = (LAY().box || {})[d.id] || [0, 0], nl = Math.max(d.en.length, LB[1]), lw = Math.max(LB[0], ...d.en.map(l => _cv.measureText(l).width)), lh = nl * SKFS * 1.1, ms = MEAS.filter(m => m.host === d.id), forms = ms.filter(onMap), marks = ms.filter(m => m.kind === 'mark');
+    const FS = d.hw ? 21 : SKFS, FF = d.hw ? (KOD ? "'HandB','Nanum Pen Script',cursive" : memoFont().fam) : NM;   // hw: 저자의 문장, 손글씨로
+    const gg = el('g', {'text-anchor': 'middle', style: `font-family:${FF};font-size:${FS}px;fill:${S.red};cursor:move`}, gn); gg.dataset.sk = d.id;
+    _cv.font = `${FS}px ${FF}`; const LB = (LAY().box || {})[d.id] || [0, 0], nl = Math.max(d.en.length, LB[1]), lw = Math.max(LB[0], ...d.en.map(l => _cv.measureText(l).width)), lh = nl * FS * 1.1, ms = MEAS.filter(m => m.host === d.id), forms = ms.filter(onMap), marks = ms.filter(m => m.kind === 'mark');
     const fs = forms.map(m => { const q = el('g', {}, gg); return [q, formBlock(m, q)]; }), GAP = 34;
     const W0 = Math.max(lw, fs.reduce((a, [, b]) => a + b[0], 0) + GAP * Math.max(0, fs.length - 1)), Hf = fs.length ? Math.max(...fs.map(([, b]) => b[1])) + 12 : 0, H = lh + Hf + marks.length * 18, y0 = -H / 2;
     const bg = el('rect', {x: -W0 / 2 - 2, y: y0 - 2, width: W0 + 4, height: H + 4, fill: '#fff'}, gg); gg.insertBefore(bg, gg.firstChild);
-    d.en.forEach((l, i) => { const t = el('text', {x: 0, y: (y0 + (i + nl - d.en.length + 0.5) * SKFS * 1.1 + SKFS * 0.35).toFixed(1)}, gg); t.textContent = l; });
+    d.en.forEach((l, i) => { const t = el('text', {x: 0, y: (y0 + (i + nl - d.en.length + 0.5) * FS * 1.1 + FS * 0.35).toFixed(1)}, gg); t.textContent = l; });
     let x = -(fs.reduce((a, [, b]) => a + b[0], 0) + GAP * Math.max(0, fs.length - 1)) / 2; for (const [q, b] of fs) { q.setAttribute('transform', `translate(${x.toFixed(1)} ${(y0 + lh + 12).toFixed(1)})`); x += b[0] + GAP; }
     marks.forEach((m, i) => { const t = el('text', {class: 'click', x: 0, y: (y0 + lh + Hf + 14 + i * 18).toFixed(1), style: `font-family:${NM};font-size:${FCAP}px;fill:${S.ink}`}, gg); t.textContent = '◌ ' + m.id + ' UNDER SURVEY'; t.dataset.act = 'meas:' + m.id; });
     SK_EL[d.id] = {d, g: gg, wh: [W0 + 10, H + 8]};

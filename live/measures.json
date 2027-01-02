@@ -2535,7 +2535,7 @@
     "x0": 1977,
     "x1": 2027,
     "kx": 8,
-    "max": 420,
+    "max": 730,
     "line": [
      [
       1979,
@@ -2601,10 +2601,26 @@
     ],
     "k": [
      "CEILING",
-     "BUILT, AVERAGE"
+     "BUILT, AVERAGE",
+     "FOR SOME SITES ONLY"
+    ],
+    "h": 261,
+    "ex": [
+     {
+      "a": 2021.5,
+      "from": 250,
+      "v": 700,
+      "l": "700% · 2021"
+     },
+     {
+      "a": 2024.3,
+      "from": 250,
+      "v": 450,
+      "l": "450% · 2024"
+     }
     ]
    },
-   "text": "The ceiling on general residential land in Seoul: 180% in 1979, 250% in 1985, 300% and then 400% in 1990, 300% in 1998, 250% from 2000 for the densest class. Below it, the average of the estates of 100 homes or more finished in each period: 194.6%, 288.0%, 253.1%. The first period includes everything finished before 1990.",
+   "text": "The ceiling on general residential land in Seoul: 180% in 1979, 250% in 1985, 300% and then 400% in 1990, 300% in 1998, 250% from 2000 for the densest class. Below it, the average of the estates of 100 homes or more finished in each period: 194.6%, 288.0%, 253.1%. The first period includes everything finished before 1990. Dashed, above the ceiling: what is opened for some sites only. Up to 700% around stations since the Seoul standard of June 2021, and 450%, one and a half times the legal ceiling, under the special act of 2024.",
    "n": "Seoul",
    "src": "Asia Economy 11 Jun 2026 · R114 via Asia Economy 2026 · Seoul Shinmun 17 Jun 2000",
    "url": "https://view.asiae.co.kr/en/article/2026061110450308533",
@@ -2616,6 +2632,10 @@
     [
      "Seoul, 15 Sep 2003",
      "https://mediahub.seoul.go.kr/archives/138525"
+    ],
+    [
+     "Around stations, up to 700% (Seoul, 2021)",
+     "https://news.seoul.go.kr/citybuild/?p=512859"
     ]
    ],
    "note": ""
