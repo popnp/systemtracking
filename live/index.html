@@ -972,7 +972,7 @@ function lifeTrace() {            // 생애 문장이 놓인 선, 그 선의 코
 }
 function lifeShow() {            // 생애의 순서: 저자의 문장, 그 문장이 놓인 선, 그 문장이 지나는 코드. 지도에 있는 것만으로
   const LC = GRAM.life_codes_off || {};
-  openPanel(`<h3>A Life</h3>` + ROMANS.map(r => { const rd = S.reds.find(x => x.roman === r); if (!rd) return ''; const pc = S.pieces[rd.piece], seen = new Set(lineCodes(pc.num || '', pc).map(c => c.id));
+  openPanel(`<h3>A Life</h3>${ABOUT && ABOUT.life ? `<div class="abl1">${esc(ABOUT.life[KOD ? 'ko' : 'en'])}</div>` : ''}` + ROMANS.map(r => { const rd = S.reds.find(x => x.roman === r); if (!rd) return ''; const pc = S.pieces[rd.piece], seen = new Set(lineCodes(pc.num || '', pc).map(c => c.id));
     return `<div class="hw sm" data-pi="${rd.piece}"><span class="rm">${r}</span> <span>${esc(rd._text.replace(/^[ivx]+\s+/, ''))}</span></div>` + (pc.num ? relLink(pc.num, rd.piece) : '') + (LC[r] || []).map(id => CODES.find(c => c.id === id)).filter(c => c && !seen.has(c.id) && c._pi != null).map(c => relLink(c.num, c._pi)).join(''); }).join(''));
 }
 async function lifeStep(n) {      // 0 지도, 1 남는 것, 2 고리
@@ -1578,6 +1578,7 @@ function srcType(u) {
 function srcStats() { const c = {}, p = {}; for (const u of SRCS) { const [t, s] = srcType(u).split(':'); c[t] = (c[t] || 0) + 1; if (s) p[s] = (p[s] || 0) + 1; } return {n: SRCS.length, c, p}; }
 function showAbout() {
   if (!ABOUT) return; clearSel(); const lg = KOD ? 'ko' : 'en', st = srcStats(), T = ABOUT.sources, V = {n: st.n, bizp: Math.round((st.p.business || 0) / Math.max(1, st.c.press || 0) * 100)};
+  const OW = T.owned || {}; V.own = SRCS.filter(u => { if (!String(srcType(u)).startsWith('press')) return false; if ((OW.urls || []).some(k => u.includes(k))) return true; let h = ''; try { h = new URL(u).hostname.toLowerCase(); } catch (e) {} return (OW.hosts || []).some(k => h === k || h.endsWith('.' + k)); }).length;   // 건설사가 최대주주인 매체로 가는 링크
   for (const [k] of T.types) { V[k] = st.c[k] || 0; V[k + 'p'] = Math.round(V[k] / Math.max(1, st.n) * 100); }
   const fill = t => t.replace(/\[\[(.*?)\]\]/g, (m, x) => { const k = (x.match(/\{(\w+)\}/) || [])[1]; return k && !V[k] ? '' : x; }).replace(/\{(\w+)\}/g, (m, k) => V[k] != null ? V[k] : m), cols = 30, u = 7, g = 2, W = cols * (u + g) - g; let y = 0, sv = '';
   for (const [k, en, ko] of T.types) { const n = V[k]; if (!n) continue;
@@ -1585,7 +1586,7 @@ function showAbout() {
     for (let i = 0; i < n; i++) sv += `<rect x="${(i % cols) * (u + g)}" y="${y + Math.floor(i / cols) * (u + g)}" width="${u}" height="${u}" fill="#151515"/>`; y += Math.ceil(n / cols) * (u + g) + 4;
     if (k === 'press') for (const [s, e2, k2] of T.press) if (st.p[s]) { sv += `<text x="0" y="${y + 9}" class="abs">${esc(KOD ? k2 : e2)} ${st.p[s]}</text>`; y += 13; }
     y += 12; }
-  openPanel(`<h3>${esc(ABOUT.title)}</h3><div class="abl1">${esc(ABOUT.line[lg])}</div>` + ABOUT.text[lg].map(t => `<p class="ab">${esc(fill(t))}</p>`).join('') +
+  openPanel(`<h3>${esc(ABOUT.title)}</h3><div class="abl1">${esc(ABOUT.line[lg])}</div>${ABOUT.by ? `<div class="abl1">${esc(ABOUT.by[lg])} · <a href="mailto:${esc(ABOUT.mail)}">${esc(ABOUT.mail)}</a></div>` : ''}` + ABOUT.text[lg].map(t => `<p class="ab">${esc(fill(t))}</p>`).join('') +
     `<div class="en abt">${esc(ABOUT.fig.title[lg])}</div><svg class="abf" viewBox="0 0 ${W} ${y}" width="${W}" height="${y}">${sv}</svg><div class="k">${esc(ABOUT.fig.note[lg])}</div>`);
 }
 $('bAbout').onclick = () => { if (!SWITCHING) showAbout(); };

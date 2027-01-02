@@ -465,6 +465,22 @@
    "t": "Does a returned deposit become the tenant's own purchase funds?",
    "src": "The funding plan has a place for it: item 6, 'proceeds from property sold, etc.', takes in a lease deposit got back. Of households whose previous home was on jeonse, 60.6% now own (Housing Survey 2024 raw data, one move only, a secondary analysis; to check).",
    "url": "https://www.law.go.kr/flDownload.do?flSeq=161498947"
+  },
+  {
+   "id": "B–35",
+   "a": "REVENUE",
+   "b": "ADS",
+   "style": 1,
+   "t": "Builders own outlets. After the purchase the owner is named more often, and more favourably.",
+   "bulge": 0.02,
+   "tt": 0.24
+  },
+  {
+   "id": "B–36",
+   "a": "ADS",
+   "b": "HPD",
+   "style": 2,
+   "t": "A figure issued with estates on sale is printed as news. On this map the parking count and the 33% for orientation and view come from such articles."
   }
  ],
  "drawing_rule": "같은 축척, 흑백, 건축 도면 관례(형태 · 바닥, 배치, 평면, 입면 띠)로 두 단지를 똑같이 그린다. 화살표 · 색 · 개념도는 쓰지 않는다. 웹에서 가져온 사진은 넣지 않는다(작가가 찍은 명지 사진은 된다).",

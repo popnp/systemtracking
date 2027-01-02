@@ -1,5 +1,5 @@
 {
- "about": "About 창의 글과 출처 분류표(2027-01-02). line = 프로젝트 구분 줄. text = 설명문, 문단 배열. {n} {press} {pressp} {public} {publicp} {research} {researchp} {private} {lawcopy} {bizp} 자리에는 지금 지도에 걸린 링크를 센 숫자가 들어간다(같은 링크는 한 번, 화면에 나오지 않는 것은 빼고). sources.types = 링크가 가는 곳의 종류, sources.press = 언론의 갈래, sources.hosts = 호스트 → 종류(뒤쪽부터 맞춘다: m.seoul.co.kr → seoul.co.kr), sources.urls = 주소 일부 → 종류(포털이나 다른 신문에 실린 통신사 기사처럼 호스트로 알 수 없는 것). 표에 없는 호스트는 other(아직 분류 안 됨)로 센다. 새 출처를 넣으면 hosts에 한 줄을 더한다.",
+ "about": "About 창의 글과 출처 분류표(2027-01-02). line = 프로젝트 구분 줄. text = 설명문, 문단 배열. {n} {press} {pressp} {public} {publicp} {research} {researchp} {private} {lawcopy} {bizp} 자리에는 지금 지도에 걸린 링크를 센 숫자가 들어간다(같은 링크는 한 번, 화면에 나오지 않는 것은 빼고). sources.types = 링크가 가는 곳의 종류, sources.press = 언론의 갈래, sources.hosts = 호스트 → 종류(뒤쪽부터 맞춘다: m.seoul.co.kr → seoul.co.kr), sources.urls = 주소 일부 → 종류(포털이나 다른 신문에 실린 통신사 기사처럼 호스트로 알 수 없는 것). 표에 없는 호스트는 other(아직 분류 안 됨)로 센다. 새 출처를 넣으면 hosts에 한 줄을 더한다. 2027-01-02 덧붙임: by · mail = 저자 줄, life = A Life 창의 한 줄, sources.owned = 건설사가 최대주주인 매체(호반: 서울신문 · EBN · 전자신문, 태영: SBS, 중흥: 헤럴드). {own}에는 그 매체로 가는 언론 링크 수가 들어간다.",
  "title": "APARTMENT SYSTEM",
  "line": {
   "en": "Research project · System mapping, Korea / published online / ongoing / 2026.12",
@@ -7,19 +7,21 @@
  },
  "text": {
   "ko": [
-   "한국에서 아파트는 주거 그 자체가 되었다. 이 연구는 두 가지를 나란히 추적한다. 하나는 아파트라는 주거 형식이 만들어 내는 표준적인 아파트형 인간이고, 다른 하나는 건축 공간과 환경이다.",
+   "한국에서 아파트는 주거 그 자체가 되었다. 2025년 기준 한국의 주택 가운데 65.8%가 아파트이고, 그해 지어진 주택의 89%(28만 호 중 25만 호)가 아파트다. 통계청, 2025 인구주택총조사.",
+   "이 연구는 두 가지를 나란히 추적한다. 하나는 아파트라는 주거 형식이 만들어 내는 표준적인 아파트형 인간이고, 다른 하나는 건축 공간과 환경이다.",
    "아파트를 중심으로 도시 체계와 건축의 환경은 하나의 체계로 단단히 묶여 있다. 이 연구는 그 고리가 어떻게 맞물려 있는지를 분석한다. 아파트를 만드는 시스템에서 시작해, 그것을 실현하게 하는 사회적 코드의 장치들을 지나, 그 결과로 세워진 물리적 도시 공간까지. 그리고 그 공간에 산 사람은 다시 아파트를 원한다. 같은 고리가 한쪽에서는 사람을, 다른 한쪽에서는 공간을 만든다.",
    "지도는 지금까지 모은 기록으로 만든 잠정적인 모델이며, 연구는 계속 진행 중이다.",
    "이 지도는 인터넷에 공개된 정보로 만들어졌다. 법령, 정부와 지자체의 통계와 고시, 논문, 언론 기사다. 기록은 출처로 이어진다. 나의 해석은 손글씨로 따로 적었고, 기록이 다 받치지 못한 연결은 점선으로 그렸다. 그 밖의 모든 것은 이 정보들에 기대고 있다.",
-   "지금 출처는 {n}개다. 언론 기사 {press}({pressp}%), 법령과 공공기관의 원문 {public}({publicp}%), 논문과 연구 {research}({researchp}%), 기업과 개인의 글 {private}[[, 민간 사이트에 실린 법령 사본 {lawcopy}]]. 언론 기사의 {bizp}%는 경제 매체다. 기사에는 쓴 쪽의 의도가 있다. 이 지도는 중립적인 자료만으로 그려지지 않았다.",
+   "지금 출처는 {n}개다. 언론 기사 {press}({pressp}%), 법령과 공공기관의 원문 {public}({publicp}%), 논문과 연구 {research}({researchp}%), 기업과 개인의 글 {private}[[, 민간 사이트에 실린 법령 사본 {lawcopy}]]. 언론 기사의 {bizp}%는 경제 매체이고, {own}개는 지금 건설사가 최대주주인 매체의 것이다. 아파트 시장을 읽으려고 쓴 자료의 일부는 그 시장에 대한 기대를 만드는 쪽이기도 하다. 그래서 이 출처들도 지도 안에 넣었다. 누가 매체를 갖고 있는지는 실선으로, 그 기사가 무엇을 원하게 하는지는 점선으로. 이 지도는 자신이 살피려는 것의 일부로 그려졌다.",
    "고리를 분석하는 궁극적인 목표는, 단단한 시스템으로 보이는 것들 안에서 헐거운 연결을 찾는 것이다."
   ],
   "en": [
-   "In Korea, the apartment has come to stand for housing itself. This research traces two things side by side: the standard apartment-type human that the apartment, as a form of housing, produces; and the built space and environment.",
+   "In Korea, the apartment has come to stand for housing itself. As of 2025, apartments make up 65.8% of all housing in Korea, and 89% of the housing built that year (250,000 apartments out of 280,000 units). Statistics Korea, 2025 Population and Housing Census.",
+   "This research traces two things side by side: the standard apartment-type human that the apartment, as a form of housing, produces; and the built space and environment.",
    "Around the apartment, the systems of the city and the built environment are bound tightly into one structure. This research analyses how those loops interlock. From the system that produces apartments, through the devices of social code that put it into practice, to the physical city built as a result. And those who have lived in that space want an apartment again. The same loops make people on one side and space on the other.",
    "The map is a provisional model made from the records collected so far, and the research is ongoing.",
    "This map is made from information that is public on the internet: laws, statistics and notices from national and city government, academic papers, and news reports. Each record leads to its source. My own readings are written by hand, and connections the records do not fully support are drawn dashed. Everything else rests on this information.",
-   "There are now {n} sources. News reports: {press} ({pressp}%). Original texts of laws and public bodies: {public} ({publicp}%). Papers and research: {research} ({researchp}%). Texts by companies and individuals: {private}.[[ Law texts copied on private sites: {lawcopy}.]] Of the news reports, {bizp}% come from the business press. A news report carries the intent of whoever wrote it. This map is not drawn from neutral material alone.",
+   "There are now {n} sources. News reports: {press} ({pressp}%). Original texts of laws and public bodies: {public} ({publicp}%). Papers and research: {research} ({researchp}%). Texts by companies and individuals: {private}.[[ Law texts copied on private sites: {lawcopy}.]] Of the news reports, {bizp}% come from the business press, and {own} from outlets whose largest shareholder is now a builder. Some of the sources used to describe the apartment market also take part in shaping what is expected of it. So the sources are drawn into the map as well: who owns an outlet as a solid line, what its articles make people want as a dashed one. This map is drawn out of part of what it examines.",
    "The ultimate aim of analysing these loops is to find the loose connections inside what appears to be a solid system."
   ]
  },
@@ -207,7 +209,11 @@
    "tudelft.nl": "research",
    "uos.ac.kr": "research",
    "ebn.co.kr": "press:business",
-   "data.go.kr": "public"
+   "data.go.kr": "public",
+   "journalist.or.kr": "press:trade",
+   "ekn.kr": "press:business",
+   "newspost.kr": "press:online",
+   "etnews.com": "press:business"
   },
   "urls": {
    "v.daum.net/v/20260725074150551": "press:business",
@@ -220,6 +226,29 @@
    "knnews.co.kr/news/articleView.php?idxno=1455798": "press:agency",
    "koreancenter.or.kr/news/articleView.html?idxno=1440809": "press:agency",
    "v.daum.net/v/20260414050249959": "press:daily"
+  },
+  "owned": {
+   "hosts": [
+    "seoul.co.kr",
+    "sbs.co.kr",
+    "heraldcorp.com",
+    "heraldk.com",
+    "ebn.co.kr",
+    "etnews.com"
+   ],
+   "urls": [
+    "v.daum.net/v/20250209120012152",
+    "v.daum.net/v/XeCZ3KTsGI"
+   ]
   }
+ },
+ "by": {
+  "en": "Research and editing: Ilhyoung Park",
+  "ko": "조사 · 편집: 박일형"
+ },
+ "mail": "ilhyoungpark@gmail.com",
+ "life": {
+  "en": "A composite life assembled from fifteen instructions inferred from the records.",
+  "ko": "기록에서 추론한 열다섯 개의 지시문을 조합해 구성한 하나의 생애."
  }
 }
