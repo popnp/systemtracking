@@ -214,7 +214,15 @@
    "ekn.kr": "press:business",
    "newspost.kr": "press:online",
    "etnews.com": "press:business",
-   "taxtimes.co.kr": "press:trade"
+   "taxtimes.co.kr": "press:trade",
+   "nabo.go.kr": "public",
+   "lh.or.kr": "public",
+   "codil.or.kr": "research",
+   "kisti.re.kr": "research",
+   "kstudy.com": "research",
+   "busan.com": "press:trade",
+   "seouleconews.com": "press:online",
+   "senmoney.co.kr": "press:online"
   },
   "urls": {
    "v.daum.net/v/20260725074150551": "press:business",
@@ -226,7 +234,8 @@
    "fnnews.com/news/202607050605254091": "press:agency",
    "knnews.co.kr/news/articleView.php?idxno=1455798": "press:agency",
    "koreancenter.or.kr/news/articleView.html?idxno=1440809": "press:agency",
-   "v.daum.net/v/20260414050249959": "press:daily"
+   "v.daum.net/v/20260414050249959": "press:daily",
+   "knnews.co.kr/news/articleView.php?idxno=1472053": "press:agency"
   },
   "owned": {
    "hosts": [

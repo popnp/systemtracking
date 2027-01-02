@@ -492,6 +492,15 @@
    "b": "HPD",
    "style": 2,
    "t": "A figure issued with estates on sale is printed as news. On this map the parking count and the 33% for orientation and view come from such articles."
+  },
+  {
+   "id": "B–37",
+   "a": "HPD",
+   "b": "SALE",
+   "style": 1,
+   "t": "A sale price list runs by orientation and view. In one Incheon estate sold in 2002 the same home cost 10.4 million won more with a view of the hill.",
+   "bulge": 0.3,
+   "tt": 0.9
   }
  ],
  "drawing_rule": "같은 축척, 흑백, 건축 도면 관례(형태 · 바닥, 배치, 평면, 입면 띠)로 두 단지를 똑같이 그린다. 화살표 · 색 · 개념도는 쓰지 않는다. 웹에서 가져온 사진은 넣지 않는다(작가가 찍은 명지 사진은 된다).",

@@ -2395,8 +2395,8 @@
    "codes": [
     "C14"
    ],
-   "text": "Where the official price reaches. The base of the property tax is the official price multiplied by a fair-market ratio. The comprehensive real-estate tax adds up the official prices of a household’s homes and begins above 1,200 million won for a household with one home, 900 million for others. In 2026, 487,362 apartments were priced above 1,200 million won, about 170,000 more than a year before, and the tax on housing was billed to 730,000 people for 2.3 trillion won. On 2 December 2026 the National Assembly raised the deduction for an owner living in an only home to 1,400 million. Health-insurance contributions, the basic pension, livelihood support, student grants and the earned-income credit look at the same figure. The housing pension takes homes priced at 1,200 million or less, and a deposit guarantee values a home with no quoted market price at 140% of its official price and covers 90% of that, 126%.",
-   "ko": "공시가격이 닿는 곳. 재산세의 과세표준은 공시가격에 공정시장가액비율을 곱한 값이다. 종합부동산세는 가진 집의 공시가격을 더해 1세대 1주택은 12억 원, 그 밖은 9억 원을 넘는 데서 시작한다. 2026년 공시가격이 12억 원을 넘는 공동주택은 48만 7,362호로 한 해에 약 17만 호 늘었고, 주택분 종합부동산세는 73만 명에게 2.3조 원이 고지됐다. 2026년 12월 2일 국회는 실거주 1주택의 공제를 14억 원으로 올렸다. 건강보험료 · 기초연금 · 기초생활보장 · 국가장학금 · 근로장려금도 같은 값을 본다. 주택연금은 공시가격 12억 원 이하인 집을 받고, 전세보증은 시세가 없는 집을 공시가격의 140%로 쳐서 그 90%, 곧 126%까지 보증한다.",
+   "text": "Where the official price reaches. The base of the property tax is the official price multiplied by a fair-market ratio. The comprehensive real-estate tax adds up the official prices of a household’s homes and begins above 1,200 million won for a household with one home, 900 million for others. In 2026, 487,362 apartments were priced above 1,200 million won, about 170,000 more than a year before, and the tax on housing was billed to 730,000 people for 2.3 trillion won. On 2 December 2026 the National Assembly moved that line to 1,400 million won from 2027 for every household with one home, and raised the deduction to 1,400 million for an owner who lives in it. Health-insurance contributions, the basic pension, livelihood support, student grants and the earned-income credit look at the same figure. The housing pension takes homes priced at 1,200 million or less, and a deposit guarantee values a home with no quoted market price at 140% of its official price and covers 90% of that, 126%.",
+   "ko": "공시가격이 닿는 곳. 재산세의 과세표준은 공시가격에 공정시장가액비율을 곱한 값이다. 종합부동산세는 가진 집의 공시가격을 더해 1세대 1주택은 12억 원, 그 밖은 9억 원을 넘는 데서 시작한다. 2026년 공시가격이 12억 원을 넘는 공동주택은 48만 7,362호로 한 해에 약 17만 호 늘었고, 주택분 종합부동산세는 73만 명에게 2.3조 원이 고지됐다. 2026년 12월 2일 국회는 2027년부터 1세대 1주택의 그 선을 14억 원으로 옮기고, 그 집에 사는 사람의 공제를 14억 원으로 올렸다. 건강보험료 · 기초연금 · 기초생활보장 · 국가장학금 · 근로장려금도 같은 값을 본다. 주택연금은 공시가격 12억 원 이하인 집을 받고, 전세보증은 시세가 없는 집을 공시가격의 140%로 쳐서 그 90%, 곧 126%까지 보증한다.",
    "bars": [
     [
      "Nationwide",
@@ -2685,6 +2685,31 @@
      "https://www.khan.co.kr/article/202602241200011"
     ]
    ]
+  },
+  {
+   "id": "D74",
+   "nums": [
+    "B–17"
+   ],
+   "text": "Since 30 December 1994 the decree that sends the cars underground also says how deep the soil above them must be. Three tenths of an estate’s area had to be green since January 1991.",
+   "ko": "1994년 12월 30일부터, 차를 지하로 내려보내는 바로 그 규정이 차 위에 덮는 흙의 두께도 정한다. 단지 면적의 10분의 3을 녹지로 하라는 조항은 1991년 1월부터 있었다.",
+   "src": "Housing Construction Standards, art. 29 · Kim Dae-hyun 2003",
+   "sko": "주택건설기준 등에 관한 규정 제29조 · 김대현 2003",
+   "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=96393",
+   "more": [
+    [
+     "Landscape rules for estates, 1977–2003",
+     "단지 조경 법규의 변천, 1977~2003",
+     "https://koreascience.kr/article/JAKO200335037100496.pdf"
+    ]
+   ],
+   "law": {
+    "q": "조경을 하고자 하는 부분의 지하에 주차장등 지하구조물을 설치하는 경우에는 식재에 지장이 없도록 두께 0.9미터 이상의 토층을 조성하여야 한다.",
+    "ref": "주택건설기준 등에 관한 규정 제29조 제3항 (조경시설 등) · 1994. 12. 30. 신설",
+    "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=96393",
+    "qe": "Where an underground structure such as a car park is built beneath ground that is to be planted, a layer of soil at least 0.9 metres thick shall be laid so that planting is not hindered.",
+    "refe": "Housing Construction Standards, art. 29(3) (landscaping) · added 30 Dec 1994 · translated"
+   }
   }
  ]
 }

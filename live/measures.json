@@ -2897,26 +2897,47 @@
       ]
      },
      {
-      "t": "THE HOME",
+      "t": "THE HOME, AGAINST THE STANDARD HOME",
       "items": [
        {
         "t": "FLOOR",
-        "g": "UP TO 5 GRADES"
+        "g": "UP TO −10%"
        },
        {
         "t": "ORIENTATION",
         "g": "8 DIRECTIONS"
        },
-       "VIEW",
-       "NOISE",
-       "PRIVACY",
+       {
+        "t": "VIEW",
+        "g": "95–110%"
+       },
+       {
+        "t": "NOISE",
+        "g": "−5%"
+       },
+       {
+        "t": "ACCESS: ROAD · SUBWAY · SHOPS · SCHOOLS",
+        "g": "90–110%"
+       },
+       {
+        "t": "PRIVACY",
+        "g": "WITHIN 10%"
+       },
+       {
+        "t": "GROUND-FLOOR GARDEN",
+        "g": "WITHIN 10%"
+       },
+       {
+        "t": "TOP-FLOOR ATTIC",
+        "g": "WITHIN 10%"
+       },
        "HEATING · INSULATION",
        "DAYLIGHT"
       ]
      }
     ],
     "mid": [
-     "MARKET PRICE",
+     "PRICE OF EACH HOME",
      "× 69%",
      "OFFICIAL PRICE"
     ],
@@ -2932,15 +2953,24 @@
       "STUDENT GRANTS",
       "EARNED-INCOME CREDIT",
       "HOUSING PENSION ≤ ₩1.2 BN",
-      "DEPOSIT GUARANTEE × 126%"
+      "DEPOSIT GUARANTEE · × 126% WHERE NO QUOTED PRICE"
      ]
+    },
+    "base": {
+     "t": "BASE PRICE",
+     "s": "ONE STANDARD HOME FOR EACH SIZE IN THE ESTATE"
     }
    },
-   "text": "What the Korea Real Estate Board looks at to price an apartment, as reported in March 2026. About 690 staff cover some 15.85 million homes. A best floor is priced for each estate and the other homes are marked down from it: in the report’s example a south-facing 15th floor without noise is 1,000 million won and an east-facing 4th floor with noise 875 million. Floor and orientation have been graded since 2025; view and noise are entered by the surveyor’s judgment. For estates such as those on the Han the view from each home is sometimes simulated in three dimensions. The official price is 69% of that value, and 67 administrative systems use it.",
+   "text": "What the Korea Real Estate Board looks at to price an apartment. About 690 staff cover some 15.85 million homes (reported March 2026). The ministry’s manual gives the sum: a base price, set on one standard home for each size in an estate, multiplied by a total ratio for floor, orientation, view, noise and the rest. Its example: a south-facing 15th floor without noise at 1,000 million won puts an east-facing 4th floor with noise at 875 million. In the manual posted in 2021, floors in blocks of nine storeys or more fall into six grades, up to 10% apart; view runs from 95 to 110, noise takes off 5, access to roads, subway, shops and schools runs from 90 to 110, and privacy, a ground-floor garden or a top-floor attic move the price within 10%. The 2023 plan spoke of up to seven floor grades and eight directions; in 2026 the ministry said up to five. For estates such as those on the Han the view from each home is sometimes simulated in three dimensions. The official price is 69% of that value (2023–2027), and 67 administrative systems use it. For a deposit guarantee an apartment is valued first at its quoted market price; 126% of the official price is used where there is no quote.",
    "n": "",
-   "src": "Financial News 22 Mar 2026 · Bizwatch 17 Mar 2026 · Herald Business 18 Mar 2026",
+   "src": "Financial News 22 Mar 2026 · MOLIT manual, in Seoul Economy News 2021 · Bizwatch 17 Mar 2026 · Herald Business 18 Mar 2026",
    "url": "https://www.fnnews.com/news/202603220608453909",
    "more": [
+    [
+     "The manual: base price × total ratio, and the range for each item",
+     "업무요령: 기초가격 × 총격차율, 항목마다의 폭",
+     "http://www.seouleconews.com/news/articleView.html?idxno=59806"
+    ],
     [
      "Floor and orientation grades, view and noise: MOLIT’s answers",
      "층 · 향 등급, 조망 · 소음: 국토교통부 답변",
@@ -2960,6 +2990,16 @@
      "Housing pension: official price of 1.2 billion won or less",
      "주택연금: 공시가격 12억 원 이하",
      "https://www.hf.go.kr/ko/sub03/sub03_01_01_01.do"
+    ],
+    [
+     "2023 plan: up to 7 floor grades, 8 directions",
+     "2023년 개선방안: 층 최대 7등급, 향 8방",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148921405"
+    ],
+    [
+     "Deposit guarantee: quoted price first, official price second",
+     "전세보증: 시세가 1순위, 공시가격은 2순위",
+     "https://knnews.co.kr/news/articleView.php?idxno=1472053"
     ]
    ]
   },
@@ -3007,11 +3047,11 @@
     ]
    },
    "scope": "2026 OFFICIAL PRICES, ₩100 MILLION",
-   "text": "Official prices for 2026, same estate and same 84 sq m. Oksu Samsung: 1st floor 1,177 million won, 2nd floor of the same block 1,253 million. Guui Hyundai 2: 6th floor 1,176 million, 7th floor 1,214 million. A household with one home pays the comprehensive real-estate tax above 1,200 million won, so in each pair only the upper floor is taxed. In Raemian One Bailey the 4th floor is 4,416 million and the 14th 5,282 million; in Acro Riverheim the 1st floor is 1,969 million and the 20th 2,461 million. The ministry says floors fall into up to five grades, and that the same floor can be graded differently from block to block because the blocks differ in height.",
+   "text": "Official prices for 2026, same estate and same 84 sq m. Oksu Samsung: 1st floor 1,177 million won, 2nd floor of the same block 1,253 million. Guui Hyundai 2: 6th floor 1,176 million, 7th floor 1,214 million. A household with one home pays the comprehensive real-estate tax above 1,200 million won, so in each pair only the upper floor is taxed. In Raemian One Bailey the 4th floor is 4,416 million and the 14th 5,282 million; in Acro Riverheim the 1st floor is 1,969 million and the 20th 2,461 million. The ministry says floors fall into up to five grades, and that the same floor can be graded differently from block to block because the blocks differ in height. From 2027 that line is 1,400 million won.",
    "n": "4 estates",
    "src": "Herald Business 18 Mar 2026",
    "url": "https://www.heraldk.com/article/2026031818132535509",
-   "note": "LINE = ₩1.2 BN: COMPREHENSIVE REAL-ESTATE TAX BEGINS, ONE HOME"
+   "note": "LINE = ₩1.2 BN: COMPREHENSIVE REAL-ESTATE TAX BEGINS, ONE HOME, UNTIL 2026"
   },
   {
    "id": "M56",
@@ -3789,12 +3829,13 @@
       "b": 17
      },
      {
-      "t": "COMPREHENSIVE TAX · ONE HOME",
+      "t": "COMPREHENSIVE TAX · ONE HOME · UNTIL 2026",
       "a": 12,
-      "b": 17
+      "b": 17,
+      "d": 1
      },
      {
-      "t": "ONE HOME, LIVED IN · PASSED 2 DEC 2026",
+      "t": "ONE HOME · FROM 2027, LIVED IN OR NOT",
       "a": 14,
       "b": 17
      },
@@ -3804,17 +3845,45 @@
       "b": 12,
       "o": 1
      }
-    ]
+    ],
+    "tl2": {
+     "9": "13",
+     "12": "17.4",
+     "14": "20.3"
+    }
    },
    "status": 1,
    "off": true,
    "cluster": "ENV",
-   "text": "",
+   "text": "From 2027 a household with one home pays the comprehensive real-estate tax above an official price of 1,400 million won, whether it lives there or not (1,200 million until 2026). What is taken off the price before the tax is 1,400 million for a home lived in and 1,200 million otherwise. Other owners are taxed above 900 million; their deduction becomes 400 million plus up to 500 million, by the share of the home they live in. The housing pension is open up to 1,200 million. Under each mark, about what that official price is at market price: 1,300, 1,740 and 2,030 million won. Act No. 22153: passed 2 December 2026 by 163 votes to 88, promulgated 22 December, in force 1 January 2027, first applied to homes held on 1 June 2027.",
    "n": "",
-   "src": "",
-   "url": "",
+   "src": "Ministry of Finance and Economy, in Money Today 31 Dec 2026 · MTN 2 Dec 2026 · Newspim 30 Dec 2026",
+   "url": "https://www.mt.co.kr/economy/2026/12/31/2026123017134769028",
    "note": "",
-   "scope": "OFFICIAL PRICE, ₩100 MILLION"
+   "scope": "OFFICIAL PRICE, ₩100 MILLION · UNDER EACH MARK, ABOUT WHAT IT IS AT MARKET PRICE",
+   "long": true,
+   "more": [
+    [
+     "The vote, 2 Dec 2026",
+     "2026년 12월 2일 표결",
+     "https://news.mtn.co.kr/article/2026120222063510394"
+    ],
+    [
+     "Other owners: 400 million plus up to 500 million",
+     "그 밖의 소유자: 4억 원 + 최대 5억 원",
+     "https://newspim.com/news/view/20261230001172"
+    ],
+    [
+     "Act No. 22153, promulgated 22 Dec 2026",
+     "법률 제22153호, 2026. 12. 22. 공포",
+     "https://www.senmoney.co.kr/news/100628"
+    ],
+    [
+     "At market price: 1,740 and 2,030 million won",
+     "시세로는 17억 4천만 · 20억 3천만 원",
+     "https://www.khan.co.kr/article/202608032136005/amp"
+    ]
+   ]
   },
   {
    "id": "M72",
@@ -4362,6 +4431,787 @@
    "n": "",
    "src": "",
    "url": "",
+   "note": ""
+  },
+  {
+   "id": "M84",
+   "host": "HOLDTAX",
+   "nums": [
+    "07–5"
+   ],
+   "title": "ONE BLOCK, TWO HOMES · HOW FAR EACH ITEM MOVES THE PRICE",
+   "kind": "multi",
+   "cluster": "ENV",
+   "g": {
+    "parts": [
+     {
+      "kind": "twohomes",
+      "g": {
+       "floors": 15,
+       "hi": {
+        "f": 15,
+        "v": 1000,
+        "l": "15TH FLOOR · FACES SOUTH · NO NOISE"
+       },
+       "lo": {
+        "f": 4,
+        "v": 875,
+        "l": "4TH FLOOR · FACES EAST · NOISE"
+       },
+       "foot": "VIEW AND THE REST THE SAME · MILLION WON"
+      },
+      "gap": 26
+     },
+     {
+      "t": "STANDARD HOME = 100",
+      "kind": "ranges",
+      "g": {
+       "lo": 85,
+       "hi": 115,
+       "ticks": [
+        90,
+        100,
+        110
+       ],
+       "tl": {
+        "90": "90",
+        "100": "100",
+        "110": "110"
+       },
+       "rows": [
+        {
+         "t": "FLOOR · 6 GRADES, 9 STOREYS OR MORE",
+         "a": 90,
+         "b": 100
+        },
+        {
+         "t": "VIEW · PARK, HILL, SEA, RIVER, GOLF COURSE",
+         "a": 95,
+         "b": 110
+        },
+        {
+         "t": "NOISE · ROAD, RAIL",
+         "a": 95,
+         "b": 100
+        },
+        {
+         "t": "ACCESS · ROAD, SUBWAY, SHOPS, SCHOOLS",
+         "a": 90,
+         "b": 110
+        },
+        {
+         "t": "PRIVACY",
+         "a": 90,
+         "b": 110
+        },
+        {
+         "t": "GROUND-FLOOR GARDEN",
+         "a": 90,
+         "b": 110
+        },
+        {
+         "t": "TOP-FLOOR ATTIC",
+         "a": 90,
+         "b": 110
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "scope": "MINISTRY MANUAL AS POSTED IN 2021",
+   "text": "The ministry’s manual for pricing apartments, as posted in 2021. Its example: the standard home is a south-facing 15th floor without noise, 1,000 million won. A 4th floor in the same estate, facing east and with noise, view and the rest being equal, comes to 875 million. Below, how far each item may move a home from the standard one: floor up to 10% down in six grades (blocks of nine storeys or more); view from 95 to 110 (park, hill, sea, river, golf course); noise 5 down; access from 90 to 110; privacy, a ground-floor garden and a top-floor attic within 10%.",
+   "src": "MOLIT manual, in Seoul Economy News 2021 · Financial News 22 Mar 2026",
+   "url": "http://www.seouleconews.com/news/articleView.html?idxno=59806",
+   "more": [
+    [
+     "The same example, 2026",
+     "같은 예, 2026년",
+     "https://www.fnnews.com/news/202603220608453909"
+    ]
+   ],
+   "status": 1,
+   "off": true,
+   "long": true,
+   "n": "",
+   "note": ""
+  },
+  {
+   "id": "M85",
+   "host": "LAYOUT",
+   "nums": [
+    "10–2"
+   ],
+   "title": "SOUTH OF THE HAN · THE SUN ONE WAY, THE RIVER THE OTHER",
+   "kind": "multi",
+   "cluster": "ENV",
+   "g": {
+    "parts": [
+     {
+      "kind": "river",
+      "g": {
+       "river": "HAN RIVER",
+       "sun": "THE SUN",
+       "items": [
+        {
+         "front": "LIVING ROOM",
+         "back": "KITCHEN",
+         "l": [
+          "APGUJEONG HYUNDAI, BLOCK 13",
+          "RIVER BEHIND THE KITCHEN"
+         ]
+        },
+        {
+         "north": 1,
+         "front": "LIVING ROOM",
+         "back": "",
+         "l": [
+          "ACRO RIVER PARK, BANPO",
+          "TURNED TO THE RIVER"
+         ]
+        }
+       ]
+      },
+      "gap": 26
+     },
+     {
+      "t": "WEIGHT IN THE PRICE OF A HOME",
+      "kind": "rows",
+      "g": {
+       "k": 1500,
+       "kw": 372,
+       "cats": [
+        "HAN RIVER VIEW",
+        "SUNLIGHT",
+        "FACING SOUTH"
+       ],
+       "cp": [
+        0,
+        1,
+        2
+       ],
+       "items": [
+        {
+         "t": "RIVER VIEW",
+         "v": [
+          0.217
+         ],
+         "p": [
+          0
+         ],
+         "l": [
+          "0.217"
+         ]
+        },
+        {
+         "t": "SUNLIGHT + FACING SOUTH = 0.203",
+         "v": [
+          0.102,
+          0.101
+         ],
+         "p": [
+          1,
+          2
+         ],
+         "l": [
+          "0.102",
+          "0.101"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "scope": "THICK EDGE = THE SIDE THE LIVING ROOM FACES",
+   "text": "South of the Han the river is to the north. In the 1970s and 1980s the river side was avoided: in the Apgujeong Hyundai block by the water the living rooms face south toward the next block; plans of that time usually left the river to the kitchen. Later estates turned the living room north. One study of apartments near the river weighs the Han view at 0.217 in the price, against 0.102 for sunlight and 0.101 for facing south, 0.203 together, and concludes that blocks rebuilt south of the river are better turned north. In Acro River Park, designed for the view to the north, a home with the full view sold for 13.4% more than one with none: up to 423 million won between two homes of 84.99 sq m.",
+   "src": "Herald Business 2025 · thesis, “Effect of the Han River view and of sunlight on apartment prices” (KISTI) · Korea Real Estate Analysts Association journal 2023, in iNews24 2024",
+   "url": "https://mbiz.heraldcorp.com/article/10494504",
+   "more": [
+    [
+     "Han view 0.217, sunlight 0.102, facing south 0.101",
+     "한강 조망 0.217, 일조 0.102, 남향 0.101",
+     "https://scienceon.kisti.re.kr/srch/selectPORSrchArticle.do?cn=DIKO0013705070"
+    ],
+    [
+     "Acro River Park: 13.4%, up to 423 million won",
+     "아크로리버파크: 13.4%, 최대 4억 2,269만 원",
+     "https://www.inews24.com/view/1712894"
+    ],
+    [
+     "The same estate: how far sale and official prices carry the view",
+     "같은 단지: 분양가와 공시가격이 조망을 얼마나 담는가",
+     "https://kiss.kstudy.com/Detail/Ar?key=4024277"
+    ]
+   ],
+   "status": 1,
+   "off": true,
+   "long": true,
+   "n": "",
+   "note": ""
+  },
+  {
+   "id": "M86",
+   "host": "SALE",
+   "nums": [
+    "B–37"
+   ],
+   "title": "A VIEW SOLD, BUILT OVER, REPAID · INCHEON, 2002–2007",
+   "kind": "view",
+   "cluster": "ENV",
+   "g": {
+    "heads": [
+     "SOLD, 2002",
+     "SCHOOL BUILT",
+     "THE HILL"
+    ],
+    "rows": [
+     {
+      "t": "FACES SOUTH · NO VIEW",
+      "v": "141.4"
+     },
+     {
+      "t": "FACES SOUTH · VIEW",
+      "v": "151.8",
+      "see": 1
+     },
+     {
+      "t": "FACES SOUTH · OBLIQUE VIEW",
+      "v": "145.4",
+      "cut": 1,
+      "back": "4.0 REPAID"
+     },
+     {
+      "t": "FACES EAST · VIEW",
+      "v": "141.4",
+      "cut": 1,
+      "back": "10.4 REPAID"
+     }
+    ]
+   },
+   "scope": "MILLION WON · 34-PYEONG HOME, STANDARD FLOOR",
+   "text": "An estate in Wondang, Incheon, sold from 2002 with prices set by orientation and by the view of the hill beside it. The same 34-pyeong home on a standard floor: 141.4 million won facing south without the view, 145.4 million with an oblique view, 151.8 million with the view; facing east with the view, 141.4 million. A school was then built next to the estate and two groups of homes lost the hill. On 22 November 2007 the Incheon District Court held that the view had become part of the sale contract and ordered the seller to repay what had been paid for it: 4.0 million won for the oblique-view homes and 10.4 million for the east-facing ones on standard floors, slightly less on the first and second floors. 24 of the 25 plaintiffs were repaid; claims for noise, dust and lost sunlight were dismissed. The drawing is not the site plan.",
+   "src": "Incheon District Court, 22 Nov 2007, 2005Gahap6248",
+   "url": "https://law.go.kr/LSW//precInfoP.do?precSeq=70984",
+   "status": 1,
+   "off": true,
+   "long": true,
+   "n": "",
+   "note": ""
+  },
+  {
+   "id": "M87",
+   "host": "TAX",
+   "nums": [
+    "07–1",
+    "B–21"
+   ],
+   "title": "TAX ON HOLDING A HOME, TAX ON ITS CHANGING HANDS · 2024",
+   "kind": "multi",
+   "cluster": "OWNERSHIP · TAX",
+   "g": {
+    "parts": [
+     {
+      "kind": "rows",
+      "g": {
+       "k": 27,
+       "kw": 372,
+       "cats": [
+        "PROPERTY TAX",
+        "COMPREHENSIVE REAL-ESTATE TAX",
+        "ACQUISITION TAX",
+        "CAPITAL GAINS TAX"
+       ],
+       "cp": [
+        0,
+        4,
+        1,
+        2
+       ],
+       "items": [
+        {
+         "t": "HOLDING · 7.2",
+         "v": [
+          6.1,
+          1.08
+         ],
+         "p": [
+          0,
+          4
+         ],
+         "l": [
+          "6.1",
+          "1.1"
+         ]
+        },
+        {
+         "t": "CHANGING HANDS · 13.5",
+         "v": [
+          9.5,
+          4.0
+         ],
+         "p": [
+          1,
+          2
+         ],
+         "l": [
+          "9.5",
+          "4.0"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "t": "SHARE OF GDP, %",
+      "kind": "rows",
+      "g": {
+       "k": 300,
+       "items": [
+        {
+         "t": "HOLDING TAX · KOREA, 2023",
+         "v": [
+          0.93
+         ],
+         "p": [
+          0
+         ],
+         "l": [
+          "0.93"
+         ]
+        },
+        {
+         "t": "OECD AVERAGE",
+         "v": [
+          0.94
+         ],
+         "p": [
+          3
+         ],
+         "l": [
+          "0.94"
+         ]
+        },
+        {
+         "t": "TRANSACTION TAX · KOREA, 2022",
+         "v": [
+          1.01
+         ],
+         "p": [
+          0
+         ],
+         "l": [
+          "1.01"
+         ]
+        },
+        {
+         "t": "OECD AVERAGE ",
+         "v": [
+          0.49
+         ],
+         "p": [
+          3
+         ],
+         "l": [
+          "0.49"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "scope": "TRILLION WON · TAX ON HOMES, NATIONAL TOTALS",
+   "text": "Tax raised on homes in 2024. On holding them: property tax 6.1 trillion won and comprehensive real-estate tax 1.08 trillion, 7.2 trillion together. On their changing hands: acquisition tax 9.5 trillion and capital gains tax 4.0 trillion, 13.5 trillion. These are national totals for one year. As a share of GDP, Korea’s tax on holding property is 0.93% against an OECD average of 0.94% (2023); its tax on transactions is 1.01% against 0.49% (2022).",
+   "src": "Park Jeong-su, in National Assembly Budget Office, Yesan Chunchu vol. 82, May 2026, pp. 50–51",
+   "url": "https://www.nabo.go.kr/board/file/down.do?fid=33319246",
+   "status": 1,
+   "off": true,
+   "long": true,
+   "n": "",
+   "note": ""
+  },
+  {
+   "id": "M88",
+   "host": "HPEN",
+   "nums": [
+    "L–3"
+   ],
+   "title": "WHO JOINED THE HOUSING PENSION, BEFORE AND AFTER THE LINE MOVED",
+   "kind": "multi",
+   "cluster": "OWNERSHIP · TAX",
+   "g": {
+    "parts": [
+     {
+      "t": "OVER ₩1.2 BN, OF EVERY 100 THAT JOINED",
+      "kind": "grids",
+      "g": {
+       "cols": 10,
+       "u": 8,
+       "items": [
+        {
+         "t": "2.0 · 51 OF 2,525",
+         "fill": 2,
+         "l": "2022"
+        },
+        {
+         "t": "12.6 · 299 OF 2,364",
+         "fill": 13,
+         "l": "2023"
+        }
+       ]
+      },
+      "gap": 24
+     },
+     {
+      "kind": "rows",
+      "g": {
+       "k": 0.147,
+       "kw": 372,
+       "cats": [
+        "UNDER ₩300 M",
+        "₩300 M – 1.2 BN",
+        "OVER ₩1.2 BN"
+       ],
+       "cp": [
+        3,
+        4,
+        0
+       ],
+       "items": [
+        {
+         "t": "12 OCT – 30 NOV 2022",
+         "v": [
+          632,
+          1841,
+          51
+         ],
+         "p": [
+          3,
+          4,
+          0
+         ],
+         "l": [
+          "632",
+          "1,841",
+          "51"
+         ]
+        },
+        {
+         "t": "12 OCT – 30 NOV 2023",
+         "v": [
+          712,
+          1353,
+          299
+         ],
+         "p": [
+          3,
+          4,
+          0
+         ],
+         "l": [
+          "712",
+          "1,353",
+          "299"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "scope": "THE LINE: OFFICIAL PRICE ₩900 M → ₩1.2 BN, 12 OCT 2023 · HOMES BY MARKET PRICE",
+   "text": "On 12 October 2023 the housing pension opened to homes with an official price of up to 1,200 million won, from 900 million, and the most that can be lent rose from 500 to 600 million. From that day to the end of November 2,364 households joined; 299 of them, 12.6%, had a home worth more than 1,200 million won at market price. In the same weeks of 2022 it was 51 of 2,525, 2.0%. Homes under 300 million rose from 632 to 712; those in between fell from 1,841 to 1,353. Whatever the home is worth, the pension counts it only up to 1,200 million won.",
+   "src": "Korea Housing Finance Corporation, in Busan Ilbo 16 Jan 2024 · Seoul Economic Daily 16 Jan 2024 · Seoul Shinmun 17 Jan 2024",
+   "url": "https://www.busan.com/view/busan/view.php?code=2024011618235363573",
+   "more": [
+    [
+     "By price band",
+     "값의 구간마다",
+     "https://www.sedaily.com/article/13827797"
+    ],
+    [
+     "300 million to 1.2 billion: 1,841 → 1,353",
+     "3억~12억 원: 1,841 → 1,353",
+     "https://www.seoul.co.kr/news/economy/finance/2024/01/17/20240117018007"
+    ],
+    [
+     "Counted only up to 1,200 million won",
+     "12억 원까지만 값을 쳐 준다",
+     "https://news.sbs.co.kr/news/endPage.do?news_id=N1007501668"
+    ]
+   ],
+   "status": 1,
+   "off": true,
+   "long": true,
+   "n": "",
+   "note": ""
+  },
+  {
+   "id": "M89",
+   "host": "BALCONY",
+   "nums": [
+    "N–3"
+   ],
+   "title": "THE BALCONY IN SECTION · OPEN, LEFT OUT, GLAZED, OPENED UP",
+   "kind": "balc",
+   "cluster": "UNIT",
+   "g": {
+    "items": [
+     {
+      "y": "TO 1986",
+      "d": 1.2,
+      "count": 1,
+      "l": [
+       "OPEN TO THE AIR",
+       "COUNTED AS FLOOR AREA"
+      ]
+     },
+     {
+      "y": "DEC 1986",
+      "d": 1.2,
+      "dl": "1.2 M",
+      "l": [
+       "UP TO 1.2 M DEEP",
+       "LEFT OUT OF THE FLOOR AREA"
+      ]
+     },
+     {
+      "y": "FEB 1988",
+      "d": 1.5,
+      "dl": "1.5 M",
+      "sash": 1,
+      "l": [
+       "1.5 M · RAILING OR NOT",
+       "WINDOW FRAMES AT THE EDGE"
+      ]
+     },
+     {
+      "y": "DEC 2005",
+      "d": 1.5,
+      "dl": "1.5 M",
+      "sash": 1,
+      "open": 1,
+      "l": [
+       "THE INNER WALL MAY GO",
+       "A ROOM, STILL LEFT OUT"
+      ]
+     }
+    ]
+   },
+   "note": "THICK LINE = WHERE THE OUTSIDE AIR BEGINS · HATCH = INDOORS · DASHED = NOT COUNTED AS FLOOR AREA",
+   "text": "The same balcony in four sections. Until 1986 it was open and counted as floor area. In December 1986 up to 1.2 m of its depth was left out of the floor area. In February 1988 the depth became 1.5 m and the rule gained the words ‘whether or not a railing is installed’; it was read as leave to use the balcony indoors, and window frames at the outer edge spread. In December 2005 the wall between room and balcony could be removed: the space is a room, and it is still not counted.",
+   "src": "Park In-seok 2006 · Hankook Ilbo 25 Jul 2014",
+   "url": "https://koreascience.kr/article/JAKO200617639066742.pdf",
+   "more": [
+    [
+     "1988: the words that let the balcony indoors",
+     "1988년: 발코니를 실내로 들인 문구",
+     "https://www.hankookilbo.com/news/article/201407251455374731"
+    ]
+   ],
+   "status": 1,
+   "off": true,
+   "long": true,
+   "n": "",
+   "scope": ""
+  },
+  {
+   "id": "M90",
+   "host": "SK_PARK",
+   "nums": [
+    "B–16",
+    "B–17"
+   ],
+   "title": "1,000 HOMES OF 84 M² IN SEOUL, BY THE RULE OF EACH YEAR",
+   "kind": "multi",
+   "cluster": "ENV",
+   "g": {
+    "parts": [
+     {
+      "kind": "parkrule",
+      "g": {
+       "items": [
+        {
+         "y": "JAN 1991",
+         "n": 84,
+         "dn": 0,
+         "l": [
+          "840 SPACES",
+          "1 PER 100 M²"
+         ]
+        },
+        {
+         "y": "FEB 1993",
+         "n": 99,
+         "dn": 0,
+         "l": [
+          "989",
+          "1 PER 85 M²"
+         ]
+        },
+        {
+         "y": "DEC 1994",
+         "n": 112,
+         "dn": 34,
+         "l": [
+          "1,120",
+          "1 PER 75 M²",
+          "336 BELOW"
+         ]
+        },
+        {
+         "y": "JUN 1996",
+         "n": 112,
+         "dn": 45,
+         "l": [
+          "1,120",
+          "448 BELOW",
+          "1 PER HOME"
+         ]
+        }
+       ]
+      },
+      "gap": 26
+     },
+     {
+      "t": "OVER THE GARAGE, FROM DEC 1994",
+      "kind": "soil",
+      "g": {
+       "d": 0.9,
+       "l": [
+        "SOIL, 0.9 M",
+        "OR MORE"
+       ],
+       "g": "GARAGE"
+      }
+     }
+    ]
+   },
+   "scope": "ESTATE OF 300 HOMES OR MORE · SPACES = 84,000 M² ÷ THE RULE",
+   "note": "1 SQUARE = 10 SPACES · BLACK = MUST BE UNDERGROUND · WHITE = PLACE NOT SET BY THE RULE",
+   "text": "The parking rule for housing estates, applied to one estate: 1,000 homes of 84 sq m in Seoul. January 1991: one space per 100 sq m of home, 840 spaces; a share underground, 30%, was asked only where the homes were over 85 sq m. February 1993: one per 85 sq m, 989 spaces. December 1994: one per 75 sq m, 1,120 spaces, and 30% of them, 336, underground where the homes are over 60 sq m (50% over 85 sq m). June 1996: 40%, 448, and at least one space per home. The same amendment of December 1994 added that where planting stands over a garage the soil must be at least 0.9 m deep; three tenths of an estate’s area had to be green since 1991. A Housing Corporation study of 2000 found builders putting only the required number underground.",
+   "src": "Housing Construction Standards, art. 27 (1991; amended 20 Feb 1993, 30 Dec 1994, 8 Jun 1996) and art. 29 · Seoul Shinmun 29 Sep 1994 · Korea National Housing Corporation 2000 · Kim Dae-hyun 2003",
+   "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=61778",
+   "more": [
+    [
+     "1994: more spaces, more of them underground",
+     "1994년: 대수를 늘리고 지하 비율을 높인다",
+     "https://www.seoul.co.kr/news/1994/09/29/19940929008001"
+    ],
+    [
+     "Housing Corporation, 2000: only the required number goes underground",
+     "대한주택공사, 2000: 의무 대수만 지하로",
+     "https://www.codil.or.kr/filebank/original/RK/OTKNRK500091/OTKNRK500091.pdf?stream=T"
+    ],
+    [
+     "Landscape rules for estates, 1977–2003",
+     "단지 조경 법규의 변천, 1977~2003",
+     "https://koreascience.kr/article/JAKO200335037100496.pdf"
+    ],
+    [
+     "Art. 29(3), 0.9 m of soil",
+     "제29조 제3항, 흙 0.9m",
+     "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=96393"
+    ]
+   ],
+   "status": 1,
+   "off": true,
+   "long": true,
+   "n": ""
+  },
+  {
+   "id": "M91",
+   "host": "PLAN84",
+   "nums": [
+    "N–1"
+   ],
+   "title": "WHAT IS CONTRACTED WITH ONE HOME",
+   "kind": "rows",
+   "cluster": "UNIT",
+   "g": {
+    "k": 1.8,
+    "kw": 372,
+    "cats": [
+     "THE HOME (EXCLUSIVE AREA)",
+     "STAIRS · HALLS · WALLS",
+     "OTHER SHARED ROOMS",
+     "GARAGE SHARE",
+     "BALCONIES · OUTSIDE THE CONTRACT"
+    ],
+    "cp": [
+     0,
+     1,
+     3,
+     4,
+     5
+    ],
+    "items": [
+     {
+      "t": "84A · INCHEON GAJEONG 2, B2 · CONTRACT 169.14",
+      "v": [
+       84.53,
+       26.78,
+       11.03,
+       46.79,
+       37.33
+      ],
+      "p": [
+       0,
+       1,
+       3,
+       4,
+       5
+      ],
+      "l": [
+       "84.53",
+       "26.78",
+       "11.03",
+       "46.79",
+       "37.33"
+      ]
+     },
+     {
+      "t": "55A · INCHEON GYEYANG, A9 · CONTRACT 140.67",
+      "v": [
+       55.86,
+       23.88,
+       10.09,
+       50.84,
+       31.02
+      ],
+      "p": [
+       0,
+       1,
+       3,
+       4,
+       5
+      ],
+      "l": [
+       "55.86",
+       "23.88",
+       "10.09",
+       "50.84",
+       "31.02"
+      ]
+     }
+    ]
+   },
+   "scope": "M², SAME SCALE · TWO LH PUBLIC-SALE TYPES",
+   "text": "What a buyer signs for with one home, from two LH public-sale estates. The 84 sq m type (84A, Incheon Gajeong 2, block B2): 84.53 sq m of home, 26.78 of stairs, halls and walls, 11.03 of other shared rooms and 46.79 of garage; 169.14 in the contract, twice the home. Outside the contract, 37.33 sq m of balconies and the room for the outdoor unit. The 55 sq m type (55A, Incheon Gyeyang, block A9): 55.86 of home, 23.88, 10.09 and 50.84 of garage; 140.67 in the contract, and 31.02 of balcony. The garage share is about the same for both, 47 and 51 sq m: more than half of the larger home, nine tenths of the smaller. It is each home’s share of the whole garage, not one stall.",
+   "src": "LH, estate pages for Incheon Gajeong 2 B2 and Incheon Gyeyang A9",
+   "url": "https://hanaro.lh.or.kr/board?boardId=BOARD00196&menuKey=sIWkfDoCc8&siteId=SITE00055",
+   "more": [
+    [
+     "55A, Incheon Gyeyang A9",
+     "55A, 인천계양 A9블록",
+     "https://hanaro.lh.or.kr/board?boardId=BOARD00176&menuKey=Bmx4YBh8GJ&siteId=SITE00054"
+    ]
+   ],
+   "status": 1,
+   "off": true,
+   "long": true,
+   "n": "",
    "note": ""
   }
  ]
